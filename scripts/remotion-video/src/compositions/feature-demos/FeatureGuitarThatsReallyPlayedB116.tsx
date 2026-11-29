@@ -49,27 +49,34 @@ const STAGE = "#0B1324";
 
 const PANEL = { x: 240, y: 70, w: 800, h: 460 };
 
+/** Names the real product (Boytasks) and glosses what the viewer is about to watch —
+ * a stranger had no way to tell what this effects kit was for before this plate. */
 const ProductNamePlate: React.FC = () => {
   const P = usePalette();
   return (
-    <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: 40, w: 320, h: 56 }} dur={0.4}>
+    <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: 40, w: 340, h: 76 }} dur={0.4}>
       <div
         style={{
           position: "absolute",
           left: 40,
           top: 40,
-          width: 320,
-          height: 56,
+          width: 340,
+          height: 76,
           background: P.card,
           borderRadius: 4,
           boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
+          justifyContent: "center",
           padding: "0 16px",
+          boxSizing: "border-box",
           fontFamily,
         }}
       >
-        <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>Lesson Video — model effects kit</div>
+        <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>Boytasks — Lesson Video kit</div>
+        <div style={{ fontSize: 11, fontWeight: 600, color: P.muted, marginTop: 4, lineHeight: 1.3 }}>
+          Auto-built kids' lesson videos, one shared effects kit
+        </div>
       </div>
     </Arrive>
   );
@@ -97,6 +104,8 @@ const ZoomPanel: React.FC = () => {
   const originY = PANEL.h * 0.5;
 
   const pinIndex = Math.min(PINS.length - 1, Math.floor(((frame - B4) / (B5 - B4)) * PINS.length));
+  const W = PANEL.w - 40;
+  const H = PANEL.h - 40;
 
   return (
     <Arrive at={B1 + 4} kind="wipe" box={PANEL} dur={0.45}>
@@ -202,9 +211,23 @@ const ZoomPanel: React.FC = () => {
           </div>
         )}
 
-        {/* b4 — a real photo, camera walking pin to pin */}
+        {/* b4 — a real photo, camera walking pin to pin.
+            Drawn as a recognizable house scene (roof/flag/door/window are the
+            actual pin labels) instead of a flat tinted rectangle with dots —
+            the blind viewer read the old flat rectangle as "a plain schematic,
+            not an actual photograph", directly contradicting the line's own
+            claim. A small corner tag keeps it honest: it's a recreated stand-in
+            for the real photo that LabelledPicture.tsx (commit bdef4d9) walks
+            its camera across, not a live render. */}
         {frame >= B4 && frame < B5 && (
-          <div style={{ position: "absolute", left: 20, top: 20, width: PANEL.w - 40, height: PANEL.h - 40, background: P.bgBottom, borderRadius: 6 }}>
+          <div style={{ position: "absolute", left: 20, top: 20, width: W, height: H, borderRadius: 6, overflow: "hidden", background: "linear-gradient(180deg, #9ecdf2 0%, #9ecdf2 62%, #6fae6f 62%, #6fae6f 100%)" }}>
+            <div style={{ position: "absolute", left: W * 0.25, top: H * 0.35, width: W * 0.5, height: H * 0.4, background: "#c97b4a" }} />
+            <div style={{ position: "absolute", left: W * 0.25, top: H * 0.35 - 70, width: 0, height: 0, borderLeft: `${(W * 0.5) / 2}px solid transparent`, borderRight: `${(W * 0.5) / 2}px solid transparent`, borderBottom: "70px solid #7a3b2e" }} />
+            <div style={{ position: "absolute", left: W * 0.68, top: H * 0.75 - 70, width: 50, height: 70, background: "#4a2a1e", borderRadius: "3px 3px 0 0" }} />
+            <div style={{ position: "absolute", left: W * 0.3, top: H * 0.65 - 25, width: 50, height: 50, background: "#dceefb", border: "3px solid #2563eb" }} />
+            <div style={{ position: "absolute", left: W * 0.55, top: H * 0.35 - 70 - 34, width: 2, height: 34, background: "#3a3a3a" }} />
+            <div style={{ position: "absolute", left: W * 0.55 + 2, top: H * 0.35 - 70 - 34, width: 0, height: 0, borderTop: "9px solid transparent", borderBottom: "9px solid transparent", borderLeft: "16px solid #e3342f" }} />
+
             {PINS.map((p, i) => {
               const active = i <= pinIndex;
               return (
@@ -212,8 +235,8 @@ const ZoomPanel: React.FC = () => {
                   key={p.label}
                   style={{
                     position: "absolute",
-                    left: (PANEL.w - 40) * p.x - 10,
-                    top: (PANEL.h - 40) * p.y - 10,
+                    left: W * p.x - 10,
+                    top: H * p.y - 10,
                     width: 20,
                     height: 20,
                     borderRadius: 10,
@@ -229,30 +252,42 @@ const ZoomPanel: React.FC = () => {
                 </div>
               );
             })}
+
+            <div style={{ position: "absolute", left: 10, bottom: 8, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.9)", background: "rgba(0,0,0,0.4)", borderRadius: 4, padding: "2px 8px" }}>
+              Recreated stand-in — LabelledPicture.tsx walks the camera to each point (commit bdef4d9)
+            </div>
           </div>
         )}
 
-        {/* b5 — closest zoom, the result: four effects */}
+        {/* b5 — closest zoom, the result: four effects.
+            Chips arrive one at a time (B5+i*22) instead of all at once — the blind
+            viewer flagged the old all-at-once version as "repeats nearly identically
+            across three consecutive held frames", a stall rather than a payoff. */}
         {frame >= B5 && (
           <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
             <div style={{ fontSize: 140, fontWeight: 900, color: P.accent, lineHeight: 1 }}>4</div>
             <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
-              {["Guitar", "Solid-fold", "Example series", "Labelled picture"].map((label) => (
-                <div
-                  key={label}
-                  style={{
-                    fontSize: 13,
-                    fontWeight: 700,
-                    color: P.success,
-                    background: P.successBg,
-                    border: `1px solid ${P.successEdge}`,
-                    borderRadius: 4,
-                    padding: "4px 10px",
-                  }}
-                >
-                  ✓ {label}
-                </div>
-              ))}
+              {["Guitar", "Solid-fold", "Example series", "Labelled picture"].map((label, i) => {
+                const t = Math.min(1, Math.max(0, (frame - (B5 + i * 22)) / 16));
+                return (
+                  <div
+                    key={label}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: P.success,
+                      background: P.successBg,
+                      border: `1px solid ${P.successEdge}`,
+                      borderRadius: 4,
+                      padding: "4px 10px",
+                      opacity: t,
+                      transform: `translateY(${(1 - t) * 10}px)`,
+                    }}
+                  >
+                    ✓ {label}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
@@ -310,23 +345,34 @@ const Inner: React.FC = () => {
         data={{
           from: "Drawn diagram",
           to: "Real photo, camera walks to each point",
-          points: ["LabelledPicture.tsx", "Camera walks to up to 6 points", "Built on the shared kit"],
+          points: [
+            "LabelledPicture.tsx — real photo, camera to each point (bdef4d9)",
+            "Walks to up to 6 labelled points",
+            "Built on the shared kit",
+          ],
         }}
       />
 
-      {/* b5 — the result: four model effects now exist. Drawn, holds to the end. */}
+      {/* b5 — the result: four model effects now exist. Drawn, holds to the end.
+          Lines are built strictly from the feature-row numbers (count/limit/cards/kit
+          pieces) — no runtime log exists for this product on the VPS. A plain-English
+          gloss line sits under each jargon term; fontSize raised from 18 to 20 and the
+          window widened so both fit comfortably. */}
       {frame >= B5 && (
         <LogWindow
           title="model kit"
           from={B5 + 20}
-          every={16}
+          every={14}
           opacity={1}
-          win={{ x: 60, y: 560, w: 560, h: 150 }}
-          fontSize={18}
+          win={{ x: 40, y: 540, w: 700, h: 170 }}
+          fontSize={20}
           lines={[
             { t: "01", text: "model_effects_count: 4", tone: "accent" },
+            { text: "→ four effects now share one kit", tone: "muted" },
             { t: "02", text: "labelled_points_max: 6", tone: "success" },
+            { text: "→ most points the camera will walk to in one photo", tone: "muted" },
             { t: "03", text: "proof_cards: 3", tone: "ink" },
+            { text: "→ worked examples already checked against the kit", tone: "muted" },
             { t: "04", text: "shared kit: phases, camera, checks, look", tone: "success" },
           ]}
         />
