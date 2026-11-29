@@ -103,12 +103,80 @@ const HeroNumber: React.FC = () => {
   );
 };
 
+/** b5 only — ratioBars draws a small centered band; this fills the rest of the frame. */
+const NightlyCapPanel: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B5) return null;
+
+  return (
+    <>
+      <Arrive at={B5 + 4} kind="wipe" box={{ x: 40, y: 400, w: 1200, h: 280 }} dur={0.45}>
+        <div
+          style={{
+            position: "absolute",
+            left: 40,
+            top: 400,
+            width: 1200,
+            height: 280,
+            borderRadius: 16,
+            background: P.card,
+            border: `2px solid ${P.accentEdge}`,
+            padding: "28px 40px",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>NIGHTLY GENERATION CAP</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, marginTop: 10, lineHeight: 1.4 }}>
+            Up to 4 new frames a group — hard stop at 20 a night
+          </div>
+        </div>
+      </Arrive>
+      <Arrive at={B5 + 6} kind="punch" box={{ x: 940, y: 30, w: 300, h: 56 }} dur={0.3}>
+        <div
+          style={{
+            position: "absolute",
+            left: 940,
+            top: 30,
+            width: 300,
+            height: 56,
+            borderRadius: 10,
+            background: P.accent,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily,
+            fontSize: 15,
+            fontWeight: 800,
+            color: P.bgTop,
+            textAlign: "center",
+            padding: "0 12px",
+          }}
+        >
+          Resets every night at 00:00
+        </div>
+      </Arrive>
+    </>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — thin groups, over the feature's own page */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.5}
+        data={{
+          statement: "One or two photos feels thin",
+          tags: ["Thin photo groups", "Reader scrolls past", "Needs more visual weight"],
+        }}
+      />
 
       {/* b2 — the obvious fix corrected into the real risk, over the hub */}
       {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2} hold={B3 - B2} />}
@@ -132,7 +200,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.5}
+        plate={0.35}
         data={{
           steps: ["Story's own people & places", "AI image generation", "Fills the gap"],
           result: "Never borrowed",
@@ -155,6 +223,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b5 — the numbers, holds to the end, no fade */}
+      <NightlyCapPanel />
       <MotionInsert
         effect="ratioBars"
         from={B5}

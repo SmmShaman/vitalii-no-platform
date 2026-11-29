@@ -90,8 +90,11 @@ const ZoomPanel: React.FC = () => {
 
   const scale = interpolate(frame, [B1, END], [1, 1.35], { extrapolateRight: "clamp" });
   const focusX = frame < B4 ? 0.5 : interpolate(frame, [B4, B5], [0.22, 0.78], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const originX = PANEL.x + PANEL.w * focusX;
-  const originY = PANEL.y + PANEL.h * 0.5;
+  // transformOrigin is local to this div's own box (0..PANEL.w), not the stage —
+  // PANEL.x/y must not be added, or the origin lands outside the element's bounds
+  // and scaling pushes content off one edge (clipped the b4 pin labels and the b5 tags).
+  const originX = PANEL.w * focusX;
+  const originY = PANEL.h * 0.5;
 
   const pinIndex = Math.min(PINS.length - 1, Math.floor(((frame - B4) / (B5 - B4)) * PINS.length));
 
@@ -293,7 +296,7 @@ const Inner: React.FC = () => {
         dur={B4 - B3}
         accent={ACCENT}
         base={STAGE}
-        data={{ inputs: ["Timing", "Camera moves", "Checks"], hub: "Shared model kit", output: "Reused by every effect" }}
+        data={{ inputs: ["Timing", "Camera moves", "Checks"], hub: "Shared model kit" }}
       />
 
       {/* b4 — the first real test: a real photo, camera walking to each labelled point */}
