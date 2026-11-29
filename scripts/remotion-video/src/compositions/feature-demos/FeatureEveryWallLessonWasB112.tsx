@@ -1,0 +1,227 @@
+// FeatureEveryWallLessonWasB112 — feature b112 — 1280x720, 926 frames @ 30fps, VOICE-SYNCED.
+// archetype 6 sidebar narrative, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
+//
+// Boytasks used to force every wall lesson into five steps, even when a topic's
+// material ran dry after three — the last two steps just repeated the same
+// question in different words. Now the planner may stop early, but only if
+// Claude's editor agrees the material is truly exhausted; a lazy shortcut gets
+// rejected and sent back for a real step instead. No verified commit URL was
+// supplied (three hashes only, no live links), so no commit is shown as
+// evidence — the mechanism is drawn from the commit messages' own meaning.
+//
+// Beat → effect:
+// b1 15-197  "every wall lesson had to fill five steps... ran out after three"
+//            targetOverrun, over the feature's own page (backdrop). Sidebar: 5.
+// b2 197-381 "padded, repeated questions that taught nothing new, just the count"
+//            keywordCaption, drawn. Sidebar flips to 2 (wasted padding steps).
+// b3 381-581 "the planner can skip a thin step -- if Claude's editor agrees"
+//            handoffExplain, drawn. Sidebar flips to 1 (editor check).
+// b4 581-726 "a lazy shortcut gets rejected... a real step instead"
+//            pipelineFlow, drawn. Sidebar stays 1 (real step written).
+// b5 726-926 "lessons now run three to five cards, as many as the topic earns"
+//            drawn: a LogWindow of the self-check mechanism (no feature page,
+//            no hub — gate 2). Sidebar lands on "3-5" and holds to the end.
+//
+// Persistent element (archetype 6): a 280px left column that holds the running
+// claim — Boytasks' lesson-length number and its label — the only thing that
+// survives every beat change, per FeatureAdminCanSwitchExplainerB103's proven
+// pattern for this same archetype + mood.
+
+import React from "react";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
+import { LogWindow } from "./live-primitives";
+import shotsFile from "./shots/b112.json";
+
+const B1 = 15;
+const B2 = 197;
+const B3 = 381;
+const B4 = 581;
+const B5 = 726;
+const END = 926;
+
+const ACCENT = "#B4531F";
+const STAGE = "#17120B";
+
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+
+type Tone = "danger" | "amber" | "accent" | "success";
+const CLAIMS: { value: string; label: string; tone: Tone }[] = [
+  { value: "5", label: "STEPS\nEVERY LESSON, ALWAYS" },
+  { value: "2", label: "STEPS JUST PADDING\nNO NEW MATERIAL" },
+  { value: "1", label: "EDITOR CHECK\nBEFORE A STEP IS SKIPPED" },
+  { value: "1", label: "REAL STEP\nWRITTEN INSTEAD OF A SKIP" },
+  { value: "3–5", label: "CARDS PER LESSON\nAS MANY AS IT EARNS" },
+].map((c, i) => ({ ...c, tone: (["danger", "amber", "accent", "success", "success"] as Tone[])[i] }));
+const BOUNDARIES = [B1, B2, B3, B4, B5];
+
+const Sidebar: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
+
+  const idx = frame >= B5 ? 4 : frame >= B4 ? 3 : frame >= B3 ? 2 : frame >= B2 ? 1 : 0;
+  const claim = CLAIMS[idx];
+  const changedAt = BOUNDARIES[idx];
+  const t = Math.max(sec(frame, changedAt, fps), 0);
+  const scale = punchScale(t, 0);
+  const tone = claim.tone === "danger" ? P.danger : claim.tone === "amber" ? P.amber : claim.tone === "accent" ? P.accent : P.success;
+  const opacity = tween(sec(frame, B1, fps), 0, 0.3, ease.power3Out);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: 280,
+        height: 720,
+        background: "rgba(23,18,11,0.94)",
+        borderRight: `3px solid ${P.accentEdge}`,
+        fontFamily,
+        opacity,
+      }}
+    >
+      <div style={{ position: "absolute", left: 24, top: 28, fontSize: 15, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
+        BOYTASKS
+      </div>
+      <div style={{ position: "absolute", left: 24, top: 52, fontSize: 12, fontWeight: 600, color: "#C9BBA6", width: 232 }}>
+        screen-time &amp; task app for my three kids
+      </div>
+      <div style={{ position: "absolute", left: 24, top: 300, width: 232 }}>
+        <div
+          style={{
+            fontSize: 90,
+            fontWeight: 800,
+            lineHeight: 1,
+            color: tone,
+            transform: `scale(${scale})`,
+            transformOrigin: "left top",
+          }}
+        >
+          {claim.value}
+        </div>
+        <div style={{ marginTop: 10, fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: "#fff", whiteSpace: "pre-line" }}>
+          {claim.label}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const TechGloss: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < B3 || frame >= B4) return null;
+  const opacity = tween(sec(frame, B3, fps), 0, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 300,
+        top: 650,
+        width: 940,
+        fontFamily,
+        fontSize: 15,
+        fontWeight: 600,
+        color: "#D9C9AE",
+        opacity,
+      }}
+    >
+      Claude's editor — a second AI review pass before it's accepted
+    </div>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — forced to five, over the feature's own page */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="targetOverrun"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.72}
+        data={{ label: "Material lasted", value: 3, target: 5, unit: "steps" }}
+      />
+
+      {/* b2 — the cost: padded, repeated questions */}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          line1: "Padded, repeated questions",
+          line2: "taught nothing new",
+          keywords: ["nothing new"],
+        }}
+      />
+
+      {/* b3 — the fix: planner may skip, if the editor agrees */}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          from: "Always pad to 5 steps",
+          to: "Skip a step if the editor agrees",
+          points: ["Claude's editor checks first", "Must agree material is exhausted", "Skips only when earned"],
+        }}
+      />
+
+      {/* b4 — a lazy shortcut gets rejected, a real step written instead */}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          steps: ["Builder proposes a skip", "Editor checks the material", "Rejected: thin shortcut", "Real step written instead"],
+          result: "Lazy skip rejected, real step written",
+          system: "Boytasks",
+        }}
+      />
+
+      {/* b5 — lessons now run three to five cards, as the topic earns (no feature page, no hub) */}
+      {frame >= B5 && (
+        <LogWindow
+          from={B5 + 6}
+          every={13}
+          win={{ x: 340, y: 150, w: 880, h: 420 }}
+          opacity={tween(sec(Math.max(frame, B5), B5, 30), 0, 0.3, ease.power3Out)}
+          title="lesson editor, inline"
+          fontSize={22}
+          lines={[
+            { t: "build", text: "planner.proposeStep(4) — draft written", tone: "muted" },
+            { t: "check", text: "editor.checkMaterial() — is topic exhausted?", tone: "accent" },
+            { t: "reject", text: "verdict: thin — skip rejected", tone: "danger" },
+            { t: "fix", text: "builder.writeRealStep() — real content written", tone: "accent" },
+            { t: "pass", text: "editor.checkMaterial() — passes", tone: "success" },
+            { t: "done", text: "lesson.saved — 4 cards, no padding", tone: "success" },
+          ]}
+        />
+      )}
+
+      <TechGloss />
+      <Sidebar />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureEveryWallLessonWasB112: React.FC = () => (
+  <PaletteProvider value={MOODS.sand}>
+    <Inner />
+  </PaletteProvider>
+);

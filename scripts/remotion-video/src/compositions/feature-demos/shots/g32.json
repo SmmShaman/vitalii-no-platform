@@ -1,0 +1,35 @@
+{
+ "id": "g32",
+ "viewport": { "width": 1280, "height": 800 },
+ "dsf": 1,
+ "shots": [
+  {
+   "name": "product-intro",
+   "url": "https://ghost.vitalii.no",
+   "frames": 162,
+   "scroll": [[0, 0], [161, 120]],
+   "mouse": [[0, 640, 420], [80, 700, 380], [161, 660, 400]]
+  },
+  {
+   "name": "product-log",
+   "url": "https://ghost.vitalii.no",
+   "frames": 146,
+   "scroll": [[0, 80], [145, 260]],
+   "mouse": [[0, 620, 400], [145, 680, 440]]
+  },
+  {
+   "name": "page-d1",
+   "url": "https://vitalii.no/features/every-interview-session-now-leaves-a-paper-trail-in-cloudflare-d1-g32",
+   "frames": 161,
+   "scroll": [[0, 0], [160, 340]],
+   "mouse": [[0, 640, 360], [160, 700, 420]]
+  },
+  {
+   "name": "product-sync",
+   "url": "https://ghost.vitalii.no",
+   "frames": 230,
+   "scroll": [[0, 200], [229, 60]],
+   "mouse": [[0, 660, 420], [115, 600, 380], [229, 700, 400]]
+  }
+ ]
+}

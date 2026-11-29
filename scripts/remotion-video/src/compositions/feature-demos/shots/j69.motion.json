@@ -1,0 +1,53 @@
+{
+  "id": "j69",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "pipelineFlow",
+      "backdrop": "page",
+      "data": {
+        "steps": ["Tap the job card", "Create unlock file (manual)"],
+        "result": "Two separate files, one decision"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "Signing a form twice",
+        "line2": "because the second page wasn't stapled to the first",
+        "keywords": ["signing twice", "not stapled"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "cornerTags",
+      "backdrop": "commits",
+      "data": {
+        "statement": "Recon on a never-seen job site: ~7,000,000 tokens",
+        "tags": ["Never-seen job site", "One-time scan", "Gated behind a manual file", "New platforms waited"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "actions",
+      "data": {
+        "from": "Gated behind unlock file",
+        "to": "Full approved pool, one tap",
+        "points": ["Node.js poller", "No manual unlock step", "Trusts the job-card approval"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "a": { "label": "approvals needed before", "value": 2 },
+        "b": { "label": "approval needed now", "value": 1 },
+        "unit": "tap"
+      }
+    }
+  ]
+}

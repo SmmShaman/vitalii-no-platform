@@ -1,0 +1,23 @@
+{
+  "id": "b35",
+  "viewport": { "width": 1280, "height": 900 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 170,
+      "scroll": [[0, 0], [85, 320], [169, 320]],
+      "mouse": [[0, 900, 160], [85, 760, 420], [169, 760, 420]],
+      "clicks": []
+    },
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/work-ahead-watch-uninterrupted-killing-the-mid-video-screen-cut-b35",
+      "frames": 175,
+      "scroll": [[0, 0], [90, 480], [174, 860]],
+      "mouse": [[0, 640, 300], [90, 640, 500], [174, 640, 680]],
+      "clicks": []
+    }
+  ]
+}

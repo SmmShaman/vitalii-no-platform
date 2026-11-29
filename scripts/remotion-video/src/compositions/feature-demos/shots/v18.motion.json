@@ -1,0 +1,50 @@
+{
+  "id": "v18",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "drawn",
+      "backdrop": "page",
+      "data": {}
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "Download real press photos",
+        "right": "Same copyright risk the site already defends against",
+        "label": "Risk"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": "commits",
+      "data": {
+        "steps": ["Story's own people & places", "AI image generation", "Fills the gap"],
+        "result": "Never borrowed"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "hubRouting",
+      "backdrop": "actions",
+      "data": {
+        "inputs": ["Story people", "Story places"],
+        "hub": "Cloudflare Workers AI",
+        "output": "Generated frame → R2 storage"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "a": { "label": "per group", "value": 4 },
+        "b": { "label": "per night cap", "value": 20 },
+        "unit": "frames"
+      }
+    }
+  ]
+}

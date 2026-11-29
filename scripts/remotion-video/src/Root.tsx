@@ -348,6 +348,11 @@ import { FeatureNightRunnerWritesMathB117 } from "./compositions/feature-demos/F
 import { FeatureKlientsMapUsedBeK07 } from "./compositions/feature-demos/FeatureKlientsMapUsedBeK07";
 import { FeatureTvClockUsedShowD19 } from "./compositions/feature-demos/FeatureTvClockUsedShowD19";
 import { FeatureAfterCrownedEmojiStoodB118 } from "./compositions/feature-demos/FeatureAfterCrownedEmojiStoodB118";
+import { FeatureEveryInterviewSessionLeavesG32 } from "./compositions/feature-demos/FeatureEveryInterviewSessionLeavesG32";
+import { FeatureGuitarThatsReallyPlayedB116 } from "./compositions/feature-demos/FeatureGuitarThatsReallyPlayedB116";
+import { FeatureForgotClockOutFixB115 } from "./compositions/feature-demos/FeatureForgotClockOutFixB115";
+import { FeatureWorkAheadWatchUninterruptedB35 } from "./compositions/feature-demos/FeatureWorkAheadWatchUninterruptedB35";
+import { FeatureRightsCleanAiRollV18 } from "./compositions/feature-demos/FeatureRightsCleanAiRollV18";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1445,7 +1450,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureOneButtonRecon"
         component={FeatureOneButtonRecon}
-        durationInFrames={450}
+        durationInFrames={999}
         fps={30}
         width={1280}
         height={720}
@@ -3443,6 +3448,51 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureAfterCrownedEmojiStoodB118"
         component={FeatureAfterCrownedEmojiStoodB118}
         durationInFrames={971}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureEveryInterviewSessionLeavesG32"
+        component={FeatureEveryInterviewSessionLeavesG32}
+        durationInFrames={860}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureGuitarThatsReallyPlayedB116"
+        component={FeatureGuitarThatsReallyPlayedB116}
+        durationInFrames={919}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureForgotClockOutFixB115"
+        component={FeatureForgotClockOutFixB115}
+        durationInFrames={958}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureWorkAheadWatchUninterruptedB35"
+        component={FeatureWorkAheadWatchUninterruptedB35}
+        durationInFrames={920}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureRightsCleanAiRollV18"
+        component={FeatureRightsCleanAiRollV18}
+        durationInFrames={912}
         fps={30}
         width={1280}
         height={720}

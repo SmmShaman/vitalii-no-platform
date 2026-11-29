@@ -1,24 +1,30 @@
 // FeatureForgotClockOutFixB115 — feature b115 — 1280x720, 958 frames @ 30fps, VOICE-SYNCED.
-// archetype 3 card-deck, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 1 timeline, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
 // b1 (15-214): live page + funnelAbsorption — a dead/forgotten phone, either way the
 //   clock-out time comes out wrong. Product plate names Boytasks.
-// b2 (214-447): deck opens — cornerTags — the old fix needed a laptop, the TV was read-only.
-// b3 (447-614): deck flips — handoffExplain — now the TV remote edits the end time directly.
-// b4 (614-747): deck flips — pipelineFlow — one more tap reverts to the original GPS time.
-// b5 (747-958): deck flips — ratioBars + LogWindow — 5 new tests, 62 days of lookback. Holds
-//   at full brightness to the final frame, no live page, no hub.
+// b2 (214-447): timeline stamps "needs a laptop" — cornerTags — the old fix needed a
+//   laptop, the TV was read-only.
+// b3 (447-614): timeline stamps "TV remote edit" — handoffExplain — now the TV remote
+//   edits the end time directly.
+// b4 (614-747): timeline stamps "one-tap revert" — pipelineFlow — one more tap reverts to
+//   the original GPS time.
+// b5 (747-958): timeline stamps "tests pass" — ratioBars + LogWindow — 5 new tests, 62
+//   days of lookback. Holds at full brightness to the final frame, no live page, no hub.
 //
-// Persistent archetype element: CardDeck — a rounded "active card" with two duller cards
-// peeking out behind it, and a 4-tab strip across the top that highlights the current
-// beat's tab. It is the frame's dominant shape from b2 onward; each MotionInsert effect
-// paints its own content (plate=0, no base) directly onto the card's face.
+// Persistent archetype element: TimelineRibbon — a horizontal time band stretching the
+// full width of the frame, five stamps landing left→right as each beat lands (phone dies
+// → needs a laptop → TV remote edit → one-tap revert → tests pass). It is on screen from
+// b1 to the final frame — the longest-lived, widest-reaching shape in the clip — with a
+// small "WORK REPORT" headline bottom-left, never centered. Each MotionInsert effect
+// paints its own content (plate=0, no base) above the band.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { LogWindow } from "./live-primitives";
+import { punchScale } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/b115.json";
 
 const B1 = 15;
@@ -30,7 +36,16 @@ const END = 958;
 
 const ACCENT = "#B4531F"; // sand accent
 
-const CARD = { x: 110, y: 78, w: 1060, h: 560 };
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+
+// Timeline geometry (1280×720, full width, below the effects' safe area at y<580).
+const LT = { x: 40, y: 592, w: 1200, h: 122 };
+const LINE_Y = LT.y + 70;
+const TRACK_X0 = 300;
+const TRACK_X1 = 1190;
+const STARTS = [B1, B2, B3, B4, B5];
+const EVENTS = ["Phone dies", "Needs a laptop", "TV remote edit", "One-tap revert", "Tests pass"];
+const stampX = (i: number) => TRACK_X0 + (i * (TRACK_X1 - TRACK_X0)) / (EVENTS.length - 1);
 
 const ProductNamePlate: React.FC = () => {
   const P = usePalette();
@@ -61,99 +76,89 @@ const ProductNamePlate: React.FC = () => {
   );
 };
 
-const CardDeck: React.FC = () => {
+/** Archetype 1 — a horizontal time band across the full width, stamps land left→right. */
+const TimelineRibbon: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
-  if (frame < B2) return null;
-
-  const starts = [B2, B3, B4, B5];
-  const titles = ["Old fix", "TV remote", "Revert", "Tests"];
-  const tilts = [-6, 5, -4, 6];
-  let idx = 0;
-  if (frame >= B5) idx = 3;
-  else if (frame >= B4) idx = 2;
-  else if (frame >= B3) idx = 1;
-  else idx = 0;
-
-  const beatStart = starts[idx];
-  const settle = interpolate(frame, [beatStart, beatStart + 12], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const rotate = tilts[idx] * (1 - settle);
-  const scale = 0.94 + 0.06 * settle;
+  if (frame < B1) return null;
 
   return (
-    <>
-      <div
-        style={{
-          position: "absolute",
-          left: CARD.x + 20,
-          top: CARD.y + 26,
-          width: CARD.w,
-          height: CARD.h,
-          borderRadius: 28,
-          background: P.chipBg,
-          border: `2px solid ${P.border}`,
-          transform: "rotate(4deg)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: CARD.x + 10,
-          top: CARD.y + 14,
-          width: CARD.w,
-          height: CARD.h,
-          borderRadius: 28,
-          background: P.card,
-          border: `2px solid ${P.border}`,
-          transform: "rotate(-2deg)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: CARD.x,
-          top: CARD.y,
-          width: CARD.w,
-          height: CARD.h,
-          borderRadius: 28,
-          background: P.card,
-          border: `4px solid ${ACCENT}`,
-          boxShadow: "0 24px 48px rgba(0,0,0,0.18)",
-          transform: `rotate(${rotate}deg) scale(${scale})`,
-          transformOrigin: `${CARD.x + CARD.w / 2}px ${CARD.y + CARD.h / 2}px`,
-        }}
-      />
-      <div style={{ position: "absolute", left: 124, top: 16, display: "flex", gap: 24 }}>
-        {titles.map((t, i) => {
-          const active = i === idx;
-          return (
-            <div
-              key={t}
-              style={{
-                width: 240,
-                height: 50,
-                borderRadius: 12,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily,
-                fontSize: 20,
-                fontWeight: 700,
-                background: active ? ACCENT : P.chipBg,
-                color: active ? "#FFFFFF" : P.muted,
-                border: `2px solid ${active ? ACCENT : P.border}`,
-                transform: active ? "translateY(-6px)" : "translateY(0px)",
-              }}
-            >
-              {t}
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <Arrive at={B1 + 4} kind="wipe" box={LT} dur={0.45}>
+        <div
+          style={{
+            position: "absolute",
+            left: LT.x,
+            top: LT.y,
+            width: LT.w,
+            height: LT.h,
+            background: P.card,
+            borderRadius: 18,
+            border: `2px solid ${P.border}`,
+            boxShadow: "0 18px 36px rgba(0,0,0,0.16)",
+          }}
+        />
+        <div style={{ position: "absolute", left: LT.x + 24, top: LT.y + 18, width: 240 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>WORK REPORT</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: P.ink, marginTop: 4, lineHeight: 1.2 }}>
+            Clock-out
+            <br />
+            fix timeline
+          </div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: TRACK_X0 - 10,
+            top: LINE_Y - 1,
+            width: TRACK_X1 - TRACK_X0 + 20,
+            height: 3,
+            background: P.border,
+          }}
+        />
+      </Arrive>
+
+      {EVENTS.map((label, i) => {
+        const x = stampX(i);
+        const landAt = STARTS[i] + 4;
+        const landed = frame >= landAt;
+        const isLast = i === EVENTS.length - 1;
+        const tone = !landed ? P.muted : isLast ? P.success : P.accent;
+        return (
+          <Arrive key={label} at={landAt} kind="punch" box={{ x: x - 50, y: LINE_Y - 16, w: 100, h: 32 }} dur={0.3}>
+            <div style={{ position: "absolute", left: x - 50, top: LT.y + 20, width: 100, textAlign: "center" }}>
+              <div
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 11,
+                  margin: "0 auto",
+                  background: landed ? tone : "transparent",
+                  border: `3px solid ${tone}`,
+                  position: "absolute",
+                  left: 39,
+                  top: LINE_Y - LT.y - 29,
+                  transform: landed ? `scale(${punchScale(sec(frame, landAt, 30), 0)})` : "scale(1)",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  top: LINE_Y - LT.y + 4,
+                  left: 0,
+                  width: 100,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  color: landed ? P.ink : P.muted,
+                }}
+              >
+                {label}
+              </div>
             </div>
-          );
-        })}
-      </div>
-    </>
+          </Arrive>
+        );
+      })}
+    </div>
   );
 };
 
@@ -173,7 +178,7 @@ const Inner: React.FC = () => {
       />
       {cut(frame, B1, B2) === 1 && <ProductNamePlate />}
 
-      <CardDeck />
+      <TimelineRibbon />
 
       <MotionInsert
         effect="cornerTags"
@@ -221,7 +226,7 @@ const Inner: React.FC = () => {
           from={B5 + 20}
           every={16}
           opacity={1}
-          win={{ x: 160, y: 560, w: 620, h: 150 }}
+          win={{ x: 160, y: 400, w: 620, h: 150 }}
           fontSize={18}
           lines={[
             { t: "01", text: "edit_requires_login: false", tone: "success" },

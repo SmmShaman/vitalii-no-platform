@@ -1,0 +1,14 @@
+{
+ "id": "b113",
+ "viewport": { "width": 1280, "height": 800 },
+ "dsf": 1,
+ "shots": [
+  {
+   "name": "page",
+   "url": "https://vitalii.no/features/the-checker-used-to-run-after-the-cards-were-already-built-now-the-builder-runs--b113",
+   "frames": 194,
+   "scroll": [[0, 0], [193, 220]],
+   "mouse": [[0, 640, 380], [100, 680, 420], [193, 660, 400]]
+  }
+ ]
+}

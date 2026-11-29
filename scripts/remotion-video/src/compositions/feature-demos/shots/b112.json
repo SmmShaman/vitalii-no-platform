@@ -1,0 +1,14 @@
+{
+ "id": "b112",
+ "viewport": { "width": 1280, "height": 800 },
+ "dsf": 1,
+ "shots": [
+  {
+   "name": "page",
+   "url": "https://vitalii.no/features/every-wall-lesson-was-forced-into-five-cards-now-its-however-many-the-topic-actu-b112",
+   "frames": 182,
+   "scroll": [[0, 0], [181, 210]],
+   "mouse": [[0, 620, 360], [90, 660, 400], [181, 640, 380]]
+  }
+ ]
+}

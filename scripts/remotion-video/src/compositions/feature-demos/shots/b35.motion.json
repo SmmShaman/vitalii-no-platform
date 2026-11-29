@@ -1,0 +1,54 @@
+{
+  "id": "b35",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "targetOverrun",
+      "backdrop": "page",
+      "data": { "label": "TV / YouTube timer", "target": "0:00", "actual": "mid-scene", "unit": "" }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "Two screens, same hard cut",
+        "tags": ["TV: mid-film cutoff", "YouTube: mid-clip cutoff", "Timer hits 0:00", "No warning, no grace"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Hard cutoff at 0:00",
+        "to": "Fresh watch window",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Finish the reserve task early", "Gate hands back a new window", "No mid-film, no mid-clip cut"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Task marked done", "Cloudflare Worker", "Window re-based"],
+        "result": "Fresh window starts instantly",
+        "system": "Cloudflare Worker (edge compute)"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Next bonus round size",
+        "a": { "label": "This round", "value": 1 },
+        "b": { "label": "Next round", "value": 1.5 },
+        "unit": "x",
+        "caption": "Grows every time — the queue never runs dry."
+      }
+    }
+  ]
+}

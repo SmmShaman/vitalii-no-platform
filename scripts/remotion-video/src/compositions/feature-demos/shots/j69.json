@@ -1,0 +1,31 @@
+{
+  "id": "j69",
+  "viewport": { "width": 1280, "height": 900 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/one-button-now-approves-the-job-and-grants-permission-to-explore-its-form-j69",
+      "frames": 223,
+      "scroll": [[0, 0], [110, 300], [222, 300]],
+      "mouse": [[0, 860, 160], [110, 700, 400], [222, 700, 400]],
+      "clicks": []
+    },
+    {
+      "name": "commits",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commits",
+      "frames": 221,
+      "scroll": [[0, 0], [110, 260], [220, 520]],
+      "mouse": [[0, 640, 70], [110, 640, 80], [220, 640, 85]],
+      "clicks": []
+    },
+    {
+      "name": "actions",
+      "url": "https://github.com/SmmShaman/jobbot-norway/actions",
+      "frames": 203,
+      "scroll": [[0, 0], [100, 200], [202, 200]],
+      "mouse": [[0, 640, 60], [100, 640, 75], [202, 640, 80]],
+      "clicks": []
+    }
+  ]
+}

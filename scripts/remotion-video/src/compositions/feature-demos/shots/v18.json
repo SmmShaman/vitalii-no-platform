@@ -1,0 +1,39 @@
+{
+  "id": "v18",
+  "viewport": { "width": 1280, "height": 900 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/rights-clean-ai-b-roll-filling-video-gaps-without-borrowing-anyones-photos-v18",
+      "frames": 170,
+      "scroll": [[0, 0], [85, 260], [169, 260]],
+      "mouse": [[0, 860, 160], [85, 700, 380], [169, 700, 380]],
+      "clicks": []
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 190,
+      "scroll": [[0, 0], [95, 340], [189, 340]],
+      "mouse": [[0, 900, 180], [95, 760, 420], [189, 760, 420]],
+      "clicks": []
+    },
+    {
+      "name": "commits",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/commits",
+      "frames": 180,
+      "scroll": [[0, 0], [90, 260], [179, 520]],
+      "mouse": [[0, 640, 70], [90, 640, 80], [179, 640, 85]],
+      "clicks": []
+    },
+    {
+      "name": "actions",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/actions",
+      "frames": 155,
+      "scroll": [[0, 0], [80, 200], [154, 200]],
+      "mouse": [[0, 640, 60], [80, 640, 75], [154, 640, 80]],
+      "clicks": []
+    }
+  ]
+}
