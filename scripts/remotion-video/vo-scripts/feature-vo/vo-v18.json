@@ -1,0 +1,57 @@
+{
+ "id": "v18",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.499,
+  "b2": 6.096,
+  "b3": 5.817,
+  "b4": 4.893,
+  "b5": 4.901
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A news video with only one or two photos feels thin, no matter how sharp the writing.",
+   "start_s": 0.5,
+   "end_s": 5.999,
+   "start_f": 15,
+   "end_f": 180
+  },
+  {
+   "beat": "b2",
+   "text": "Pulling more images off the web was the obvious fix \u2014 and exactly the risk the site already faces.",
+   "start_s": 6.299,
+   "end_s": 12.395,
+   "start_f": 189,
+   "end_f": 372
+  },
+  {
+   "beat": "b3",
+   "text": "So gaps get filled with pictures generated from the story's own people and places, never borrowed.",
+   "start_s": 12.695,
+   "end_s": 18.512,
+   "start_f": 381,
+   "end_f": 555
+  },
+  {
+   "beat": "b4",
+   "text": "Cloudflare Workers AI draws each frame for free, straight into storage.",
+   "start_s": 18.812,
+   "end_s": 23.705,
+   "start_f": 564,
+   "end_f": 711
+  },
+  {
+   "beat": "b5",
+   "text": "Up to four new frames a group, capped at twenty a night \u2014 nothing gets downloaded.",
+   "start_s": 24.005,
+   "end_s": 28.906,
+   "start_f": 720,
+   "end_f": 867
+  }
+ ],
+ "total_s": 30.406,
+ "durationInFrames": 912,
+ "measured_track_s": 28.968,
+ "track": "/root/feature-demos/vo-v18/vo-v18.mp3"
+}

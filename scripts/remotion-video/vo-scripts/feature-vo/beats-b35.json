@@ -1,0 +1,7 @@
+{"id": "b35", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A kid deep in a movie, and the screen cuts off mid-scene the moment the timer hits zero."],
+  ["b2", "Same story on YouTube — a video dies mid-clip if the limit lands mid-watch."],
+  ["b3", "Finish the backup task early, though, and the gate hands back a whole new watch window instead."],
+  ["b4", "A Cloudflare Worker re-bases that window the instant the task is marked done."],
+  ["b5", "Each bonus round after that grows one and a half times bigger, so the next one is always ready."]
+]}

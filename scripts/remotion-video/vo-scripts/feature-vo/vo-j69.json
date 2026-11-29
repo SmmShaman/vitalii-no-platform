@@ -1,0 +1,57 @@
+{
+ "id": "j69",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.126,
+  "b2": 4.918,
+  "b3": 7.042,
+  "b4": 6.492,
+  "b5": 4.514
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Approving a job took one tap. Unlocking a new job site took a second, separate file for the same decision.",
+   "start_s": 0.5,
+   "end_s": 7.626,
+   "start_f": 15,
+   "end_f": 229
+  },
+  {
+   "beat": "b2",
+   "text": "Like signing a form twice, because the second page wasn't stapled to the first.",
+   "start_s": 7.926,
+   "end_s": 12.844,
+   "start_f": 238,
+   "end_f": 385
+  },
+  {
+   "beat": "b3",
+   "text": "Scouting a never-seen job site costs close to seven million tokens, so new platforms waited behind that file.",
+   "start_s": 13.144,
+   "end_s": 20.186,
+   "start_f": 394,
+   "end_f": 606
+  },
+  {
+   "beat": "b4",
+   "text": "Now a Node.js poller trusts that one tap on the job card and pulls from the full pool instead.",
+   "start_s": 20.486,
+   "end_s": 26.978,
+   "start_f": 615,
+   "end_f": 809
+  },
+  {
+   "beat": "b5",
+   "text": "Two separate approvals for one application just became one button press.",
+   "start_s": 27.278,
+   "end_s": 31.792,
+   "start_f": 818,
+   "end_f": 954
+  }
+ ],
+ "total_s": 33.292,
+ "durationInFrames": 999,
+ "measured_track_s": 31.848,
+ "track": "/root/feature-demos/vo-j69/vo-j69.mp3"
+}

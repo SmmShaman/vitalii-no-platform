@@ -1,0 +1,7 @@
+{
+  "id": "b35",
+  "file": "yt-feature-b35.mp4",
+  "title": "Finish Your Chores Early, Get a Fresh Watch Window | vitalii.no",
+  "description": "A kids' screen-time gate used to cut TV and YouTube off hard the instant the timer hit zero — even mid-film, even mid-video — because the follow-up task only unlocked once the clock had already run out.\n\nBoth gates now have a work-ahead path. On TV, finishing the day's reserve task early reveals it as an optional card; passing it re-bases the TV break timer to a fresh full window instead of ending it. On YouTube, finishing the current bonus round pre-builds the next one — grown one and a half times larger — and passing it promotes that round to current, re-basing the limit the same way. A Cloudflare Worker handles both re-base calls and regenerates the following round each time, so the queue never runs dry.\n\nA child who works ahead now gets a full fresh watch window instead of a hard interruption — the TV no longer cuts mid-film and YouTube no longer cuts mid-video for a child who finished early.\n\n🔗 Full write-up: https://vitalii.no/features/work-ahead-watch-uninterrupted-killing-the-mid-video-screen-cut-b35\n📚 All 418 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#parentalcontrols #cloudflare #kidstech #screentime #familytech",
+  "tags": ["parental controls", "screen time management", "cloudflare workers", "react", "typescript", "supabase", "kids tech", "youtube api", "smart tv automation", "family tech", "vitalii berbeha"]
+}

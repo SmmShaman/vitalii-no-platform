@@ -1,0 +1,57 @@
+{
+ "id": "b35",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.569,
+  "b2": 5.619,
+  "b3": 5.75,
+  "b4": 4.839,
+  "b5": 5.685
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A kid deep in a movie, and the screen cuts off mid-scene the moment the timer hits zero.",
+   "start_s": 0.5,
+   "end_s": 6.069,
+   "start_f": 15,
+   "end_f": 182
+  },
+  {
+   "beat": "b2",
+   "text": "Same story on YouTube \u2014 a video dies mid-clip if the limit lands mid-watch.",
+   "start_s": 6.369,
+   "end_s": 11.988,
+   "start_f": 191,
+   "end_f": 360
+  },
+  {
+   "beat": "b3",
+   "text": "Finish the backup task early, though, and the gate hands back a whole new watch window instead.",
+   "start_s": 12.288,
+   "end_s": 18.038,
+   "start_f": 369,
+   "end_f": 541
+  },
+  {
+   "beat": "b4",
+   "text": "A Cloudflare Worker re-bases that window the instant the task is marked done.",
+   "start_s": 18.338,
+   "end_s": 23.177,
+   "start_f": 550,
+   "end_f": 695
+  },
+  {
+   "beat": "b5",
+   "text": "Each bonus round after that grows one and a half times bigger, so the next one is always ready.",
+   "start_s": 23.477,
+   "end_s": 29.162,
+   "start_f": 704,
+   "end_f": 875
+  }
+ ],
+ "total_s": 30.662,
+ "durationInFrames": 920,
+ "measured_track_s": 29.232,
+ "track": "/root/feature-demos/vo-b35/vo-b35.mp3"
+}

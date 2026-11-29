@@ -1,0 +1,7 @@
+{
+  "id": "j69",
+  "file": "yt-feature-j69.mp4",
+  "title": "One Approval Now Unlocks the Job and Its New Site | vitalii.no",
+  "description": "Approving a job application already took one tap on its card. But unlocking recon on a brand-new job site — the one-time scan needed before the bot can fill out that site's form — required a second, separate manual step: a file the owner had to create by hand for each new platform.\n\nRecon on a site the bot has never seen costs close to seven million tokens, so a Node.js poller used to gate new platforms behind that extra file, releasing rows only for hosts it had already cached. The poller's fill pool now switches to the full unfiltered set of approved rows instead — every job the owner already confirmed on its card is eligible for recon, cached host or not. The old manual-unlock file still exists but nothing checks for it anymore.\n\nThe owner no longer makes two separate approvals — the job card, then a recon-allowed file — for the same application. One button press now covers both.\n\n🔗 Full write-up: https://vitalii.no/features/one-button-now-approves-the-job-and-grants-permission-to-explore-its-form-j69\n📚 All 418 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#workflowautomation #nodejs #jobsearch #automation #tokenefficiency",
+  "tags": ["workflow automation", "job application bot", "ats automation", "node.js", "supabase", "telegram bot api", "token cost optimization", "approval workflow", "web scraping", "job search tools", "vitalii berbeha"]
+}

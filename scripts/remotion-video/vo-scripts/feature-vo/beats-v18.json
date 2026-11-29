@@ -1,0 +1,7 @@
+{"id": "v18", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A news video with only one or two photos feels thin, no matter how sharp the writing."],
+  ["b2", "Pulling more images off the web was the obvious fix — and exactly the risk the site already faces."],
+  ["b3", "So gaps get filled with pictures generated from the story's own people and places, never borrowed."],
+  ["b4", "Cloudflare Workers AI draws each frame for free, straight into storage."],
+  ["b5", "Up to four new frames a group, capped at twenty a night — nothing gets downloaded."]
+]}
