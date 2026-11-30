@@ -1,0 +1,57 @@
+{
+ "id": "b30",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.396,
+  "b2": 5.697,
+  "b3": 5.124,
+  "b4": 6.882,
+  "b5": 5.136
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Extra rounds exist so my kids review wrong words \u2014 but my son just tapped through them, never listening.",
+   "start_s": 0.5,
+   "end_s": 6.896,
+   "start_f": 15,
+   "end_f": 207
+  },
+  {
+   "beat": "b2",
+   "text": "Mechanical tapping defeated the point \u2014 like flipping through a book without reading one page.",
+   "start_s": 7.196,
+   "end_s": 12.893,
+   "start_f": 216,
+   "end_f": 387
+  },
+  {
+   "beat": "b3",
+   "text": "Now every wrong word must be held before it counts \u2014 no hold, no credit.",
+   "start_s": 13.193,
+   "end_s": 18.317,
+   "start_f": 396,
+   "end_f": 550
+  },
+  {
+   "beat": "b4",
+   "text": "While holding, Zvukogram speaks the word out loud, in its own language \u2014 and in Ukrainian for English words.",
+   "start_s": 18.617,
+   "end_s": 25.499,
+   "start_f": 559,
+   "end_f": 765
+  },
+  {
+   "beat": "b5",
+   "text": "Tapping through is gone \u2014 every repeat now takes a real two-second hold.",
+   "start_s": 25.799,
+   "end_s": 30.935,
+   "start_f": 774,
+   "end_f": 928
+  }
+ ],
+ "total_s": 32.435,
+ "durationInFrames": 973,
+ "measured_track_s": 30.984,
+ "track": "/root/feature-demos/vo-b30/vo-b30.mp3"
+}

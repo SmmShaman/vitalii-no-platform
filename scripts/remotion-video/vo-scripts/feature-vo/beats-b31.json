@@ -1,0 +1,6 @@
+{"id": "b31", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "My panel could flip a master override, but the TV had no on-off button."],
+ ["b2", "When a lock left it stuck dark, I fixed it by hand, one command at a time, and the card never said whose lock it was."],
+ ["b3", "Now two buttons turn the TV on or off, and a Cloudflare Workers endpoint tells the card exactly which child it's waiting on."],
+ ["b4", "Fixing a stuck TV and knowing exactly whose lock it is — now that's just one tap."]
+]}

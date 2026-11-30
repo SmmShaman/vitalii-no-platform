@@ -1,0 +1,48 @@
+{
+ "id": "b31",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.865,
+  "b2": 7.491,
+  "b3": 7.558,
+  "b4": 5.668
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "My panel could flip a master override, but the TV had no on-off button.",
+   "start_s": 0.5,
+   "end_s": 5.365,
+   "start_f": 15,
+   "end_f": 161
+  },
+  {
+   "beat": "b2",
+   "text": "When a lock left it stuck dark, I fixed it by hand, one command at a time, and the card never said whose lock it was.",
+   "start_s": 5.665,
+   "end_s": 13.156,
+   "start_f": 170,
+   "end_f": 395
+  },
+  {
+   "beat": "b3",
+   "text": "Now two buttons turn the TV on or off, and a Cloudflare Workers endpoint tells the card exactly which child it's waiting on.",
+   "start_s": 13.456,
+   "end_s": 21.014,
+   "start_f": 404,
+   "end_f": 630
+  },
+  {
+   "beat": "b4",
+   "text": "Fixing a stuck TV and knowing exactly whose lock it is \u2014 now that's just one tap.",
+   "start_s": 21.314,
+   "end_s": 26.982,
+   "start_f": 639,
+   "end_f": 809
+  }
+ ],
+ "total_s": 28.482,
+ "durationInFrames": 854,
+ "measured_track_s": 27.048,
+ "track": "/root/feature-demos/vo-b31/vo-b31.mp3"
+}

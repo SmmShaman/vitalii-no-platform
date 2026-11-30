@@ -1,0 +1,57 @@
+{
+ "id": "b32",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.278,
+  "b2": 5.331,
+  "b3": 4.911,
+  "b4": 5.904,
+  "b5": 7.188
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The watch-time panel showed every child a countdown \u2014 even kids who weren't even home.",
+   "start_s": 0.5,
+   "end_s": 5.778,
+   "start_f": 15,
+   "end_f": 173
+  },
+  {
+   "beat": "b2",
+   "text": "A parent would see '120 minutes' next to a kid who literally couldn't press play.",
+   "start_s": 6.078,
+   "end_s": 11.409,
+   "start_f": 182,
+   "end_f": 342
+  },
+  {
+   "beat": "b3",
+   "text": "An away child now drops off the list entirely \u2014 not just a frozen number.",
+   "start_s": 11.709,
+   "end_s": 16.62,
+   "start_f": 351,
+   "end_f": 499
+  },
+  {
+   "beat": "b4",
+   "text": "Each remaining name gets checked against real task progress in React before any clock appears.",
+   "start_s": 16.92,
+   "end_s": 22.824,
+   "start_f": 508,
+   "end_f": 685
+  },
+  {
+   "beat": "b5",
+   "text": "An unfinished kid now sees 'tasks first' instead of a countdown \u2014 honest, right up until task four.",
+   "start_s": 23.124,
+   "end_s": 30.312,
+   "start_f": 694,
+   "end_f": 909
+  }
+ ],
+ "total_s": 31.812,
+ "durationInFrames": 954,
+ "measured_track_s": 30.384,
+ "track": "/root/feature-demos/vo-b32/vo-b32.mp3"
+}
