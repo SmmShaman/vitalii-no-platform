@@ -1,0 +1,57 @@
+{
+ "id": "b34",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.025,
+  "b2": 6.738,
+  "b3": 5.109,
+  "b4": 4.416,
+  "b5": 4.509
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "One shared grammar bank served every kid the exact same eighteen sentences, no matter their grade.",
+   "start_s": 0.5,
+   "end_s": 6.525,
+   "start_f": 15,
+   "end_f": 196
+  },
+  {
+   "beat": "b2",
+   "text": "A seventh grader retrying grammar got easy third-grade sentences, while a third grader could land on the hard stuff.",
+   "start_s": 6.825,
+   "end_s": 13.563,
+   "start_f": 205,
+   "end_f": 407
+  },
+  {
+   "beat": "b3",
+   "text": "So the bank split into three tiers in React \u2014 easy, mid, and hard.",
+   "start_s": 13.863,
+   "end_s": 18.972,
+   "start_f": 416,
+   "end_f": 569
+  },
+  {
+   "beat": "b4",
+   "text": "Each child's grade now picks the right tier automatically, every time.",
+   "start_s": 19.272,
+   "end_s": 23.688,
+   "start_f": 578,
+   "end_f": 711
+  },
+  {
+   "beat": "b5",
+   "text": "The tiers are wide enough that the next grade change needs zero edits.",
+   "start_s": 23.988,
+   "end_s": 28.497,
+   "start_f": 720,
+   "end_f": 855
+  }
+ ],
+ "total_s": 29.997,
+ "durationInFrames": 900,
+ "measured_track_s": 28.56,
+ "track": "/root/feature-demos/vo-b34/vo-b34.mp3"
+}

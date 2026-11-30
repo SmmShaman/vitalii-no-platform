@@ -1,0 +1,57 @@
+{
+ "id": "j68",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.066,
+  "b2": 5.721,
+  "b3": 5.745,
+  "b4": 5.52,
+  "b5": 7.766
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Imagine finishing a whole job application, hitting submit, then learning you already have an account there.",
+   "start_s": 0.5,
+   "end_s": 6.566,
+   "start_f": 15,
+   "end_f": 197
+  },
+  {
+   "beat": "b2",
+   "text": "That is what wasted two real applications \u2014 all the work, gone at the very last click.",
+   "start_s": 6.866,
+   "end_s": 12.587,
+   "start_f": 206,
+   "end_f": 378
+  },
+  {
+   "beat": "b3",
+   "text": "Skyvern, the bot that files these applications, now checks for a login wall first.",
+   "start_s": 12.887,
+   "end_s": 18.632,
+   "start_f": 387,
+   "end_f": 559
+  },
+  {
+   "beat": "b4",
+   "text": "One cheap question before anything else: guest checkout, or an account already waiting?",
+   "start_s": 18.932,
+   "end_s": 24.452,
+   "start_f": 568,
+   "end_f": 734
+  },
+  {
+   "beat": "b5",
+   "text": "Before this, that failure surfaced only at the final click. Now it's caught before step one. The cost of waiting was two.",
+   "start_s": 24.752,
+   "end_s": 32.518,
+   "start_f": 743,
+   "end_f": 976
+  }
+ ],
+ "total_s": 34.018,
+ "durationInFrames": 1021,
+ "measured_track_s": 32.568,
+ "track": "/root/feature-demos/vo-j68/vo-j68.mp3"
+}

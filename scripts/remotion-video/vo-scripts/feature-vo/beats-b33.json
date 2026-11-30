@@ -1,0 +1,7 @@
+{"id": "b33", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "The only way to check on a kid mid-task used to be the end-of-day log — by then, the moment was already over."],
+ ["b2", "With three kids working at once, there was no way to tell who was actually working."],
+ ["b3", "Now there's a live tab, backed by Supabase, open the whole time a kid is working."],
+ ["b4", "A green or gray dot shows who's active, and a feed scrolls every answer as it lands."],
+ ["b5", "The whole thing refreshes every five seconds."]
+]}

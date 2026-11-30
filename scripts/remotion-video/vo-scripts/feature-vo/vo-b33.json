@@ -1,0 +1,57 @@
+{
+ "id": "b33",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.84,
+  "b2": 4.984,
+  "b3": 5.398,
+  "b4": 5.436,
+  "b5": 2.845
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The only way to check on a kid mid-task used to be the end-of-day log \u2014 by then, the moment was already over.",
+   "start_s": 0.5,
+   "end_s": 7.34,
+   "start_f": 15,
+   "end_f": 220
+  },
+  {
+   "beat": "b2",
+   "text": "With three kids working at once, there was no way to tell who was actually working.",
+   "start_s": 7.64,
+   "end_s": 12.624,
+   "start_f": 229,
+   "end_f": 379
+  },
+  {
+   "beat": "b3",
+   "text": "Now there's a live tab, backed by Supabase, open the whole time a kid is working.",
+   "start_s": 12.924,
+   "end_s": 18.322,
+   "start_f": 388,
+   "end_f": 550
+  },
+  {
+   "beat": "b4",
+   "text": "A green or gray dot shows who's active, and a feed scrolls every answer as it lands.",
+   "start_s": 18.622,
+   "end_s": 24.058,
+   "start_f": 559,
+   "end_f": 722
+  },
+  {
+   "beat": "b5",
+   "text": "The whole thing refreshes every five seconds.",
+   "start_s": 24.358,
+   "end_s": 27.203,
+   "start_f": 731,
+   "end_f": 816
+  }
+ ],
+ "total_s": 28.703,
+ "durationInFrames": 861,
+ "measured_track_s": 27.264,
+ "track": "/root/feature-demos/vo-b33/vo-b33.mp3"
+}
