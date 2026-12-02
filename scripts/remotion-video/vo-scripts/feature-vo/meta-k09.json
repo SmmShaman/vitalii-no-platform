@@ -1,0 +1,7 @@
+{
+  "id": "k09",
+  "file": "yt-feature-k09.mp4",
+  "title": "Compare Any of the Last 10 Analyses, Side by Side | vitalii.no",
+  "description": "Re-running the AI analysis on a business used to simply overwrite the last one. If a new crawl picked worse photos, or a prompt regressed, there was no way to see what had changed, or to check what had actually been sent to a client last time.\n\nA new archiving step detects the previous analysis before it gets overwritten and copies the whole run, prompts and photos included, into its own folder on disk. The database keeps a short index of the most recent runs for every business, and a new comparison view lets any run be picked from that index and placed side by side against today's result, with prompts, chosen style and reviewer notes included.\n\nEvery business now keeps its last 10 analyses on hand instead of just the newest one, so nothing is lost to a bad crawl or a regressed prompt again.\n\n🔗 Full write-up: https://vitalii.no/features/klient-now-keeps-the-last-10-analyses-of-every-business-side-by-side-k09\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#versioncontrol #nodejs #aiautomation #crm #datahistory #vitaliino",
+  "tags": ["version history", "node.js backend", "ai workflow", "analysis comparison", "data versioning", "crm feature", "file system archiving", "business intelligence", "audit trail", "api design", "vitalii berbeha"]
+}

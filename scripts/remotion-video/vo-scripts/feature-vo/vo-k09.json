@@ -1,0 +1,57 @@
+{
+ "id": "k09",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.186,
+  "b2": 8.43,
+  "b3": 4.644,
+  "b4": 5.41,
+  "b5": 3.947
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Re-running the analysis used to erase the last one. A worse crawl meant no way to see what changed.",
+   "start_s": 0.5,
+   "end_s": 6.686,
+   "start_f": 15,
+   "end_f": 201
+  },
+  {
+   "beat": "b2",
+   "text": "A bit of Node.js code now notices the old run before it's overwritten, and copies it, photos included, into its own folder.",
+   "start_s": 6.986,
+   "end_s": 15.416,
+   "start_f": 210,
+   "end_f": 462
+  },
+  {
+   "beat": "b3",
+   "text": "A new card lets me pick two past runs and compare them side by side.",
+   "start_s": 15.716,
+   "end_s": 20.36,
+   "start_f": 471,
+   "end_f": 611
+  },
+  {
+   "beat": "b4",
+   "text": "I can check today's result against last time, instead of trusting the newest by default.",
+   "start_s": 20.66,
+   "end_s": 26.07,
+   "start_f": 620,
+   "end_f": 782
+  },
+  {
+   "beat": "b5",
+   "text": "Nothing gets lost anymore \u2014 every business keeps its last ten.",
+   "start_s": 26.37,
+   "end_s": 30.317,
+   "start_f": 791,
+   "end_f": 910
+  }
+ ],
+ "total_s": 31.817,
+ "durationInFrames": 955,
+ "measured_track_s": 30.384,
+ "track": "/root/feature-demos/vo-k09/vo-k09.mp3"
+}

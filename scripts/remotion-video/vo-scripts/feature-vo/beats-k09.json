@@ -1,0 +1,7 @@
+{"id": "k09", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Re-running the analysis used to erase the last one. A worse crawl meant no way to see what changed."],
+ ["b2", "A bit of Node.js code now notices the old run before it's overwritten, and copies it, photos included, into its own folder."],
+ ["b3", "A new card lets me pick two past runs and compare them side by side."],
+ ["b4", "I can check today's result against last time, instead of trusting the newest by default."],
+ ["b5", "Nothing gets lost anymore — every business keeps its last ten."]
+]}

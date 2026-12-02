@@ -1,0 +1,7 @@
+{"id": "k10", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "The prompt writer just grabbed the first photos uploaded — it couldn't tell a sharp shot from a blurry duplicate of the same plate."],
+ ["b2", "Now an agent grades every photo one to five and flags duplicates before they reach a prompt."],
+ ["b3", "A bit of Node.js runs the check fresh every time, so bad photos get skipped automatically."],
+ ["b4", "Each prompt also now picks the right image generation style for the job."],
+ ["b5", "And instead of the first eight uploads, it now draws from up to fourteen."]
+]}

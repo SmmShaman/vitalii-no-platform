@@ -1,0 +1,57 @@
+{
+ "id": "k10",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.125,
+  "b2": 5.72,
+  "b3": 6.594,
+  "b4": 4.605,
+  "b5": 4.564
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The prompt writer just grabbed the first photos uploaded \u2014 it couldn't tell a sharp shot from a blurry duplicate of the same plate.",
+   "start_s": 0.5,
+   "end_s": 7.625,
+   "start_f": 15,
+   "end_f": 229
+  },
+  {
+   "beat": "b2",
+   "text": "Now an agent grades every photo one to five and flags duplicates before they reach a prompt.",
+   "start_s": 7.925,
+   "end_s": 13.645,
+   "start_f": 238,
+   "end_f": 409
+  },
+  {
+   "beat": "b3",
+   "text": "A bit of Node.js runs the check fresh every time, so bad photos get skipped automatically.",
+   "start_s": 13.945,
+   "end_s": 20.539,
+   "start_f": 418,
+   "end_f": 616
+  },
+  {
+   "beat": "b4",
+   "text": "Each prompt also now picks the right image generation style for the job.",
+   "start_s": 20.839,
+   "end_s": 25.444,
+   "start_f": 625,
+   "end_f": 763
+  },
+  {
+   "beat": "b5",
+   "text": "And instead of the first eight uploads, it now draws from up to fourteen.",
+   "start_s": 25.744,
+   "end_s": 30.308,
+   "start_f": 772,
+   "end_f": 909
+  }
+ ],
+ "total_s": 31.808,
+ "durationInFrames": 954,
+ "measured_track_s": 30.36,
+ "track": "/root/feature-demos/vo-k10/vo-k10.mp3"
+}

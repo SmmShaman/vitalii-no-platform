@@ -1,0 +1,7 @@
+{
+  "id": "k10",
+  "file": "yt-feature-k10.mp4",
+  "title": "Your Photos Get Graded 1-5 Before Any Prompt Uses Them | vitalii.no",
+  "description": "The prompt writer used to work from whatever photos were uploaded first, with no way to tell a sharp, useful product shot from a blurry duplicate of the same plate posted on both Instagram and Facebook — so references for image generation were sometimes the worst photo in the set.\n\nAn agent now grades every photo on a 1 to 5 scale, flags issues and duplicates, and excludes anything too poor or duplicated from the reference set. Instead of grabbing just the first photos uploaded, it now spreads its picks across the whole posting period, favoring one photo per post first. Each prompt is also assigned the image-generation style that best fits the job, shown right on the prompt card.\n\nThe reference pool grew from the first 8 photos uploaded to up to 14 spread across the whole posting period, so the images behind every prompt are the ones actually judged fit to use.\n\n🔗 Full write-up: https://vitalii.no/features/klients-agents-now-grade-every-photo-1-5-and-pick-the-right-higgsfield-model-per-k10\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#computervision #aiautomation #imagegeneration #nodejs #contentautomation #vitaliino",
+  "tags": ["ai agents", "computer vision", "photo quality scoring", "image generation", "node.js", "prompt engineering", "duplicate detection", "content automation", "ai workflow", "visual analysis", "vitalii berbeha"]
+}

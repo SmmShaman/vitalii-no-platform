@@ -1,0 +1,7 @@
+{"id": "k08", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Our business table held hundreds of rows, and there was no way to tell which ones needed an analysis without scrolling every one."],
+ ["b2", "A bit of JavaScript turned every header into a sort button — click, click again, click once more to turn it off."],
+ ["b3", "Names sort properly, and the thinnest web presence floats to the top."],
+ ["b4", "A summary bar counts who's been analyzed, before I click anything."],
+ ["b5", "One click now sorts strongest from weakest, across six towns."]
+]}

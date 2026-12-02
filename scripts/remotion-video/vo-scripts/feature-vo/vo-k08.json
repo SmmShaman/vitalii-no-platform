@@ -1,0 +1,57 @@
+{
+ "id": "k08",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.215,
+  "b2": 7.09,
+  "b3": 4.392,
+  "b4": 4.166,
+  "b5": 4.292
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Our business table held hundreds of rows, and there was no way to tell which ones needed an analysis without scrolling every one.",
+   "start_s": 0.5,
+   "end_s": 7.715,
+   "start_f": 15,
+   "end_f": 231
+  },
+  {
+   "beat": "b2",
+   "text": "A bit of JavaScript turned every header into a sort button \u2014 click, click again, click once more to turn it off.",
+   "start_s": 8.015,
+   "end_s": 15.105,
+   "start_f": 240,
+   "end_f": 453
+  },
+  {
+   "beat": "b3",
+   "text": "Names sort properly, and the thinnest web presence floats to the top.",
+   "start_s": 15.405,
+   "end_s": 19.797,
+   "start_f": 462,
+   "end_f": 594
+  },
+  {
+   "beat": "b4",
+   "text": "A summary bar counts who's been analyzed, before I click anything.",
+   "start_s": 20.097,
+   "end_s": 24.263,
+   "start_f": 603,
+   "end_f": 728
+  },
+  {
+   "beat": "b5",
+   "text": "One click now sorts strongest from weakest, across six towns.",
+   "start_s": 24.563,
+   "end_s": 28.855,
+   "start_f": 737,
+   "end_f": 866
+  }
+ ],
+ "total_s": 30.355,
+ "durationInFrames": 911,
+ "measured_track_s": 28.92,
+ "track": "/root/feature-demos/vo-k08/vo-k08.mp3"
+}
