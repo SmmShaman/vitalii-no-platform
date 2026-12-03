@@ -187,6 +187,49 @@ const Inner: React.FC = () => {
           tags: ["Blurry shots not caught", "Same plate on IG + FB", "Only the first 8 uploads"],
         }}
       />
+      {/* WAVE D fix: a clear product-plate + backdrop caption, placed above/below the
+          cornerTags corner slots (top tags start at y:104, bottom tags end by y:520) so
+          nothing collides. Answers "what is this product" and "what page is this". */}
+      {cut(frame, B1, B2) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.5)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>
+              KLIENT — CRM THAT FINDS &amp; TRACKS LOCAL BUSINESSES, 6 TOWNS
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.5)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              Live on Klient's own page · these photos become each business's AI marketing images
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b2 — the grading agent, dark stage */}
       <MotionInsert
@@ -294,7 +337,9 @@ const Inner: React.FC = () => {
               borderBottom: `2px solid ${ACCENT}`,
             }}
           >
-            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>STYLE PICKER</div>
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>
+              STYLE PICKER — ONE LOOK PER AI-IMAGE PROMPT
+            </div>
           </div>
           <div
             style={{
@@ -329,7 +374,7 @@ const Inner: React.FC = () => {
           a: { label: "Before", value: 8 },
           b: { label: "Now", value: 14 },
           unit: "photos",
-          caption: "x1.75 more choice",
+          caption: "x1.8 more choice",
         }}
       />
       {frame >= B5 && (
@@ -367,7 +412,7 @@ const Inner: React.FC = () => {
             }}
           >
             <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
-              8 → 14 photos per analysis · x1.75 more choice
+              8 → 14 photos per analysis · x1.8 more choice
             </div>
           </div>
         </>
