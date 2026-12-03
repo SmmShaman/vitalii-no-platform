@@ -124,7 +124,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.7}
         data={{
           statement: "Off the list. Forever.",
           tags: ["One company", "Perfect score", "Still blocked"],
@@ -168,6 +168,47 @@ const Inner: React.FC = () => {
           system: "Python worker = analyze_worker.py",
         }}
       />
+      {/* WAVE C fix: pipelineFlow's own footprint is small and centered — these bands restate
+          the same beat data across the empty top/bottom strip, clear of the hero number's
+          text zone (y 232-462). */}
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>COMPANY CHECKED FIRST</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 664,
+              width: 1280,
+              height: 48,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              3 steps: name check → score gate → skip if blocked · analyze_worker.py
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b5 — the result: a real worker log, never the feature page or the hub (gate 2); holds to END */}
       {frame >= B5 && (
@@ -176,7 +217,7 @@ const Inner: React.FC = () => {
           from={B5}
           every={30}
           opacity={1}
-          win={{ x: 60, y: 470, w: 600, h: 200 }}
+          win={{ x: 40, y: 140, w: 560, h: 440 }}
           lines={[
             { t: "#1", text: "job scraped from blocked company", tone: "muted" },
             { t: "#2", text: "blocklist match -> skip auto-apply", tone: "danger" },

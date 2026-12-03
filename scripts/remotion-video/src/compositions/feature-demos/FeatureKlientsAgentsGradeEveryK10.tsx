@@ -204,6 +204,46 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {/* WAVE C fix: statusFocus's own footprint is small and centered — these bands restate
+          the same claims across the empty top strip and the gap above the lower third. */}
+      {cut(frame, B2, B3) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>GRADING EVERY PHOTO</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              3 claims checked each pass — scored 1 to 5, duplicates flagged
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b3 — the product running: the grader's own log, dark stage */}
       {frame >= B3 && frame < B4 && (
@@ -238,6 +278,44 @@ const Inner: React.FC = () => {
           outputs: ["Style A", "Style B", "Style C"],
         }}
       />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>STYLE PICKER</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              3 photo types routed → 3 image styles, matched automatically
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b5 — the result, drawn, holds to the end, no fade */}
       <MotionInsert
@@ -254,6 +332,46 @@ const Inner: React.FC = () => {
           caption: "x1.75 more choice",
         }}
       />
+      {frame >= B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>
+              REFERENCE PHOTOS PER ANALYSIS
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              8 → 14 photos per analysis · x1.75 more choice
+            </div>
+          </div>
+        </>
+      )}
 
       <LowerThird />
     </AbsoluteFill>

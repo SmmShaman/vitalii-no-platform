@@ -189,7 +189,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.7}
         data={{ statement: "Pushed. But never went live.", tags: ["Pushed to GitHub", "Code on the VPS", "Site unchanged"] }}
       />
       <ProductPlate />
@@ -225,7 +225,7 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.7}
         data={{
           steps: ["Checks every 5 minutes", "Verifies repo is ready", "Copies files, restarts"],
           result: "Moves code only when ready",

@@ -147,7 +147,6 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        base={STAGE}
         plate={0.7}
         data={{
           from: "Any tap counts as reviewed",
@@ -167,7 +166,6 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        base={STAGE}
         plate={0.7}
         data={{
           steps: ["Hold begins", "Zvukogram speaks the word", "Ukrainian spoken for English words"],
@@ -192,6 +190,47 @@ const Inner: React.FC = () => {
             ],
           }}
         />
+      )}
+      {/* WAVE C fix: statusFocus's own footprint leaves the right column of the stage
+          (beyond the fixed sidebar) mostly empty — these bands restate the same claims
+          already passed above, across the empty top/bottom strip. */}
+      {frame >= B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: COL_W,
+              top: 0,
+              width: 1280 - COL_W,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>EVERY REPEAT, CHECKED</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: COL_W,
+              top: 664,
+              width: 1280 - COL_W,
+              height: 48,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              instant tap no longer counts — a 2-second hold is required
+            </div>
+          </div>
+        </>
       )}
 
       <Sidebar />

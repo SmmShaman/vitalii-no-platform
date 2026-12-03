@@ -202,6 +202,46 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {/* WAVE C fix: featureMatrix's own footprint is small and centered — these bands restate
+          the same comparison across the empty top strip and the gap above the card deck. */}
+      {cut(frame, B3, B4) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>BEFORE vs AFTER</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              4 fields compared — row order, name sort, top row, scroll needed
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b4 — the summary bar, dark stage */}
       <MotionInsert
@@ -219,6 +259,44 @@ const Inner: React.FC = () => {
           totalLabel: "Total",
         }}
       />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>ANALYZED SO FAR</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              142 analyzed · 58 pending businesses
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b5 — the result, drawn, holds to the end, no fade */}
       <MotionInsert
@@ -240,6 +318,46 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {frame >= B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>
+              WEB PRESENCE SCORE BY TOWN
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              6 towns ranked, Lillehammer highest at 92 · Tynset lowest at 45
+            </div>
+          </div>
+        </>
+      )}
 
       <LowerThird />
     </AbsoluteFill>

@@ -200,6 +200,46 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {/* WAVE C fix: featureMatrix's own footprint is small and centered — these bands restate
+          the same comparison across the empty top strip and the gap above the ledger. */}
+      {cut(frame, B3, B4) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>RUN A vs RUN B</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              4 fields compared side by side — prompts, style, photos, notes
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b4 — the belief correction, dark stage */}
       <MotionInsert
@@ -230,6 +270,46 @@ const Inner: React.FC = () => {
           caption: "x10 more history",
         }}
       />
+      {frame >= B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderBottom: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 2, color: "#fff" }}>
+              ANALYSES KEPT PER BUSINESS
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 540,
+              width: 1280,
+              height: 56,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              background: "rgba(0,0,0,0.4)",
+              borderTop: `2px solid ${ACCENT}`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.6, color: "#EDEDED" }}>
+              1 → 10 analyses kept per business · x10 more history
+            </div>
+          </div>
+        </>
+      )}
 
       <LowerThird />
     </AbsoluteFill>
