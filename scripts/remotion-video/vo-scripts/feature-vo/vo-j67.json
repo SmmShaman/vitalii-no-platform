@@ -1,0 +1,57 @@
+{
+ "id": "j67",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.73,
+  "b2": 6.035,
+  "b3": 3.778,
+  "b4": 5.372,
+  "b5": 5.663
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "I wanted one company off my auto-apply list forever \u2014 even if a job there scored perfectly.",
+   "start_s": 0.5,
+   "end_s": 6.23,
+   "start_f": 15,
+   "end_f": 187
+  },
+  {
+   "beat": "b2",
+   "text": "The only existing fix was lowering the score threshold \u2014 but that hid the job completely, from everyone.",
+   "start_s": 6.53,
+   "end_s": 12.565,
+   "start_f": 196,
+   "end_f": 377
+  },
+  {
+   "beat": "b3",
+   "text": "Like throwing out a whole letter just because you don't like the sender.",
+   "start_s": 12.865,
+   "end_s": 16.643,
+   "start_f": 386,
+   "end_f": 499
+  },
+  {
+   "beat": "b4",
+   "text": "Now a Python worker checks the company name first, before any score even matters.",
+   "start_s": 16.943,
+   "end_s": 22.315,
+   "start_f": 508,
+   "end_f": 669
+  },
+  {
+   "beat": "b5",
+   "text": "The job still shows up for me to see \u2014 it just never gets auto-applied, zero times.",
+   "start_s": 22.615,
+   "end_s": 28.278,
+   "start_f": 678,
+   "end_f": 848
+  }
+ ],
+ "total_s": 29.778,
+ "durationInFrames": 893,
+ "measured_track_s": 28.344,
+ "track": "/root/feature-demos/vo-j67/vo-j67.mp3"
+}

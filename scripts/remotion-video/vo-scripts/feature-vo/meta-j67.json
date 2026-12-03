@@ -1,0 +1,7 @@
+{
+  "id": "j67",
+  "file": "yt-feature-j67.mp4",
+  "title": "A Blocklist That Hides the Apply Button, Not the Job | vitalii.no",
+  "description": "One employer kept showing up as a perfect match in my job-hunting bot — and I never wanted it to apply there, no matter the score. The only existing control was the matching threshold, and turning that down to block one company hid the listing from me entirely, which wasn't the point. I still wanted to see the job; I just never wanted the bot to click apply.\n\nI added a small blocklist check directly into the worker's analysis loop in Python: it lowercases the company name and checks it as a substring before the auto-apply threshold is ever consulted. If the company is on the list, the bot logs it, skips the application, and moves on — but the job is still analyzed and still shown in the feed like any other listing.\n\nThe scoring logic never had to change. One blocked company now receives zero automatic applications, while every one of its job postings still appears for me to review by hand.\n\n🔗 Full write-up: https://vitalii.no/features/a-company-blocklist-that-still-shows-you-the-job-just-wont-apply-for-you-j67\n📚 All 421 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#jobsearch #automation #python #jobhunting #blocklist",
+  "tags": ["job search automation", "python", "job scraping bot", "auto apply", "company blocklist", "job matching", "asyncio", "supabase", "career tech", "automation workflow", "vitalii berbeha"]
+}

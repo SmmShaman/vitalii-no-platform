@@ -1,0 +1,57 @@
+{
+ "id": "v17",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.85,
+  "b2": 4.432,
+  "b3": 4.369,
+  "b4": 5.164,
+  "b5": 7.024
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A fix I pushed to the server once just sat there, invisible to the live site.",
+   "start_s": 0.5,
+   "end_s": 5.35,
+   "start_f": 15,
+   "end_f": 160
+  },
+  {
+   "beat": "b2",
+   "text": "One real fix waited four days before anyone noticed it hadn't shipped.",
+   "start_s": 5.65,
+   "end_s": 10.082,
+   "start_f": 169,
+   "end_f": 302
+  },
+  {
+   "beat": "b3",
+   "text": "Like mailing yourself a letter and hoping someone drives it to the post office.",
+   "start_s": 10.382,
+   "end_s": 14.751,
+   "start_f": 311,
+   "end_f": 443
+  },
+  {
+   "beat": "b4",
+   "text": "Now a systemd timer checks every five minutes and moves the code only when it's ready.",
+   "start_s": 15.051,
+   "end_s": 20.215,
+   "start_f": 452,
+   "end_f": 606
+  },
+  {
+   "beat": "b5",
+   "text": "It copies the files onto the live server, restarts what changed, and turns that four-day gap into five minutes.",
+   "start_s": 20.515,
+   "end_s": 27.539,
+   "start_f": 615,
+   "end_f": 826
+  }
+ ],
+ "total_s": 29.039,
+ "durationInFrames": 871,
+ "measured_track_s": 27.6,
+ "track": "/root/feature-demos/vo-v17/vo-v17.mp3"
+}

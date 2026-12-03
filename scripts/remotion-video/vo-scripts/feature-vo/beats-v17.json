@@ -1,0 +1,7 @@
+{"id": "v17", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "A fix I pushed to the server once just sat there, invisible to the live site."],
+ ["b2", "One real fix waited four days before anyone noticed it hadn't shipped."],
+ ["b3", "Like mailing yourself a letter and hoping someone drives it to the post office."],
+ ["b4", "Now a systemd timer checks every five minutes and moves the code only when it's ready."],
+ ["b5", "It copies the files onto the live server, restarts what changed, and turns that four-day gap into five minutes."]
+]}

@@ -1,0 +1,7 @@
+{"id": "j67", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "I wanted one company off my auto-apply list forever — even if a job there scored perfectly."],
+ ["b2", "The only existing fix was lowering the score threshold — but that hid the job completely, from everyone."],
+ ["b3", "Like throwing out a whole letter just because you don't like the sender."],
+ ["b4", "Now a Python worker checks the company name first, before any score even matters."],
+ ["b5", "The job still shows up for me to see — it just never gets auto-applied, zero times."]
+]}
