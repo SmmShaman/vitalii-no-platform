@@ -1,0 +1,61 @@
+{
+  "id": "v17",
+  "composition": "FeaturePortfolioAutoDeploy",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Pushed. But never went live.",
+        "tags": ["Pushed to GitHub", "Code on the VPS", "Site unchanged"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "One fix waited four days",
+        "line2": "before anyone noticed",
+        "keywords": ["four days", "noticed"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "Mail yourself a letter, hope someone drives it over",
+        "right": "A truck that picks it up on a fixed schedule",
+        "label": "Metaphor"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": "commit",
+      "data": {
+        "steps": ["Checks every 5 minutes", "Verifies repo is ready", "Copies files, restarts"],
+        "result": "Moves code only when ready",
+        "system": "portfolio-functions-deploy.timer"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": null,
+      "backdrop": null,
+      "data": {
+        "kind": "LogWindow",
+        "title": "portfolio-functions-deploy.sh",
+        "lines": [
+          { "t": "#1", "text": "old process: wait for someone to notice", "tone": "danger" },
+          { "t": "#2", "text": "real case: 4 days before anyone did", "tone": "danger" },
+          { "t": "#3", "text": "new check: every 5 minutes, automatic", "tone": "accent" },
+          { "t": "#4", "text": "files copied, service restarted if changed", "tone": "accent" },
+          { "text": "gap closed: 4 days -> 5 minutes", "tone": "success" }
+        ]
+      }
+    }
+  ]
+}

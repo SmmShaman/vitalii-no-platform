@@ -1,0 +1,54 @@
+{
+ "id": "b32",
+ "composition": "FeatureWatchTimeListStoppedB32",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "statusFocus",
+   "backdrop": "page",
+   "data": {
+    "title": "Before: watch-time list",
+    "claims": [
+     {"text": "Away child still shown a countdown?", "verdict": "yes"},
+     {"text": "Clock actually running for them?", "verdict": "no"}
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "quoteMarker",
+   "backdrop": "hub",
+   "data": {
+    "quote": "120 minutes left — next to a kid who can't press play.",
+    "source": "admin panel, before the fix",
+    "highlight": "120 minutes"
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "copyCorrection",
+   "backdrop": null,
+   "data": {
+    "wrong": "Countdown frozen at 120, away child still on the list",
+    "right": "Away child dropped from the list entirely",
+    "label": "Active-flag filter"
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "pipelineFlow",
+   "backdrop": "page",
+   "data": {
+    "steps": ["Active flag check", "Task progress check", "Countdown render"],
+    "result": "Clock appears only when earned",
+    "system": "React (admin panel)"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "drawn",
+   "backdrop": null,
+   "data": {}
+  }
+ ]
+}

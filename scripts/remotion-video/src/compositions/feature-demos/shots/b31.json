@@ -1,0 +1,21 @@
+{
+  "id": "b31",
+  "viewport": { "width": 1120, "height": 700 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/one-tap-tv-unlock-and-the-card-now-names-whose-tasks-its-waiting-for-b31",
+      "frames": 155,
+      "scroll": [[0, 0], [77, 200], [154, 420]],
+      "mouse": [[0, 560, 300], [77, 600, 360], [154, 560, 400]]
+    },
+    {
+      "name": "page2",
+      "url": "https://vitalii.no/features/one-tap-tv-unlock-and-the-card-now-names-whose-tasks-its-waiting-for-b31",
+      "frames": 234,
+      "scroll": [[0, 420], [117, 700], [233, 980]],
+      "mouse": [[0, 580, 320], [117, 620, 380], [233, 580, 420]]
+    }
+  ]
+}

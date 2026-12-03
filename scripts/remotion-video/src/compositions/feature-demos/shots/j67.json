@@ -1,0 +1,14 @@
+{
+  "id": "j67",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/a-company-blocklist-that-still-shows-you-the-job-just-wont-apply-for-you-j67",
+      "frames": 180,
+      "scroll": [[0, 0], [179, 160]],
+      "mouse": [[0, 560, 140], [90, 560, 200], [179, 560, 240]]
+    }
+  ]
+}

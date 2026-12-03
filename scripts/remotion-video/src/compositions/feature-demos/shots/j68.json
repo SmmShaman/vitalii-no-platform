@@ -1,0 +1,28 @@
+{
+  "id": "j68",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-login-wall-that-burned-two-recon-runs-now-caught-before-step-one-j68",
+      "frames": 191,
+      "scroll": [[0, 0], [95, 420], [190, 900]],
+      "mouse": [[0, 560, 220], [70, 560, 380], [140, 560, 300], [190, 560, 420]]
+    },
+    {
+      "name": "commits",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commits",
+      "frames": 181,
+      "scroll": [[0, 0], [90, 1400], [180, 2600]],
+      "mouse": [[0, 420, 160], [60, 420, 340], [120, 420, 180], [180, 420, 300]]
+    },
+    {
+      "name": "actions",
+      "url": "https://github.com/SmmShaman/jobbot-norway/actions",
+      "frames": 181,
+      "scroll": [[0, 0], [90, 600], [180, 1100]],
+      "mouse": [[0, 420, 180], [60, 420, 320], [120, 420, 220], [180, 420, 300]]
+    }
+  ]
+}

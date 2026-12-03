@@ -1,0 +1,45 @@
+{
+ "id": "b31",
+ "composition": "FeatureOneTapTvUnlockB31",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "statusFocus",
+   "backdrop": "page",
+   "data": {
+    "title": "Before: TV power",
+    "claims": [
+     {"text": "Master override has an on/off toggle?", "verdict": "yes"},
+     {"text": "The plain TV has one too?", "verdict": "no"}
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "cornerTags",
+   "backdrop": "page2",
+   "data": {
+    "statement": "A stuck lock meant fixing it by hand",
+    "tags": ["SSH into the panel", "Run the unlock by hand", "Guess whose lock it was", "Card named no one"]
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": null,
+   "data": {
+    "from": "Fixed by hand, card names no one",
+    "to": "Two buttons, card names the child",
+    "fromLabel": "BEFORE",
+    "toLabel": "NOW",
+    "points": ["Unlock / lock buttons", "Cloudflare Workers endpoint", "Card reads the real child name"]
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "drawn",
+   "backdrop": null,
+   "data": {}
+  }
+ ]
+}

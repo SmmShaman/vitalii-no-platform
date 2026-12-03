@@ -1,0 +1,21 @@
+{
+  "id": "v17",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/auto-deploy-closes-the-gap-between-pushing-an-edge-function-and-it-going-live-v17",
+      "frames": 154,
+      "scroll": [[0, 0], [76, 240], [153, 480]],
+      "mouse": [[0, 560, 200], [76, 560, 280], [153, 560, 240]]
+    },
+    {
+      "name": "commit",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/commit/093230c7dd93c243480a843e57daa2a6ed4798fe",
+      "frames": 163,
+      "scroll": [[0, 200], [81, 420], [162, 640]],
+      "mouse": [[0, 620, 260], [81, 640, 300], [162, 600, 270]]
+    }
+  ]
+}

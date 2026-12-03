@@ -1,0 +1,59 @@
+{
+  "id": "b30",
+  "composition": "FeatureHoldAnswerListeningGateB30",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": {
+        "title": "Tapped, not heard",
+        "kicker": "Extra rounds built so wrong words get reviewed"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "Mechanical tapping",
+        "line2": "defeated the whole point",
+        "keywords": ["tapping", "point"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "solution",
+      "data": {
+        "from": "Any tap counts as reviewed",
+        "to": "A real hold is required",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["No hold, no credit", "Checked on every wrong word"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": "mechanism",
+      "data": {
+        "steps": ["Hold begins", "Zvukogram speaks the word", "Ukrainian spoken for English words"],
+        "result": "Heard, not just seen",
+        "system": "Zvukogram = text-to-speech voice"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "Every repeat, checked",
+        "claims": [
+          { "text": "Instant tap counts", "verdict": "no" },
+          { "text": "2-second hold required", "verdict": "yes" }
+        ]
+      }
+    }
+  ]
+}

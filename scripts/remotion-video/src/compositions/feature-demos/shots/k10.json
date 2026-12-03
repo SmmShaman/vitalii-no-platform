@@ -1,0 +1,51 @@
+{
+  "id": "k10",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-agents-now-grade-every-photo-1-5-and-pick-the-right-higgsfield-model-per-k10",
+      "frames": 200,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          280
+        ],
+        [
+          199,
+          560
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          640,
+          160
+        ],
+        [
+          70,
+          700,
+          340
+        ],
+        [
+          140,
+          560,
+          420
+        ],
+        [
+          199,
+          640,
+          460
+        ]
+      ]
+    }
+  ]
+}

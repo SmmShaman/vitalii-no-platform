@@ -353,6 +353,10 @@ import { FeatureGuitarThatsReallyPlayedB116 } from "./compositions/feature-demos
 import { FeatureForgotClockOutFixB115 } from "./compositions/feature-demos/FeatureForgotClockOutFixB115";
 import { FeatureWorkAheadWatchUninterruptedB35 } from "./compositions/feature-demos/FeatureWorkAheadWatchUninterruptedB35";
 import { FeatureRightsCleanAiRollV18 } from "./compositions/feature-demos/FeatureRightsCleanAiRollV18";
+import { FeatureKlientsAgentsGradeEveryK10 } from "./compositions/feature-demos/FeatureKlientsAgentsGradeEveryK10";
+import { FeatureKlientKeepsLast10K09 } from "./compositions/feature-demos/FeatureKlientKeepsLast10K09";
+import { FeatureEveryColumnKlientsBusinessK08 } from "./compositions/feature-demos/FeatureEveryColumnKlientsBusinessK08";
+import { FeatureHoldAnswerListeningGateB30 } from "./compositions/feature-demos/FeatureHoldAnswerListeningGateB30";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1432,7 +1436,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureCompanyBlocklist"
         component={FeatureCompanyBlocklist}
-        durationInFrames={450}
+        durationInFrames={893}
         fps={30}
         width={1280}
         height={720}
@@ -1877,7 +1881,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeaturePortfolioAutoDeploy"
         component={FeaturePortfolioAutoDeploy}
-        durationInFrames={450}
+        durationInFrames={871}
         fps={30}
         width={1280}
         height={720}
@@ -3493,6 +3497,42 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureRightsCleanAiRollV18"
         component={FeatureRightsCleanAiRollV18}
         durationInFrames={912}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsAgentsGradeEveryK10"
+        component={FeatureKlientsAgentsGradeEveryK10}
+        durationInFrames={954}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientKeepsLast10K09"
+        component={FeatureKlientKeepsLast10K09}
+        durationInFrames={955}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureEveryColumnKlientsBusinessK08"
+        component={FeatureEveryColumnKlientsBusinessK08}
+        durationInFrames={911}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureHoldAnswerListeningGateB30"
+        component={FeatureHoldAnswerListeningGateB30}
+        durationInFrames={973}
         fps={30}
         width={1280}
         height={720}

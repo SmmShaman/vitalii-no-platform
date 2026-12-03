@@ -1,0 +1,28 @@
+{
+  "id": "b30",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/hold-to-answer-a-listening-gate-that-stops-brute-tapped-repeats-b30",
+      "frames": 201,
+      "scroll": [[0, 0], [200, 180]],
+      "mouse": [[0, 560, 140], [100, 560, 220], [200, 560, 260]]
+    },
+    {
+      "name": "solution",
+      "url": "https://vitalii.no/features/hold-to-answer-a-listening-gate-that-stops-brute-tapped-repeats-b30",
+      "frames": 163,
+      "scroll": [[0, 420], [162, 620]],
+      "mouse": [[0, 560, 200], [80, 560, 260], [162, 560, 300]]
+    },
+    {
+      "name": "mechanism",
+      "url": "https://vitalii.no/features/hold-to-answer-a-listening-gate-that-stops-brute-tapped-repeats-b30",
+      "frames": 215,
+      "scroll": [[0, 620], [214, 900]],
+      "mouse": [[0, 560, 220], [120, 560, 300], [214, 560, 340]]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"id":"b34","composition":"FeatureOneGrammarBankFitB34","beats":[
+ {"beat":"b1","effect":"cornerTags","backdrop":"page","data":{"statement":"Same 18 sentences for everyone","tags":["One bank","Every grade","18 sentences","No matching"]}},
+ {"beat":"b2","effect":"groupedBars","backdrop":"page2","data":{"series":["3rd grader","7th grader"],"metrics":[{"label":"Grade level served","unit":"gr","a":7,"b":3}]}},
+ {"beat":"b3","effect":"handoffExplain","backdrop":"page3","data":{"from":"One bank, one difficulty","to":"Three tiers by grade","points":["Easy: youngest grades, basics","Mid: tense and agreement","Hard: subordinate clauses, passive voice"]}},
+ {"beat":"b4","effect":"pipelineFlow","backdrop":"page4","data":{"steps":["Read the child's grade","Match grade to tier","Serve those 18 sentences"],"result":"Right difficulty, automatically"}},
+ {"beat":"b5","effect":"drawn","backdrop":null,"data":{"result":"Future grade bump: 0 code changes"}}
+]}

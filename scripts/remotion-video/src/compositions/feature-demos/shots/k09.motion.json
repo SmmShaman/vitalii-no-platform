@@ -1,0 +1,71 @@
+{
+ "id": "k09",
+ "composition": "FeatureKlientKeepsLast10K09",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Re-run erased the last one",
+    "tags": [
+     "No history kept",
+     "Worse crawl = silent loss",
+     "Newest trusted blindly"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": null,
+   "backdrop": null,
+   "data": {
+    "kind": "LogWindow",
+    "title": "archive-run.mjs",
+    "lines": [
+     { "t": "#1", "text": "detected previous run before overwrite", "tone": "accent" },
+     { "t": "#2", "text": "copying prompts + photos ...", "tone": "muted" },
+     { "t": "#3", "text": "saved to archive/<run-id>/", "tone": "success" },
+     { "t": "#4", "text": "index updated: keeping last 10", "tone": "success" },
+     { "t": "#5", "text": "older entries trimmed beyond 10", "tone": "muted" }
+    ]
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "featureMatrix",
+   "backdrop": null,
+   "data": {
+    "options": ["Run A", "Run B"],
+    "rows": [
+     { "label": "Prompts", "values": ["5 prompts", "5 prompts"] },
+     { "label": "Style", "values": ["Lifestyle", "Studio"] },
+     { "label": "Photos", "values": [true, true] },
+     { "label": "Notes", "values": ["-", "Updated"] }
+    ]
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "copyCorrection",
+   "backdrop": null,
+   "data": {
+    "wrong": "Always trusted the newest crawl",
+    "right": "Checked against last run first",
+    "label": "Now"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "ratioBars",
+   "backdrop": null,
+   "data": {
+    "title": "Analyses kept per business",
+    "a": { "label": "Before", "value": 1 },
+    "b": { "label": "Now", "value": 10 },
+    "unit": "analyses",
+    "caption": "x10 more history"
+   }
+  }
+ ]
+}

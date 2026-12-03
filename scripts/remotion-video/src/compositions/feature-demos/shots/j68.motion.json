@@ -1,0 +1,7 @@
+{"id":"j68","composition":"FeatureLoginWallCheck","beats":[
+ {"beat":"b1","effect":"titleTakeover","backdrop":"page","data":{"title":"Submit, then: account exists","kicker":"One login wall away from losing a finished application"}},
+ {"beat":"b2","effect":"cardCounter","backdrop":"commits","data":{"cards":[{"label":"Storebrand","value":1},{"label":"Europris","value":1}],"unit":"recon run","totalLabel":"Wasted","countLabel":"applications","summary":"2 applications, all work lost at the last click"}},
+ {"beat":"b3","effect":"handoffExplain","backdrop":"actions","data":{"from":"Full recon, then fill, blind","to":"Check for a login wall first","points":["Skyvern reads the form before anything else","A login wall means stop and check","No wall means continue automatically"]}},
+ {"beat":"b4","effect":"statusFocus","backdrop":null,"data":{"claims":[{"text":"Can submit as a guest?","verdict":"no"},{"text":"Account already registered?","verdict":"yes"}]}},
+ {"beat":"b5","effect":"drawn","backdrop":null,"data":{"result":"Applications burned before this fix: 2"}}
+]}

@@ -1,0 +1,70 @@
+{
+ "id": "k10",
+ "composition": "FeatureKlientsAgentsGradeEveryK10",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Picked blind, first photos in",
+    "tags": [
+     "Blurry shots not caught",
+     "Same plate on IG + FB",
+     "Only the first 8 uploads"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "statusFocus",
+   "backdrop": null,
+   "data": {
+    "title": "Grading every photo",
+    "claims": [
+     { "text": "Sharp product shot", "verdict": "yes" },
+     { "text": "Blurry duplicate", "verdict": "no" },
+     { "text": "Borderline angle", "verdict": "unclear" }
+    ]
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": null,
+   "backdrop": null,
+   "data": {
+    "kind": "LogWindow",
+    "title": "photo-grader.js",
+    "lines": [
+     { "t": "#1", "text": "photo_14.jpg -> score 5/5", "tone": "success" },
+     { "t": "#2", "text": "photo_09.jpg -> score 2/5 (excluded)", "tone": "danger" },
+     { "t": "#3", "text": "photo_11.jpg -> DUPLICATE of photo_04", "tone": "danger" },
+     { "t": "#4", "text": "photo_06.jpg -> score 4/5", "tone": "success" },
+     { "t": "#5", "text": "14 photos checked, 3 excluded", "tone": "muted" }
+    ]
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "hubRouting",
+   "backdrop": null,
+   "data": {
+    "hub": "Style picker",
+    "inputs": ["Product shot", "Team photo", "Interior shot"],
+    "outputs": ["Style A", "Style B", "Style C"]
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "ratioBars",
+   "backdrop": null,
+   "data": {
+    "title": "Reference photos per analysis",
+    "a": { "label": "Before", "value": 8 },
+    "b": { "label": "Now", "value": 14 },
+    "unit": "photos",
+    "caption": "x1.75 more choice"
+   }
+  }
+ ]
+}

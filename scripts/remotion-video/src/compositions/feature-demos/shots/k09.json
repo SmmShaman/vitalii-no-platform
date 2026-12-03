@@ -1,0 +1,26 @@
+{
+  "id": "k09",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klient-now-keeps-the-last-10-analyses-of-every-business-side-by-side-k09",
+      "frames": 200,
+      "scroll": [
+        [0, 0],
+        [100, 260],
+        [199, 520]
+      ],
+      "mouse": [
+        [0, 620, 150],
+        [70, 680, 320],
+        [140, 560, 400],
+        [199, 620, 440]
+      ]
+    }
+  ]
+}

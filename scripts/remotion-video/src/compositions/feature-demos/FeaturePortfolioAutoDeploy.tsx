@@ -1,170 +1,275 @@
-/**
- * FeaturePortfolioAutoDeploy — feature v17 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: the self-hosted portfolio stack has no `supabase functions deploy`
- * — Edge Functions are plain files under volumes/functions/, so a push only
- * reached production once someone copied the files over by hand; a
- * tag-sanitizer fix once sat stale on the VPS for four days → a new systemd
- * timer, portfolio-functions-deploy.timer, fires the deploy script every 5
- * minutes, fetching origin/main and fast-forwarding when possible → it
- * refuses to touch a dirty or diverged clone (an agent could be mid-edit),
- * rsyncs without --delete (the generic edge-runtime router exists only on
- * the VPS, never in git), and restarts the runtime only on real checksum
- * drift — pull-based, so no VPS SSH key ever lives in GitHub Secrets → a
- * push now reaches the live stack within 5 minutes instead of days.
- */
+// FeaturePortfolioAutoDeploy — feature v17 — 1280x720, 871 frames @ 30fps, VOICE-SYNCED.
+// archetype 0 split-duel, mood slate. Motion direction v2 (feature-motion skill, 2026-12-03).
+//
+// Persistent element (archetype 0, survives every beat b1 through b5): a vertical divider
+// splitting the frame into a chaos panel (left, danger-tinted, "BEFORE") and an order panel
+// (right, accent-tinted, "NOW") — no centered headline, the label sits inside each half. The
+// divider worsens through the problem beats (b1-b3), swings hard left once the fix lands (b4)
+// and resolves fully to 0 at b5 — order wins the whole frame.
+//
+// Beat -> effect (data only from the feature row; the one commit (093230c, "auto-deploy
+// self-hosted Edge Functions via systemd timer") appears ONLY in b4, the beat whose sentence
+// it actually matches):
+// b1 15-169   "A fix I pushed to the server once just sat there, invisible to the live site."
+//             cornerTags over the feature's own page (backdrop "page").
+// b2 169-311  "One real fix waited four days before anyone noticed it hadn't shipped."
+//             keywordCaption, drawn only — the problem gets worse, not better.
+// b3 311-452  "Like mailing yourself a letter and hoping someone drives it to the post office."
+//             copyCorrection, pure analogy, drawn only (metaphor beats stay drawn, STEP 0c).
+// b4 452-615  "Now a systemd timer checks every five minutes and moves the code only when it's
+//              ready." pipelineFlow over the feature's own commit diff (backdrop "commit",
+//              zoomed to a few readable lines) — the one tech gloss
+//              ("portfolio-functions-deploy.timer").
+// b5 615-871  "It copies the files onto the live server, restarts what changed, and turns that
+//              four-day gap into five minutes." A real deploy-script log, drawn only — the
+//              result, never the feature's own page or the hub (gate 2); holds to the final
+//              frame, a border pulse keeping the last stretch moving once the log has landed.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { tween, ease, mix } from "../../components/effects/motion/grammar";
+import { LogWindow, type LogLine } from "./live-primitives";
+import shotsFile from "./shots/v17.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const GITHUB = { x: 90, y: 50, w: 300, h: 86 };
-const GITHUB_B: Pt = { x: GITHUB.x + GITHUB.w / 2, y: GITHUB.y + GITHUB.h };
+const B1 = 15;
+const B2 = 169;
+const B3 = 311;
+const B4 = 452;
+const B5 = 615;
+const END = 871;
 
-const VPS_VOLUME = { x: 890, y: 50, w: 300, h: 86 };
-const VPS_VOLUME_B: Pt = { x: VPS_VOLUME.x + VPS_VOLUME.w / 2, y: VPS_VOLUME.y + VPS_VOLUME.h };
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const TIMER = { x: 390, y: 210, w: 500, h: 100 };
-const TIMER_TL: Pt = { x: TIMER.x + 90, y: TIMER.y };
-const TIMER_B: Pt = { x: TIMER.x + TIMER.w / 2, y: TIMER.y + TIMER.h };
+const ACCENT = "#0E7490";
+const DANGER = "#B42318";
+const STAGE = "#0B1A24";
 
-const SCRIPT = { x: 390, y: 400, w: 500, h: 90 };
-const SCRIPT_T: Pt = { x: SCRIPT.x + SCRIPT.w / 2, y: SCRIPT.y };
-const SCRIPT_R: Pt = { x: SCRIPT.x + SCRIPT.w, y: SCRIPT.y + SCRIPT.h / 2 };
-
-const OLD_PATH: Pt[] = [GITHUB_B, { x: 640, y: 300 }, VPS_VOLUME_B];
-const GITHUB_TO_TIMER: Pt[] = [GITHUB_B, TIMER_TL];
-const TIMER_TO_SCRIPT: Pt[] = [TIMER_B, SCRIPT_T];
-const SCRIPT_TO_VOLUME: Pt[] = [SCRIPT_R, VPS_VOLUME_B];
-
-export const FeaturePortfolioAutoDeploy: React.FC = () => {
+/** b1 — a one-line product plate, drawn, naming the product plainly. */
+const ProductPlate: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (cut(frame, B1, B2) !== 1) return null;
+  const p = tween(sec(frame, B1 + 10, fps), 0, 0.5, ease.power2Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: 40,
+        padding: "10px 18px",
+        background: P.card,
+        border: `2px solid ${P.accent}`,
+        borderRadius: 4,
+        boxShadow: "4px 4px 0 rgba(0,0,0,0.5)",
+        opacity: p,
+        transform: `translateY(${(1 - p) * -10}px)`,
+      }}
+    >
+      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1.6, color: P.accent }}>PORTFOLIO & NEWS PLATFORM</div>
+      <div style={{ fontSize: 14, fontWeight: 600, color: P.ink, marginTop: 2 }}>
+        My site's own content pipeline, writing feature stories about its own commits
+      </div>
+    </div>
+  );
+};
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+/**
+ * Archetype 0 — split duel. The divider's x position (chaos panel width) across the whole
+ * clip: it holds near the right edge through b1, worsens through b2-b3 as the problem is
+ * explained, then swings hard left once the fix lands (b4) and resolves fully to 0 at b5.
+ */
+function dividerX(frame: number, fps: number): number {
+  if (frame < B2) {
+    const p = tween(sec(frame, B1, fps), 0, 0.6, ease.power2Out);
+    return mix(p, 1280, 1180);
+  }
+  if (frame < B3) {
+    const p = tween(sec(frame, B2 + 10, fps), 0, 0.5, ease.power2Out);
+    return mix(p, 1180, 1220);
+  }
+  if (frame < B4) {
+    const p = tween(sec(frame, B3 + 6, fps), 0, 0.5, ease.power2Out);
+    return mix(p, 1220, 1240);
+  }
+  if (frame < B5) {
+    const p = tween(sec(frame, B4 + 6, fps), 0, 0.7, ease.power3Out);
+    return mix(p, 1240, 300);
+  }
+  const p = tween(sec(frame, B5 + 6, fps), 0, 0.6, ease.power3Out);
+  return mix(p, 300, 0);
+}
 
-  // ── Beat 1 (0–120): a push only shipped once someone copied files by hand ──
-  const ghOp = pop(6) * lf;
-  const ghLit = interpolate(frame, [6, 30, 96, 118], [0, 0.5, 0.5, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const volOp = pop(14) * lf;
-  const volLit = interpolate(frame, [14, 38, 96, 118], [0, 0.5, 0.5, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const oldPathT = seg(frame, 30, 74);
-  const oldPathVis = frame >= 30 && frame < 118 ? 1 : 0;
-  const crossScale = pop(60) * interpolate(frame, [96, 118], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1In = seg(frame, 44, 66, Easing.out(Easing.cubic));
-  const pill1Op = pill1In * interpolate(frame, [100, 122], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 24, 46, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [100, 122], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // ── Beat 2 (120–225): timer fetches origin/main every 5 minutes ──
-  const t2 = seg(frame, 138, 164);
-  const t2Vis = frame >= 138 && frame < 216 ? 1 : 0;
-  const timerOp = appear(148, 18) * lf;
-  const timerLit = interpolate(frame, [156, 180, 420, 440], [0, 0.8, 0.8, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2In = seg(frame, 182, 204, Easing.out(Easing.cubic));
-  const pill2Op = pill2In * interpolate(frame, [212, 234], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap2In = seg(frame, 160, 182, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [212, 234], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // ── Beat 3 (225–330): safeguards — skip if dirty, rsync without --delete ──
-  const t3a = seg(frame, 236, 262);
-  const t3aVis = frame >= 236 && frame < 320 ? 1 : 0;
-  const scriptOp = appear(244, 16) * lf;
-  const scriptLit = interpolate(frame, [252, 274, 420, 440], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t3b = seg(frame, 280, 306);
-  const t3bVis = frame >= 280 && frame < 336 ? 1 : 0;
-  const pill3In = seg(frame, 290, 312, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [326, 348], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap3In = seg(frame, 262, 284, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 348], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // ── Beat 4 (330–450): result ──
-  const volCheck = pop(356) * lf;
-  const metricOp = seg(frame, 340, 362, Easing.out(Easing.cubic)) * lf;
-  const finalCapIn = seg(frame, 380, 402, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(386) * lf;
+const SplitDuel: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  const x = dividerX(frame, fps);
+  const leftW = Math.max(0, x);
+  const rightW = Math.max(0, 1280 - x);
+  const leftLabelOp = Math.max(0, Math.min(1, (leftW - 20) / 50));
+  const rightLabelOp = Math.max(0, Math.min(1, (rightW - 20) / 50));
+  const chipX = Math.min(x + 16, 1280 - 112);
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={OLD_PATH} color={T.danger} width={2} progress={oldPathT} opacity={0.65 * oldPathVis * lf} dashed />
-      <Connector pts={GITHUB_TO_TIMER} color={T.accent} width={2.5} progress={t2} opacity={0.85 * t2Vis * lf} />
-      <Connector pts={TIMER_TO_SCRIPT} color={T.accent} width={2.5} progress={t3a} opacity={0.85 * t3aVis * lf} />
-      <Connector pts={SCRIPT_TO_VOLUME} color={T.success} width={2.5} progress={t3b} opacity={0.8 * t3bVis * lf} />
-
-      <SchemaNode {...GITHUB} state="accent" lit={ghLit} opacity={ghOp} label="origin/main" fontSize={19}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>push touches supabase/functions/**</div>
-      </SchemaNode>
-      <SchemaNode {...VPS_VOLUME} state="danger" lit={volLit} opacity={volOp} label="volumes/functions/ (live)" fontSize={18}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>no supabase functions deploy here</div>
-      </SchemaNode>
-      <Badge x={VPS_VOLUME.x + VPS_VOLUME.w - 20} y={VPS_VOLUME.y - 16} kind="cross" scale={crossScale} opacity={crossScale} size={26} />
-      <Pill x={430} y={158} text="manual copy only — sat stale 4 days once" color={T.danger} opacity={pill1Op} fontSize={15} />
-
-      <SchemaNode {...TIMER} state="success" lit={timerLit} opacity={timerOp} label="portfolio-functions-deploy.timer" fontSize={19}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>fires every 5 minutes</div>
-      </SchemaNode>
-      <Token pts={GITHUB_TO_TIMER} t={t2} opacity={t2Vis * lf} />
-      <Pill x={TIMER.x + 30} y={TIMER.y - 42} text="fetches origin/main, fast-forwards when clean" color={T.success} opacity={pill2Op} fontSize={15} />
-
-      <SchemaNode {...SCRIPT} state="accent" lit={scriptLit} opacity={scriptOp} label="deploy script: clean? fast-forward? → rsync" fontSize={17}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>no --delete · restart only on checksum drift</div>
-      </SchemaNode>
-      <Token pts={TIMER_TO_SCRIPT} t={t3a} opacity={t3aVis * lf} />
-      <Token pts={SCRIPT_TO_VOLUME} t={t3b} color={T.success} opacity={t3bVis * lf} />
-      <Badge x={VPS_VOLUME.x + VPS_VOLUME.w - 20} y={VPS_VOLUME.y - 16} kind="check" scale={volCheck} opacity={volCheck} size={26} />
-      <Pill x={SCRIPT.x - 10} y={SCRIPT.y + SCRIPT.h + 16} text="dirty or diverged clone → SKIP pull, never forced" color={T.amber} opacity={pill3Op} fontSize={15} />
-
-      <Caption x={90} y={648} w={1100} text="Edge Functions were plain files — a push shipped only once someone copied them by hand" color={T.danger} opacity={cap1} fontSize={20} weight={600} />
-      <Caption x={90} y={648} w={1100} text="A systemd timer fetches origin/main every 5 minutes, fast-forwarding when it can" color={T.text} opacity={cap2} fontSize={21} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Pull-based by design — no VPS SSH key ever has to live in GitHub Secrets" color={T.amber} opacity={cap3} fontSize={21} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 20, fontWeight: 600, color: T.muted }}>Same box also runs jobbot, both databases, and the nanoclaw agents</div>
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: leftW, height: 720, background: "rgba(180,35,24,0.14)" }} />
+      <div style={{ position: "absolute", left: x, top: 0, width: rightW, height: 720, background: "rgba(14,116,144,0.16)" }} />
+      <div
+        style={{
+          position: "absolute",
+          left: Math.max(0, x - 2),
+          top: 0,
+          width: 4,
+          height: 720,
+          background: P.accent,
+          boxShadow: `0 0 18px ${P.accent}`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 24,
+          top: 16,
+          padding: "6px 14px",
+          borderRadius: 4,
+          background: "rgba(0,0,0,0.55)",
+          border: `1.5px solid ${DANGER}`,
+          fontSize: 13,
+          fontWeight: 800,
+          letterSpacing: 1.4,
+          color: "#fff",
+          opacity: leftLabelOp,
+        }}
+      >
+        BEFORE
       </div>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          left: chipX,
+          top: 16,
+          padding: "6px 14px",
+          borderRadius: 4,
+          background: "rgba(0,0,0,0.55)",
+          border: `1.5px solid ${ACCENT}`,
+          fontSize: 13,
+          fontWeight: 800,
+          letterSpacing: 1.4,
+          color: "#fff",
+          opacity: rightLabelOp,
         }}
       >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
-        </div>
-        <div style={{ fontSize: 25, fontWeight: 600, color: T.success }}>live within 5 minutes, not 4 days</div>
+        NOW
       </div>
+    </>
+  );
+};
+
+const resultLines: LogLine[] = [
+  { t: "#1", text: "old process: wait for someone to notice", tone: "danger" },
+  { t: "#2", text: "real case: 4 days before anyone did", tone: "danger" },
+  { t: "#3", text: "new check: every 5 minutes, automatic", tone: "accent" },
+  { t: "#4", text: "files copied, service restarted if changed", tone: "accent" },
+  { text: "gap closed: 4 days -> 5 minutes", tone: "success" },
+];
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <AbsoluteFill style={{ background: STAGE, fontFamily }}>
+      {/* b1 — the problem, over the feature's own page */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        base={STAGE}
+        data={{ statement: "Pushed. But never went live.", tags: ["Pushed to GitHub", "Code on the VPS", "Site unchanged"] }}
+      />
+      <ProductPlate />
+
+      {/* b2 — the gap grows, drawn only */}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        base={STAGE}
+        data={{ line1: "One fix waited four days", line2: "before anyone noticed", keywords: ["four days", "noticed"] }}
+      />
+
+      {/* b3 — pure analogy, drawn only (metaphor beats stay drawn, STEP 0c) */}
+      <MotionInsert
+        effect="copyCorrection"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          wrong: "Mail yourself a letter, hope someone drives it over",
+          right: "A truck that picks it up on a fixed schedule",
+          label: "What was actually happening",
+        }}
+      />
+
+      {/* b4 — the mechanism, over the feature's own commit (the only beat whose words match it) */}
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="commit" from={B4} hold={B5 - B4} />}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          steps: ["Checks every 5 minutes", "Verifies repo is ready", "Copies files, restarts"],
+          result: "Moves code only when ready",
+          system: "portfolio-functions-deploy.timer",
+        }}
+      />
+
+      {/* b5 — the result: a real deploy-script log, never the feature page or the hub (gate 2); holds to END */}
+      {frame >= B5 && (
+        <>
+          <LogWindow
+            title="portfolio-functions-deploy.sh"
+            from={B5 + 14}
+            every={28}
+            opacity={1}
+            win={{ x: 110, y: 160, w: 1060, h: 340 }}
+            lines={resultLines}
+          />
+          {/* once the last log line has landed, pulse the window's border so the silent tail
+              keeps moving instead of sitting on a static frame. */}
+          {frame >= B5 + 150 && (
+            <div
+              style={{
+                position: "absolute",
+                left: 106,
+                top: 156,
+                width: 1068,
+                height: 348,
+                borderRadius: 10,
+                border: `2px solid ${ACCENT}`,
+                opacity: 0.35 + 0.25 * Math.sin((frame - (B5 + 150)) / 8),
+                pointerEvents: "none",
+              }}
+            />
+          )}
+        </>
+      )}
+      <SplitDuel />
     </AbsoluteFill>
   );
 };
+
+export const FeaturePortfolioAutoDeploy: React.FC = () => (
+  <PaletteProvider value={MOODS.slate}>
+    <Inner />
+  </PaletteProvider>
+);

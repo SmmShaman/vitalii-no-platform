@@ -1,0 +1,7 @@
+{"id":"b33","composition":"FeatureLiveTabWatchingEveryB33","beats":[
+ {"beat":"b1","effect":"cornerTags","backdrop":"page","data":{"statement":"The log arrives after the moment's gone","tags":["End-of-day only","No live view","3 kids, 1 log"]}},
+ {"beat":"b2","effect":"statusFocus","backdrop":"page2","data":{"claims":[{"text":"Kid 1 — working now?","verdict":"unclear"},{"text":"Kid 2 — working now?","verdict":"unclear"},{"text":"Kid 3 — working now?","verdict":"unclear"}]}},
+ {"beat":"b3","effect":"handoffExplain","backdrop":"page3","data":{"from":"End-of-day log only","to":"Live tab, open while working","points":["Backed by Supabase","Open the whole time","Updates as they work"]}},
+ {"beat":"b4","effect":"pipelineFlow","backdrop":"page4","data":{"steps":["Kid starts a task","Dot turns green","Answer lands in the feed"],"result":"Status + feed, live"}},
+ {"beat":"b5","effect":"drawn","backdrop":null,"data":{"result":"Refreshes every 5 seconds"}}
+]}

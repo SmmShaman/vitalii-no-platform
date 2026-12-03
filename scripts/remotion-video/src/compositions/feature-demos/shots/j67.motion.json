@@ -1,0 +1,60 @@
+{
+  "id": "j67",
+  "composition": "FeatureCompanyBlocklist",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Off the list. Forever.",
+        "tags": ["One company", "Perfect score", "Still blocked"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "Lowering the score",
+        "line2": "hid the job from everyone",
+        "keywords": ["hid", "everyone"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "Throw out the whole letter",
+        "right": "Just skip that one sender",
+        "label": "Metaphor"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Company name checked first", "Score gate comes after", "Match -> auto-apply skipped"],
+        "result": "Blocked before scoring even starts",
+        "system": "Python worker = analyze_worker.py"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": null,
+      "backdrop": null,
+      "data": {
+        "kind": "LogWindow",
+        "title": "analyze_worker.py",
+        "lines": [
+          { "t": "#1", "text": "job scraped from blocked company", "tone": "muted" },
+          { "t": "#2", "text": "blocklist match -> skip auto-apply", "tone": "danger" },
+          { "t": "#3", "text": "job card still created for review", "tone": "accent" },
+          { "t": "#4", "text": "auto-applications sent: 0", "tone": "success" }
+        ]
+      }
+    }
+  ]
+}

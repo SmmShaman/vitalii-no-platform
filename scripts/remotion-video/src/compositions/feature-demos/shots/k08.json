@@ -1,0 +1,26 @@
+{
+  "id": "k08",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/every-column-in-klients-business-table-now-sorts-itself-click-a-header-see-or-of-k08",
+      "frames": 230,
+      "scroll": [
+        [0, 0],
+        [110, 300],
+        [229, 600]
+      ],
+      "mouse": [
+        [0, 620, 150],
+        [80, 700, 320],
+        [160, 560, 400],
+        [229, 620, 440]
+      ]
+    }
+  ]
+}
