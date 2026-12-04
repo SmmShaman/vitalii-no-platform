@@ -1,0 +1,57 @@
+{
+ "id": "j65",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.367,
+  "b2": 3.976,
+  "b3": 7.019,
+  "b4": 2.377,
+  "b5": 6.213
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A LinkedIn post has no apply link. I have to hunt down the employer's real application page first.",
+   "start_s": 0.5,
+   "end_s": 6.867,
+   "start_f": 15,
+   "end_f": 206
+  },
+  {
+   "beat": "b2",
+   "text": "NAV and FINN hand me a working apply link right in the listing.",
+   "start_s": 7.167,
+   "end_s": 11.143,
+   "start_f": 215,
+   "end_f": 334
+  },
+  {
+   "beat": "b3",
+   "text": "My agent used to score every source the same, so it burned time chasing LinkedIn matches that weren't strong enough.",
+   "start_s": 11.443,
+   "end_s": 18.462,
+   "start_f": 343,
+   "end_f": 554
+  },
+  {
+   "beat": "b4",
+   "text": "Now each source gets its own bar.",
+   "start_s": 18.762,
+   "end_s": 21.139,
+   "start_f": 563,
+   "end_f": 634
+  },
+  {
+   "beat": "b5",
+   "text": "NAV and FINN still clear at 60 \u2014 but LinkedIn auto-applies only fire at 85.",
+   "start_s": 21.439,
+   "end_s": 27.652,
+   "start_f": 643,
+   "end_f": 830
+  }
+ ],
+ "total_s": 29.152,
+ "durationInFrames": 875,
+ "measured_track_s": 27.72,
+ "track": "/root/feature-demos/vo-j65/vo-j65.mp3"
+}

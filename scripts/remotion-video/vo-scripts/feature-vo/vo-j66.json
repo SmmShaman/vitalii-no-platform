@@ -1,0 +1,57 @@
+{
+ "id": "j66",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.311,
+  "b2": 5.075,
+  "b3": 4.801,
+  "b4": 4.856,
+  "b5": 6.205
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Scanning, scoring, and queueing jobs used to run on three separate clocks that knew nothing about each other.",
+   "start_s": 0.5,
+   "end_s": 6.811,
+   "start_f": 15,
+   "end_f": 204
+  },
+  {
+   "beat": "b2",
+   "text": "A job found at 9 a.m. could sit unscored for hours, waiting on the wrong clock.",
+   "start_s": 7.111,
+   "end_s": 12.186,
+   "start_f": 213,
+   "end_f": 366
+  },
+  {
+   "beat": "b3",
+   "text": "So I chained all three into one script that runs back to back, once a day.",
+   "start_s": 12.486,
+   "end_s": 17.287,
+   "start_f": 375,
+   "end_f": 519
+  },
+  {
+   "beat": "b4",
+   "text": "If one stage fails, it logs the problem and lets the other two keep going.",
+   "start_s": 17.587,
+   "end_s": 22.443,
+   "start_f": 528,
+   "end_f": 673
+  },
+  {
+   "beat": "b5",
+   "text": "A morning job is now scanned, scored, and queued in one run \u2014 instead of up to six hours.",
+   "start_s": 22.743,
+   "end_s": 28.948,
+   "start_f": 682,
+   "end_f": 868
+  }
+ ],
+ "total_s": 30.448,
+ "durationInFrames": 913,
+ "measured_track_s": 29.016,
+ "track": "/root/feature-demos/vo-j66/vo-j66.mp3"
+}

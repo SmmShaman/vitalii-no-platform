@@ -1,0 +1,57 @@
+{
+ "id": "j64",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.773,
+  "b2": 7.26,
+  "b3": 4.226,
+  "b4": 5.176,
+  "b5": 5.495
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Some job applications in my queue could never actually be resolved \u2014 but nothing ever pulled them out.",
+   "start_s": 0.5,
+   "end_s": 6.273,
+   "start_f": 15,
+   "end_f": 188
+  },
+  {
+   "beat": "b2",
+   "text": "One search channel was blocked, another rate-limited, so those rows sat there, retried on every single run, forever.",
+   "start_s": 6.573,
+   "end_s": 13.833,
+   "start_f": 197,
+   "end_f": 415
+  },
+  {
+   "beat": "b3",
+   "text": "That buried the jobs my agent could still make real progress on.",
+   "start_s": 14.133,
+   "end_s": 18.359,
+   "start_f": 424,
+   "end_f": 551
+  },
+  {
+   "beat": "b4",
+   "text": "Now a row that's been stuck too long gets swept out and flagged for a human to check.",
+   "start_s": 18.659,
+   "end_s": 23.835,
+   "start_f": 560,
+   "end_f": 715
+  },
+  {
+   "beat": "b5",
+   "text": "The cutoff is 24 hours \u2014 stuck past that, and it stops clogging the queue.",
+   "start_s": 24.135,
+   "end_s": 29.63,
+   "start_f": 724,
+   "end_f": 889
+  }
+ ],
+ "total_s": 31.13,
+ "durationInFrames": 934,
+ "measured_track_s": 29.688,
+ "track": "/root/feature-demos/vo-j64/vo-j64.mp3"
+}

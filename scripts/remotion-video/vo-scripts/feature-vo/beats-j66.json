@@ -1,0 +1,7 @@
+{"id": "j66", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "Scanning, scoring, and queueing jobs used to run on three separate clocks that knew nothing about each other."],
+  ["b2", "A job found at 9 a.m. could sit unscored for hours, waiting on the wrong clock."],
+  ["b3", "So I chained all three into one script that runs back to back, once a day."],
+  ["b4", "If one stage fails, it logs the problem and lets the other two keep going."],
+  ["b5", "A morning job is now scanned, scored, and queued in one run — instead of up to six hours."]
+]}
