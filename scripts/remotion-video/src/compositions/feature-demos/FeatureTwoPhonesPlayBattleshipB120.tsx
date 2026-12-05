@@ -22,12 +22,21 @@
 //              pipelineFlow (GameMenu -> /sea -> workers/shared/sea.js -> locked);
 //              ledger row 2 "Referee" = active, then done.
 // b4  590-739  "the TV only ever shows a foggy sea... never either kid's ships"
-//              quoteMarker (the sentence itself, as the claim);
+//              quoteMarker (the sentence itself, as the claim) PLUS a drawn FoggySeaTV
+//              schematic (no Boytasks screenshot of this view exists to record, so the
+//              fog is drawn, labelled plainly as a diagram, not dressed as a capture);
 //              ledger row 3 "TV view" = active, then done.
 // b5  739-945  "two kids, one shared TV, each quietly commanding ten hidden ships"
 //              no catalog effect — the ledger's LEAKS total drops to zero, and a LogWindow
 //              (no runtime log kept on the VPS for this product, so the lines are built
-//              from the feature's own parts) carries the result; holds to END, no fade.
+//              from the feature's own parts) carries the result; a ResultStamp lands late
+//              in the hold so the final seconds keep moving instead of sitting frozen.
+//
+// WAVE D fix (2026-12-05, blind-viewer pass): the b1-b4 plate was 0.55-0.72, leaving the
+// scrolling feature-page recording legible enough underneath to read as illegible clutter
+// competing with the claim/panel text. Raised to 0.8-0.88 — the recording is now ambient
+// texture only, never competing copy. The ProductPlate (b1) also reads as a low-contrast
+// afterthought at first glance; made it louder (brighter card, capitalised product name).
 //
 // Persistent element: the ledger (archetype 5), b1 through b5, always on top.
 
@@ -151,27 +160,168 @@ const Ledger: React.FC = () => {
   );
 };
 
-/** Small plate naming the product, shown only in b1 (owner rule: name the product in beat 1). */
+/** Plate naming the product, shown only in b1 (owner rule: name the product in beat 1). */
 const ProductPlate: React.FC = () => (
   <div
     style={{
       position: "absolute",
       left: 40,
-      bottom: 36,
+      bottom: 32,
       width: 700,
-      background: "rgba(8,8,8,0.72)",
-      border: "1px solid rgba(255,255,255,0.18)",
+      background: "rgba(5,6,10,0.92)",
+      border: "1px solid rgba(255,255,255,0.32)",
       borderRadius: 8,
-      padding: "12px 16px",
+      padding: "12px 18px",
+      boxShadow: "6px 6px 0 rgba(0,0,0,0.4)",
       fontFamily,
     }}
   >
-    <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", lineHeight: 1.4 }}>
-      Boytasks — a screen-time and task system for my three kids: YouTube access is gated by
-      finishing the school and chore tasks first, run on Cloudflare Workers.
+    <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#8FB4FF" }}>BOYTASKS</div>
+    <div style={{ fontSize: 16, fontWeight: 800, color: "#fff", lineHeight: 1.4, marginTop: 4 }}>
+      A screen-time and task system for my three kids: YouTube access is gated by finishing
+      the school and chore tasks first, run on Cloudflare Workers.
     </div>
   </div>
 );
+
+/**
+ * b4 — the TV's "foggy sea" view has no recorded screenshot (no such moment exists in the
+ * shots file, and we cannot fabricate one), so this is a plainly drawn diagram, labelled as
+ * one, standing in for the real proof the quoteMarker sentence alone could not give.
+ */
+const FoggySeaTV: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < B4 + 15 || frame >= B5) return null;
+  const punch = punchScale(sec(frame, B4 + 15, fps), 0);
+  const X = 44;
+  const Y = 486;
+  const W = 420;
+  const H = 180;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: X,
+        top: Y,
+        width: W,
+        height: H,
+        transform: `scale(${punch})`,
+        transformOrigin: "left center",
+        fontFamily,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "#11151d",
+          border: "6px solid #1c2230",
+          borderRadius: 14,
+          boxShadow: "8px 8px 0 rgba(0,0,0,0.4)",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            right: 0,
+            height: 28,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 12px",
+            background: "#1c2230",
+            fontSize: 11,
+            fontWeight: 800,
+            letterSpacing: 1.4,
+            color: "#8FB4FF",
+          }}
+        >
+          FAMILY TV — BROADCAST VIEW (DIAGRAM, NOT A SCREENSHOT)
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 10,
+            top: 38,
+            right: 10,
+            bottom: 10,
+            borderRadius: 6,
+            background:
+              "radial-gradient(ellipse at 30% 30%, rgba(120,145,190,0.55), transparent 55%)," +
+              "radial-gradient(ellipse at 70% 60%, rgba(110,135,180,0.45), transparent 60%)," +
+              "radial-gradient(ellipse at 50% 85%, rgba(130,150,195,0.4), transparent 55%)," +
+              "linear-gradient(180deg, #3a5a8c, #27405f)",
+            filter: "blur(2px)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 10,
+            right: 10,
+            bottom: 10,
+            textAlign: "center",
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 0.6,
+            color: "#E8EEFC",
+            textShadow: "0 2px 4px rgba(0,0,0,0.6)",
+          }}
+        >
+          fog only — no ships, no fleet data, either side
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** b5 — a late stamp so the final seconds of the hold keep moving, not sitting frozen. */
+const ResultStamp: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B5 + 170) return null;
+  const punch = punchScale(sec(frame, B5 + 170, fps), 0);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 612,
+        width: 760,
+        display: "flex",
+        gap: 14,
+        transform: `scale(${punch})`,
+        transformOrigin: "left center",
+        fontFamily,
+      }}
+    >
+      {[
+        ["10", "ships / side"],
+        ["2", "kids playing"],
+        ["0", "peeks"],
+      ].map(([n, label]) => (
+        <div
+          key={label}
+          style={{
+            flex: 1,
+            background: P.ink,
+            color: "#fff",
+            borderRadius: 8,
+            padding: "10px 6px",
+            textAlign: "center",
+          }}
+        >
+          <div style={{ fontSize: 24, fontWeight: 800 }}>{n}</div>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.6, opacity: 0.85 }}>{label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 /** Built from the feature's own parts — no runtime log kept on the VPS for this product. */
 const RESULT_LOG: LogLine[] = [
@@ -187,14 +337,15 @@ const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1-b4 — one continuous recording of the feature's own page as ambient context; b2-b4 are mechanism beats with no page proof, so the plate stays dark enough to read the drawn panels, but the page keeps the canvas filled instead of going flat */}
+      {/* b1-b4 — one continuous recording of the feature's own page as ambient texture; plate
+          is heavy (0.8-0.88) so the scrolling text underneath never reads as competing copy */}
       {cut(frame, B1, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B5 - B1} />}
       <MotionInsert
         effect="statusFocus"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        plate={0.72}
+        plate={0.8}
         data={{
           title: "One shared remote",
           claims: [
@@ -211,7 +362,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.55}
+        plate={0.88}
         data={{
           from: "Shared TV",
           to: "Each kid's phone",
@@ -225,7 +376,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.55}
+        plate={0.88}
         data={{
           steps: ["GameMenu picks Морський бій", "/sea calls workers/shared/sea.js", "Shot resolved, fleet stays locked"],
           result: "Referee only, until a hit lands",
@@ -239,12 +390,13 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        plate={0.55}
+        plate={0.88}
         data={{
           quote: "The TV only ever shows a foggy sea — never either kid's ships.",
           label: "TV view",
         }}
       />
+      <FoggySeaTV />
 
       {/* b5 — the verified result, carried by the ledger total + the log alone; holds to the end, no fade */}
       {frame >= B5 && (
@@ -258,6 +410,7 @@ const Inner: React.FC = () => {
           fontSize={22}
         />
       )}
+      <ResultStamp />
 
       <Ledger />
     </AbsoluteFill>
