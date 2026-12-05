@@ -1,0 +1,7 @@
+{"id": "b120", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "Two kids share one TV and one remote — fine for tic-tac-toe, but Battleship needs secrets, and a shared screen keeps none."],
+  ["b2", "Each phone now holds its own fleet, hidden even from the TV."],
+  ["b3", "A referee running on Cloudflare Workers keeps both fleets locked away until a shot lands."],
+  ["b4", "The TV only ever shows a foggy sea — never either kid's ships."],
+  ["b5", "Two kids, one shared TV, each quietly commanding ten hidden ships."]
+]}

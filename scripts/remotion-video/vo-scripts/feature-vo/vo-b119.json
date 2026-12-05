@@ -1,0 +1,57 @@
+{
+ "id": "b119",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.471,
+  "b2": 6.756,
+  "b3": 7.137,
+  "b4": 6.927,
+  "b5": 3.237
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A Ukrainian-speaking kid needed roughly 1,000 Norwegian words, but the kiosk only drilled math \u2014 never vocabulary.",
+   "start_s": 0.5,
+   "end_s": 7.971,
+   "start_f": 15,
+   "end_f": 239
+  },
+  {
+   "beat": "b2",
+   "text": "Worse, once a word showed up in a sentence, its Ukrainian meaning disappeared \u2014 he had to remember it alone.",
+   "start_s": 8.271,
+   "end_s": 15.027,
+   "start_f": 248,
+   "end_f": 451
+  },
+  {
+   "beat": "b3",
+   "text": "Now a weekly deck built in React cycles roughly 1,000 words through word, sentence, and question stages.",
+   "start_s": 15.327,
+   "end_s": 22.464,
+   "start_f": 460,
+   "end_f": 674
+  },
+  {
+   "beat": "b4",
+   "text": "Every stage now carries the Ukrainian translation right alongside the Norwegian \u2014 no more holding meaning in his head.",
+   "start_s": 22.764,
+   "end_s": 29.691,
+   "start_f": 683,
+   "end_f": 891
+  },
+  {
+   "beat": "b5",
+   "text": "He's now building toward 1,000 Norwegian words.",
+   "start_s": 29.991,
+   "end_s": 33.228,
+   "start_f": 900,
+   "end_f": 997
+  }
+ ],
+ "total_s": 34.728,
+ "durationInFrames": 1042,
+ "measured_track_s": 33.288,
+ "track": "/root/feature-demos/vo-b119/vo-b119.mp3"
+}

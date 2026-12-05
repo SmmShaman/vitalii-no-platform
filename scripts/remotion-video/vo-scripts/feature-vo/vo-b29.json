@@ -1,0 +1,57 @@
+{
+ "id": "b29",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.399,
+  "b2": 5.747,
+  "b3": 5.5,
+  "b4": 5.55,
+  "b5": 6.323
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A task link in Gmail could stop working overnight \u2014 Google rewrites it, and some phones block that rewritten page outright.",
+   "start_s": 0.5,
+   "end_s": 7.899,
+   "start_f": 15,
+   "end_f": 237
+  },
+  {
+   "beat": "b2",
+   "text": "There was no fix, because opening homework always meant trusting a fresh link to survive the trip.",
+   "start_s": 8.199,
+   "end_s": 13.946,
+   "start_f": 246,
+   "end_f": 418
+  },
+  {
+   "beat": "b3",
+   "text": "Boytasks is now a PWA \u2014 install it once, straight to the home screen.",
+   "start_s": 14.246,
+   "end_s": 19.746,
+   "start_f": 427,
+   "end_f": 592
+  },
+  {
+   "beat": "b4",
+   "text": "No inbox, no link, no redirect. Just an icon, and one tap.",
+   "start_s": 20.046,
+   "end_s": 25.596,
+   "start_f": 601,
+   "end_f": 768
+  },
+  {
+   "beat": "b5",
+   "text": "Two sizes, 192 and 512 pixels \u2014 one icon that always opens.",
+   "start_s": 25.896,
+   "end_s": 32.219,
+   "start_f": 777,
+   "end_f": 967
+  }
+ ],
+ "total_s": 33.719,
+ "durationInFrames": 1012,
+ "measured_track_s": 32.28,
+ "track": "/root/feature-demos/vo-b29/vo-b29.mp3"
+}

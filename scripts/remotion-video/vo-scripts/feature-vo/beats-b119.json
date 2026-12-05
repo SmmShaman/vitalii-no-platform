@@ -1,0 +1,7 @@
+{"id": "b119", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A Ukrainian-speaking kid needed roughly 1,000 Norwegian words, but the kiosk only drilled math — never vocabulary."],
+  ["b2", "Worse, once a word showed up in a sentence, its Ukrainian meaning disappeared — he had to remember it alone."],
+  ["b3", "Now a weekly deck built in React cycles roughly 1,000 words through word, sentence, and question stages."],
+  ["b4", "Every stage now carries the Ukrainian translation right alongside the Norwegian — no more holding meaning in his head."],
+  ["b5", "He's now building toward 1,000 Norwegian words."]
+]}

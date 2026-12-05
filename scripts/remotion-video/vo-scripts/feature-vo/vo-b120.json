@@ -1,0 +1,57 @@
+{
+ "id": "b120",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 8.424,
+  "b2": 4.159,
+  "b3": 5.698,
+  "b4": 4.648,
+  "b5": 5.384
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Two kids share one TV and one remote \u2014 fine for tic-tac-toe, but Battleship needs secrets, and a shared screen keeps none.",
+   "start_s": 0.5,
+   "end_s": 8.924,
+   "start_f": 15,
+   "end_f": 268
+  },
+  {
+   "beat": "b2",
+   "text": "Each phone now holds its own fleet, hidden even from the TV.",
+   "start_s": 9.224,
+   "end_s": 13.383,
+   "start_f": 277,
+   "end_f": 401
+  },
+  {
+   "beat": "b3",
+   "text": "A referee running on Cloudflare Workers keeps both fleets locked away until a shot lands.",
+   "start_s": 13.683,
+   "end_s": 19.381,
+   "start_f": 410,
+   "end_f": 581
+  },
+  {
+   "beat": "b4",
+   "text": "The TV only ever shows a foggy sea \u2014 never either kid's ships.",
+   "start_s": 19.681,
+   "end_s": 24.329,
+   "start_f": 590,
+   "end_f": 730
+  },
+  {
+   "beat": "b5",
+   "text": "Two kids, one shared TV, each quietly commanding ten hidden ships.",
+   "start_s": 24.629,
+   "end_s": 30.013,
+   "start_f": 739,
+   "end_f": 900
+  }
+ ],
+ "total_s": 31.513,
+ "durationInFrames": 945,
+ "measured_track_s": 30.072,
+ "track": "/root/feature-demos/vo-b120/vo-b120.mp3"
+}
