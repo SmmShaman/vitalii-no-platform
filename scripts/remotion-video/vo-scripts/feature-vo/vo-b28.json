@@ -1,0 +1,57 @@
+{
+ "id": "b28",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.461,
+  "b2": 4.085,
+  "b3": 6.293,
+  "b4": 4.219,
+  "b5": 3.467
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Finished lessons just vanished at day's end \u2014 no record of what a kid got right or wrong.",
+   "start_s": 0.5,
+   "end_s": 5.961,
+   "start_f": 15,
+   "end_f": 179
+  },
+  {
+   "beat": "b2",
+   "text": "And there was no way to ask for an older day, or just one subject.",
+   "start_s": 6.261,
+   "end_s": 10.346,
+   "start_f": 188,
+   "end_f": 310
+  },
+  {
+   "beat": "b3",
+   "text": "Now a history panel, backed by Supabase, keeps the full archive, filterable by subject and date.",
+   "start_s": 10.646,
+   "end_s": 16.939,
+   "start_f": 319,
+   "end_f": 508
+  },
+  {
+   "beat": "b4",
+   "text": "\"All\" finally means all \u2014 not the old 30-day wall.",
+   "start_s": 17.239,
+   "end_s": 21.458,
+   "start_f": 517,
+   "end_f": 644
+  },
+  {
+   "beat": "b5",
+   "text": "A parent pulls up a child's full history in two taps.",
+   "start_s": 21.758,
+   "end_s": 25.225,
+   "start_f": 653,
+   "end_f": 757
+  }
+ ],
+ "total_s": 26.725,
+ "durationInFrames": 802,
+ "measured_track_s": 25.296,
+ "track": "/root/feature-demos/vo-b28/vo-b28.mp3"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "j63",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.344,
+  "b2": 4.873,
+  "b3": 6.457,
+  "b4": 5.677,
+  "b5": 5.847
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every time the job agent hit a form, it re-learned the whole page from scratch \u2014 even one it had solved a hundred times.",
+   "start_s": 0.5,
+   "end_s": 7.844,
+   "start_f": 15,
+   "end_f": 235
+  },
+  {
+   "beat": "b2",
+   "text": "That re-learning, called recon, was the single most expensive thing it did.",
+   "start_s": 8.144,
+   "end_s": 13.017,
+   "start_f": 244,
+   "end_f": 391
+  },
+  {
+   "beat": "b3",
+   "text": "A Node.js script now checks a cache of already-solved sites before waking the full agent.",
+   "start_s": 13.317,
+   "end_s": 19.774,
+   "start_f": 400,
+   "end_f": 593
+  },
+  {
+   "beat": "b4",
+   "text": "Only a brand-new site should trigger that expensive recon, and only when explicitly allowed.",
+   "start_s": 20.074,
+   "end_s": 25.751,
+   "start_f": 602,
+   "end_f": 773
+  },
+  {
+   "beat": "b5",
+   "text": "One check alone now spares the agent a recon that used to cost 6.8 million tokens.",
+   "start_s": 26.051,
+   "end_s": 31.898,
+   "start_f": 782,
+   "end_f": 957
+  }
+ ],
+ "total_s": 33.398,
+ "durationInFrames": 1002,
+ "measured_track_s": 31.968,
+ "track": "/root/feature-demos/vo-j63/vo-j63.mp3"
+}

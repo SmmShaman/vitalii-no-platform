@@ -1,0 +1,7 @@
+{"id": "j63", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "Every time the job agent hit a form, it re-learned the whole page from scratch — even one it had solved a hundred times."],
+  ["b2", "That re-learning, called recon, was the single most expensive thing it did."],
+  ["b3", "A Node.js script now checks a cache of already-solved sites before waking the full agent."],
+  ["b4", "Only a brand-new site should trigger that expensive recon, and only when explicitly allowed."],
+  ["b5", "One check alone now spares the agent a recon that used to cost 6.8 million tokens."]
+]}

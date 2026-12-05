@@ -1,0 +1,57 @@
+{
+ "id": "b27",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.924,
+  "b2": 4.3,
+  "b3": 6.969,
+  "b4": 5.03,
+  "b5": 6.771
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A kid could guess right just by spotting the same six tired answers \u2014 never reading the sentence.",
+   "start_s": 0.5,
+   "end_s": 6.424,
+   "start_f": 15,
+   "end_f": 193
+  },
+  {
+   "beat": "b2",
+   "text": "Even true-or-false cheated: the first line was always correct.",
+   "start_s": 6.724,
+   "end_s": 11.024,
+   "start_f": 202,
+   "end_f": 331
+  },
+  {
+   "beat": "b3",
+   "text": "Now a new exercise splits a word like fotballbane into fot, ball, bane, right where a child taps.",
+   "start_s": 11.324,
+   "end_s": 18.293,
+   "start_f": 340,
+   "end_f": 549
+  },
+  {
+   "beat": "b4",
+   "text": "A Cloudflare Worker rewrites every wrong answer so it actually fits the sentence.",
+   "start_s": 18.593,
+   "end_s": 23.623,
+   "start_f": 558,
+   "end_f": 709
+  },
+  {
+   "beat": "b5",
+   "text": "No more guessing from habit \u2014 a real way to practice compound words, now live for grades 3 and 5.",
+   "start_s": 23.923,
+   "end_s": 30.694,
+   "start_f": 718,
+   "end_f": 921
+  }
+ ],
+ "total_s": 32.194,
+ "durationInFrames": 966,
+ "measured_track_s": 30.744,
+ "track": "/root/feature-demos/vo-b27/vo-b27.mp3"
+}
