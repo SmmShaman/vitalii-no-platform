@@ -1,0 +1,21 @@
+{
+  "id": "b28",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 304,
+      "scroll": [[0, 0], [150, 900], [303, 1800]],
+      "mouse": [[0, 260, 160], [80, 560, 260], [160, 380, 340], [240, 700, 220], [303, 500, 200]]
+    },
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-childs-own-archive-finished-lessons-now-filterable-by-subject-and-date-b28",
+      "frames": 334,
+      "scroll": [[0, 0], [160, 520], [333, 980]],
+      "mouse": [[0, 300, 180], [90, 540, 260], [200, 420, 320], [280, 640, 240], [333, 500, 220]]
+    }
+  ]
+}

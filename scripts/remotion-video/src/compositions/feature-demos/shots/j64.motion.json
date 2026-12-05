@@ -1,0 +1,55 @@
+{
+  "id": "j64",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Some queue rows could never be resolved",
+        "line2": "but nothing ever pulled them out",
+        "keywords": ["never", "resolved"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "Blocked and rate-limited channels stall rows forever",
+        "tags": ["channel blocked", "channel rate-limited", "retried every run", "never cleared"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "hubRouting",
+      "backdrop": null,
+      "data": {
+        "inputs": ["Stuck row #1", "Stuck row #2", "Stuck row #3"],
+        "hub": "Queue",
+        "output": "Buries workable jobs"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Stuck row blocks queue forever",
+        "to": "Stuck row flagged, queue moves on",
+        "points": ["Swept out automatically", "Flagged for a human check", "Queue keeps processing"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "targetOverrun",
+      "backdrop": null,
+      "data": {
+        "label": "Example stuck row",
+        "value": 30,
+        "target": 24,
+        "unit": "hrs"
+      }
+    }
+  ]
+}

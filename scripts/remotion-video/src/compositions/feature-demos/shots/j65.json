@@ -1,0 +1,21 @@
+{
+  "id": "j65",
+  "viewport": { "width": 1280, "height": 720 },
+  "dsf": 1.2,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/linkedin-must-clear-85-nav-and-finn-still-clear-at-60-j65",
+      "frames": 191,
+      "scroll": [[0, 0], [190, 420]],
+      "mouse": [[0, 1040, 140], [190, 1040, 420]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 119,
+      "scroll": [[0, 0], [118, 520]],
+      "mouse": [[0, 640, 220], [118, 640, 460]]
+    }
+  ]
+}

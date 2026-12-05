@@ -1,0 +1,62 @@
+{
+  "id": "b28",
+  "composition": "FeatureChildsOwnArchiveFinishedB28",
+  "beats": [
+    {
+      "beat": 1,
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "Finished lessons vanished the moment the day rolled over",
+        "tags": ["No answer record kept", "No older date view", "One fixed time window", "Every single day"]
+      }
+    },
+    {
+      "beat": 2,
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "No way to see one subject.",
+        "line2": "No way to see an older day.",
+        "keywords": ["subject", "older", "day"]
+      }
+    },
+    {
+      "beat": 3,
+      "effect": "pipelineFlow",
+      "backdrop": "page",
+      "data": {
+        "steps": ["Day opens", "Metadata loads first", "Exercises load on tap"],
+        "result": "Keeps the load light",
+        "system": "Supabase"
+      }
+    },
+    {
+      "beat": 4,
+      "effect": "copyCorrection",
+      "backdrop": "page",
+      "data": {
+        "wrong": "'Усе' used to stop at 30 days",
+        "right": "Now 'Усе' reaches further back"
+      }
+    },
+    {
+      "beat": 5,
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "kind": "LogWindow",
+        "title": "archive",
+        "lines": [
+          "opening HistoryPanel.tsx",
+          "loading day + subject metadata...",
+          "lessons no longer vanish at midnight",
+          "filter: Усі math reading english grammar bonus",
+          "'Усе' now reaches past 30 days",
+          "most recent day auto-opens",
+          "result: full history, in two taps"
+        ]
+      }
+    }
+  ]
+}

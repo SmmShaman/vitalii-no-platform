@@ -1,0 +1,58 @@
+{
+  "id": "b27",
+  "composition": "FeatureSplitWordLearnWordB27",
+  "beats": [
+    {
+      "beat": 1,
+      "effect": "funnelAbsorption",
+      "backdrop": "hub",
+      "data": {
+        "inputs": ["Same six verbs", "Same old answers", "Guess, don't read"],
+        "result": "Right by habit, not by reading"
+      }
+    },
+    {
+      "beat": 2,
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "First line was always true",
+        "right": "True or false, fairly mixed"
+      }
+    },
+    {
+      "beat": 3,
+      "effect": "drawn",
+      "backdrop": "page",
+      "data": { "kind": "CardDeck fan", "note": "fotballbane splits into fot / ball / bane as the pile shrinks" }
+    },
+    {
+      "beat": 4,
+      "effect": "handoffExplain",
+      "backdrop": "page",
+      "data": {
+        "from": "Same filler word pool",
+        "to": "Matches the sentence's family",
+        "points": ["Cloudflare Worker rewrites it", "One deciding clue stays"]
+      }
+    },
+    {
+      "beat": 5,
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "kind": "LogWindow",
+        "title": "norwegian-practice",
+        "lines": [
+          "loading CompoundSubject exercise...",
+          "fotballbane -> tap to split",
+          "fot | ball | bane",
+          "scored with the existing exercise as one result",
+          "Cloudflare Worker rewrites each wrong answer",
+          "same semantic family, one deciding clue",
+          "result: live now for grades 3 and 5"
+        ]
+      }
+    }
+  ]
+}

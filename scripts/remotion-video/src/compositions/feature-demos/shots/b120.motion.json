@@ -1,0 +1,61 @@
+{
+  "id": "b120",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "statusFocus",
+      "backdrop": "page",
+      "data": {
+        "title": "One shared remote",
+        "claims": [
+          { "text": "GameMenu offers only shared games?", "verdict": "yes" },
+          { "text": "A game with real secrets?", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Shared TV",
+        "to": "Each kid's phone",
+        "points": [
+          "Phone opens /sea, its own fleet",
+          "Saved to sea_games, service-role only"
+        ]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": [
+          "GameMenu picks Морський бій",
+          "/sea calls workers/shared/sea.js",
+          "Shot resolved, fleet stays locked"
+        ],
+        "result": "Referee only, until a hit lands",
+        "system": "Cloudflare Workers"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "quoteMarker",
+      "backdrop": null,
+      "data": {
+        "quote": "The TV only ever shows a foggy sea — never either kid's ships.",
+        "label": "TV view"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "Ledger total + LogWindow carry the result; no catalog effect, holds to END."
+      }
+    }
+  ]
+}

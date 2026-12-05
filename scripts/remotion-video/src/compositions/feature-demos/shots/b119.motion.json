@@ -1,0 +1,55 @@
+{
+  "id": "b119",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "statusFocus",
+      "backdrop": "page",
+      "data": {
+        "title": "Board zone, before",
+        "claims": [
+          { "text": "Kiosk drills math?", "verdict": "yes" },
+          { "text": "Kiosk drills vocabulary?", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "Word stage shows the Ukrainian meaning",
+        "right": "Sentence stage — the Ukrainian meaning is gone",
+        "label": "Old behaviour"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": "deck",
+      "data": {
+        "steps": ["Word stage", "Sentence stage", "Question stage"],
+        "result": "Roughly 1,000 words, weekly",
+        "system": "React kiosk deck"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "translation",
+      "data": {
+        "from": "Translation only at word stage",
+        "to": "Translation on every stage",
+        "points": ["Sentence rows show it too", "Question rows show it too"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "Drawn result + LogWindow carry the outcome; no catalog effect, holds to END."
+      }
+    }
+  ]
+}

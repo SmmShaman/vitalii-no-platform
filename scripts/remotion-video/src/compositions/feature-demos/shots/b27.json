@@ -1,0 +1,21 @@
+{
+  "id": "b27",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 325,
+      "scroll": [[0, 0], [160, 850], [324, 1700]],
+      "mouse": [[0, 280, 170], [90, 560, 250], [180, 400, 330], [260, 680, 230], [324, 500, 200]]
+    },
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/split-the-word-learn-the-word-a-new-way-to-practice-norwegian-compounds-b27",
+      "frames": 378,
+      "scroll": [[0, 0], [180, 560], [377, 1020]],
+      "mouse": [[0, 300, 180], [100, 540, 260], [220, 420, 320], [300, 650, 240], [377, 500, 220]]
+    }
+  ]
+}

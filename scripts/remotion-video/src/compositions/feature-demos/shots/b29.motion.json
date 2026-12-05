@@ -1,0 +1,52 @@
+{
+  "id": "b29",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "funnelAbsorption",
+      "backdrop": "page",
+      "data": {
+        "inputs": ["Gmail inbox link", "Google rewrites the link", "Phone blocks the rewritten page"],
+        "result": "Task never opens"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "A fresh link will always survive the trip",
+        "right": "No fix existed — every open was a gamble",
+        "label": "The old assumption"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "install",
+      "data": {
+        "from": "Open a fresh link every time",
+        "to": "Install once, home screen icon",
+        "points": ["No Gmail needed", "No rewrite left to break"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["No inbox", "No link", "No redirect"],
+        "result": "Just an icon, one tap",
+        "system": "Boytasks PWA"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "Hero number lands on 2 (the icon sizes); LogWindow carries the manifest facts from the feature's own text. None of tonight's 3 commits match any beat sentence (they are about the Norwegian compound-word/history feature, not this one), so no commit is shown."
+      }
+    }
+  ]
+}

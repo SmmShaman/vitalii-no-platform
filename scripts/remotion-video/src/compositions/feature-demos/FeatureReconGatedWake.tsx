@@ -1,167 +1,259 @@
 /**
- * FeatureReconGatedWake — feature j63 — 1280x720, 15s @ 30fps, silent, loop-friendly.
+ * FeatureReconGatedWake — feature j63 — 1280x720, 1002 frames @ 30fps, VOICE-SYNCED.
+ * archetype 5 ledger, mood sand. Motion direction v2 (feature-motion skill).
  *
- * Story: recon of a new ATS site costs ~6.8M tokens, measured across three
- * sites on 2026-07-26 alone — and any row reaching the fill queue could
- * trigger it, cached or not. Commit b514cb2 bumps patch-agent-pollers.cjs to
- * POLICY v7: it lists cached fill scripts, extracts each row's host, and
- * only sends cached-host rows to the agent unless a RECON_ALLOWED flag
- * exists — uncached rows are counted separately instead.
+ * Voice-synced beat table (narration windows, do not shift):
+ *  b1  15–244   problem: every form is re-learned from scratch, even a solved one
+ *  b2  244–400  problem: that re-learning (recon) was the single most expensive thing it did
+ *  b3  400–602  fix: a Node.js script checks a cache of already-solved sites first
+ *  b4  602–782  fix: only a brand-new, explicitly-allowed site should trigger recon
+ *  b5  782–1002 result: one check now spares a recon that used to cost 6.8M tokens — holds, no fade
+ *
+ * Beat → effect (data only from the feature row, no invented numbers):
+ *  b1 funnelAbsorption over hub backdrop   — many repeated recon runs, one bad outcome
+ *  b2 keywordCaption   over hub backdrop (same continuous shot as b1)
+ *  b3 pipelineFlow     over page backdrop  — the cache-check step (one tech name: Node.js)
+ *  b4 handoffExplain   over page backdrop (same continuous shot as b3) — old rule -> new rule
+ *  b5 drawn (LogWindow)                    — the result, never the feature page or the hub
+ *
+ * Persistent element: the ledger (archetype 5) — a receipt card in the lower third. Row 1
+ * ("Recon runs every form" / EXPENSIVE, red) is struck through at the b3 hand-off while row 2
+ * ("Cache check first" / SKIPPED, green) appears; a small "new sites only" tag lands on row 2
+ * at the b4 hand-off; a "6.8M tokens saved" stamp completes the receipt at b5. Product name
+ * plate ("JobBot Norway") sits above the receipt from b1 onward. Single tech name in the
+ * whole clip: Node.js (b3 pipelineFlow chip only).
  */
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LogWindow, type LogLine } from "./live-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/j63.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const ANYROW = { x: 90, y: 66, w: 280, h: 110 };
-const COST = { x: 500, y: 66, w: 280, h: 110 };
-const ANYROW_R: Pt = { x: ANYROW.x + ANYROW.w, y: ANYROW.y + ANYROW.h / 2 };
-const COST_L: Pt = { x: COST.x, y: COST.y + COST.h / 2 };
+const B1 = 15;
+const B2 = 244;
+const B3 = 400;
+const B4 = 602;
+const B5 = 782;
+const END = 1002;
 
-const POLICY = { x: 465, y: 250, w: 350, h: 120 };
-const POLICY_TOP: Pt = { x: POLICY.x + POLICY.w / 2, y: POLICY.y };
-const POLICY_R: Pt = { x: POLICY.x + POLICY.w, y: POLICY.y + POLICY.h / 2 };
+const ACCENT = "#B4531F";
+const STAGE = "#1C140B";
 
-const CACHED = { x: 870, y: 266, w: 260, h: 96 };
-const CACHED_L: Pt = { x: CACHED.x, y: CACHED.y + CACHED.h / 2 };
+// Lower third geometry (1280×720, below the effects' safe bottom at y≈587).
+const LT = { x: 40, y: 606, w: 1200, h: 92 };
+const ROW_X = LT.x + 18;
+const ROW_W = 860;
+const ROW1_Y = LT.y + 36;
+const ROW2_Y = LT.y + 64;
 
-const FLAG = { x: 465, y: 430, w: 350, h: 96 };
-const FLAG_TOP: Pt = { x: FLAG.x + FLAG.w / 2, y: FLAG.y };
-const POLICY_BOTTOM: Pt = { x: POLICY.x + POLICY.w / 2, y: POLICY.y + POLICY.h };
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const COST_TO_POLICY: Pt[] = [COST_L, { x: COST_L.x - 40, y: COST_L.y }, POLICY_TOP];
-const POLICY_TO_CACHED: Pt[] = [POLICY_R, CACHED_L];
-const POLICY_TO_FLAG: Pt[] = [POLICY_BOTTOM, FLAG_TOP];
+const LedgerRow: React.FC<{ y: number; label: string; value: string; tone: string; strike: number }> = ({
+  y,
+  label,
+  value,
+  tone,
+  strike,
+}) => (
+  <div style={{ position: "absolute", left: ROW_X, top: y, width: ROW_W, display: "flex", alignItems: "baseline", gap: 8 }}>
+    <span style={{ position: "relative", fontSize: 15, fontWeight: 700, whiteSpace: "nowrap" }}>
+      {label}
+      {strike > 0.004 && (
+        <span style={{ position: "absolute", left: 0, top: "52%", height: 2, width: `${Math.min(1, strike) * 100}%`, background: tone }} />
+      )}
+    </span>
+    <span style={{ flex: 1, borderBottom: "2px dotted #00000033", marginBottom: 4 }} />
+    <span style={{ fontSize: 15, fontWeight: 800, color: tone, whiteSpace: "nowrap" }}>{value}</span>
+  </div>
+);
 
-export const FeatureReconGatedWake: React.FC = () => {
+const Ledger: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // Beat 1: any row could trigger recon, cached or not
-  const anyrowOp = appear(6) * lf;
-  const costOp = appear(20) * lf;
-  const costLit = interpolate(frame, [20, 44, 108, 128], [0, 0.6, 0.6, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1In = seg(frame, 44, 66, Easing.out(Easing.cubic));
-  const pill1Op = pill1In * interpolate(frame, [104, 126], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1Dx = (1 - pill1In) * 40;
-  const cap1In = seg(frame, 50, 72, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [108, 128], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // Beat 2: POLICY v7 checks cached scripts, extracts host
-  const policyOp = appear(140, 18) * lf;
-  const cachedOp = appear(158, 18) * lf;
-  const policyLit = interpolate(frame, [140, 165, 330, 350], [0, 0.8, 0.8, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t2 = seg(frame, 150, 178);
-  const t2Vis = frame >= 150 && frame < 214 ? 1 : 0;
-  const t2b = seg(frame, 186, 212);
-  const t2bVis = frame >= 186 && frame < 232 ? 1 : 0;
-  const cachedLit = interpolate(frame, [186, 208, 330, 350], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2In = seg(frame, 194, 216, Easing.out(Easing.cubic));
-  const pill2Op = pill2In * interpolate(frame, [296, 318], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2Dx = (1 - pill2In) * 40;
-  const cap2In = seg(frame, 162, 184, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [218, 238], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // Beat 3: RECON_ALLOWED flag governs uncached hosts, counted separately
-  const flagOp = appear(244, 18) * lf;
-  const flagLit = interpolate(frame, [252, 274, 330, 350], [0, 0.6, 0.6, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t3 = seg(frame, 254, 280);
-  const t3Vis = frame >= 254 && frame < 320 ? 1 : 0;
-  const pill3In = seg(frame, 262, 284, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [316, 338], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill3Dx = (1 - pill3In) * 40;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // Beat 4: result
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricIn = seg(frame, 358, 380, Easing.out(Easing.cubic));
-  const metricOp = metricIn * lf;
+  // b3 hand-off: row 1 is struck through, row 2 (the fix) appears.
+  const hand = tween(sec(frame, B3 + 30, fps), 0, 0.6, ease.power3InOut);
+  const isNew = frame >= B3 + 30;
+  const tagIn = frame >= B4 + 20;
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={COST_TO_POLICY} color={T.accent} width={2.5} progress={t2} opacity={0.8 * t2Vis * lf} />
-      <Connector pts={POLICY_TO_CACHED} color={T.accent} width={2.5} progress={t2b} opacity={0.8 * t2bVis * lf} />
-      <Connector pts={POLICY_TO_FLAG} color={T.amber} width={2.5} progress={t3} opacity={0.8 * t3Vis * lf} />
-
-      <SchemaNode {...ANYROW} state="danger" lit={0.2 * lf} opacity={anyrowOp} label="Any fill-queue row" fontSize={22}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>cached or brand-new, same path</div>
-      </SchemaNode>
-      <SchemaNode {...COST} state="danger" lit={costLit} opacity={costOp} label="~6.8M tokens" fontSize={22}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>3 sites · 2026-07-26</div>
-      </SchemaNode>
-      <Pill x={COST.x + 24} y={COST.y - 46} dx={pill1Dx} text="recon triggers on any row" color={T.danger} opacity={pill1Op} fontSize={19} />
-
-      <SchemaNode {...POLICY} state="accent" lit={policyLit} opacity={policyOp} label="POLICY v7" fontSize={23}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>lists cached form-scripts, extracts host</div>
-      </SchemaNode>
-      <SchemaNode {...CACHED} state="accent" lit={cachedLit} opacity={cachedOp} label="Host cached?" fontSize={20}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>only then goes to the agent</div>
-      </SchemaNode>
-      <Token pts={COST_TO_POLICY} t={t2} opacity={t2Vis * lf} />
-      <Token pts={POLICY_TO_CACHED} t={t2b} opacity={t2bVis * lf} />
-      <Pill x={POLICY.x + 20} y={POLICY.y + POLICY.h + 14} dx={pill2Dx} text="ls /workspace/agent/form-scripts" color={T.accent} opacity={pill2Op} fontSize={17} />
-
-      <SchemaNode {...FLAG} state="amber" lit={flagLit} opacity={flagOp} label="RECON_ALLOWED flag" fontSize={19}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>else: awaiting_recon_total / hosts</div>
-      </SchemaNode>
-      <Token pts={POLICY_TO_FLAG} t={t3} color={T.amber} opacity={t3Vis * lf} />
-      <Pill x={FLAG.x + 40} y={FLAG.y + FLAG.h + 12} dx={pill3Dx} text="new hosts need explicit permission" color={T.amber} opacity={pill3Op} fontSize={17} />
-
-      <Caption x={90} y={648} w={1100} text="Any row reaching the queue could trigger a fresh recon" color={T.danger} opacity={cap1} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="The poller checks the cache and each row's host first" color={T.text} opacity={cap2} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Uncached hosts wait on a flag, reported by count and name" color={T.amber} opacity={cap3} fontSize={24} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>the poller reports exactly what's waiting on that decision</div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
-        }}
-      >
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <Arrive at={B1 + 4} kind="wipe" box={LT} dur={0.45}>
         <div
           style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
+            position: "absolute",
+            left: LT.x,
+            top: LT.y,
+            width: LT.w,
+            height: LT.h,
+            background: P.card,
+            border: `2px solid ${P.border}`,
+            borderRadius: 4,
+            boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
+          }}
+        />
+        <div style={{ position: "absolute", left: ROW_X, top: LT.y + 10, fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>
+          JOBBOT NORWAY
+        </div>
+      </Arrive>
+
+      {/* b1–b3: the recon cost row, struck through at the hand-off */}
+      <Arrive at={B1 + 30} kind="wipe" box={{ x: ROW_X, y: ROW1_Y - 14, w: ROW_W, h: 26 }} dur={0.5}>
+        <LedgerRow y={ROW1_Y} label="Recon runs every form" value="EXPENSIVE" tone={P.danger} strike={hand} />
+      </Arrive>
+
+      {/* b3: the fix row appears, with a caveat tag at the b4 hand-off */}
+      {isNew && (
+        <Arrive at={B3 + 30} kind="rise" box={{ x: ROW_X, y: ROW2_Y - 14, w: ROW_W, h: 26 }} dur={0.4}>
+          <LedgerRow y={ROW2_Y} label="Cache check first" value="SKIPPED" tone={P.success} strike={0} />
+          {tagIn && (
+            <div
+              style={{
+                position: "absolute",
+                left: ROW_X + 170,
+                top: ROW2_Y - 2,
+                padding: "2px 8px",
+                background: P.accentBg,
+                border: `1px solid ${P.accentEdge}`,
+                borderRadius: 10,
+                fontSize: 11,
+                fontWeight: 700,
+                color: P.accent,
+              }}
+            >
+              new sites only
+            </div>
+          )}
+        </Arrive>
+      )}
+
+      {/* b5: the savings stamp completes the receipt */}
+      {frame >= B5 + 40 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 960,
+            top: LT.y + 10,
+            width: 200,
+            height: 72,
+            borderRadius: 4,
+            background: P.ink,
+            color: "#fff",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
+            transform: `scale(${punchScale(sec(frame, B5 + 40, fps), 0)})`,
           }}
         >
-          ✓
+          <div style={{ fontSize: 20, fontWeight: 800 }}>6.8M tokens</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, opacity: 0.85 }}>SAVED</div>
         </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>woken only for forms it's already solved</div>
+      )}
+    </div>
+  );
+};
+
+const RESULT_LINES: LogLine[] = [
+  { text: "form seen -> checking site cache...", tone: "muted" },
+  { text: "site already solved -> recon skipped", tone: "success" },
+  { text: "no allow flag -> full agent not woken", tone: "ink" },
+  { text: "one cache check replaces full recon", tone: "ink" },
+  { text: "recon on an unseen site used to cost 6.8M tokens", tone: "danger" },
+  { text: "result: one check now spares that cost", tone: "success" },
+];
+
+const ResultHeader: React.FC = () => {
+  const P = usePalette();
+  return (
+    <div style={{ position: "absolute", left: 60, top: 70, width: 1160 }}>
+      <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>RESULT</div>
+      <div style={{ fontSize: 26, fontWeight: 800, color: P.ink, marginTop: 6, lineHeight: 1.3, maxWidth: 1000 }}>
+        One cache check now spares a recon that used to cost 6.8 million tokens.
       </div>
+    </div>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem: every form re-learned from scratch, over the hub (generic context) */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
+      <MotionInsert
+        effect="funnelAbsorption"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          inputs: ["Form #1", "Form #50", "Form #100"],
+          result: "Re-learned from scratch, every time",
+        }}
+      />
+
+      {/* b2 — the problem: recon was the single most expensive thing it did (same hub shot continues) */}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          line1: "Recon was the single",
+          line2: "most expensive thing it did",
+          keywords: ["recon", "most expensive"],
+        }}
+      />
+
+      {/* b3+b4 — the fix, over ONE continuous recording of the feature's own page */}
+      {frame >= B3 && frame < B5 && <LiveBackdrop file={shotsFile} shot="page" from={B3} hold={B5 - B3} />}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          steps: ["Form seen", "Check site cache", "Wake full agent only if new"],
+          result: "Skips recon on already-solved sites",
+          system: "Node.js",
+        }}
+      />
+      <MotionInsert
+        effect="handoffExplain"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          from: "Recon always ran",
+          to: "Recon only if new + allowed",
+          points: ["Skips every known site", "Needs an explicit allow flag"],
+        }}
+      />
+
+      {/* b5 — the result, drawn: never the feature page or the hub again, holds to the end */}
+      {frame >= B5 && (
+        <>
+          <ResultHeader />
+          <LogWindow lines={RESULT_LINES} title="jobbot-worker" from={B5 + 10} every={14} opacity={1} />
+        </>
+      )}
+
+      <Ledger />
     </AbsoluteFill>
   );
 };
+
+export const FeatureReconGatedWake: React.FC = () => (
+  <PaletteProvider value={MOODS.sand}>
+    <Inner />
+  </PaletteProvider>
+);

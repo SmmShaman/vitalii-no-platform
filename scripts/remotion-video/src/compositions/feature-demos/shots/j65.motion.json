@@ -1,0 +1,59 @@
+{
+  "id": "j65",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "funnelAbsorption",
+      "backdrop": "page",
+      "data": {
+        "inputs": ["LinkedIn URL", "Company site", "Careers page", "ATS form"],
+        "result": "Maybe an apply link"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "statusFocus",
+      "backdrop": "hub",
+      "data": {
+        "claims": [
+          { "text": "NAV listing has apply link", "verdict": "yes" },
+          { "text": "FINN listing has apply link", "verdict": "yes" },
+          { "text": "LinkedIn listing has apply link", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "targetOverrun",
+      "backdrop": null,
+      "data": {
+        "label": "LinkedIn match queued at",
+        "value": 60,
+        "target": 85,
+        "unit": "score"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "One bar for every source",
+        "to": "Each source gets its own bar",
+        "points": ["NAV keeps 60", "FINN keeps 60", "LinkedIn moves to 85"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Score needed to queue a match",
+        "a": { "label": "NAV / FINN bar", "value": 60 },
+        "b": { "label": "LinkedIn bar", "value": 85 },
+        "unit": "score",
+        "caption": "LinkedIn needs more proof before it auto-applies"
+      }
+    }
+  ]
+}

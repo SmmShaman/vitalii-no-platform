@@ -1,0 +1,21 @@
+{
+  "id": "j63",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 385,
+      "scroll": [[0, 0], [190, 950], [384, 1900]],
+      "mouse": [[0, 270, 170], [100, 560, 260], [200, 400, 330], [300, 690, 230], [384, 500, 200]]
+    },
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-agent-only-gets-woken-for-forms-its-already-solved-j63",
+      "frames": 382,
+      "scroll": [[0, 0], [190, 540], [381, 1000]],
+      "mouse": [[0, 300, 180], [110, 540, 260], [230, 420, 320], [310, 650, 240], [381, 500, 220]]
+    }
+  ]
+}

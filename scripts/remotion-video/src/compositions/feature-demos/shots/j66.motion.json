@@ -1,0 +1,61 @@
+{
+  "id": "j66",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "timelineNodes",
+      "backdrop": "page",
+      "data": {
+        "nodes": [
+          { "date": "10 min", "label": "Job scraper checks for postings" },
+          { "date": "6 hrs", "label": "Scoring cron catches up" },
+          { "date": "ad hoc", "label": "Resolver runs separately" }
+        ]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "A job found at 9 a.m. could wait past noon",
+        "tags": ["9 a.m. — job found", "unscored past noon", "stuck on 6-hour cron", "invisible to applicant"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": "actions",
+      "data": {
+        "steps": ["Scan", "Score", "Queue"],
+        "result": "One script, once a day"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "One failure blocks the whole pipeline",
+        "to": "Each stage logs and keeps going",
+        "points": [
+          "Scan fails, scoring still runs on yesterday's jobs",
+          "Score fails, queueing still runs on scored jobs",
+          "Every stage reports failure, never blocks the rest"
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Minutes until a job is scored",
+        "a": { "label": "Old six-hour cron", "value": 360 },
+        "b": { "label": "Same daily run", "value": 1 },
+        "unit": "min",
+        "caption": "Scanned, scored, queued together"
+      }
+    }
+  ]
+}

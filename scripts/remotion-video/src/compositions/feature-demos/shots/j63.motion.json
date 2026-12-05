@@ -1,0 +1,62 @@
+{
+  "id": "j63",
+  "composition": "FeatureReconGatedWake",
+  "beats": [
+    {
+      "beat": 1,
+      "effect": "funnelAbsorption",
+      "backdrop": "hub",
+      "data": {
+        "inputs": ["Form #1", "Form #50", "Form #100"],
+        "result": "Re-learned from scratch, every time"
+      }
+    },
+    {
+      "beat": 2,
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "Recon was the single",
+        "line2": "most expensive thing it did",
+        "keywords": ["recon", "most expensive"]
+      }
+    },
+    {
+      "beat": 3,
+      "effect": "pipelineFlow",
+      "backdrop": "page",
+      "data": {
+        "steps": ["Form seen", "Check site cache", "Wake full agent only if new"],
+        "result": "Skips recon on already-solved sites",
+        "system": "Node.js"
+      }
+    },
+    {
+      "beat": 4,
+      "effect": "handoffExplain",
+      "backdrop": "page",
+      "data": {
+        "from": "Recon always ran",
+        "to": "Recon only if new + allowed",
+        "points": ["Skips every known site", "Needs an explicit allow flag"]
+      }
+    },
+    {
+      "beat": 5,
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "kind": "LogWindow",
+        "title": "jobbot-worker",
+        "lines": [
+          "form seen -> checking site cache...",
+          "site already solved -> recon skipped",
+          "no allow flag -> full agent not woken",
+          "one cache check replaces full recon",
+          "recon on an unseen site used to cost 6.8M tokens",
+          "result: one check now spares that cost"
+        ]
+      }
+    }
+  ]
+}

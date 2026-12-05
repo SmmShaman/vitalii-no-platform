@@ -1,0 +1,52 @@
+{
+  "id": "b119",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-kiosks-board-learned-1000-norwegian-words-then-started-showing-their-ukraini-b119",
+      "frames": 233,
+      "scroll": [
+        [0, 0],
+        [116, 120],
+        [232, 240]
+      ],
+      "mouse": [
+        [0, 560, 120],
+        [116, 560, 260],
+        [232, 480, 340]
+      ]
+    },
+    {
+      "name": "deck",
+      "url": "https://vitalii.no/features/the-kiosks-board-learned-1000-norwegian-words-then-started-showing-their-ukraini-b119",
+      "frames": 223,
+      "scroll": [
+        [0, 500],
+        [110, 650],
+        [222, 800]
+      ],
+      "mouse": [
+        [0, 540, 300],
+        [110, 560, 380],
+        [222, 500, 420]
+      ]
+    },
+    {
+      "name": "translation",
+      "url": "https://vitalii.no/features/the-kiosks-board-learned-1000-norwegian-words-then-started-showing-their-ukraini-b119",
+      "frames": 217,
+      "scroll": [
+        [0, 900],
+        [108, 1000],
+        [216, 1100]
+      ],
+      "mouse": [
+        [0, 520, 320],
+        [108, 560, 360],
+        [216, 480, 400]
+      ]
+    }
+  ]
+}

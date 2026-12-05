@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureChildsOwnArchiveFinishedB28 } from "./compositions/feature-demos/FeatureChildsOwnArchiveFinishedB28";
+import { FeatureSplitWordLearnWordB27 } from "./compositions/feature-demos/FeatureSplitWordLearnWordB27";
 import { FeatureGhostInterviewerCanListenG31 } from "./compositions/feature-demos/FeatureGhostInterviewerCanListenG31";
 import { FeatureGhostInterviewerLocksDoorG30 } from "./compositions/feature-demos/FeatureGhostInterviewerLocksDoorG30";
 import { FeatureHubCrawlableListingRealV19 } from "./compositions/feature-demos/FeatureHubCrawlableListingRealV19";
@@ -357,6 +359,9 @@ import { FeatureKlientsAgentsGradeEveryK10 } from "./compositions/feature-demos/
 import { FeatureKlientKeepsLast10K09 } from "./compositions/feature-demos/FeatureKlientKeepsLast10K09";
 import { FeatureEveryColumnKlientsBusinessK08 } from "./compositions/feature-demos/FeatureEveryColumnKlientsBusinessK08";
 import { FeatureHoldAnswerListeningGateB30 } from "./compositions/feature-demos/FeatureHoldAnswerListeningGateB30";
+import { FeatureTwoPhonesPlayBattleshipB120 } from "./compositions/feature-demos/FeatureTwoPhonesPlayBattleshipB120";
+import { FeatureKiosksBoardLearned000B119 } from "./compositions/feature-demos/FeatureKiosksBoardLearned000B119";
+import { FeatureCheckerUsedRunAfterB113 } from "./compositions/feature-demos/FeatureCheckerUsedRunAfterB113";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1400,7 +1405,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureReconGatedWake"
         component={FeatureReconGatedWake}
-        durationInFrames={450}
+        durationInFrames={1002}
         fps={30}
         width={1280}
         height={720}
@@ -2438,6 +2443,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureFirst20SecondsUsedP75Motion"
         component={FeatureFirst20SecondsUsedP75Motion}
         durationInFrames={972}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureChildsOwnArchiveFinishedB28"
+        component={FeatureChildsOwnArchiveFinishedB28}
+        durationInFrames={802}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureSplitWordLearnWordB27"
+        component={FeatureSplitWordLearnWordB27}
+        durationInFrames={966}
         fps={30}
         width={1280}
         height={720}
@@ -3533,6 +3556,33 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureHoldAnswerListeningGateB30"
         component={FeatureHoldAnswerListeningGateB30}
         durationInFrames={973}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureTwoPhonesPlayBattleshipB120"
+        component={FeatureTwoPhonesPlayBattleshipB120}
+        durationInFrames={945}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKiosksBoardLearned000B119"
+        component={FeatureKiosksBoardLearned000B119}
+        durationInFrames={1042}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureCheckerUsedRunAfterB113"
+        component={FeatureCheckerUsedRunAfterB113}
+        durationInFrames={844}
         fps={30}
         width={1280}
         height={720}

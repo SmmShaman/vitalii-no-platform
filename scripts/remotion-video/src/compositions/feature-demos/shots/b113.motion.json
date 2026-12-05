@@ -45,8 +45,8 @@
     },
     {
       "beat": "b5",
-      "effect": "none",
-      "backdrop": "none",
+      "effect": "drawn",
+      "backdrop": null,
       "data": { "note": "LogWindow result beat, no catalog effect — matches b67 precedent" }
     }
   ]
