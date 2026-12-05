@@ -214,14 +214,14 @@ const Inner: React.FC = () => {
   const P = usePalette();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1 — the problem: lessons vanished at midnight, over the hub (generic context) */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
+      {/* b1+b2 — one continuous recording of the hub (generic context); hold spans both beats */}
+      {cut(frame, B1, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
       <MotionInsert
         effect="cornerTags"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           statement: "Finished lessons vanished the moment the day rolled over",
           tags: ["No answer record kept", "No older date view", "One fixed time window", "Every single day"],
@@ -234,7 +234,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           line1: "No way to see one subject.",
           line2: "No way to see an older day.",

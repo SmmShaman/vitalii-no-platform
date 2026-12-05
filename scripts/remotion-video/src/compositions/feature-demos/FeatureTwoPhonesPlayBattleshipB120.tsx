@@ -187,8 +187,8 @@ const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1 — the problem, over the feature's own page (the only verified URL tonight) */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      {/* b1-b4 — one continuous recording of the feature's own page as ambient context; b2-b4 are mechanism beats with no page proof, so the plate stays dark enough to read the drawn panels, but the page keeps the canvas filled instead of going flat */}
+      {cut(frame, B1, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B5 - B1} />}
       <MotionInsert
         effect="statusFocus"
         from={B1}
@@ -211,6 +211,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
+        plate={0.55}
         data={{
           from: "Shared TV",
           to: "Each kid's phone",
@@ -224,6 +225,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
+        plate={0.55}
         data={{
           steps: ["GameMenu picks Морський бій", "/sea calls workers/shared/sea.js", "Shot resolved, fleet stays locked"],
           result: "Referee only, until a hit lands",
@@ -237,6 +239,7 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
+        plate={0.55}
         data={{
           quote: "The TV only ever shows a foggy sea — never either kid's ships.",
           label: "TV view",
@@ -251,7 +254,7 @@ const Inner: React.FC = () => {
           from={B5 + 10}
           every={28}
           opacity={1}
-          win={{ x: 70, y: 150, w: 560, h: 420 }}
+          win={{ x: 60, y: 130, w: 760, h: 460 }}
           fontSize={22}
         />
       )}

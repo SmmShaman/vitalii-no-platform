@@ -230,14 +230,14 @@ const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1 — the problem: the same six tired answers, over the hub (generic context) */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
+      {/* b1+b2 — one continuous recording of the hub (generic context); hold spans both beats */}
+      {cut(frame, B1, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
       <MotionInsert
         effect="funnelAbsorption"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           inputs: ["Same six verbs", "Same old answers", "Guess, don't read"],
           result: "Right by habit, not by reading",
@@ -250,7 +250,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           wrong: "First line was always true",
           right: "True or false, fairly mixed",

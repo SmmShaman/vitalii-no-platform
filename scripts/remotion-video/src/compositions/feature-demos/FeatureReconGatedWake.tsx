@@ -184,14 +184,14 @@ const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1 — the problem: every form re-learned from scratch, over the hub (generic context) */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
+      {/* b1+b2 — one continuous recording of the hub (generic context); hold spans both beats */}
+      {cut(frame, B1, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B1} hold={B3 - B1} />}
       <MotionInsert
         effect="funnelAbsorption"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           inputs: ["Form #1", "Form #50", "Form #100"],
           result: "Re-learned from scratch, every time",
@@ -204,7 +204,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        base={STAGE}
+        plate={0.6}
         data={{
           line1: "Recon was the single",
           line2: "most expensive thing it did",

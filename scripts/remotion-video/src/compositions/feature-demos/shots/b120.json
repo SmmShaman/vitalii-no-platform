@@ -6,16 +6,22 @@
     {
       "name": "page",
       "url": "https://vitalii.no/features/two-phones-now-play-battleship-on-the-family-tv-without-either-one-seeing-the-ot-b120",
-      "frames": 262,
+      "frames": 724,
       "scroll": [
         [0, 0],
         [130, 220],
-        [261, 420]
+        [261, 420],
+        [400, 650],
+        [550, 900],
+        [723, 1050]
       ],
       "mouse": [
         [0, 560, 120],
         [130, 560, 300],
-        [261, 480, 420]
+        [261, 480, 420],
+        [400, 500, 500],
+        [550, 520, 600],
+        [723, 500, 650]
       ]
     }
   ]

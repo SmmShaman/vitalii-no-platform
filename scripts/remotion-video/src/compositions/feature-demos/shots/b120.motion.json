@@ -16,7 +16,7 @@
     {
       "beat": "b2",
       "effect": "handoffExplain",
-      "backdrop": null,
+      "backdrop": "page",
       "data": {
         "from": "Shared TV",
         "to": "Each kid's phone",
@@ -29,7 +29,7 @@
     {
       "beat": "b3",
       "effect": "pipelineFlow",
-      "backdrop": null,
+      "backdrop": "page",
       "data": {
         "steps": [
           "GameMenu picks Морський бій",
@@ -43,7 +43,7 @@
     {
       "beat": "b4",
       "effect": "quoteMarker",
-      "backdrop": null,
+      "backdrop": "page",
       "data": {
         "quote": "The TV only ever shows a foggy sea — never either kid's ships.",
         "label": "TV view"
