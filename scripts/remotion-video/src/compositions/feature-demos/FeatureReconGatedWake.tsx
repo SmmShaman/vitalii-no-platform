@@ -180,6 +180,37 @@ const ResultHeader: React.FC = () => {
   );
 };
 
+// b5 late hold: a second real stat (from the feature row, not invented) lands
+// well after the log settles so the last seconds keep moving.
+const StatBand: React.FC<{ at: number }> = ({ at }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < at) return null;
+  const p = punchScale(sec(frame, at, fps), 0);
+  return (
+    <div style={{ position: "absolute", left: 60, top: 158, display: "flex", gap: 10, transform: `scale(${p})`, transformOrigin: "0% 50%" }}>
+      {["3 sites measured", "all in one day"].map((label) => (
+        <div
+          key={label}
+          style={{
+            padding: "4px 12px",
+            background: P.accentBg,
+            border: `1px solid ${P.accentEdge}`,
+            borderRadius: 999,
+            fontSize: 13,
+            fontWeight: 800,
+            color: P.accent,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {label}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -191,7 +222,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        plate={0.6}
+        plate={0.88}
         data={{
           inputs: ["Form #1", "Form #50", "Form #100"],
           result: "Re-learned from scratch, every time",
@@ -204,7 +235,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.6}
+        plate={0.88}
         data={{
           line1: "Recon was the single",
           line2: "most expensive thing it did",
@@ -219,7 +250,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.88}
         data={{
           steps: ["Form seen", "Check site cache", "Wake full agent only if new"],
           result: "Skips recon on already-solved sites",
@@ -231,7 +262,7 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.88}
         data={{
           from: "Recon always ran",
           to: "Recon only if new + allowed",
@@ -243,6 +274,7 @@ const Inner: React.FC = () => {
       {frame >= B5 && (
         <>
           <ResultHeader />
+          <StatBand at={B5 + 170} />
           <LogWindow lines={RESULT_LINES} title="jobbot-worker" from={B5 + 10} every={14} opacity={1} />
         </>
       )}
