@@ -1,0 +1,7 @@
+{"id": "v16", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Imagine writing your own article, and the byline credits somebody else's newspaper."],
+ ["b2", "That's what was happening: articles already rewritten in-house still carried a photo credit and a link back to the Telegram channel they came from."],
+ ["b3", "Most of those channels are sources we don't want to send readers to."],
+ ["b4", "One rule file now decides credit site-wide: Telegram-sourced articles lose the caption and link, useful links stay."],
+ ["b5", "Publisher articles keep their credit exactly as before, all 18 Telegram ones, fixed."]
+]}

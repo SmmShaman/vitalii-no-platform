@@ -1,0 +1,7 @@
+{
+  "id": "j62",
+  "file": "yt-feature-j62.mp4",
+  "title": "The Cover Letter Now Gets Written Last, Not First | vitalii.no",
+  "description": "Writing a cover letter before you've even seen the rest of a job application means committing to its content before you know what the form will even ask for. That's exactly what a job-application automation agent used to do, writing the letter as its own separate first step.\n\nThe fill-run prompt was rewritten so the agent now fills in every other field first, and only writes the cover letter at the very end, once the rest of the form is fully known, and only if the form even has a letter field. The same change turned the manual-review poller fully mechanical: it now always reports its counts instead of waking the agent for rows where nothing has actually changed since the last check.\n\nResult: one fewer wasted agent wake-up on every manual-review check, and a cover letter that reflects the actual filled-out form instead of a guess made before the form was seen.\n\n🔗 Full write-up: https://vitalii.no/features/the-cover-letter-now-gets-written-last-not-first-j62\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #jobsearch #workflow #ai #nodejs",
+  "tags": ["job application automation", "cover letter automation", "workflow optimization", "automation agent", "ai agents", "job search tools", "process automation", "manual review", "agent orchestration", "vitalii berbeha"]
+}

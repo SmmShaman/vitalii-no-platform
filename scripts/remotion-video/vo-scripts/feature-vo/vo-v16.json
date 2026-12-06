@@ -1,0 +1,57 @@
+{
+ "id": "v16",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.823,
+  "b2": 7.729,
+  "b3": 4.001,
+  "b4": 8.047,
+  "b5": 5.967
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Imagine writing your own article, and the byline credits somebody else's newspaper.",
+   "start_s": 0.5,
+   "end_s": 5.323,
+   "start_f": 15,
+   "end_f": 160
+  },
+  {
+   "beat": "b2",
+   "text": "That's what was happening: articles already rewritten in-house still carried a photo credit and a link back to the Telegram channel they came from.",
+   "start_s": 5.623,
+   "end_s": 13.352,
+   "start_f": 169,
+   "end_f": 401
+  },
+  {
+   "beat": "b3",
+   "text": "Most of those channels are sources we don't want to send readers to.",
+   "start_s": 13.652,
+   "end_s": 17.653,
+   "start_f": 410,
+   "end_f": 530
+  },
+  {
+   "beat": "b4",
+   "text": "One rule file now decides credit site-wide: Telegram-sourced articles lose the caption and link, useful links stay.",
+   "start_s": 17.953,
+   "end_s": 26.0,
+   "start_f": 539,
+   "end_f": 780
+  },
+  {
+   "beat": "b5",
+   "text": "Publisher articles keep their credit exactly as before, all 18 Telegram ones, fixed.",
+   "start_s": 26.3,
+   "end_s": 32.267,
+   "start_f": 789,
+   "end_f": 968
+  }
+ ],
+ "total_s": 33.767,
+ "durationInFrames": 1013,
+ "measured_track_s": 32.328,
+ "track": "/root/feature-demos/vo-v16/vo-v16.mp3"
+}

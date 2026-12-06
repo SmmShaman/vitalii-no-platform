@@ -1,0 +1,7 @@
+{"id": "j62", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Imagine writing your cover letter before you've even seen the rest of the job application."],
+ ["b2", "That's what an automation agent used to do, committing to the letter before it knew what other fields the form would ask."],
+ ["b3", "Now it fills in everything else first."],
+ ["b4", "The letter gets written last, only once the form is fully known, and only if there's a letter field at all."],
+ ["b5", "One fewer wasted wake-up, every single check."]
+]}

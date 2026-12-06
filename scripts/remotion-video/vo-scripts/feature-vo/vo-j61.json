@@ -1,0 +1,57 @@
+{
+ "id": "j61",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.02,
+  "b2": 9.051,
+  "b3": 5.534,
+  "b4": 4.215,
+  "b5": 6.165
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Before you even click apply, something was burning through your subscription budget just to find where to click.",
+   "start_s": 0.5,
+   "end_s": 6.52,
+   "start_f": 15,
+   "end_f": 196
+  },
+  {
+   "beat": "b2",
+   "text": "An agent read each listing, searched the web, and guessed the real application page, sixteen million tokens in one day, zero applications sent.",
+   "start_s": 6.82,
+   "end_s": 15.871,
+   "start_f": 205,
+   "end_f": 476
+  },
+  {
+   "beat": "b3",
+   "text": "Now a plain script does the matching instead, comparing words, not reasoning about them.",
+   "start_s": 16.171,
+   "end_s": 21.705,
+   "start_f": 485,
+   "end_f": 651
+  },
+  {
+   "beat": "b4",
+   "text": "It knows the real job platforms and ignores the noise sites that aren't.",
+   "start_s": 22.005,
+   "end_s": 26.22,
+   "start_f": 660,
+   "end_f": 787
+  },
+  {
+   "beat": "b5",
+   "text": "If one channel fails, it tries the next, three free channels total, starting with DuckDuckGo.",
+   "start_s": 26.52,
+   "end_s": 32.685,
+   "start_f": 796,
+   "end_f": 981
+  }
+ ],
+ "total_s": 34.185,
+ "durationInFrames": 1026,
+ "measured_track_s": 32.736,
+ "track": "/root/feature-demos/vo-j61/vo-j61.mp3"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "j62",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.788,
+  "b2": 6.487,
+  "b3": 2.399,
+  "b4": 6.101,
+  "b5": 3.164
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Imagine writing your cover letter before you've even seen the rest of the job application.",
+   "start_s": 0.5,
+   "end_s": 5.288,
+   "start_f": 15,
+   "end_f": 159
+  },
+  {
+   "beat": "b2",
+   "text": "That's what an automation agent used to do, committing to the letter before it knew what other fields the form would ask.",
+   "start_s": 5.588,
+   "end_s": 12.075,
+   "start_f": 168,
+   "end_f": 362
+  },
+  {
+   "beat": "b3",
+   "text": "Now it fills in everything else first.",
+   "start_s": 12.375,
+   "end_s": 14.774,
+   "start_f": 371,
+   "end_f": 443
+  },
+  {
+   "beat": "b4",
+   "text": "The letter gets written last, only once the form is fully known, and only if there's a letter field at all.",
+   "start_s": 15.074,
+   "end_s": 21.175,
+   "start_f": 452,
+   "end_f": 635
+  },
+  {
+   "beat": "b5",
+   "text": "One fewer wasted wake-up, every single check.",
+   "start_s": 21.475,
+   "end_s": 24.639,
+   "start_f": 644,
+   "end_f": 739
+  }
+ ],
+ "total_s": 26.139,
+ "durationInFrames": 784,
+ "measured_track_s": 24.696,
+ "track": "/root/feature-demos/vo-j62/vo-j62.mp3"
+}
