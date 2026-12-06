@@ -1,0 +1,7 @@
+{
+  "id": "j60",
+  "file": "yt-feature-j60.mp4",
+  "title": "One Bot for Action, One for Everything Else | vitalii.no",
+  "description": "A single Telegram bot carried everything about a job application: the job card with its approve button, but also cover letters in two languages, submit receipts, and hand-off notices. The one message that actually needed a tap was getting mixed in with, and buried under, a much larger pile of things that were purely informational.\n\nThe routing rule changed from \"is this about applications?\" to \"does the user have to do something?\". The approval bot now carries only job cards with buttons, blocking questions, 2FA codes, and replies to typed commands. A second bot takes everything else — letters, receipts, screenshots, and manual hand-offs. A shared pollers table replaced the hard-coded message logic so the same split applies everywhere a poller touches these chats.\n\nThe approval bot's feed is now purely things the user needs to act on; everything else is one tap away in the second bot instead of competing for the same attention.\n\n🔗 Full write-up: https://vitalii.no/features/two-telegram-bots-one-rule-does-the-user-have-to-do-something-j60\n📚 All 423 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #telegrambot #nodejs #jobsearch #productivity",
+  "tags": ["telegram bot", "automation", "job search automation", "nodejs", "notification design", "workflow automation", "ai agent", "ux design", "bot architecture", "productivity tools", "vitalii berbeha"]
+}

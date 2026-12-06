@@ -1,0 +1,7 @@
+{"id": "j59", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "You already said yes to the job. Why ask again after filling out the form?"],
+ ["b2", "That checkpoint added no safety — the job was already approved. It just cost money, waking the agent every two minutes to check."],
+ ["b3", "So that step is gone. The agent fills the form with Playwright, screenshots it, and submits — one continuous run."],
+ ["b4", "No second tap needed. You just get a message after, telling you it's done."],
+ ["b5", "Two runs became one. The wake-up cost is now zero."]
+]}

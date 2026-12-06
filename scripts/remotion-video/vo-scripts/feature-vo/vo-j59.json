@@ -1,0 +1,57 @@
+{
+ "id": "j59",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.862,
+  "b2": 8.175,
+  "b3": 7.681,
+  "b4": 4.473,
+  "b5": 3.919
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "You already said yes to the job. Why ask again after filling out the form?",
+   "start_s": 0.5,
+   "end_s": 5.362,
+   "start_f": 15,
+   "end_f": 161
+  },
+  {
+   "beat": "b2",
+   "text": "That checkpoint added no safety \u2014 the job was already approved. It just cost money, waking the agent every two minutes to check.",
+   "start_s": 5.662,
+   "end_s": 13.837,
+   "start_f": 170,
+   "end_f": 415
+  },
+  {
+   "beat": "b3",
+   "text": "So that step is gone. The agent fills the form with Playwright, screenshots it, and submits \u2014 one continuous run.",
+   "start_s": 14.137,
+   "end_s": 21.818,
+   "start_f": 424,
+   "end_f": 655
+  },
+  {
+   "beat": "b4",
+   "text": "No second tap needed. You just get a message after, telling you it's done.",
+   "start_s": 22.118,
+   "end_s": 26.591,
+   "start_f": 664,
+   "end_f": 798
+  },
+  {
+   "beat": "b5",
+   "text": "Two runs became one. The wake-up cost is now zero.",
+   "start_s": 26.891,
+   "end_s": 30.81,
+   "start_f": 807,
+   "end_f": 924
+  }
+ ],
+ "total_s": 32.31,
+ "durationInFrames": 969,
+ "measured_track_s": 30.864,
+ "track": "/root/feature-demos/vo-j59/vo-j59.mp3"
+}

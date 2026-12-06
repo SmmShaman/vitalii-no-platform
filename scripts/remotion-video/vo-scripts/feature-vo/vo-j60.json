@@ -1,0 +1,57 @@
+{
+ "id": "j60",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.994,
+  "b2": 7.346,
+  "b3": 4.244,
+  "b4": 7.981,
+  "b5": 3.585
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Open the bot in Telegram, and the one button you actually needed was buried in clutter.",
+   "start_s": 0.5,
+   "end_s": 5.494,
+   "start_f": 15,
+   "end_f": 165
+  },
+  {
+   "beat": "b2",
+   "text": "Cover letters in two languages, submit receipts, hand-off notices \u2014 all mixed in with the job cards needing a tap.",
+   "start_s": 5.794,
+   "end_s": 13.14,
+   "start_f": 174,
+   "end_f": 394
+  },
+  {
+   "beat": "b3",
+   "text": "So the rule changed to one question: does the user have to act?",
+   "start_s": 13.44,
+   "end_s": 17.684,
+   "start_f": 403,
+   "end_f": 531
+  },
+  {
+   "beat": "b4",
+   "text": "Now one bot holds only things you must do. A second bot takes everything else \u2014 letters, receipts, screenshots.",
+   "start_s": 17.984,
+   "end_s": 25.965,
+   "start_f": 540,
+   "end_f": 779
+  },
+  {
+   "beat": "b5",
+   "text": "Two bots. One rule. Nothing competes anymore.",
+   "start_s": 26.265,
+   "end_s": 29.85,
+   "start_f": 788,
+   "end_f": 896
+  }
+ ],
+ "total_s": 31.35,
+ "durationInFrames": 940,
+ "measured_track_s": 29.904,
+ "track": "/root/feature-demos/vo-j60/vo-j60.mp3"
+}

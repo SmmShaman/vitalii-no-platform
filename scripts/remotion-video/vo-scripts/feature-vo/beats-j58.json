@@ -1,0 +1,7 @@
+{"id": "j58", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Every application solved the same puzzle from scratch — even on a site cracked just yesterday."],
+ ["b2", "The Playwright scripts lived in a folder wiped on every restart. Fifty-eight were written and thrown away in five days."],
+ ["b3", "Like relearning the same lock, every single time."],
+ ["b4", "Now scripts are cached by the website, not the job — one recon, reused by every application on that host."],
+ ["b5", "That recon used to cost 6.8 million tokens every time. Now it costs that once."]
+]}
