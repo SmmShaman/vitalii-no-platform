@@ -1,0 +1,57 @@
+{
+ "id": "v13",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.157,
+  "b2": 5.166,
+  "b3": 5.343,
+  "b4": 5.708,
+  "b5": 7.305
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A two-line caption \u2014 and the system rewrote it into a full article, as if it had read the real story.",
+   "start_s": 0.5,
+   "end_s": 6.657,
+   "start_f": 15,
+   "end_f": 200
+  },
+  {
+   "beat": "b2",
+   "text": "Telegram posts skipped straight to rewriting. No one ever fetched what they linked to.",
+   "start_s": 6.957,
+   "end_s": 12.123,
+   "start_f": 209,
+   "end_f": 364
+  },
+  {
+   "beat": "b3",
+   "text": "Now, anything under 400 characters stops first and fetches the real article.",
+   "start_s": 12.423,
+   "end_s": 17.766,
+   "start_f": 373,
+   "end_f": 533
+  },
+  {
+   "beat": "b4",
+   "text": "Found it? Rewrite from that. Found nothing? Skip it \u2014 never publish a thin rewrite.",
+   "start_s": 18.066,
+   "end_s": 23.774,
+   "start_f": 542,
+   "end_f": 713
+  },
+  {
+   "beat": "b5",
+   "text": "Telegram posts now fetch the real article first, same as RSS \u2014 the bar is 400 characters.",
+   "start_s": 24.074,
+   "end_s": 31.379,
+   "start_f": 722,
+   "end_f": 941
+  }
+ ],
+ "total_s": 32.879,
+ "durationInFrames": 986,
+ "measured_track_s": 31.44,
+ "track": "/root/feature-demos/vo-v13/vo-v13.mp3"
+}

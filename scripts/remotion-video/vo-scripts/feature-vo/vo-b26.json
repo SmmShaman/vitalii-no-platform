@@ -1,0 +1,57 @@
+{
+ "id": "b26",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.694,
+  "b2": 5.249,
+  "b3": 6.509,
+  "b4": 6.978,
+  "b5": 4.489
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A kid's mid bonus round, score climbing \u2014 hits back by accident, and the whole round resets to zero.",
+   "start_s": 0.5,
+   "end_s": 7.194,
+   "start_f": 15,
+   "end_f": 216
+  },
+  {
+   "beat": "b2",
+   "text": "Nothing about their progress changed. All that happened was leaving the screen and coming back.",
+   "start_s": 7.494,
+   "end_s": 12.743,
+   "start_f": 225,
+   "end_f": 382
+  },
+  {
+   "beat": "b3",
+   "text": "Now a React setting remembers which subject that round belongs to, saving the score and every wrong answer.",
+   "start_s": 13.043,
+   "end_s": 19.552,
+   "start_f": 391,
+   "end_f": 587
+  },
+  {
+   "beat": "b4",
+   "text": "Reopen that subject, the round picks up right where it stopped. Switch subjects, it still starts clean.",
+   "start_s": 19.852,
+   "end_s": 26.83,
+   "start_f": 596,
+   "end_f": 805
+  },
+  {
+   "beat": "b5",
+   "text": "Leaving mid-round and coming back no longer costs a kid their score.",
+   "start_s": 27.13,
+   "end_s": 31.619,
+   "start_f": 814,
+   "end_f": 949
+  }
+ ],
+ "total_s": 33.119,
+ "durationInFrames": 994,
+ "measured_track_s": 31.68,
+ "track": "/root/feature-demos/vo-b26/vo-b26.mp3"
+}

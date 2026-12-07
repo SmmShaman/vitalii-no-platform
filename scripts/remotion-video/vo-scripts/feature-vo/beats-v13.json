@@ -1,0 +1,7 @@
+{"id": "v13", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "A two-line caption — and the system rewrote it into a full article, as if it had read the real story."],
+ ["b2", "Telegram posts skipped straight to rewriting. No one ever fetched what they linked to."],
+ ["b3", "Now, anything under 400 characters stops first and fetches the real article."],
+ ["b4", "Found it? Rewrite from that. Found nothing? Skip it — never publish a thin rewrite."],
+ ["b5", "Telegram posts now fetch the real article first, same as RSS — the bar is 400 characters."]
+]}

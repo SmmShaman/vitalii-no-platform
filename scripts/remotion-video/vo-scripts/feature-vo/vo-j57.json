@@ -1,0 +1,57 @@
+{
+ "id": "j57",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.063,
+  "b2": 7.078,
+  "b3": 5.647,
+  "b4": 6.467,
+  "b5": 3.978
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every job match asked for the same thing twice \u2014 tap to draft it, then tap again to approve.",
+   "start_s": 0.5,
+   "end_s": 6.563,
+   "start_f": 15,
+   "end_f": 197
+  },
+  {
+   "beat": "b2",
+   "text": "Neither tap was a real decision. The application was already written. The second tap just slowed the list down.",
+   "start_s": 6.863,
+   "end_s": 13.941,
+   "start_f": 206,
+   "end_f": 418
+  },
+  {
+   "beat": "b3",
+   "text": "Now there's one button: Confirm. It drafts and queues the application in a single tap.",
+   "start_s": 14.241,
+   "end_s": 19.888,
+   "start_f": 427,
+   "end_f": 597
+  },
+  {
+   "beat": "b4",
+   "text": "Nothing was cut to make that possible \u2014 Playwright still screenshots and checks everything before anything is sent.",
+   "start_s": 20.188,
+   "end_s": 26.655,
+   "start_f": 606,
+   "end_f": 800
+  },
+  {
+   "beat": "b5",
+   "text": "Confirming a job application now takes one tap instead of two.",
+   "start_s": 26.955,
+   "end_s": 30.933,
+   "start_f": 809,
+   "end_f": 928
+  }
+ ],
+ "total_s": 32.433,
+ "durationInFrames": 973,
+ "measured_track_s": 30.984,
+ "track": "/root/feature-demos/vo-j57/vo-j57.mp3"
+}

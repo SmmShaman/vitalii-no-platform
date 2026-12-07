@@ -1,0 +1,7 @@
+{"id": "b26", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "A kid's mid bonus round, score climbing — hits back by accident, and the whole round resets to zero."],
+ ["b2", "Nothing about their progress changed. All that happened was leaving the screen and coming back."],
+ ["b3", "Now a React setting remembers which subject that round belongs to, saving the score and every wrong answer."],
+ ["b4", "Reopen that subject, the round picks up right where it stopped. Switch subjects, it still starts clean."],
+ ["b5", "Leaving mid-round and coming back no longer costs a kid their score."]
+]}

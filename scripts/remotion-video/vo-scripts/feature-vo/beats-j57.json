@@ -1,0 +1,7 @@
+{"id": "j57", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Every job match asked for the same thing twice — tap to draft it, then tap again to approve."],
+ ["b2", "Neither tap was a real decision. The application was already written. The second tap just slowed the list down."],
+ ["b3", "Now there's one button: Confirm. It drafts and queues the application in a single tap."],
+ ["b4", "Nothing was cut to make that possible — Playwright still screenshots and checks everything before anything is sent."],
+ ["b5", "Confirming a job application now takes one tap instead of two."]
+]}
