@@ -1,0 +1,71 @@
+{
+ "id": "v13",
+ "composition": "FeatureTelegramFetchOrSkip",
+ "archetype": "2 zoom-in",
+ "mood": "violet",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "titleTakeover",
+   "backdrop": "hub",
+   "data": {
+    "title": "Rewritten, Not Read",
+    "kicker": "From a two-line caption"
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "No one fetched what it linked to",
+    "tags": [
+     "No length check",
+     "Links never opened",
+     "Caption-sized rewrite",
+     "Still gets published"
+    ]
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": "commit",
+   "data": {
+    "from": "Rewrite the caption",
+    "to": "Fetch the real article",
+    "fromLabel": "BEFORE",
+    "toLabel": "NOW",
+    "points": [
+     "Under 400 chars triggers it",
+     "Checks the post's own links",
+     "First real article wins"
+    ]
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "pipelineFlow",
+   "backdrop": "commit2",
+   "data": {
+    "steps": [
+     "Under 400 chars",
+     "Fetch first link",
+     "Real article found"
+    ],
+    "results": [
+     "Rewrite from it",
+     "Skip the post"
+    ]
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "none",
+   "backdrop": null,
+   "data": {
+    "note": "No runtime log on the VPS for this path; lines built from the feature row's own numbers (400-char threshold), never invented."
+   }
+  }
+ ]
+}

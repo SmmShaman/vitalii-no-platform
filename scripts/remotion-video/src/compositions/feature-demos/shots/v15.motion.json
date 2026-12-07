@@ -1,0 +1,67 @@
+{
+  "id": "v15",
+  "composition": "FeatureOpenrouterImageBudget",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Article images were fine — never great.",
+        "line2": "The free generation behind them was always capped.",
+        "keywords": ["free", "always", "capped"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "A prepaid balance for better images, kept as backup",
+        "right": "It just sat there, unspent",
+        "label": "Balance"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Free generation first, balance untouched",
+        "to": "OpenRouter spends the balance first",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": [
+          "google/gemini-2.5-flash-image via OpenRouter",
+          "Runs before any free tier",
+          "~$0.04 per image"
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": [
+          "Balance checked",
+          "Call OpenRouter",
+          "Balance empty, or call fails",
+          "Drop to Cloudflare FLUX (free)",
+          "Then Gemini (free)"
+        ],
+        "result": "Falls back unchanged",
+        "system": "OpenRouter"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "titleTakeover",
+      "backdrop": null,
+      "data": {
+        "title": "~4¢ a Picture",
+        "kicker": "Better by default — until the balance runs out."
+      }
+    }
+  ]
+}

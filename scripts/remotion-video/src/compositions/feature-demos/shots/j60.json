@@ -1,0 +1,28 @@
+{
+  "id": "j60",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/two-telegram-bots-one-rule-does-the-user-have-to-do-something-j60",
+      "frames": 159,
+      "scroll": [[0, 0], [158, 900]],
+      "mouse": [[0, 520, 220], [80, 600, 300], [158, 560, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 229,
+      "scroll": [[0, 0], [228, 2600]],
+      "mouse": [[0, 300, 200], [60, 700, 320], [120, 420, 180], [180, 850, 300], [228, 600, 220]]
+    },
+    {
+      "name": "commits",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commits",
+      "frames": 248,
+      "scroll": [[0, 0], [247, 2000]],
+      "mouse": [[0, 420, 180], [70, 420, 320], [140, 420, 200], [210, 420, 340], [247, 420, 220]]
+    }
+  ]
+}

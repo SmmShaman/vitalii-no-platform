@@ -1,0 +1,21 @@
+{
+  "id": "j58",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/one-recon-per-platform-forever-not-one-recon-per-application-j58",
+      "frames": 155,
+      "scroll": [[0, 0], [154, 700]],
+      "mouse": [[0, 500, 220], [70, 600, 300], [154, 560, 260]]
+    },
+    {
+      "name": "commit1",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commit/646bd77127164fae9771a814146518f7a8c480a6",
+      "frames": 240,
+      "scroll": [[0, 400], [239, 520]],
+      "mouse": [[0, 500, 160], [120, 520, 200], [239, 500, 180]]
+    }
+  ]
+}

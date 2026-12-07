@@ -1,0 +1,48 @@
+{
+  "id": "j60",
+  "composition": "FeatureTwoBotRouting",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": { "title": "Buried in clutter", "kicker": "JobBot Norway — my own job-search bot" }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "One bot, everything mixed in",
+        "tags": ["Cover letters ×2", "Submit receipts", "Hand-off notices", "Job cards too"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "One routing rule:",
+        "line2": "does the user have to act?",
+        "keywords": ["one routing rule", "act"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "commits",
+      "data": {
+        "from": "One bot, everything mixed",
+        "to": "Two bots, one job each",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Bot 1: job cards only", "Bot 2: letters, receipts, hand-offs"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "note": "archetype only: split-duel divider settles fully open on the order side; two-item checklist result holds to the end"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "j62",
+  "viewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-cover-letter-now-gets-written-last-not-first-j62",
+      "frames": 150,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          220
+        ],
+        [
+          149,
+          420
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          600,
+          520
+        ],
+        [
+          75,
+          640,
+          600
+        ],
+        [
+          149,
+          600,
+          660
+        ]
+      ]
+    }
+  ]
+}

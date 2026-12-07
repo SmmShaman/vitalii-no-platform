@@ -1,0 +1,52 @@
+{
+  "id": "j62",
+  "composition": "FeatureLetterWrittenLast",
+  "archetype": "2 zoom-in",
+  "mood": "dawn",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": {
+        "title": "LETTER WRITTEN BEFORE THE FORM",
+        "kicker": "JobBot Norway — my own job-search system"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "It used to write the letter FIRST — before it had even seen the form.",
+        "tags": ["WRITES FIRST", "GUESSES CONTENT", "SEES FORM LATER"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "schematic application form, fields fill in order: Name, Experience, Skills checked, Cover Letter field left for last"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Letter written FIRST",
+        "to": "Letter written LAST",
+        "points": ["Every other field filled", "Then the cover letter", "Only if the form has one"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "LogWindow, 6 lines built from the feature row: manual-review poll reports counts without waking the agent, fill-run finishes other fields, cover letter written last, ends on '1 fewer wasted wake-up this check'"
+      }
+    }
+  ]
+}

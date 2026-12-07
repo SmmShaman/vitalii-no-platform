@@ -1,0 +1,82 @@
+{
+  "id": "j61",
+  "viewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/finding-the-employers-real-application-form-for-free-j61",
+      "frames": 150,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          240
+        ],
+        [
+          149,
+          440
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          600,
+          520
+        ],
+        [
+          75,
+          650,
+          600
+        ],
+        [
+          149,
+          600,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "commit",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commit/0e7473f3c09ca4ca87c7270e009ac5862553c28e",
+      "frames": 140,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          520
+        ],
+        [
+          139,
+          980
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          640,
+          60
+        ],
+        [
+          70,
+          660,
+          50
+        ],
+        [
+          139,
+          700,
+          70
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "v16",
+  "viewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/telegram-sourced-articles-stop-crediting-the-channel-they-came-from-v16",
+      "frames": 150,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          230
+        ],
+        [
+          149,
+          430
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          600,
+          520
+        ],
+        [
+          75,
+          640,
+          600
+        ],
+        [
+          149,
+          600,
+          660
+        ]
+      ]
+    },
+    {
+      "name": "commit",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/commit/59c896d114032212a8243f52841f4c22b9aa906b",
+      "frames": 140,
+      "scroll": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          480
+        ],
+        [
+          139,
+          900
+        ]
+      ],
+      "mouse": [
+        [
+          0,
+          640,
+          60
+        ],
+        [
+          70,
+          660,
+          50
+        ],
+        [
+          139,
+          700,
+          70
+        ]
+      ]
+    }
+  ]
+}

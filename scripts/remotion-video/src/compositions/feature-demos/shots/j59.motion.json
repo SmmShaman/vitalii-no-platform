@@ -1,0 +1,46 @@
+{
+  "id": "j59",
+  "composition": "FeatureAgentSubmitsFormItselfJ59",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": { "title": "Why ask again?", "kicker": "JobBot Norway — applies to jobs in Norway on its own" }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "No safety added, real cost",
+        "tags": ["Job already approved", "Wakes every 2 min", "Re-reads full context", "Pure waiting cost"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": "commit2",
+      "data": {
+        "steps": ["Fill form (Playwright)", "Screenshot", "Submit"],
+        "result": "One continuous run",
+        "system": "Playwright"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Confirm button, every time",
+        "to": "FYI message, no buttons",
+        "points": ["No second tap", "Agent submits itself", "Told after, not before"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "note": "archetype only: timeline ribbon collapses to one continuous run, full width, all 4 nodes lit; stats '2 runs -> 1' and 'wake-ups: 0' hold to the end"
+    }
+  ]
+}

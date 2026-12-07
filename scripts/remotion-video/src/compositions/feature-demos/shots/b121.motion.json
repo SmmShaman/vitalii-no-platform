@@ -1,0 +1,67 @@
+{
+  "id": "b121",
+  "composition": "FeatureNewListenButtonTurnsB121",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Only an adult could press play.",
+        "line2": "A bedtime story. A voice note. A song.",
+        "keywords": ["adult", "press", "play"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "Kiosk already turns questions into AI videos",
+        "right": "A plain recording still had nowhere to go",
+        "label": "Gap"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Ask an adult to press play",
+        "to": "Kid presses OK — it plays",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": [
+          "Green Listen button appears on the TV",
+          "Up / Down switches recordings",
+          "Left / Right seeks ±15 seconds"
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": [
+          "Sent to Telegram bot",
+          "Downloaded (< 20 MB)",
+          "Stored privately",
+          "Row saved to database",
+          "Listen button lights up"
+        ],
+        "result": "Plays within seconds",
+        "system": "Telegram bot"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "titleTakeover",
+      "backdrop": null,
+      "data": {
+        "title": "20 MB, Instantly",
+        "kicker": "No AI video. No rendering. Just sound."
+      }
+    }
+  ]
+}

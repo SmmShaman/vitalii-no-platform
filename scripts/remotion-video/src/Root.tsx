@@ -362,6 +362,8 @@ import { FeatureHoldAnswerListeningGateB30 } from "./compositions/feature-demos/
 import { FeatureTwoPhonesPlayBattleshipB120 } from "./compositions/feature-demos/FeatureTwoPhonesPlayBattleshipB120";
 import { FeatureKiosksBoardLearned000B119 } from "./compositions/feature-demos/FeatureKiosksBoardLearned000B119";
 import { FeatureCheckerUsedRunAfterB113 } from "./compositions/feature-demos/FeatureCheckerUsedRunAfterB113";
+import { FeatureNewListenButtonTurnsB121 } from "./compositions/feature-demos/FeatureNewListenButtonTurnsB121";
+import { FeatureEveryWallLessonWasB112 } from "./compositions/feature-demos/FeatureEveryWallLessonWasB112";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1360,11 +1362,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureOneButtonConfirm"
         component={FeatureOneButtonConfirm}
-        durationInFrames={450}
+        durationInFrames={973}
         fps={30}
         width={1280}
         height={720}
       />
+
 
       <Composition
         id="FeatureFormFillCache"
@@ -1850,7 +1853,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureTelegramFetchOrSkip"
         component={FeatureTelegramFetchOrSkip}
-        durationInFrames={450}
+        durationInFrames={986}
         fps={30}
         width={1280}
         height={720}
@@ -3583,6 +3586,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureCheckerUsedRunAfterB113"
         component={FeatureCheckerUsedRunAfterB113}
         durationInFrames={844}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureNewListenButtonTurnsB121"
+        component={FeatureNewListenButtonTurnsB121}
+        durationInFrames={946}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureEveryWallLessonWasB112"
+        component={FeatureEveryWallLessonWasB112}
+        durationInFrames={926}
         fps={30}
         width={1280}
         height={720}

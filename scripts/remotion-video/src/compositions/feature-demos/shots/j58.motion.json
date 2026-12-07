@@ -1,0 +1,42 @@
+{
+  "id": "j58",
+  "composition": "FeatureFormFillCache",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": { "title": "Solved it already?", "kicker": "JobBot Norway — applies to jobs in Norway on its own" }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "Wiped on every restart",
+        "tags": ["58 scripts in 5 days", "0 ever reused", "Folder cleared each run", "Pure rework cost"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": { "line1": "Relearning the same lock", "line2": "every single time", "keywords": ["same lock", "every time"] }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": "commit1",
+      "data": {
+        "steps": ["Detect ATS host", "Write recon once", "Cache by host", "Reuse for every job"],
+        "result": "One recon, reused forever",
+        "system": "form-filling cache"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "note": "archetype only: hero-number band blows up full frame — '6.8M' tokens fontSize>=200, label 'per recon, every time' shrinks to 'once', secondary line '58 recons -> 1' holds to the end"
+    }
+  ]
+}

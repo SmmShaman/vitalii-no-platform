@@ -1,0 +1,56 @@
+{
+  "id": "v16",
+  "composition": "FeatureTelegramCreditStrip",
+  "archetype": "5 ledger",
+  "mood": "sand",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": {
+        "title": "CREDIT WENT TO THE WRONG SITE",
+        "kicker": "Portfolio & News Platform — my site + content pipeline"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "Still credited the channel it came from.",
+        "tags": ["PHOTO CREDIT", "SOURCE LINK", "18 ARTICLES", "ALREADY REWRITTEN"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "Some sources we'd rather not point to",
+        "claims": [
+          { "text": "Safe to send readers there", "verdict": "no" },
+          { "text": "Already rewritten in-house", "verdict": "yes" }
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "commit",
+      "data": {
+        "from": "Scattered per-component checks",
+        "to": "One rule file, site-wide",
+        "points": ["Telegram source -> drop credit + link", "Other sources -> useful links stay", "lib/source-policy.ts"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "Ledger flips from red to green with the credit/link rows struck through; LogWindow built from the feature's own numbers: all 18 Telegram-sourced articles fixed, publisher-sourced articles keep their credit unchanged, ends on 18/18 fixed"
+      }
+    }
+  ]
+}

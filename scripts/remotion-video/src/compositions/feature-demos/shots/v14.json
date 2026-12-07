@@ -1,0 +1,55 @@
+{
+  "id": "v14",
+  "viewport": {
+    "width": 1120,
+    "height": 466
+  },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/a-free-gemini-key-now-pre-screens-articles-before-they-reach-the-paid-llm-pool-v14",
+      "frames": 221,
+      "scroll": [
+        [0, 0],
+        [110, 260],
+        [220, 520]
+      ],
+      "mouse": [
+        [0, 520, 200],
+        [110, 600, 260],
+        [220, 560, 300]
+      ]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 156,
+      "scroll": [
+        [0, 0],
+        [78, 280],
+        [155, 560]
+      ],
+      "mouse": [
+        [0, 560, 220],
+        [78, 600, 280],
+        [155, 580, 320]
+      ]
+    },
+    {
+      "name": "commit",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/commit/5583bccf",
+      "frames": 194,
+      "scroll": [
+        [0, 0],
+        [97, 400],
+        [193, 700]
+      ],
+      "mouse": [
+        [0, 600, 200],
+        [97, 650, 300],
+        [193, 600, 350]
+      ]
+    }
+  ]
+}

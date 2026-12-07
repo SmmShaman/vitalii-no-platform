@@ -1,0 +1,57 @@
+{
+  "id": "b26",
+  "composition": "FeatureHittingBackMidBonusB26",
+  "archetype": "3 card deck",
+  "mood": "slate",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Score climbing in the Bonus Round",
+        "line2": "One accidental Back wipes it to zero",
+        "keywords": ["Bonus Round", "wipes it"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "Something broke the round",
+        "right": "Just left the screen and came back",
+        "label": "Actually"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Any Back = reset to zero",
+        "to": "Remembers this subject's round",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Saves the score", "Saves wrong answers", "One saved React setting"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Leave the screen", "Reopen a subject", "Match saved state?"],
+        "results": ["Resumes where it stopped", "New subject starts clean"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "none",
+      "backdrop": null,
+      "data": {
+        "note": "No runtime log on the VPS for this path; lines built from the feature row's own facts (per-subject state, score+wrong answers persisted), never invented."
+      }
+    }
+  ]
+}

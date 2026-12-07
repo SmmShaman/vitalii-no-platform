@@ -1,0 +1,56 @@
+{
+  "id": "j61",
+  "composition": "FeatureAtsResolverFree",
+  "archetype": "1 timeline ribbon",
+  "mood": "violet",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": {
+        "title": "TOKENS BURNED BEFORE YOU CLICK",
+        "kicker": "JobBot Norway — my own job-search system"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "Agent guessed the apply page, blind.",
+        "tags": ["READ EVERY LISTING", "SEARCHED THE WEB", "16.1M TOKENS/DAY", "0 APPS SENT"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "commit",
+      "data": {
+        "from": "LLM reasons about the match",
+        "to": "Script compares the words",
+        "points": ["word-overlap vs known ATS domains", "no agent turn spent", "same listings, zero tokens"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "ATS = the software behind a careers page",
+        "claims": [
+          { "text": "Known ATS domains", "verdict": "yes" },
+          { "text": "LinkedIn, Finn.no, Indeed", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "LogWindow, 7 lines built from the feature's own numbers: old agent burned 16.1M tokens on 13 jobs on 2026-07-29 with zero applications sent; new resolver tries DuckDuckGo, then SearxNG, then Google CSE (capped 80/day) in order, matches by word-overlap against known ATS domains, only ever writes jobs.external_apply_url, ends on zero subscription tokens to resolve a form"
+      }
+    }
+  ]
+}

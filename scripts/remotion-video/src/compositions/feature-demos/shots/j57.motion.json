@@ -1,0 +1,56 @@
+{
+  "id": "j57",
+  "composition": "FeatureOneButtonConfirm",
+  "archetype": "6 sidebar",
+  "mood": "dawn",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": {
+        "title": "Confirm Once, Not Twice",
+        "kicker": "Every job match, same two taps"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": "page2",
+      "data": {
+        "line1": "Neither tap was a real decision",
+        "line2": "The application was already written",
+        "keywords": ["real decision", "already written"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "commit",
+      "data": {
+        "from": "Draft, then approve",
+        "to": "One button: Confirm",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Drafts the application", "Queues it immediately", "One tap, not two"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Confirm tapped", "Playwright screenshot", "Checks pass"],
+        "results": ["Queued for sending"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "none",
+      "backdrop": null,
+      "data": {
+        "note": "No runtime log on the VPS for this path; lines built from the feature row's own facts (one-at-a-time queue, unchanged Playwright check), never invented."
+      }
+    }
+  ]
+}

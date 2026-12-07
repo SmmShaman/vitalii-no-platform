@@ -1,0 +1,64 @@
+{
+  "id": "v14",
+  "composition": "FeatureGeminiPreScreen",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Low-quality articles were slipping past moderation.",
+        "line2": "Link dumps, off-topic posts, plain self-promotion.",
+        "keywords": ["slipping", "dumps", "self-promotion"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "Ran on the same pool used to rewrite every article",
+        "right": "Never built to be strict",
+        "label": "Moderation"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "commit",
+      "data": {
+        "from": "Shared LLM pool (rewrites + moderation)",
+        "to": "Dedicated free Gemini key, moderation only",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["No billing attached", "Used for nothing else", "Its own free-tier quota"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": [
+          "Free Gemini key screens first",
+          "Catches what the old check missed",
+          "Free quota spent for the day",
+          "Falls back to the shared pool"
+        ],
+        "result": "Falls back only once spent",
+        "system": "Gemini pre-screen"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "targetOverrun",
+      "backdrop": null,
+      "data": {
+        "label": "Screening calls per day",
+        "value": 100,
+        "target": 500,
+        "unit": "calls/day"
+      }
+    }
+  ]
+}
