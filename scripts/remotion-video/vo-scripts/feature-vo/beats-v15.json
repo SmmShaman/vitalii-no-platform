@@ -1,0 +1,7 @@
+{"id": "v15", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Article images were fine — never great. The free generation behind them was always capped."],
+ ["b2", "Meanwhile a small prepaid balance for better images just sat there, unspent."],
+ ["b3", "Now the pipeline spends it first, through OpenRouter, before falling back to anything free."],
+ ["b4", "Run out of balance, or the call fails, and it drops straight back to the old free path."],
+ ["b5", "Better pictures by default — roughly four cents each, until the money's gone."]
+]}

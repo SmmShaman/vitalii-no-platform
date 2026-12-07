@@ -1,0 +1,57 @@
+{
+ "id": "b121",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.333,
+  "b2": 6.139,
+  "b3": 4.743,
+  "b4": 5.811,
+  "b5": 5.307
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A parent sends a bedtime story. A voice note. A song. But only an adult could press play.",
+   "start_s": 0.5,
+   "end_s": 6.833,
+   "start_f": 15,
+   "end_f": 205
+  },
+  {
+   "beat": "b2",
+   "text": "The kiosk already made AI videos from spoken questions \u2014 but a plain recording had nowhere to go.",
+   "start_s": 7.133,
+   "end_s": 13.272,
+   "start_f": 214,
+   "end_f": 398
+  },
+  {
+   "beat": "b3",
+   "text": "Now a green Listen button turns the kiosk into the kid's own jukebox.",
+   "start_s": 13.572,
+   "end_s": 18.315,
+   "start_f": 407,
+   "end_f": 549
+  },
+  {
+   "beat": "b4",
+   "text": "Send it through Telegram, press OK, and it plays \u2014 no rendering, nothing to build.",
+   "start_s": 18.615,
+   "end_s": 24.426,
+   "start_f": 558,
+   "end_f": 733
+  },
+  {
+   "beat": "b5",
+   "text": "Just sound, playing within seconds, up to Telegram's own 20 megabyte limit.",
+   "start_s": 24.726,
+   "end_s": 30.033,
+   "start_f": 742,
+   "end_f": 901
+  }
+ ],
+ "total_s": 31.533,
+ "durationInFrames": 946,
+ "measured_track_s": 30.096,
+ "track": "/root/feature-demos/vo-b121/vo-b121.mp3"
+}

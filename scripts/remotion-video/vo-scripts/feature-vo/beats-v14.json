@@ -1,0 +1,7 @@
+{"id": "v14", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Low-quality articles were slipping past moderation — link dumps, off-topic posts, plain self-promotion."],
+ ["b2", "It ran on the same pool used to rewrite every article — never built to be strict."],
+ ["b3", "Now moderation gets its own free Gemini key, used for nothing else, no billing attached."],
+ ["b4", "It catches what the old check missed, falling back to the shared pool only once spent."],
+ ["b5", "About 100 screening calls run free each day, well under its 500 a day cap."]
+]}

@@ -1,0 +1,57 @@
+{
+ "id": "v15",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.777,
+  "b2": 5.085,
+  "b3": 5.604,
+  "b4": 5.316,
+  "b5": 5.023
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Article images were fine \u2014 never great. The free generation behind them was always capped.",
+   "start_s": 0.5,
+   "end_s": 6.277,
+   "start_f": 15,
+   "end_f": 188
+  },
+  {
+   "beat": "b2",
+   "text": "Meanwhile a small prepaid balance for better images just sat there, unspent.",
+   "start_s": 6.577,
+   "end_s": 11.662,
+   "start_f": 197,
+   "end_f": 350
+  },
+  {
+   "beat": "b3",
+   "text": "Now the pipeline spends it first, through OpenRouter, before falling back to anything free.",
+   "start_s": 11.962,
+   "end_s": 17.566,
+   "start_f": 359,
+   "end_f": 527
+  },
+  {
+   "beat": "b4",
+   "text": "Run out of balance, or the call fails, and it drops straight back to the old free path.",
+   "start_s": 17.866,
+   "end_s": 23.182,
+   "start_f": 536,
+   "end_f": 695
+  },
+  {
+   "beat": "b5",
+   "text": "Better pictures by default \u2014 roughly four cents each, until the money's gone.",
+   "start_s": 23.482,
+   "end_s": 28.505,
+   "start_f": 704,
+   "end_f": 855
+  }
+ ],
+ "total_s": 30.005,
+ "durationInFrames": 900,
+ "measured_track_s": 28.56,
+ "track": "/root/feature-demos/vo-v15/vo-v15.mp3"
+}

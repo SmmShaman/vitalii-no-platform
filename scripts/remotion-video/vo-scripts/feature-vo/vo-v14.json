@@ -1,0 +1,57 @@
+{
+ "id": "v14",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.083,
+  "b2": 4.899,
+  "b3": 6.156,
+  "b4": 5.297,
+  "b5": 5.551
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Low-quality articles were slipping past moderation \u2014 link dumps, off-topic posts, plain self-promotion.",
+   "start_s": 0.5,
+   "end_s": 7.583,
+   "start_f": 15,
+   "end_f": 227
+  },
+  {
+   "beat": "b2",
+   "text": "It ran on the same pool used to rewrite every article \u2014 never built to be strict.",
+   "start_s": 7.883,
+   "end_s": 12.782,
+   "start_f": 236,
+   "end_f": 383
+  },
+  {
+   "beat": "b3",
+   "text": "Now moderation gets its own free Gemini key, used for nothing else, no billing attached.",
+   "start_s": 13.082,
+   "end_s": 19.238,
+   "start_f": 392,
+   "end_f": 577
+  },
+  {
+   "beat": "b4",
+   "text": "It catches what the old check missed, falling back to the shared pool only once spent.",
+   "start_s": 19.538,
+   "end_s": 24.835,
+   "start_f": 586,
+   "end_f": 745
+  },
+  {
+   "beat": "b5",
+   "text": "About 100 screening calls run free each day, well under its 500 a day cap.",
+   "start_s": 25.135,
+   "end_s": 30.686,
+   "start_f": 754,
+   "end_f": 921
+  }
+ ],
+ "total_s": 32.186,
+ "durationInFrames": 966,
+ "measured_track_s": 30.744,
+ "track": "/root/feature-demos/vo-v14/vo-v14.mp3"
+}
