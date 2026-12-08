@@ -93,18 +93,19 @@ const ProductPlate: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        left: 420,
-        top: 14,
-        width: 440,
-        height: 34,
-        background: "rgba(0,0,0,0.72)",
+        left: 380,
+        top: 10,
+        width: 520,
+        height: 42,
+        background: "rgba(0,0,0,0.82)",
         borderRadius: 6,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         color: "#fff",
-        fontSize: 14,
-        fontWeight: 700,
+        fontSize: 18,
+        fontWeight: 800,
+        letterSpacing: 0.3,
         fontFamily,
       }}
     >
@@ -282,13 +283,13 @@ const GateFootnote: React.FC = () => {
 
 /** b5: drawn LogWindow (real numbers from solution_en) + closing stat trio. */
 const LOG_LINES: LogLine[] = [
-  { t: "rm", text: "auto-built template email generator", tone: "danger" },
-  { t: "rm", text: "fixed send queue + category-priority sort", tone: "danger" },
-  { t: "rm", text: "samples section, settings tab", tone: "danger" },
-  { t: "stage", text: "Analysis -> Package -> Cabinet -> Letter -> Reaction -> Client", tone: "accent" },
-  { t: "add", text: "approval_gate field on campaign package", tone: "success" },
-  { t: "gate", text: "checked on card before cabinet link can send", tone: "success" },
-  { t: "queue", text: "starts empty — firm added only once letter is sent", tone: "muted" },
+  { t: "REMOVED", text: "auto-built template email generator", tone: "danger" },
+  { t: "REMOVED", text: "fixed send queue + category-priority sort", tone: "danger" },
+  { t: "REMOVED", text: "samples section, settings tab", tone: "danger" },
+  { t: "STAGES", text: "Analysis -> Package -> Cabinet -> Letter -> Reaction -> Client", tone: "accent" },
+  { t: "ADDED", text: "approval gate field on every campaign package", tone: "success" },
+  { t: "GATE", text: "must pass before the cabinet link can send", tone: "success" },
+  { t: "QUEUE", text: "starts empty — firm added only once the letter is sent", tone: "muted" },
 ];
 
 const StatTrio: React.FC = () => {
@@ -383,7 +384,7 @@ const Inner: React.FC = () => {
         data={{
           wrong: "Auto-template + fixed queue + settings tab",
           right: "Owner writes & sends the first letter personally",
-          label: "GONE",
+          label: "NOW",
         }}
       />
 
