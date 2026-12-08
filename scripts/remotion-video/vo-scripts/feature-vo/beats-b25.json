@@ -1,0 +1,7 @@
+{"id": "b25", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A parent grants a quick TV pass. But it could quietly run for up to twelve hours - no automatic end, no guarantee the screen ever locked back up."],
+  ["b2", "Like a parking meter that never expired after the car left."],
+  ["b3", "Now the pass hard-caps at sixty minutes, and burns instantly if the kid steps back on camera."],
+  ["b4", "A Cloudflare Workers check now fires from two signals, so the TV relocks even if one check misses it."],
+  ["b5", "Parent passes shrank from twelve hours to sixty minutes."]
+]}

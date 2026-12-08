@@ -1,0 +1,57 @@
+{
+ "id": "b25",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 9.528,
+  "b2": 3.364,
+  "b3": 5.871,
+  "b4": 6.577,
+  "b5": 3.551
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A parent grants a quick TV pass. But it could quietly run for up to twelve hours - no automatic end, no guarantee the screen ever locked back up.",
+   "start_s": 0.5,
+   "end_s": 10.028,
+   "start_f": 15,
+   "end_f": 301
+  },
+  {
+   "beat": "b2",
+   "text": "Like a parking meter that never expired after the car left.",
+   "start_s": 10.328,
+   "end_s": 13.692,
+   "start_f": 310,
+   "end_f": 411
+  },
+  {
+   "beat": "b3",
+   "text": "Now the pass hard-caps at sixty minutes, and burns instantly if the kid steps back on camera.",
+   "start_s": 13.992,
+   "end_s": 19.863,
+   "start_f": 420,
+   "end_f": 596
+  },
+  {
+   "beat": "b4",
+   "text": "A Cloudflare Workers check now fires from two signals, so the TV relocks even if one check misses it.",
+   "start_s": 20.163,
+   "end_s": 26.74,
+   "start_f": 605,
+   "end_f": 802
+  },
+  {
+   "beat": "b5",
+   "text": "Parent passes shrank from twelve hours to sixty minutes.",
+   "start_s": 27.04,
+   "end_s": 30.591,
+   "start_f": 811,
+   "end_f": 918
+  }
+ ],
+ "total_s": 32.091,
+ "durationInFrames": 963,
+ "measured_track_s": 30.648,
+ "track": "/root/feature-demos/vo-b25/vo-b25.mp3"
+}

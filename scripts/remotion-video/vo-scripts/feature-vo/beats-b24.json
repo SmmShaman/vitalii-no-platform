@@ -1,0 +1,7 @@
+{"id": "b24", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A kid finishes their homework and earns screen time - but the badge on the TV still blinks off, because the camera briefly lost track of their face."],
+  ["b2", "It was like a traffic light wired to a different sensor than the one actually controlling the gate."],
+  ["b3", "Now a single Cloudflare Workers check decides both the badge and the actual unlock, not two separate rules computed apart."],
+  ["b4", "The badge can no longer disagree with what the TV is actually doing."],
+  ["b5", "Two signals. Now just one."]
+]}

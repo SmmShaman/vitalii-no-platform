@@ -1,0 +1,57 @@
+{
+ "id": "b24",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 8.293,
+  "b2": 5.26,
+  "b3": 7.496,
+  "b4": 4.298,
+  "b5": 2.293
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A kid finishes their homework and earns screen time - but the badge on the TV still blinks off, because the camera briefly lost track of their face.",
+   "start_s": 0.5,
+   "end_s": 8.793,
+   "start_f": 15,
+   "end_f": 264
+  },
+  {
+   "beat": "b2",
+   "text": "It was like a traffic light wired to a different sensor than the one actually controlling the gate.",
+   "start_s": 9.093,
+   "end_s": 14.353,
+   "start_f": 273,
+   "end_f": 431
+  },
+  {
+   "beat": "b3",
+   "text": "Now a single Cloudflare Workers check decides both the badge and the actual unlock, not two separate rules computed apart.",
+   "start_s": 14.653,
+   "end_s": 22.149,
+   "start_f": 440,
+   "end_f": 664
+  },
+  {
+   "beat": "b4",
+   "text": "The badge can no longer disagree with what the TV is actually doing.",
+   "start_s": 22.449,
+   "end_s": 26.747,
+   "start_f": 673,
+   "end_f": 802
+  },
+  {
+   "beat": "b5",
+   "text": "Two signals. Now just one.",
+   "start_s": 27.047,
+   "end_s": 29.34,
+   "start_f": 811,
+   "end_f": 880
+  }
+ ],
+ "total_s": 30.84,
+ "durationInFrames": 925,
+ "measured_track_s": 29.4,
+ "track": "/root/feature-demos/vo-b24/vo-b24.mp3"
+}
