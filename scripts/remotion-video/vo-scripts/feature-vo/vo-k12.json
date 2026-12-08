@@ -1,0 +1,57 @@
+{
+ "id": "k12",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.094,
+  "b2": 7.646,
+  "b3": 6.461,
+  "b4": 4.769,
+  "b5": 6.309
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A firm used to get seven random images with no story \u2014 and had to invent what to even say about them.",
+   "start_s": 0.5,
+   "end_s": 6.594,
+   "start_f": 15,
+   "end_f": 198
+  },
+  {
+   "beat": "b2",
+   "text": "A new pipeline, built in Node.js, studies the real product and picks exactly one campaign worth running.",
+   "start_s": 6.894,
+   "end_s": 14.54,
+   "start_f": 207,
+   "end_f": 436
+  },
+  {
+   "beat": "b3",
+   "text": "It writes the posts too \u2014 pitch, Norwegian text, and translation \u2014 so nothing's left blank.",
+   "start_s": 14.84,
+   "end_s": 21.301,
+   "start_f": 445,
+   "end_f": 639
+  },
+  {
+   "beat": "b4",
+   "text": "If there's nothing real to sell, it stops, instead of faking a campaign.",
+   "start_s": 21.601,
+   "end_s": 26.37,
+   "start_f": 648,
+   "end_f": 791
+  },
+  {
+   "beat": "b5",
+   "text": "Seven scattered images are now one real campaign, with its own name, goal, and finished posts.",
+   "start_s": 26.67,
+   "end_s": 32.979,
+   "start_f": 800,
+   "end_f": 989
+  }
+ ],
+ "total_s": 34.479,
+ "durationInFrames": 1034,
+ "measured_track_s": 33.048,
+ "track": "/root/feature-demos/vo-k12/vo-k12.mp3"
+}

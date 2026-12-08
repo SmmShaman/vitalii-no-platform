@@ -1,0 +1,57 @@
+{
+ "id": "k13",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.658,
+  "b2": 3.088,
+  "b3": 7.808,
+  "b4": 4.654,
+  "b5": 5.611
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The system used to build its own template email and queue firms in a fixed order \u2014 even though the owner now sends the first letter personally.",
+   "start_s": 0.5,
+   "end_s": 8.158,
+   "start_f": 15,
+   "end_f": 245
+  },
+  {
+   "beat": "b2",
+   "text": "That whole auto-queue and template system is gone.",
+   "start_s": 8.458,
+   "end_s": 11.546,
+   "start_f": 254,
+   "end_f": 346
+  },
+  {
+   "beat": "b3",
+   "text": "The client card now follows six real stages \u2014 from first analysis to final reaction \u2014 straight from what actually happened.",
+   "start_s": 11.846,
+   "end_s": 19.654,
+   "start_f": 355,
+   "end_f": 590
+  },
+  {
+   "beat": "b4",
+   "text": "And nothing moves to the next stage without the owner's explicit approval first.",
+   "start_s": 19.954,
+   "end_s": 24.608,
+   "start_f": 599,
+   "end_f": 738
+  },
+  {
+   "beat": "b5",
+   "text": "One campaign, six honest stages, zero steps that can slip through unapproved.",
+   "start_s": 24.908,
+   "end_s": 30.519,
+   "start_f": 747,
+   "end_f": 916
+  }
+ ],
+ "total_s": 32.019,
+ "durationInFrames": 961,
+ "measured_track_s": 30.576,
+ "track": "/root/feature-demos/vo-k13/vo-k13.mp3"
+}
