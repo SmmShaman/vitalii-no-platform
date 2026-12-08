@@ -1,0 +1,14 @@
+{
+  "id": "k12",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-analysis-now-picks-one-real-campaign-from-up-to-4-candidates-then-writes-k12",
+      "frames": 180,
+      "scroll": [[0, 0], [90, 280], [179, 520]],
+      "mouse": [[0, 560, 233], [70, 560, 160], [150, 560, 340], [179, 560, 340]]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{"id": "k11", "beats": [
+ {"beat": "b1", "effect": "titleTakeover", "backdrop": "page", "data": {
+   "title": "Blind sending",
+   "kicker": "OLD FLOW"
+ }},
+ {"beat": "b2", "effect": "handoffExplain", "backdrop": null, "data": {
+   "from": "Plain email attachment",
+   "to": "Private firm page",
+   "points": ["Only that firm can open it", "Replaces the old attachment"]
+ }},
+ {"beat": "b3", "effect": "cardCounter", "backdrop": null, "data": {
+   "cards": [{"label": "Liked", "value": 1}, {"label": "Not now", "value": 1}, {"label": "Want video", "value": 1}],
+   "unit": "tap",
+   "totalLabel": "One tap, three choices"
+ }},
+ {"beat": "b4", "effect": "hubRouting", "backdrop": null, "data": {
+   "inputs": ["Like tap", "Not-now tap", "Video-request tap"],
+   "hub": "Owner's Telegram",
+   "output": "Instant ping"
+ }},
+ {"beat": "b5", "effect": "drawn", "note": "archetype element only: ledger total row resolves (reactions/hour, taps/hour) + LogWindow with real lines built from solution_en, holds at full brightness — last beat, never the feature page or hub"}
+]}

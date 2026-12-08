@@ -1,0 +1,21 @@
+{
+  "id": "b26",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/hitting-back-mid-bonus-round-no-longer-wipes-the-score-b26",
+      "frames": 210,
+      "scroll": [[0, 0], [209, 420]],
+      "mouse": [[0, 560, 200], [100, 560, 260], [209, 560, 320]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 166,
+      "scroll": [[0, 0], [165, 900]],
+      "mouse": [[0, 300, 180], [80, 620, 260], [165, 460, 220]]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{"id": "k12", "beats": [
+ {"beat": "b1", "effect": "titleTakeover", "backdrop": "page", "data": {
+   "title": "Seven images. No story.",
+   "kicker": "OLD FLOW"
+ }},
+ {"beat": "b2", "effect": "funnelAbsorption", "backdrop": null, "data": {
+   "inputs": ["Real product data", "One selling period", "Up to 4 candidates"],
+   "result": "1 chosen campaign"
+ }},
+ {"beat": "b3", "effect": "cardCounter", "backdrop": null, "data": {
+   "cards": [{"label": "Pitch", "value": 1}, {"label": "Norwegian text", "value": 1}, {"label": "Ukrainian text", "value": 1}],
+   "unit": "post",
+   "totalLabel": "Nothing left blank"
+ }},
+ {"beat": "b4", "effect": "handoffExplain", "backdrop": null, "data": {
+   "from": "Always forces a campaign",
+   "to": "Stops with no real angle",
+   "points": ["No product photo -> stop", "Dead channel -> stop"]
+ }},
+ {"beat": "b5", "effect": "drawn", "note": "archetype element only: LogWindow with real lines built from solution_en (candidates considered, chosen campaign, posts written, translation, fact guard, reviewer) + closing stat trio (7 old images / 1 campaign / 0 blank posts), holds at full brightness — last beat, never the feature page or hub"}
+]}

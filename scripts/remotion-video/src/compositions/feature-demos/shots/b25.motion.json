@@ -1,0 +1,59 @@
+{
+  "id": "b25",
+  "composition": "FeatureParentPassExpiresEvenB25",
+  "archetype": "1 timeline",
+  "mood": "sand",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "copyCorrection",
+      "backdrop": "page",
+      "data": {
+        "wrong": "A quick pass ends quickly",
+        "right": "It could quietly run for up to 12 hours",
+        "label": "No automatic end"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "quoteMarker",
+      "backdrop": null,
+      "data": {
+        "quote": "Like a parking meter that never expired after the car left.",
+        "highlight": "never expired",
+        "source": "The old behavior"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Runs up to 12 hours",
+        "to": "Hard-caps at 60 minutes",
+        "points": ["Burns instantly if the kid returns on camera", "No more unwatched runtime"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Presence check", "PC heartbeat", "Cloudflare Worker checks both", "TV relocks"],
+        "result": "Relock fires even if one signal misses it",
+        "system": "workers/youtube-gate/index.js"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Parent pass duration",
+        "a": { "label": "Before", "value": 720 },
+        "b": { "label": "Now", "value": 60 },
+        "unit": "min"
+      }
+    }
+  ]
+}

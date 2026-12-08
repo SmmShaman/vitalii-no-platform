@@ -1,0 +1,20 @@
+{"id": "k13", "beats": [
+ {"beat": "b1", "effect": "cornerTags", "backdrop": "page", "data": {
+   "statement": "Old flow: template email + fixed send order",
+   "tags": ["Auto-built template", "Fixed send order", "Settings tab"]
+ }},
+ {"beat": "b2", "effect": "copyCorrection", "backdrop": null, "data": {
+   "wrong": "Auto-template + fixed queue + settings tab",
+   "right": "Owner writes & sends the first letter personally",
+   "label": "GONE"
+ }},
+ {"beat": "b3", "effect": "drawn", "note": "archetype element only: six-chip stage grid (Analysis, Package, Cabinet, Letter, Reaction, Client) drawn from solution_en stage bar, no catalog effect — pipelineFlow truncates to 5 steps and would misrepresent the real count of six"},
+ {"beat": "b4", "effect": "handoffExplain", "backdrop": null, "data": {
+   "from": "Stage change",
+   "to": "Approval gate",
+   "fromLabel": "BEFORE",
+   "toLabel": "AFTER",
+   "points": ["Checked right on the client card", "Must pass before cabinet link can send"]
+ }},
+ {"beat": "b5", "effect": "drawn", "note": "archetype element only: LogWindow with 7 real lines built from solution_en facts + closing stat trio (1 campaign / 6 stages / 0 unapproved), holds at full brightness — last beat, never the feature page or hub"}
+]}

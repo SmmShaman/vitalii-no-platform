@@ -1,27 +1,27 @@
 {
   "id": "b26",
   "composition": "FeatureHittingBackMidBonusB26",
-  "archetype": "3 card deck",
+  "archetype": "2 zoom-in",
   "mood": "slate",
   "beats": [
     {
       "beat": "b1",
-      "effect": "keywordCaption",
+      "effect": "quoteMarker",
       "backdrop": "page",
       "data": {
-        "line1": "Score climbing in the Bonus Round",
-        "line2": "One accidental Back wipes it to zero",
-        "keywords": ["Bonus Round", "wipes it"]
+        "quote": "The score was climbing in extra-practice mode, then one accidental tap on the back button and the whole round was gone.",
+        "highlight": "one accidental tap",
+        "source": "Round reset to zero"
       }
     },
     {
       "beat": "b2",
-      "effect": "copyCorrection",
+      "effect": "keywordCaption",
       "backdrop": "hub",
       "data": {
-        "wrong": "Something broke the round",
-        "right": "Just left the screen and came back",
-        "label": "Actually"
+        "line1": "Nothing about their progress changed.",
+        "line2": "They just left the screen and came back.",
+        "keywords": ["Nothing changed", "left", "came back"]
       }
     },
     {
@@ -29,11 +29,9 @@
       "effect": "handoffExplain",
       "backdrop": null,
       "data": {
-        "from": "Any Back = reset to zero",
-        "to": "Remembers this subject's round",
-        "fromLabel": "BEFORE",
-        "toLabel": "NOW",
-        "points": ["Saves the score", "Saves wrong answers", "One saved React setting"]
+        "from": "Round forgets everything",
+        "to": "Round remembers its subject",
+        "points": ["Keeps the current score", "Keeps the round number", "Keeps every wrong answer"]
       }
     },
     {
@@ -41,16 +39,18 @@
       "effect": "pipelineFlow",
       "backdrop": null,
       "data": {
-        "steps": ["Leave the screen", "Reopen a subject", "Match saved state?"],
-        "results": ["Resumes where it stopped", "New subject starts clean"]
+        "steps": ["Leave mid-round", "Reopen same subject", "Resumes exactly there"],
+        "result": "Switch subjects -> starts clean",
+        "system": "TasksPage.tsx"
       }
     },
     {
       "beat": "b5",
-      "effect": "none",
+      "effect": "titleTakeover",
       "backdrop": null,
       "data": {
-        "note": "No runtime log on the VPS for this path; lines built from the feature row's own facts (per-subject state, score+wrong answers persisted), never invented."
+        "title": "Score no longer wiped",
+        "kicker": "Leaving and coming back costs nothing"
       }
     }
   ]

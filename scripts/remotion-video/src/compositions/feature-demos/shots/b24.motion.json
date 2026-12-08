@@ -1,0 +1,59 @@
+{
+  "id": "b24",
+  "composition": "FeatureTvBadgeStoppedBlinkingB24",
+  "archetype": "0 split-duel",
+  "mood": "dawn",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "copyCorrection",
+      "backdrop": "page",
+      "data": {
+        "wrong": "Badge off means not eligible",
+        "right": "The camera just missed the face for a frame",
+        "label": "Actually"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "A traffic light wired to",
+        "line2": "a different sensor than the gate",
+        "keywords": ["different sensor", "traffic light"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Camera flag + server rule",
+        "to": "One shared Workers check",
+        "points": ["/watch and /status share one source", "Badge finally matches the real unlock"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Tasks done, or parent pass active", "/watch and /status compute eligibility", "Badge and TV unlock read the same value"],
+        "result": "No more camera-driven mismatch",
+        "system": "workers/youtube-gate/index.js"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Signals deciding the badge",
+        "a": { "label": "Before", "value": 2 },
+        "b": { "label": "Now", "value": 1 },
+        "unit": "signals"
+      }
+    }
+  ]
+}

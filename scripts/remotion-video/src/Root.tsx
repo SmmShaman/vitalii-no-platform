@@ -364,6 +364,12 @@ import { FeatureKiosksBoardLearned000B119 } from "./compositions/feature-demos/F
 import { FeatureCheckerUsedRunAfterB113 } from "./compositions/feature-demos/FeatureCheckerUsedRunAfterB113";
 import { FeatureNewListenButtonTurnsB121 } from "./compositions/feature-demos/FeatureNewListenButtonTurnsB121";
 import { FeatureEveryWallLessonWasB112 } from "./compositions/feature-demos/FeatureEveryWallLessonWasB112";
+import { FeatureKlientsClientCardFollowsK13 } from "./compositions/feature-demos/FeatureKlientsClientCardFollowsK13";
+import { FeatureKlientsAnalysisPicksOneK12 } from "./compositions/feature-demos/FeatureKlientsAnalysisPicksOneK12";
+import { FeatureKlientGivesEveryFirmK11 } from "./compositions/feature-demos/FeatureKlientGivesEveryFirmK11";
+import { FeatureHittingBackMidBonusB26 } from "./compositions/feature-demos/FeatureHittingBackMidBonusB26";
+import { FeatureParentPassExpiresEvenB25 } from "./compositions/feature-demos/FeatureParentPassExpiresEvenB25";
+import { FeatureTvBadgeStoppedBlinkingB24 } from "./compositions/feature-demos/FeatureTvBadgeStoppedBlinkingB24";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -3604,6 +3610,60 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureEveryWallLessonWasB112"
         component={FeatureEveryWallLessonWasB112}
         durationInFrames={926}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsClientCardFollowsK13"
+        component={FeatureKlientsClientCardFollowsK13}
+        durationInFrames={961}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsAnalysisPicksOneK12"
+        component={FeatureKlientsAnalysisPicksOneK12}
+        durationInFrames={1034}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientGivesEveryFirmK11"
+        component={FeatureKlientGivesEveryFirmK11}
+        durationInFrames={959}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureHittingBackMidBonusB26"
+        component={FeatureHittingBackMidBonusB26}
+        durationInFrames={994}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureParentPassExpiresEvenB25"
+        component={FeatureParentPassExpiresEvenB25}
+        durationInFrames={963}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureTvBadgeStoppedBlinkingB24"
+        component={FeatureTvBadgeStoppedBlinkingB24}
+        durationInFrames={925}
         fps={30}
         width={1280}
         height={720}
