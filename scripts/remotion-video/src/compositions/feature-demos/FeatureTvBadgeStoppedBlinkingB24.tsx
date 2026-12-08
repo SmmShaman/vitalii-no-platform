@@ -196,6 +196,90 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/** b3 supplement: handoffExplain draws its "to" box + points list on the right side only,
+ * leaving the left ~half of the frame empty for a beat this length. Fills it with the
+ * "before" side of the handoff (the data's own "from" text), clear of the footer
+ * (DuelFooter starts at y=590, so content stays at y<=560). */
+const HandoffFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const p = tween(t, 0.2, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: 220,
+        width: 480,
+        height: 150,
+        background: P.card,
+        border: `2px solid ${P.dangerEdge}`,
+        borderRadius: 8,
+        boxShadow: "7px 7px 0 rgba(0,0,0,0.4)",
+        padding: "18px 26px",
+        boxSizing: "border-box",
+        opacity: p,
+        transform: `translateY(${(1 - p) * 20}px)`,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>BEFORE</div>
+      <div style={{ fontSize: 24, fontWeight: 800, color: P.ink, marginTop: 6 }}>
+        Two separate checks
+      </div>
+      <div style={{ fontSize: 16, fontWeight: 600, color: P.muted, marginTop: 6 }}>
+        Camera flag + server rule
+      </div>
+    </div>
+  );
+};
+
+/** b4 supplement: pipelineFlow's own diagram sits small, top-left, leaving most of the
+ * frame empty for a beat this length. The data's own "result" and "system" credit land
+ * late under pace(); shown immediately to the right of the diagram, clear of the footer. */
+const PipelineFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const p = tween(t, 0.25, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 420,
+        top: 200,
+        width: 780,
+        opacity: p,
+        transform: `translateY(${(1 - p) * 20}px)`,
+        fontFamily,
+      }}
+    >
+      <div
+        style={{
+          background: P.successBg,
+          border: `2px solid ${P.successEdge}`,
+          borderRadius: 8,
+          boxShadow: "7px 7px 0 rgba(0,0,0,0.4)",
+          padding: "20px 28px",
+        }}
+      >
+        <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>RESULT</div>
+        <div style={{ fontSize: 28, fontWeight: 800, color: P.ink, marginTop: 6 }}>
+          No more camera-driven mismatch
+        </div>
+      </div>
+      <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 14 }}>
+        workers/youtube-gate/index.js
+      </div>
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -243,6 +327,7 @@ const Inner: React.FC = () => {
           points: ["/watch and /status share one source", "Badge finally matches the real unlock"],
         }}
       />
+      <HandoffFootnote />
 
       {/* b4 - how it actually computes; the one tech credit lives on this frame */}
       <MotionInsert
@@ -257,6 +342,7 @@ const Inner: React.FC = () => {
           system: "workers/youtube-gate/index.js",
         }}
       />
+      <PipelineFootnote />
 
       {/* b5 - the verdict, holds to the end */}
       <MotionInsert

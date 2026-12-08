@@ -211,6 +211,122 @@ const LowerThird: React.FC = () => {
   );
 };
 
+/** b3 supplement: handoffExplain's own "points" list lands only after this beat's
+ * midpoint once pace() speeds it up for a beat this short. Sits between the effect's
+ * safe bottom (~y587) and the lower-third bar (y>=606), full width — nothing else
+ * draws there in b3 (LowerThird's chip row is at y>=606). */
+const B3_POINTS: string[] = ["Keeps the current score", "Keeps the round number", "Keeps every wrong answer"];
+
+const HandoffPointsRow: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const chipW = (1200 - 40) / 3;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {B3_POINTS.map((text, i) => {
+        const p = tween(t, 0.3 + i * 0.2, 0.3, ease.power3Out);
+        return (
+          <div
+            key={text}
+            style={{
+              position: "absolute",
+              left: 40 + i * (chipW + 20),
+              top: 500,
+              width: chipW,
+              height: 86,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 6,
+              boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 14px",
+              textAlign: "center",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 16}px)`,
+            }}
+          >
+            <div style={{ fontSize: 15, fontWeight: 700, color: P.ink }}>{text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** b4 supplement: pipelineFlow's own diagram sits small, top-left, leaving most of the
+ * frame empty for a beat this length. Filled to the right of it (x>=420), clear of the
+ * lower-third bar (y>=606). */
+const PIPELINE_STEPS: string[] = ["Leave mid-round", "Reopen same subject", "Resumes exactly there"];
+
+const PipelineFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 420,
+          top: 40,
+          width: 780,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.72)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 19,
+            fontWeight: 800,
+          }}
+        >
+          Switch subjects → starts clean
+        </div>
+      </div>
+      {PIPELINE_STEPS.map((step, i) => {
+        const p = tween(t, 0.3 + i * 0.22, 0.3, ease.power3Out);
+        return (
+          <div
+            key={step}
+            style={{
+              position: "absolute",
+              left: 420,
+              top: 140 + i * 150,
+              width: 780,
+              height: 120,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.35)",
+              display: "flex",
+              alignItems: "center",
+              gap: 18,
+              padding: "0 28px",
+              opacity: p,
+              transform: `translateX(${(1 - p) * 24}px)`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.muted, width: 28 }}>{`0${i + 1}`}</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: P.ink }}>{step}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -260,6 +376,7 @@ const Inner: React.FC = () => {
           points: ["Keeps the current score", "Keeps the round number", "Keeps every wrong answer"],
         }}
       />
+      <HandoffPointsRow />
 
       {/* b4 - how it works, stage by stage; the one tech credit lives on this frame */}
       <MotionInsert
@@ -274,6 +391,7 @@ const Inner: React.FC = () => {
           system: "TasksPage.tsx",
         }}
       />
+      <PipelineFootnote />
 
       {/* b5 - the verdict, holds to the end */}
       <MotionInsert

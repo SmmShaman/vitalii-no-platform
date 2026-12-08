@@ -45,7 +45,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
-import { punchScale } from "../../components/effects/motion/grammar";
+import { punchScale, tween, ease } from "../../components/effects/motion/grammar";
 import { LogWindow, type LogLine } from "./live-primitives";
 import shotsFile from "./shots/k11.json";
 
@@ -223,6 +223,154 @@ const TechCaption: React.FC = () => {
   );
 };
 
+/** b2 supplement: handoffExplain's own "points" list lands only after this beat's
+ * midpoint once pace() speeds it up for a beat this short, leaving the left two-thirds
+ * of the frame mostly empty. x stays <=820 so this never touches the ledger (x>=860). */
+const B2_POINTS: { tag: string; text: string }[] = [
+  { tag: "LOCKED", text: "Only that firm can open its page" },
+  { tag: "REPLACES", text: "No more plain email attachment" },
+];
+
+const HandoffFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B2 || frame >= B3) return null;
+  const t = sec(frame, B2, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 40,
+          width: 780,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.72)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 19,
+            fontWeight: 800,
+            fontFamily,
+          }}
+        >
+          Each firm now gets its own private page
+        </div>
+      </div>
+      {B2_POINTS.map((pt, i) => {
+        const p = tween(t, 0.3 + i * 0.25, 0.3, ease.power3Out);
+        return (
+          <div
+            key={pt.tag}
+            style={{
+              position: "absolute",
+              left: 40 + i * 400,
+              top: 560,
+              width: 380,
+              height: 120,
+              background: P.card,
+              border: `2px solid ${P.accentEdge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.3)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "0 22px",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>{pt.tag}</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: P.ink, marginTop: 4 }}>{pt.text}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+/** b4 supplement: hubRouting's single output ("Instant ping") and its route only
+ * reach the hub after this beat's midpoint for a 108-frame beat — leaving only the
+ * three stacked input boxes + hub visible. Same safe x<=820 strip as b2. */
+const B4_POINTS: { tag: string; text: string }[] = [
+  { tag: "HUB", text: "All three taps land in one Telegram chat" },
+  { tag: "PING", text: "Owner sees it the second it happens" },
+];
+
+const PingFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 40,
+          width: 780,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.72)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 19,
+            fontWeight: 800,
+            fontFamily,
+          }}
+        >
+          Every tap funnels into one instant ping
+        </div>
+      </div>
+      {B4_POINTS.map((pt, i) => {
+        const p = tween(t, 0.3 + i * 0.25, 0.3, ease.power3Out);
+        return (
+          <div
+            key={pt.tag}
+            style={{
+              position: "absolute",
+              left: 40 + i * 400,
+              top: 560,
+              width: 380,
+              height: 120,
+              background: P.card,
+              border: `2px solid ${P.accentEdge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.3)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "0 22px",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>{pt.tag}</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: P.ink, marginTop: 4 }}>{pt.text}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 /** b5: drawn LogWindow — real facts from solution_en, no invented runtime log. */
 const LOG_LINES: LogLine[] = [
   { t: "send", text: "firm opens its own private page, not an attachment", tone: "accent" },
@@ -277,6 +425,7 @@ const Inner: React.FC = () => {
           points: ["Only that firm can open it", "Replaces the old attachment"],
         }}
       />
+      <HandoffFootnote />
 
       {/* b3 — the three tap choices */}
       <MotionInsert
@@ -309,6 +458,7 @@ const Inner: React.FC = () => {
           output: "Instant ping",
         }}
       />
+      <PingFootnote />
 
       {/* b5 — the result, drawn, holds to the end */}
       <ResultPanel />

@@ -201,6 +201,85 @@ const StageGrid: React.FC = () => {
   );
 };
 
+/** b4 supplement: handoffExplain's own cam-move + points land late and off to one
+ * side at 1280x720 scale, leaving the top and bottom bands empty at the measured
+ * midpoint. Two labelled before/after chips, drawn directly (no cam-move wait). */
+const GATE_CHIPS: { tag: string; text: string; tone: "danger" | "success" }[] = [
+  { tag: "BEFORE", text: "Stage flips the moment a reply lands", tone: "danger" },
+  { tag: "AFTER", text: "Owner taps Approve before it moves", tone: "success" },
+];
+
+const GateFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 40,
+          width: 1280,
+          display: "flex",
+          justifyContent: "center",
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.72)",
+            padding: "10px 28px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 20,
+            fontWeight: 800,
+            letterSpacing: 0.5,
+            fontFamily,
+          }}
+        >
+          Nothing moves to the next stage without the owner's OK
+        </div>
+      </div>
+      {GATE_CHIPS.map((chip, i) => {
+        const p = tween(t, 0.3 + i * 0.25, 0.3, ease.power3Out);
+        const bg = chip.tone === "danger" ? P.dangerBg : P.successBg;
+        const edge = chip.tone === "danger" ? P.dangerEdge : P.successEdge;
+        return (
+          <div
+            key={chip.tag}
+            style={{
+              position: "absolute",
+              left: 330 + i * 470,
+              top: 548,
+              width: 440,
+              height: 132,
+              background: bg,
+              border: `2px solid ${edge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.2)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "0 26px",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.muted }}>{chip.tag}</div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: P.ink, marginTop: 4 }}>{chip.text}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 /** b5: drawn LogWindow (real numbers from solution_en) + closing stat trio. */
 const LOG_LINES: LogLine[] = [
   { t: "rm", text: "auto-built template email generator", tone: "danger" },
@@ -326,6 +405,7 @@ const Inner: React.FC = () => {
           points: ["Checked right on the client card", "Must pass before cabinet link can send"],
         }}
       />
+      <GateFootnote />
 
       {/* b5 — the result, drawn, holds to the end */}
       <ResultPanel />
