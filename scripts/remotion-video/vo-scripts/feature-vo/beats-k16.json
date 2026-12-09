@@ -1,0 +1,7 @@
+{"id": "k16", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "A client clicks order. Norwegian law gives fourteen days to change their mind, but nothing told them, and nothing proved it."],
+ ["b2", "No terms page existed, no record of what anyone agreed to, no proof a buyer saw their rights."],
+ ["b3", "A new terms module, built on Cloudflare, now logs every version — from gifts to subscriptions — each one timestamped."],
+ ["b4", "The moment someone opens the terms, the cabinet remembers which version, and when."],
+ ["b5", "Zero orders once proved that. Every paid order does now."]
+]}

@@ -1,0 +1,7 @@
+{
+  "id": "k15",
+  "file": "yt-feature-k15.mp4",
+  "title": "A Public Price Page Finally Exists Outside the Cabinet | vitalii.no",
+  "description": "How a public price page let Klient be found by someone who was never personally emailed.\n\nEvery price and package used to live behind a personal cabinet link that only an existing lead ever received by email. There was no public page a stranger could find through search or a shared link to see what Klient actually sells.\n\nA new public landing page now lives on the reserved tjenester host, built from the exact same price data as the private cabinet so the numbers never drift apart between the two. The page is indexable by search engines and deliberately carries no lead-capture forms — it is a pure information page that sends an interested visitor onward instead of trying to convert them on the spot.\n\nFor the first time, someone outside the direct-outreach pipeline can land on a page, see the full price list, and find Klient without ever having been personally emailed a cabinet link first.\n\n🔗 Full write-up: https://vitalii.no/features/a-public-price-page-now-exists-outside-anyones-private-cabinet-k15\n📚 All 424 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#webdevelopment #seo #cloudflare #pricing #leadgeneration",
+  "tags": ["public pricing page", "seo", "cloudflare workers", "nodejs", "landing page", "lead generation", "pricing strategy", "webdevelopment", "discoverability", "saas", "vitalii berbeha"]
+}

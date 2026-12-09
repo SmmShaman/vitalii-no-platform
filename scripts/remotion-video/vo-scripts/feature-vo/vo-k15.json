@@ -1,0 +1,57 @@
+{
+ "id": "k15",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.05,
+  "b2": 5.418,
+  "b3": 6.294,
+  "b4": 5.377,
+  "b5": 5.162
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Someone finds you online, wants to know what you charge. There's nothing to show them.",
+   "start_s": 0.5,
+   "end_s": 5.55,
+   "start_f": 15,
+   "end_f": 166
+  },
+  {
+   "beat": "b2",
+   "text": "Every price lived behind a private link that only an existing lead ever received by email.",
+   "start_s": 5.85,
+   "end_s": 11.268,
+   "start_f": 176,
+   "end_f": 338
+  },
+  {
+   "beat": "b3",
+   "text": "A new public page, hosted on Cloudflare, now shows that same price list to anyone who finds it.",
+   "start_s": 11.568,
+   "end_s": 17.862,
+   "start_f": 347,
+   "end_f": 536
+  },
+  {
+   "beat": "b4",
+   "text": "No signup form, no pressure \u2014 just the prices, built to be found by search.",
+   "start_s": 18.162,
+   "end_s": 23.539,
+   "start_f": 545,
+   "end_f": 706
+  },
+  {
+   "beat": "b5",
+   "text": "For the first time, a stranger can land on that page and find Klient on their own.",
+   "start_s": 23.839,
+   "end_s": 29.001,
+   "start_f": 715,
+   "end_f": 870
+  }
+ ],
+ "total_s": 30.501,
+ "durationInFrames": 915,
+ "measured_track_s": 29.064,
+ "track": "/root/feature-demos/vo-k15/vo-k15.mp3"
+}

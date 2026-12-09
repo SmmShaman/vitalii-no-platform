@@ -1,0 +1,7 @@
+{"id": "k14", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "A client is watching their free video, excited — and there's nothing else to buy. Just an email, and a wait."],
+ ["b2", "Only one item in the whole cabinet could be bought. Everything else meant calling or emailing, and waiting."],
+ ["b3", "Now every package links straight to one shared order form, right from that same page."],
+ ["b4", "It works instantly with JavaScript, or falls back safely if it's off."],
+ ["b5", "What used to take days of email now takes one form submission."]
+]}

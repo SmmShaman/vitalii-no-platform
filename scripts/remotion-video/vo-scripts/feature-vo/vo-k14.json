@@ -1,0 +1,57 @@
+{
+ "id": "k14",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.762,
+  "b2": 5.914,
+  "b3": 5.448,
+  "b4": 4.594,
+  "b5": 4.105
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A client is watching their free video, excited \u2014 and there's nothing else to buy. Just an email, and a wait.",
+   "start_s": 0.5,
+   "end_s": 7.262,
+   "start_f": 15,
+   "end_f": 218
+  },
+  {
+   "beat": "b2",
+   "text": "Only one item in the whole cabinet could be bought. Everything else meant calling or emailing, and waiting.",
+   "start_s": 7.562,
+   "end_s": 13.476,
+   "start_f": 227,
+   "end_f": 404
+  },
+  {
+   "beat": "b3",
+   "text": "Now every package links straight to one shared order form, right from that same page.",
+   "start_s": 13.776,
+   "end_s": 19.224,
+   "start_f": 413,
+   "end_f": 577
+  },
+  {
+   "beat": "b4",
+   "text": "It works instantly with JavaScript, or falls back safely if it's off.",
+   "start_s": 19.524,
+   "end_s": 24.118,
+   "start_f": 586,
+   "end_f": 724
+  },
+  {
+   "beat": "b5",
+   "text": "What used to take days of email now takes one form submission.",
+   "start_s": 24.418,
+   "end_s": 28.523,
+   "start_f": 733,
+   "end_f": 856
+  }
+ ],
+ "total_s": 30.023,
+ "durationInFrames": 901,
+ "measured_track_s": 28.584,
+ "track": "/root/feature-demos/vo-k14/vo-k14.mp3"
+}

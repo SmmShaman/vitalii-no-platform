@@ -1,0 +1,57 @@
+{
+ "id": "k16",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.576,
+  "b2": 6.447,
+  "b3": 8.009,
+  "b4": 5.137,
+  "b5": 3.9
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A client clicks order. Norwegian law gives fourteen days to change their mind, but nothing told them, and nothing proved it.",
+   "start_s": 0.5,
+   "end_s": 8.076,
+   "start_f": 15,
+   "end_f": 242
+  },
+  {
+   "beat": "b2",
+   "text": "No terms page existed, no record of what anyone agreed to, no proof a buyer saw their rights.",
+   "start_s": 8.376,
+   "end_s": 14.823,
+   "start_f": 251,
+   "end_f": 445
+  },
+  {
+   "beat": "b3",
+   "text": "A new terms module, built on Cloudflare, now logs every version \u2014 from gifts to subscriptions \u2014 each one timestamped.",
+   "start_s": 15.123,
+   "end_s": 23.132,
+   "start_f": 454,
+   "end_f": 694
+  },
+  {
+   "beat": "b4",
+   "text": "The moment someone opens the terms, the cabinet remembers which version, and when.",
+   "start_s": 23.432,
+   "end_s": 28.569,
+   "start_f": 703,
+   "end_f": 857
+  },
+  {
+   "beat": "b5",
+   "text": "Zero orders once proved that. Every paid order does now.",
+   "start_s": 28.869,
+   "end_s": 32.769,
+   "start_f": 866,
+   "end_f": 983
+  }
+ ],
+ "total_s": 34.269,
+ "durationInFrames": 1028,
+ "measured_track_s": 32.832,
+ "track": "/root/feature-demos/vo-k16/vo-k16.mp3"
+}
