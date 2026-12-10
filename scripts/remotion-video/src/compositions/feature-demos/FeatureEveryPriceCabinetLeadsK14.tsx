@@ -16,8 +16,8 @@
 //             handoffExplain: one item -> every package, over the middle of the
 //             page. Duel flips to NOW.
 // b4 586-733  "it works instantly with JavaScript, or falls back safely if it's
-//             off" pipelineFlow: click -> JS runs -> form opens, with a fallback
-//             branch, over the bottom of the page.
+//             off" handoffExplain: JS off -> plain link fallback, JS on -> the
+//             form opens instantly, over the bottom of the page.
 // b5 733-901  "what used to take days of email now takes one form submission"
 //             drawn LogWindow (no runtime log exists for this product — lines
 //             built from the problem/solution/result facts); holds to the end.
@@ -205,15 +205,21 @@ const Inner: React.FC = () => {
       {/* b4 — instant with JavaScript, safe fallback if it's off */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page-deep" from={B4} hold={B5 - B4} />}
       <MotionInsert
-        effect="pipelineFlow"
+        effect="handoffExplain"
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
         plate={0.7}
         data={{
-          steps: ["Click a package", "JavaScript runs", "Form opens instantly"],
-          results: ["Instant order form", "Plain link fallback if JS is off"],
-          system: "Order flow",
+          from: "Falls back to a plain link if JS is off",
+          to: "Form opens instantly with JavaScript",
+          fromLabel: "JS OFF",
+          toLabel: "JS ON",
+          points: [
+            "Click opens the shared order form either way",
+            "Instant popup when JavaScript is running",
+            "No more email back-and-forth to buy",
+          ],
         }}
       />
 

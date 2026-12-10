@@ -9,13 +9,15 @@
 //               needed a human tap before it went live — every single time."
 // b2 (179-435): cornerTags, drawn over github commits. Two safety limits sat in settings,
 //               unused: 30/day, 1/day LinkedIn. Code never checked either.
-// b3 (435-544): drawn-only risk flash — a busy morning could blow through both, unnoticed.
-//               No catalog effect (keeps the clip from reusing an effect).
+// b3 (435-544): drawn-only risk flash over github commits — a busy morning could blow
+//               through both, unnoticed; both limits restated as side chips (30/day,
+//               1/day LinkedIn). No catalog effect (keeps the clip from reusing an effect).
 // b4 (544-728): drawn-only LogWindow "schedule-publisher" — the product has no runtime log
 //               on the VPS, so every line here is built from the feature's own real numbers
 //               (30/day cap, 1/day LinkedIn cap, ~7-min slot spacing), never invented.
-// b5 (728-877): targetOverrun, drawn. value===target (30/30): the queue stops the instant
-//               the cap is hit. Ends at full brightness, no fade, no feature page or hub.
+// b5 (728-877): targetOverrun over github commits. value===target (30/30): the queue stops
+//               the instant the cap is hit. Ends at full brightness, no fade, no feature
+//               page or hub.
 //
 // Persistent element: a horizontal timeline ribbon (archetype 1), y>=600, stamps land
 // left-to-right and accumulate — "Manual tap" -> "Limits unused" -> "Risk window" ->
@@ -147,7 +149,7 @@ const RiskFlash: React.FC<{ from: number; dur: number }> = ({ from, dur }) => {
   if (local < 0 || local >= dur) return null;
   const a = interpolate(local, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ background: "#2B140D" }}>
+    <AbsoluteFill style={{ background: "rgba(43,20,13,0.82)" }}>
       <div
         style={{
           position: "absolute",
@@ -176,6 +178,40 @@ const RiskFlash: React.FC<{ from: number; dur: number }> = ({ from, dur }) => {
           A busy morning could blow past both
         </div>
         <div style={{ fontSize: 22, color: "#F3D9BD", marginTop: 10 }}>nobody would notice</div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 80,
+          top: 230,
+          width: 260,
+          padding: "20px 24px",
+          background: "rgba(252,165,165,0.12)",
+          border: "2px solid #FCA5A5",
+          borderRadius: 12,
+          opacity: a,
+          transform: `translateX(${(1 - a) * -30}px)`,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 700, color: "#F3D9BD", letterSpacing: 1 }}>DAILY CAP</div>
+        <div style={{ fontSize: 40, fontWeight: 800, color: "#FCA5A5", marginTop: 6 }}>30/day</div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          top: 230,
+          width: 260,
+          padding: "20px 24px",
+          background: "rgba(252,165,165,0.12)",
+          border: "2px solid #FCA5A5",
+          borderRadius: 12,
+          opacity: a,
+          transform: `translateX(${(1 - a) * 30}px)`,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 700, color: "#F3D9BD", letterSpacing: 1 }}>LINKEDIN CAP</div>
+        <div style={{ fontSize: 40, fontWeight: 800, color: "#FCA5A5", marginTop: 6 }}>1/day</div>
       </div>
     </AbsoluteFill>
   );
@@ -237,6 +273,9 @@ const Inner: React.FC = () => {
         />
       )}
 
+      {cut(frame, B3, B4) === 1 && (
+        <LiveBackdrop file={shots} shot="commits" from={B3} hold={B4 - B3} />
+      )}
       {cut(frame, B3, B4) === 1 && <RiskFlash from={B3} dur={B4 - B3} />}
 
       {frame >= B4 && frame < B5 && (
@@ -259,6 +298,7 @@ const Inner: React.FC = () => {
         </>
       )}
 
+      {frame >= B5 && <LiveBackdrop file={shots} shot="commits" from={B5} hold={END - B5} />}
       {frame >= B5 && (
         <MotionInsert
           effect="targetOverrun"
@@ -266,7 +306,6 @@ const Inner: React.FC = () => {
           dur={END - B5}
           accent={ACCENT}
           plate={0.66}
-          base={STAGE}
           data={{
             label: "articles published today",
             value: 30,

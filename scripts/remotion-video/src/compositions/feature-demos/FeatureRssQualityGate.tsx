@@ -14,8 +14,9 @@
 // b4 (550-760): drawn-only LogWindow "analyze-rss-article" — the product has no runtime
 //               log on the VPS, so every line is built from the feature's own real
 //               settings (RSS_MIN_RELEVANCE_SCORE=5, MIN_QUALITY_SCORE=6), never invented.
-// b5 (760-958): percentRing, drawn. 35% of already-published RSS would be rejected under
-//               the same gate. Ends at full brightness, no fade, no feature page or hub.
+// b5 (760-958): percentRing over github commits. 35% of already-published RSS would be
+//               rejected under the same gate. Ends at full brightness, no fade, no feature
+//               page or hub.
 //
 // Persistent element: a hero number (archetype 7) in a fixed top band, fontSize 220,
 // owning the frame from beat 1 — evidence builds underneath it. The digit + its label
@@ -202,6 +203,7 @@ const Inner: React.FC = () => {
         </>
       )}
 
+      {frame >= B5 && <LiveBackdrop file={shots} shot="commits" from={B5} hold={END - B5} />}
       {frame >= B5 && (
         <MotionInsert
           effect="percentRing"
@@ -209,7 +211,6 @@ const Inner: React.FC = () => {
           dur={END - B5}
           accent={ACCENT}
           plate={0.66}
-          base={STAGE}
           data={{
             value: 35,
             label: "of already-published RSS would be rejected",

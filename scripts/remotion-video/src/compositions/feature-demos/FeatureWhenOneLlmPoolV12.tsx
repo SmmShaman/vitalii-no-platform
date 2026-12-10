@@ -3,13 +3,15 @@
 //
 // b1  (15-197):  titleTakeover over the feature's own page. Names the product: "Portfolio &
 //                News Platform — vitalii.no's own site + pipeline" (kicker line).
-// b2  (197-455): cornerTags, drawn — rewrite / moderation / image prompts all leaned on one pool.
+// b2  (197-455): cornerTags over the feature's own page — rewrite / moderation / image
+//                prompts all leaned on one pool (4th tag: the daily budget gate).
 // b3  (455-701): handoffExplain over github commits — one pool, no backup -> pool after pool.
 //                Single tech name used in the whole clip: Supabase (function that routes calls),
 //                glossed once in the lower-third caption.
 // b4  (701-866): pipelineFlow over github actions — the call tries pool 1, then 2, 3, 4.
-// b5  (866-1004): groupedBars, drawn — 13 articles stranded that day vs 0 now, 1 pool vs 5 in
-//                the chain. Ends at full brightness, no fade, no feature page or hub on screen.
+// b5  (866-1004): groupedBars over the github actions page — 13 articles stranded that day vs
+//                0 now, 1 pool vs 5 in the chain. Ends at full brightness, no fade, no feature
+//                page or hub on screen.
 //
 // Persistent element: the pool-chain lower third (archetype 2, zoom-in camera), b1 through b5.
 // It starts as a wide view of all five pools and narrows/pans, beat by beat, onto a single
@@ -185,16 +187,18 @@ const Inner: React.FC = () => {
       )}
 
       {cut(frame, B2, B3) === 1 && (
+        <LiveBackdrop file={shots} shot="page" from={B2} hold={B3 - B2} />
+      )}
+      {cut(frame, B2, B3) === 1 && (
         <MotionInsert
           effect="cornerTags"
           from={B2}
           dur={B3 - B2}
           accent={ACCENT}
           plate={0.66}
-          base={STAGE}
           data={{
             statement: "Rewrite. Moderation. Image prompts. One shared pool.",
-            tags: ["rewrite", "moderation", "image prompts"],
+            tags: ["rewrite", "moderation", "image prompts", "budget gate"],
           }}
         />
       )}
@@ -212,7 +216,12 @@ const Inner: React.FC = () => {
           data={{
             from: "One pool, no backup",
             to: "Pool after pool, four lined up",
-            points: ["Supabase function routes each call", "first dry pool skipped, not retried"],
+            points: [
+              "Supabase function routes each call",
+              "First dry pool skipped, not retried",
+              "A daily budget gate caps the paid provider",
+              "Every call logs its own usage",
+            ],
             fromLabel: "BEFORE",
             toLabel: "NOW",
           }}
@@ -237,6 +246,7 @@ const Inner: React.FC = () => {
         />
       )}
 
+      {frame >= B5 && <LiveBackdrop file={shots} shot="actions" from={B5} hold={END - B5} />}
       {frame >= B5 && (
         <MotionInsert
           effect="groupedBars"
@@ -244,7 +254,6 @@ const Inner: React.FC = () => {
           dur={END - B5}
           accent={ACCENT}
           plate={0.66}
-          base={STAGE}
           data={{
             series: ["That day", "Now"],
             metrics: [
