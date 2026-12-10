@@ -1,0 +1,57 @@
+{
+ "id": "v12",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.772,
+  "b2": 8.279,
+  "b3": 7.931,
+  "b4": 5.169,
+  "b5": 3.13
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "One day, the shared pool of outside writing help ran dry \u2014 mid-shift, no warning.",
+   "start_s": 0.5,
+   "end_s": 6.272,
+   "start_f": 15,
+   "end_f": 188
+  },
+  {
+   "beat": "b2",
+   "text": "Every rewrite, every moderation check, every image instruction leaned on that one pool. When it emptied, nowhere else to send the work.",
+   "start_s": 6.572,
+   "end_s": 14.851,
+   "start_f": 197,
+   "end_f": 446
+  },
+  {
+   "beat": "b3",
+   "text": "So the site stopped waiting on one answer \u2014 a Supabase function now tries pool after pool, four lined up behind the first.",
+   "start_s": 15.151,
+   "end_s": 23.082,
+   "start_f": 455,
+   "end_f": 692
+  },
+  {
+   "beat": "b4",
+   "text": "If the first is dry, the next one answers instead. Nothing waits for a refill.",
+   "start_s": 23.382,
+   "end_s": 28.551,
+   "start_f": 701,
+   "end_f": 857
+  },
+  {
+   "beat": "b5",
+   "text": "That one bad day stranded thirteen articles.",
+   "start_s": 28.851,
+   "end_s": 31.981,
+   "start_f": 866,
+   "end_f": 959
+  }
+ ],
+ "total_s": 33.481,
+ "durationInFrames": 1004,
+ "measured_track_s": 32.04,
+ "track": "/root/feature-demos/vo-v12/vo-v12.mp3"
+}

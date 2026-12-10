@@ -1,0 +1,7 @@
+{"id": "v11", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "An approved article still needed a human tap before it went live — every single time."],
+ ["b2", "And two safety limits sat in settings, unused: thirty articles a day, one post to LinkedIn. Code never checked either."],
+ ["b3", "A busy morning could blow through both without anyone noticing."],
+ ["b4", "Now approval just drops the article into a spaced queue. The scheduler counts as it goes."],
+ ["b5", "It stops the moment the cap is hit — thirty a day."]
+]}

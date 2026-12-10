@@ -1,0 +1,57 @@
+{
+ "id": "v11",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.182,
+  "b2": 8.206,
+  "b3": 3.356,
+  "b4": 5.833,
+  "b5": 3.441
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "An approved article still needed a human tap before it went live \u2014 every single time.",
+   "start_s": 0.5,
+   "end_s": 5.682,
+   "start_f": 15,
+   "end_f": 170
+  },
+  {
+   "beat": "b2",
+   "text": "And two safety limits sat in settings, unused: thirty articles a day, one post to LinkedIn. Code never checked either.",
+   "start_s": 5.982,
+   "end_s": 14.188,
+   "start_f": 179,
+   "end_f": 426
+  },
+  {
+   "beat": "b3",
+   "text": "A busy morning could blow through both without anyone noticing.",
+   "start_s": 14.488,
+   "end_s": 17.844,
+   "start_f": 435,
+   "end_f": 535
+  },
+  {
+   "beat": "b4",
+   "text": "Now approval just drops the article into a spaced queue. The scheduler counts as it goes.",
+   "start_s": 18.144,
+   "end_s": 23.977,
+   "start_f": 544,
+   "end_f": 719
+  },
+  {
+   "beat": "b5",
+   "text": "It stops the moment the cap is hit \u2014 thirty a day.",
+   "start_s": 24.277,
+   "end_s": 27.718,
+   "start_f": 728,
+   "end_f": 832
+  }
+ ],
+ "total_s": 29.218,
+ "durationInFrames": 877,
+ "measured_track_s": 27.768,
+ "track": "/root/feature-demos/vo-v11/vo-v11.mp3"
+}

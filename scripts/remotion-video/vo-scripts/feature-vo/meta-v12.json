@@ -1,0 +1,7 @@
+{
+  "id": "v12",
+  "file": "yt-feature-v12.mp4",
+  "title": "One AI Pool Ran Dry, So I Built Four Backups | vitalii.no",
+  "description": "On 2026-07-24, every outside AI call vitalii.no made for rewriting, moderation and image direction ran through one shared pool of provider capacity. That pool emptied mid-day with no warning, and there was nowhere else to send the work — 13 articles got stuck mid-pipeline with nothing able to process them.\n\nA new per-task routing layer gives every call type its own fallback chain instead of a single provider. If the first option is unavailable, several more are lined up behind it, so one exhausted pool no longer blocks the whole pipeline. A daily budget gate also caps the provider whose billing is real, and every call now logs its own usage so exhaustion shows up before it causes a failure.\n\nThe 2026-07-24 incident stranded 13 articles in a failed state. The same kind of shared-pool exhaustion is now absorbed automatically instead of leaving anything stuck.\n\n🔗 Full write-up: https://vitalii.no/features/when-one-llm-pool-runs-dry-the-site-now-has-four-more-behind-it-v12\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #supabase #deno #resilience #aiengineering",
+  "tags": ["llm fallback chain", "ai reliability", "supabase edge functions", "deno", "rate limit handling", "provider routing", "resilience engineering", "automation pipeline", "ai orchestration", "incident response", "vitalii berbeha"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "v11",
+  "file": "yt-feature-v11.mp4",
+  "title": "Articles Now Publish Themselves, on a Schedule We Enforce | vitalii.no",
+  "description": "Articles that passed moderation still needed a manual tap in the Telegram bot before they would go live. Two safety limits already existed as settings — 30 articles a day, 1 post to LinkedIn — but nothing in the code actually checked them. A burst of approvals could have pushed far past either number without anyone noticing.\n\nApproval no longer publishes an article directly. It now drops into a spaced queue that a scheduler drains one article at a time, so a burst of approvals can't fire simultaneous requests at the providers behind the rewrite and moderation pipeline. The scheduler counts what it has already published today and enforces both caps as hard stops, not just numbers sitting in a settings table.\n\nThe two limits that existed as unread configuration are now actually enforced in code: 30 articles a day, 1 to LinkedIn — and publishing no longer needs a manual tap per article.\n\n🔗 Full write-up: https://vitalii.no/features/approved-articles-now-publish-themselves-on-a-schedule-the-site-enforces-v11\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #supabase #deno #contentpipeline #linkedin",
+  "tags": ["publishing automation", "scheduled publishing", "rate limiting", "linkedin automation", "supabase edge functions", "cron scheduling", "content pipeline", "postgresql", "deno", "vitalii berbeha"]
+}

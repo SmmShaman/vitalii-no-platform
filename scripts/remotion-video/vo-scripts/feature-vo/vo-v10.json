@@ -1,0 +1,57 @@
+{
+ "id": "v10",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.192,
+  "b2": 5.131,
+  "b3": 7.626,
+  "b4": 6.668,
+  "b5": 5.119
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "RSS articles skipped a check every other article had to pass.",
+   "start_s": 0.5,
+   "end_s": 4.692,
+   "start_f": 15,
+   "end_f": 141
+  },
+  {
+   "beat": "b2",
+   "text": "They only had to be on-topic. Nobody asked whether the writing actually said anything.",
+   "start_s": 4.992,
+   "end_s": 10.123,
+   "start_f": 150,
+   "end_f": 304
+  },
+  {
+   "beat": "b3",
+   "text": "A look back at everything already published found real junk \u2014 hiring notices, funding blurbs, half a headline behind a link.",
+   "start_s": 10.423,
+   "end_s": 18.049,
+   "start_f": 313,
+   "end_f": 541
+  },
+  {
+   "beat": "b4",
+   "text": "Now every one of those articles goes through the same substance check as the rest \u2014 same gate, no exceptions.",
+   "start_s": 18.349,
+   "end_s": 25.017,
+   "start_f": 550,
+   "end_f": 751
+  },
+  {
+   "beat": "b5",
+   "text": "Re-run against everything already published, that gate would have caught thirty-five percent.",
+   "start_s": 25.317,
+   "end_s": 30.436,
+   "start_f": 760,
+   "end_f": 913
+  }
+ ],
+ "total_s": 31.936,
+ "durationInFrames": 958,
+ "measured_track_s": 30.504,
+ "track": "/root/feature-demos/vo-v10/vo-v10.mp3"
+}

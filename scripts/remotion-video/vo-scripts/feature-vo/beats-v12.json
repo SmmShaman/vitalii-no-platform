@@ -1,0 +1,7 @@
+{"id": "v12", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "One day, the shared pool of outside writing help ran dry — mid-shift, no warning."],
+ ["b2", "Every rewrite, every moderation check, every image instruction leaned on that one pool. When it emptied, nowhere else to send the work."],
+ ["b3", "So the site stopped waiting on one answer — a Supabase function now tries pool after pool, four lined up behind the first."],
+ ["b4", "If the first is dry, the next one answers instead. Nothing waits for a refill."],
+ ["b5", "That one bad day stranded thirteen articles."]
+]}
