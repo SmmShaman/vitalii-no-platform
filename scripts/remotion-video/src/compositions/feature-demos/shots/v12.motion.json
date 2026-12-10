@@ -1,0 +1,7 @@
+{"id":"v12","composition":"FeatureWhenOneLlmPoolV12","beats":[
+  {"beat":"b1","effect":"titleTakeover","backdrop":"page","data":{"title":"One Pool Ran Dry","kicker":"Portfolio & News Platform — vitalii.no's own site + pipeline"}},
+  {"beat":"b2","effect":"cornerTags","backdrop":null,"data":{"statement":"Rewrite. Moderation. Image prompts. One shared pool.","tags":["rewrite","moderation","image prompts"]}},
+  {"beat":"b3","effect":"handoffExplain","backdrop":"commits","data":{"from":"One pool, no backup","to":"Pool after pool, four lined up","points":["Supabase function routes each call","first dry pool skipped, not retried"],"fromLabel":"BEFORE","toLabel":"NOW"}},
+  {"beat":"b4","effect":"pipelineFlow","backdrop":"actions","data":{"steps":["call needs an answer","try pool 1","dry — try pool 2","try pool 3","try pool 4"],"result":"nothing waits for a refill","system":"routing layer"}},
+  {"beat":"b5","effect":"groupedBars","backdrop":null,"data":{"series":["That day","Now"],"metrics":[{"label":"articles stranded","unit":"articles","a":13,"b":0},{"label":"pools in the chain","unit":"pools","a":1,"b":5}]}}
+]}

@@ -1,0 +1,58 @@
+{
+  "id": "k16",
+  "composition": "FeatureCabinetTracksWhichTermsK16",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "Nothing told them,",
+        "line2": "nothing proved it.",
+        "keywords": ["proved"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "page-top",
+      "data": {
+        "statement": "No proof a buyer saw their rights",
+        "tags": ["14-day right to cancel", "No terms page", "No record kept"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "page-mid",
+      "data": {
+        "from": "No terms, no version",
+        "to": "4 versioned terms pages",
+        "points": ["Gift, sales, subscription, privacy", "Each tied to a version number", "Built on Cloudflare"],
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "statusFocus",
+      "backdrop": "page-bottom",
+      "data": {
+        "title": "Every order now records:",
+        "claims": [
+          { "text": "Which terms version was shown", "verdict": "yes" },
+          { "text": "A timestamped terms_open event", "verdict": "yes" },
+          { "text": "The 14-day withdrawal window stated", "verdict": "yes" }
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "LogWindow built from feature-row numbers (problem/solution/result), no runtime log exists for this product."
+      }
+    }
+  ]
+}

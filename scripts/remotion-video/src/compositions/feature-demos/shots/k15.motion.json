@@ -1,0 +1,58 @@
+{
+  "id": "k15",
+  "composition": "FeaturePublicPricePageExistsK15",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "There's nothing",
+        "line2": "to show them.",
+        "keywords": ["nothing"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "page-top",
+      "data": {
+        "statement": "Prices lived behind a private cabinet link",
+        "tags": ["Only emailed to leads", "No public page", "Not found by search"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "page-mid",
+      "data": {
+        "from": "Private link only",
+        "to": "Public tjenester page",
+        "points": ["Same price data as the cabinet", "Built on Cloudflare", "Anyone can open it, no login"],
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "featureMatrix",
+      "backdrop": "page-deep",
+      "data": {
+        "options": ["Private cabinet", "Public page"],
+        "rows": [
+          { "label": "Needs a signup form", "values": [true, false] },
+          { "label": "Pressures the lead", "values": [true, false] },
+          { "label": "Found by search", "values": [false, true] }
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "LogWindow built from feature-row problem/solution/result facts, no runtime log exists for this product."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "k16",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 200,
+      "scroll": [[0, 0], [199, 620]],
+      "mouse": [[0, 260, 200], [100, 650, 360], [199, 650, 420]]
+    },
+    {
+      "name": "page-top",
+      "url": "https://vitalii.no/features/the-cabinet-now-tracks-which-terms-a-client-actually-agreed-to-k16",
+      "frames": 210,
+      "scroll": [[0, 0], [209, 420]],
+      "mouse": [[0, 560, 220], [209, 560, 300]]
+    },
+    {
+      "name": "page-mid",
+      "url": "https://vitalii.no/features/the-cabinet-now-tracks-which-terms-a-client-actually-agreed-to-k16",
+      "frames": 230,
+      "scroll": [[0, 380], [229, 900]],
+      "mouse": [[0, 560, 260], [229, 560, 340]]
+    },
+    {
+      "name": "page-bottom",
+      "url": "https://vitalii.no/features/the-cabinet-now-tracks-which-terms-a-client-actually-agreed-to-k16",
+      "frames": 200,
+      "scroll": [[0, 850], [199, 1300]],
+      "mouse": [[0, 560, 240], [199, 560, 320]]
+    }
+  ]
+}

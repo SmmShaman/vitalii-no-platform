@@ -1,0 +1,55 @@
+{
+  "id": "k14",
+  "composition": "FeatureEveryPriceCabinetLeadsK14",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "Nothing else to buy",
+        "tags": ["One free video", "Just an email", "Then a wait"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": "page-top",
+      "data": {
+        "line1": "Only one item,",
+        "line2": "everything else meant waiting.",
+        "keywords": ["waiting"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "page-mid",
+      "data": {
+        "from": "Only one item could be bought",
+        "to": "Every package links to one order form",
+        "points": ["Same page as the price list", "One shared form for all packages", "No more calling or emailing"],
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": "page-deep",
+      "data": {
+        "steps": ["Click a package", "JavaScript runs", "Form opens instantly"],
+        "results": ["Instant order form", "Plain link fallback if JS is off"],
+        "system": "Order flow"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "LogWindow built from feature-row problem/solution/result facts, no runtime log exists for this product."
+      }
+    }
+  ]
+}

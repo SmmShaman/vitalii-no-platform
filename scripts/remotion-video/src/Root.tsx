@@ -370,6 +370,10 @@ import { FeatureKlientGivesEveryFirmK11 } from "./compositions/feature-demos/Fea
 import { FeatureHittingBackMidBonusB26 } from "./compositions/feature-demos/FeatureHittingBackMidBonusB26";
 import { FeatureParentPassExpiresEvenB25 } from "./compositions/feature-demos/FeatureParentPassExpiresEvenB25";
 import { FeatureTvBadgeStoppedBlinkingB24 } from "./compositions/feature-demos/FeatureTvBadgeStoppedBlinkingB24";
+import { FeatureCabinetTracksWhichTermsK16 } from "./compositions/feature-demos/FeatureCabinetTracksWhichTermsK16";
+import { FeaturePublicPricePageExistsK15 } from "./compositions/feature-demos/FeaturePublicPricePageExistsK15";
+import { FeatureEveryPriceCabinetLeadsK14 } from "./compositions/feature-demos/FeatureEveryPriceCabinetLeadsK14";
+import { FeatureWhenOneLlmPoolV12 } from "./compositions/feature-demos/FeatureWhenOneLlmPoolV12";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1841,7 +1845,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureRssQualityGate"
         component={FeatureRssQualityGate}
-        durationInFrames={450}
+        durationInFrames={958}
         fps={30}
         width={1280}
         height={720}
@@ -1850,7 +1854,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureEnforcedPublishCaps"
         component={FeatureEnforcedPublishCaps}
-        durationInFrames={450}
+        durationInFrames={877}
         fps={30}
         width={1280}
         height={720}
@@ -3664,6 +3668,42 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureTvBadgeStoppedBlinkingB24"
         component={FeatureTvBadgeStoppedBlinkingB24}
         durationInFrames={925}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureCabinetTracksWhichTermsK16"
+        component={FeatureCabinetTracksWhichTermsK16}
+        durationInFrames={1028}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeaturePublicPricePageExistsK15"
+        component={FeaturePublicPricePageExistsK15}
+        durationInFrames={915}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureEveryPriceCabinetLeadsK14"
+        component={FeatureEveryPriceCabinetLeadsK14}
+        durationInFrames={901}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureWhenOneLlmPoolV12"
+        component={FeatureWhenOneLlmPoolV12}
+        durationInFrames={1004}
         fps={30}
         width={1280}
         height={720}

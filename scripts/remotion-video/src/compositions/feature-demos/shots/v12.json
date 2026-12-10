@@ -1,0 +1,5 @@
+{"id":"v12","viewport":{"width":1120,"height":466},"dsf":1.25,"shots":[
+  {"name":"page","url":"https://vitalii.no/features/when-one-llm-pool-runs-dry-the-site-now-has-four-more-behind-it-v12","frames":182,"scroll":[[0,0],[90,420],[181,900]],"mouse":[[0,560,220],[60,560,260],[120,560,300],[181,560,320]]},
+  {"name":"commits","url":"https://github.com/SmmShaman/vitalii-no-platform/commits","frames":246,"scroll":[[0,0],[120,1400],[245,2800]],"mouse":[[0,420,80],[60,420,80],[120,420,80],[180,420,80],[245,420,80]]},
+  {"name":"actions","url":"https://github.com/SmmShaman/vitalii-no-platform/actions","frames":165,"scroll":[[0,0],[80,380],[164,760]],"mouse":[[0,300,80],[82,520,80],[164,620,80]]}
+]}

@@ -1,0 +1,4 @@
+{"id":"v10","viewport":{"width":1120,"height":466},"dsf":1.25,"shots":[
+  {"name":"page","url":"https://vitalii.no/features/rss-articles-now-go-through-the-same-quality-gate-as-everything-else-v10","frames":135,"scroll":[[0,0],[70,380],[134,760]],"mouse":[[0,560,200],[60,560,240],[134,560,280]]},
+  {"name":"commits","url":"https://github.com/SmmShaman/vitalii-no-platform/commits","frames":237,"scroll":[[0,0],[120,1300],[236,2600]],"mouse":[[0,420,70],[120,420,70],[236,420,70]]}
+]}

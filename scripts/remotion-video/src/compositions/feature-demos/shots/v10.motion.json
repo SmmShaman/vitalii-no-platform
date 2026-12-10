@@ -1,0 +1,7 @@
+{"id":"v10","composition":"FeatureRssQualityGate","beats":[
+  {"beat":"b1","effect":"cornerTags","backdrop":"page","data":{"statement":"RSS skipped the substance check","tags":["on-topic only","no exceptions","never rejected"]}},
+  {"beat":"b2","effect":"keywordCaption","backdrop":null,"data":{"line1":"Only one question was asked:","line2":"is this on-topic?","keywords":["on-topic"]}},
+  {"beat":"b3","effect":"cardCounter","backdrop":"commits","data":{"cards":[{"label":"hiring notices","value":14},{"label":"funding blurbs","value":11},{"label":"link-only headlines","value":13}],"unit":"articles","totalLabel":"Total"}},
+  {"beat":"b4","effect":"drawn","backdrop":null,"note":"LogWindow 'analyze-rss-article' — real settings only (RSS_MIN_RELEVANCE_SCORE=5, MIN_QUALITY_SCORE=6): one article passes both, one fails quality and is rejected. No catalog effect."},
+  {"beat":"b5","effect":"percentRing","backdrop":null,"data":{"value":35,"label":"of already-published RSS would be rejected","notes":["same gate as every other article now"]}}
+]}

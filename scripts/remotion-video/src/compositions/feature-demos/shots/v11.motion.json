@@ -1,0 +1,7 @@
+{"id":"v11","composition":"FeatureEnforcedPublishCaps","beats":[
+  {"beat":"b1","effect":"keywordCaption","backdrop":"page","data":{"line1":"An approved article still needed","line2":"a human tap — every single time","keywords":["human tap"]}},
+  {"beat":"b2","effect":"cornerTags","backdrop":"commits","data":{"statement":"Two safety limits sat in settings, unused.","tags":["30/day","1/day LinkedIn","never checked"]}},
+  {"beat":"b3","effect":"drawn","backdrop":null,"note":"risk flash — warning glyph + 'a busy morning could blow past both, nobody would notice'. No catalog effect."},
+  {"beat":"b4","effect":"drawn","backdrop":null,"note":"LogWindow 'schedule-publisher' — real/derived numbers only (30/day cap, 1/day LinkedIn cap, ~7-min slot spacing), never an invented runtime log. No catalog effect."},
+  {"beat":"b5","effect":"targetOverrun","backdrop":null,"data":{"label":"articles published today","value":30,"target":30,"unit":"articles"}}
+]}

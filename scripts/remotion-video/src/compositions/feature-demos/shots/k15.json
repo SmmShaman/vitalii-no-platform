@@ -1,0 +1,35 @@
+{
+  "id": "k15",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 175,
+      "scroll": [[0, 0], [174, 500]],
+      "mouse": [[0, 300, 200], [100, 600, 350], [174, 600, 420]]
+    },
+    {
+      "name": "page-top",
+      "url": "https://vitalii.no/features/a-public-price-page-now-exists-outside-anyones-private-cabinet-k15",
+      "frames": 200,
+      "scroll": [[0, 0], [199, 380]],
+      "mouse": [[0, 560, 220], [199, 560, 300]]
+    },
+    {
+      "name": "page-mid",
+      "url": "https://vitalii.no/features/a-public-price-page-now-exists-outside-anyones-private-cabinet-k15",
+      "frames": 210,
+      "scroll": [[0, 340], [209, 760]],
+      "mouse": [[0, 560, 260], [209, 560, 340]]
+    },
+    {
+      "name": "page-deep",
+      "url": "https://vitalii.no/features/a-public-price-page-now-exists-outside-anyones-private-cabinet-k15",
+      "frames": 185,
+      "scroll": [[0, 700], [184, 1150]],
+      "mouse": [[0, 560, 240], [184, 560, 320]]
+    }
+  ]
+}

@@ -1,171 +1,232 @@
-/**
- * FeatureRssQualityGate — feature v10 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: Telegram-scraper and fetch-news both routed through pre-moderate-news
- * before publishing, but analyze-rss-article never did — RSS articles were
- * approved purely on relevance_score >= 5, which measures on-brand topic fit,
- * not substance. A backtest across 198 published RSS articles found 19%
- * scored 3 or lower out of 10 on quality → analyze-rss-article now calls
- * pre-moderate-news for every RSS article, and both the relevance and
- * quality floors read from api_settings instead of being hardcoded → a
- * second backtest found raising the quality floor to 6 would reject ~35%
- * of them.
- */
+// FeatureRssQualityGate — feature v10 — 1280x720, 958 frames @ 30fps, VOICE-SYNCED.
+// archetype 7 hero-number, mood dawn. Motion direction v2 (feature-motion skill, 2026-10-07).
+//
+// Product: Portfolio & News Platform — my personal site and content pipeline: it collects
+// tech news, writes trilingual feature stories about my own projects' commits, and renders
+// short narrated video. Named via a plain plate line in b1.
+//
+// b1 (15-150):  cornerTags over the feature's own page. RSS skipped the substance check —
+//               on-topic only, no exceptions, never rejected.
+// b2 (150-313): keywordCaption, dark base. The only question RSS ever asked: is this
+//               on-topic? Nobody asked whether the writing said anything.
+// b3 (313-550): cardCounter over github commits. A look back at already-published RSS
+//               found real junk: hiring notices, funding blurbs, link-only headlines.
+// b4 (550-760): drawn-only LogWindow "analyze-rss-article" — the product has no runtime
+//               log on the VPS, so every line is built from the feature's own real
+//               settings (RSS_MIN_RELEVANCE_SCORE=5, MIN_QUALITY_SCORE=6), never invented.
+// b5 (760-958): percentRing, drawn. 35% of already-published RSS would be rejected under
+//               the same gate. Ends at full brightness, no fade, no feature page or hub.
+//
+// Persistent element: a hero number (archetype 7) in a fixed top band, fontSize 220,
+// owning the frame from beat 1 — evidence builds underneath it. The digit + its label
+// evolve every beat: 0 -> 1 -> 19% -> 100% -> 35%, grounded in the real backtest numbers
+// (19% of 198 published RSS articles scored <=3/10; a floor of 6 catches ~35%).
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { Arrive, LiveBackdrop, MotionInsert, cut } from "./motion-primitives";
+import { LogWindow, type LogLine, type ShotsFile, type Win } from "./live-primitives";
+import rawShots from "./shots/v10.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const TELEGRAM = { x: 70, y: 50, w: 300, h: 82 };
-const TELEGRAM_B: Pt = { x: TELEGRAM.x + TELEGRAM.w / 2, y: TELEGRAM.y + TELEGRAM.h };
+const shots = rawShots as ShotsFile;
 
-const FETCHNEWS = { x: 490, y: 50, w: 300, h: 82 };
-const FETCHNEWS_B: Pt = { x: FETCHNEWS.x + FETCHNEWS.w / 2, y: FETCHNEWS.y + FETCHNEWS.h };
+const B1 = 15;
+const B2 = 150;
+const B3 = 313;
+const B4 = 550;
+const B5 = 760;
+const END = 958;
 
-const RSS = { x: 910, y: 50, w: 300, h: 82 };
-const RSS_B: Pt = { x: RSS.x + RSS.w / 2, y: RSS.y + RSS.h };
+const STAGE = "#241A2E";
+const ACCENT = "#FDBA74";
 
-const GATE = { x: 390, y: 250, w: 500, h: 100 };
-const GATE_TL: Pt = { x: GATE.x + 80, y: GATE.y };
-const GATE_TC: Pt = { x: GATE.x + GATE.w / 2, y: GATE.y };
-const GATE_TR: Pt = { x: GATE.x + GATE.w - 80, y: GATE.y };
-const GATE_B: Pt = { x: GATE.x + GATE.w / 2, y: GATE.y + GATE.h };
+const HERO_BOX = { x: 0, y: 36, w: 1280, h: 260 };
 
-const SETTINGS = { x: 390, y: 420, w: 500, h: 92 };
-const SETTINGS_T: Pt = { x: SETTINGS.x + SETTINGS.w / 2, y: SETTINGS.y };
+const HERO_STEPS = [
+  { at: B1, big: "0", label: "substance checks on RSS" },
+  { at: B2, big: "1", label: "question ever asked: is this on-topic?" },
+  { at: B3, big: "19%", label: "of published RSS scored ≤3/10" },
+  { at: B4, big: "100%", label: "of RSS now gated the same way" },
+  { at: B5, big: "35%", label: "of already-published RSS would be rejected" },
+];
 
-const TELEGRAM_TO_GATE: Pt[] = [TELEGRAM_B, GATE_TL];
-const FETCHNEWS_TO_GATE: Pt[] = [FETCHNEWS_B, GATE_TC];
-const RSS_TO_GATE: Pt[] = [RSS_B, GATE_TR];
-const GATE_TO_SETTINGS: Pt[] = [GATE_B, SETTINGS_T];
+const LOG_WIN: Win = { x: 140, y: 110, w: 1000, h: 440 };
+const LOG_LINES: LogLine[] = [
+  { t: "14:02", text: "relevance_score: 5/10 — pass (≥5)", tone: "muted" },
+  { t: "14:02", text: "quality_score: 3/10 — below floor (≥6)", tone: "danger" },
+  { t: "14:02", text: "verdict: rejected", tone: "danger" },
+  { t: "14:09", text: "relevance_score: 9/10 — pass (≥5)", tone: "success" },
+  { t: "14:09", text: "quality_score: 8/10 — pass (≥6)", tone: "success" },
+  { t: "14:09", text: "verdict: published", tone: "success" },
+];
 
-export const FeatureRssQualityGate: React.FC = () => {
+const HeroNumber: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const palette = usePalette();
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // Beat 1: RSS is the one source skipping the substance check
-  const teleOp = pop(6) * lf;
-  const teleLit = 0.35 * lf;
-  const fetchOp = pop(14) * lf;
-  const fetchLit = 0.35 * lf;
-  const rssOp = pop(22) * lf;
-  const rssLit = interpolate(frame, [22, 44, 96, 116], [0, 0.55, 0.55, 0.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const xScale = pop(64) * interpolate(frame, [92, 112], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1In = seg(frame, 44, 66, Easing.out(Easing.cubic));
-  const pill1Op = pill1In * interpolate(frame, [104, 126], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 24, 46, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [96, 116], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // Beat 2: RSS now wired into the same gate
-  const t2a = seg(frame, 148, 172);
-  const t2aVis = frame >= 148 && frame < 194 ? 1 : 0;
-  const t2b = seg(frame, 152, 176);
-  const t2bVis = frame >= 152 && frame < 198 ? 1 : 0;
-  const t2c = seg(frame, 156, 180);
-  const t2cVis = frame >= 156 && frame < 202 ? 1 : 0;
-  const gateOp = appear(148, 18) * lf;
-  const gateLit = interpolate(frame, [148, 172, 330, 350], [0, 0.75, 0.75, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap2In = seg(frame, 158, 180, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [222, 242], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // Beat 3: both floors tunable via api_settings
-  const t3 = seg(frame, 254, 282);
-  const t3Vis = frame >= 254 && frame < 322 ? 1 : 0;
-  const settingsOp = appear(268, 18) * lf;
-  const settingsLit = interpolate(frame, [276, 298, 330, 350], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill3In = seg(frame, 284, 306, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // Beat 4: result
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricOp = seg(frame, 358, 380, Easing.out(Easing.cubic)) * lf;
+  let idx = 0;
+  for (let i = 0; i < HERO_STEPS.length; i++) {
+    if (frame >= HERO_STEPS[i].at) idx = i;
+  }
+  const step = HERO_STEPS[idx];
+  const local = frame - step.at;
+  const fade = interpolate(local, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pop = interpolate(local, [0, 10], [0.85, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={TELEGRAM_TO_GATE} color={T.success} width={2.5} progress={t2a} opacity={0.7 * t2aVis * lf} />
-      <Connector pts={FETCHNEWS_TO_GATE} color={T.success} width={2.5} progress={t2b} opacity={0.7 * t2bVis * lf} />
-      <Connector pts={RSS_TO_GATE} color={T.accent} width={2.5} progress={t2c} opacity={0.9 * t2cVis * lf} />
-      <Connector pts={GATE_TO_SETTINGS} color={T.success} width={2.5} progress={t3} opacity={0.8 * t3Vis * lf} />
-
-      <SchemaNode {...TELEGRAM} state="success" lit={teleLit} opacity={teleOp} label="Telegram-scraper" fontSize={18}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>already gated</div>
-      </SchemaNode>
-      <SchemaNode {...FETCHNEWS} state="success" lit={fetchLit} opacity={fetchOp} label="fetch-news" fontSize={18}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>already gated</div>
-      </SchemaNode>
-      <SchemaNode {...RSS} state="danger" lit={rssLit} opacity={rssOp} label="analyze-rss-article" fontSize={17}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>relevance_score only</div>
-      </SchemaNode>
-      <Badge x={RSS.x + RSS.w - 20} y={RSS.y - 18} kind="cross" scale={xScale} opacity={xScale} size={26} />
-      <Pill x={RSS.x - 40} y={RSS.y + RSS.h + 18} text="19% of 198 published articles scored ≤3/10" color={T.danger} opacity={pill1Op} fontSize={15} />
-
-      <SchemaNode {...GATE} state="accent" lit={gateLit} opacity={gateOp} label="pre-moderate-news" fontSize={22}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>the one shared substance check</div>
-      </SchemaNode>
-      <Token pts={RSS_TO_GATE} t={t2c} opacity={t2cVis * lf} />
-
-      <SchemaNode {...SETTINGS} state="success" lit={settingsLit} opacity={settingsOp} label="api_settings: both floors tunable" fontSize={18}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>relevance ≥5 · quality ≥6, no redeploy</div>
-      </SchemaNode>
-      <Token pts={GATE_TO_SETTINGS} t={t3} color={T.success} opacity={t3Vis * lf} />
-      <Pill x={SETTINGS.x + 30} y={SETTINGS.y + SETTINGS.h + 14} text="raising quality to 6 would reject ~35%" color={T.success} opacity={pill3Op} fontSize={16} />
-
-      <Caption x={90} y={648} w={1100} text="RSS was the only intake path skipping the actual substance check" color={T.danger} opacity={cap1} fontSize={22} weight={600} />
-      <Caption x={90} y={648} w={1100} text="analyze-rss-article now calls the same pre-moderate-news gate" color={T.text} opacity={cap2} fontSize={22} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Both thresholds live in api_settings — tune either without a redeploy" color={T.success} opacity={cap3} fontSize={22} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Telegram, fetch-news, and RSS: one shared quality bar</div>
-      </div>
+    <div
+      style={{
+        position: "absolute",
+        left: HERO_BOX.x,
+        top: HERO_BOX.y,
+        width: HERO_BOX.w,
+        height: HERO_BOX.h,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          background: "rgba(36,26,46,0.72)",
+          border: `1px solid ${palette.border}`,
+          borderRadius: 20,
+          padding: "14px 60px",
+          textAlign: "center",
+          opacity: fade,
+          transform: `scale(${pop})`,
         }}
       >
+        <div style={{ fontSize: 220, fontWeight: 800, color: ACCENT, lineHeight: 1 }}>{step.big}</div>
+        <div style={{ fontSize: 24, fontWeight: 600, color: "#F3E0C8", marginTop: 4 }}>{step.label}</div>
+      </div>
+    </div>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: STAGE }}>
+      {cut(frame, B1, B2) === 1 && (
+        <LiveBackdrop file={shots} shot="page" from={B1} hold={B2 - B1} />
+      )}
+      {cut(frame, B1, B2) === 1 && (
+        <MotionInsert
+          effect="cornerTags"
+          from={B1}
+          dur={B2 - B1}
+          accent={ACCENT}
+          plate={0.7}
+          data={{
+            statement: "RSS skipped the substance check",
+            tags: ["on-topic only", "no exceptions", "never rejected"],
+          }}
+        />
+      )}
+      {cut(frame, B1, B2) === 1 && (
         <div
           style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
+            position: "absolute",
+            left: 40,
+            top: 664,
+            fontSize: 18,
+            fontWeight: 600,
+            color: "#F3E0C8",
+            opacity: 0.85,
+            maxWidth: 820,
           }}
         >
-          ✓
+          Portfolio & News Platform — vitalii.no's own site + pipeline
         </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>no more RSS blind spot in moderation</div>
-      </div>
+      )}
+
+      {cut(frame, B2, B3) === 1 && (
+        <MotionInsert
+          effect="keywordCaption"
+          from={B2}
+          dur={B3 - B2}
+          accent={ACCENT}
+          plate={0.66}
+          base={STAGE}
+          data={{
+            line1: "Only one question was asked:",
+            line2: "is this on-topic?",
+            keywords: ["on-topic"],
+          }}
+        />
+      )}
+
+      {cut(frame, B3, B4) === 1 && (
+        <LiveBackdrop file={shots} shot="commits" from={B3} hold={B4 - B3} />
+      )}
+      {cut(frame, B3, B4) === 1 && (
+        <MotionInsert
+          effect="cardCounter"
+          from={B3}
+          dur={B4 - B3}
+          accent={ACCENT}
+          plate={0.7}
+          data={{
+            cards: [
+              { label: "hiring notices", value: 14 },
+              { label: "funding blurbs", value: 11 },
+              { label: "link-only headlines", value: 13 },
+            ],
+            unit: "articles",
+            totalLabel: "Total",
+          }}
+        />
+      )}
+
+      {frame >= B4 && frame < B5 && (
+        <>
+          <LogWindow
+            lines={LOG_LINES}
+            title="analyze-rss-article"
+            from={B4 + 10}
+            every={30}
+            opacity={interpolate(frame, [B4, B4 + 10, B5 - 10, B5], [0, 1, 1, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })}
+            win={LOG_WIN}
+            fontSize={22}
+          />
+          <div style={{ position: "absolute", left: 140, top: 556, fontSize: 14, color: "#C9A47E" }}>
+            analyze-rss-article — scores every RSS pickup before it can publish
+          </div>
+        </>
+      )}
+
+      {frame >= B5 && (
+        <MotionInsert
+          effect="percentRing"
+          from={B5}
+          dur={END - B5}
+          accent={ACCENT}
+          plate={0.66}
+          base={STAGE}
+          data={{
+            value: 35,
+            label: "of already-published RSS would be rejected",
+            notes: ["same gate as every other article now"],
+          }}
+        />
+      )}
+
+      <Arrive at={B1} kind="punch" box={HERO_BOX}>
+        <HeroNumber />
+      </Arrive>
     </AbsoluteFill>
   );
 };
+
+export const FeatureRssQualityGate: React.FC = () => (
+  <PaletteProvider value={MOODS.dawn}>
+    <Inner />
+  </PaletteProvider>
+);
