@@ -26,6 +26,15 @@
 // claim — Boytasks' lesson-length number and its label — the only thing that
 // survives every beat change, per FeatureAdminCanSwitchExplainerB103's proven
 // pattern for this same archetype + mood.
+//
+// Wave D fix (blind-viewer pass, 2026-12-11): a product plate was added to b1
+// (what Boytasks actually does — never shown before), the b1 backdrop plate was
+// darkened so the live page's own H1 stops bleeding through the statement card,
+// the b4 sidebar claim was changed from a second "1" (read as the same stat
+// repeating) to "0" (zero lazy skips let through), the b5 LogWindow lines were
+// rewritten to cite the two real commits by hash instead of invented function
+// names, and a CommitEvidence card for da483de now lands late in b5 so the
+// ending keeps changing instead of sitting on a static frame.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -83,12 +92,56 @@ const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number;
   );
 };
 
+// No verified commit URL exists for b112 (three hashes only, no live links), so instead of
+// recording a live diff page, a static card draws the real hash and the commit's own message —
+// landing late in b5 so the ending keeps changing instead of sitting on a static frame.
+const CommitEvidence: React.FC<{ from: number; dur: number; hash: string; text: string }> = ({ from, dur, hash, text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from || frame >= from + dur) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.4, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 300,
+        top: 600,
+        width: 940,
+        height: 90,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        boxSizing: "border-box",
+        padding: "12px 24px",
+        fontFamily,
+        opacity: t,
+        transform: `translateY(${(1 - t) * 12}px)`,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 13,
+          fontWeight: 800,
+          letterSpacing: 1.2,
+          color: ACCENT,
+          fontFamily: '"JetBrains Mono", Menlo, Consolas, monospace',
+        }}
+      >
+        COMMIT {hash}
+      </div>
+      <div style={{ fontSize: 16, color: P.ink, marginTop: 6, lineHeight: 1.3 }}>{text}</div>
+    </div>
+  );
+};
+
 type Tone = "danger" | "amber" | "accent" | "success";
 const CLAIMS: { value: string; label: string; tone: Tone }[] = [
   { value: "5", label: "STEPS\nEVERY LESSON, ALWAYS" },
   { value: "2", label: "STEPS JUST PADDING\nNO NEW MATERIAL" },
   { value: "1", label: "EDITOR CHECK\nBEFORE A STEP IS SKIPPED" },
-  { value: "1", label: "REAL STEP\nWRITTEN INSTEAD OF A SKIP" },
+  { value: "0", label: "LAZY SKIPS\nALLOWED THROUGH" },
   { value: "3–5", label: "CARDS PER LESSON\nAS MANY AS IT EARNS" },
 ].map((c, i) => ({ ...c, tone: (["danger", "amber", "accent", "success", "success"] as Tone[])[i] }));
 const BOUNDARIES = [B1, B2, B3, B4, B5];
@@ -183,11 +236,16 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        plate={0.72}
+        plate={0.86}
         data={{
           statement: "Every lesson forced into five steps",
           tags: ["5 steps required", "Material ran out at step 3", "Steps 4-5 padded anyway", "Same count, every lesson"],
         }}
+      />
+      <FillBand
+        from={B1 + 90}
+        box={{ x: 300, y: 604, w: 920, h: 86 }}
+        text="Boytasks — YouTube unlocks once school & chore tasks are done"
       />
 
       {/* b2 — the cost: padded, repeated questions */}
@@ -249,14 +307,17 @@ const Inner: React.FC = () => {
           title="lesson editor, inline"
           fontSize={22}
           lines={[
-            { t: "build", text: "planner.proposeStep(4) — draft written", tone: "muted" },
-            { t: "check", text: "editor.checkMaterial() — is topic exhausted?", tone: "accent" },
+            { t: "30fd841", text: "builder runs the real checker on itself first", tone: "muted" },
+            { t: "check", text: "is the topic truly exhausted at step 3?", tone: "accent" },
             { t: "reject", text: "verdict: thin — skip rejected", tone: "danger" },
-            { t: "fix", text: "builder.writeRealStep() — real content written", tone: "accent" },
-            { t: "pass", text: "editor.checkMaterial() — passes", tone: "success" },
+            { t: "da483de", text: "lesson is 3-5 cards, not a fixed 5", tone: "accent" },
+            { t: "check", text: "step 4 earns its place — passes", tone: "success" },
             { t: "done", text: "lesson.saved — 4 cards, no padding", tone: "success" },
           ]}
         />
+      )}
+      {frame >= B5 + 85 && (
+        <CommitEvidence from={B5 + 85} dur={END - (B5 + 85)} hash="da483de" text="a wall lesson is 3-5 cards — steps 3 and 4 only when the material carries them" />
       )}
 
       <TechGloss />
