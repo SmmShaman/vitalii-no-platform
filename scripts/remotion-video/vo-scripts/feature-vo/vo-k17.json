@@ -1,0 +1,57 @@
+{
+ "id": "k17",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.021,
+  "b2": 5.616,
+  "b3": 4.474,
+  "b4": 4.002,
+  "b5": 3.494
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A firm's listed name didn't match who actually ran the business \u2014 the mix-up was about to be treated as fact and billed.",
+   "start_s": 0.5,
+   "end_s": 7.521,
+   "start_f": 15,
+   "end_f": 226
+  },
+  {
+   "beat": "b2",
+   "text": "Klient now cross-checks the name against the firm's own website and Norway's business registry.",
+   "start_s": 7.821,
+   "end_s": 13.437,
+   "start_f": 235,
+   "end_f": 403
+  },
+  {
+   "beat": "b3",
+   "text": "A real mismatch holds the case until a human renames or releases it.",
+   "start_s": 13.737,
+   "end_s": 18.211,
+   "start_f": 412,
+   "end_f": 546
+  },
+  {
+   "beat": "b4",
+   "text": "A second check scores every firm before any paid work begins.",
+   "start_s": 18.511,
+   "end_s": 22.513,
+   "start_f": 555,
+   "end_f": 675
+  },
+  {
+   "beat": "b5",
+   "text": "That score must clear 60 before the work can start.",
+   "start_s": 22.813,
+   "end_s": 26.307,
+   "start_f": 684,
+   "end_f": 789
+  }
+ ],
+ "total_s": 27.807,
+ "durationInFrames": 834,
+ "measured_track_s": 26.376,
+ "track": "/root/feature-demos/vo-k17/vo-k17.mp3"
+}

@@ -1,0 +1,7 @@
+{"id": "k19", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "One AI writing an ad and also approving it can mean nobody catches its own mistakes."],
+ ["b2", "So Klient splits the job: one AI writes the prompt for image generation."],
+ ["b3", "A different AI reviews the result, blind, against the same house rules."],
+ ["b4", "A fix only ships once it passes those identical checks again."],
+ ["b5", "Now every campaign is double-checked, and each firm's spend is capped at 3,000,000 tokens and 150 image credits."]
+]}

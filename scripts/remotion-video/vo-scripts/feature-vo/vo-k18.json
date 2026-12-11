@@ -1,0 +1,57 @@
+{
+ "id": "k18",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.042,
+  "b2": 6.717,
+  "b3": 6.614,
+  "b4": 3.651,
+  "b5": 3.521
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "An AI writing a brand guide can state a color or a fact that simply isn't true.",
+   "start_s": 0.5,
+   "end_s": 5.542,
+   "start_f": 15,
+   "end_f": 166
+  },
+  {
+   "beat": "b2",
+   "text": "Klient now checks every claim the AI writes against real evidence gathered from the firm's own site and photos.",
+   "start_s": 5.842,
+   "end_s": 12.559,
+   "start_f": 175,
+   "end_f": 377
+  },
+  {
+   "beat": "b3",
+   "text": "A separate fact-checker, pure code, no AI, rejects anything not quoted verbatim in that evidence.",
+   "start_s": 12.859,
+   "end_s": 19.473,
+   "start_f": 386,
+   "end_f": 584
+  },
+  {
+   "beat": "b4",
+   "text": "The guide ships as a PDF, in two languages.",
+   "start_s": 19.773,
+   "end_s": 23.424,
+   "start_f": 593,
+   "end_f": 703
+  },
+  {
+   "beat": "b5",
+   "text": "Zero invented colors, zero invented facts.",
+   "start_s": 23.724,
+   "end_s": 27.245,
+   "start_f": 712,
+   "end_f": 817
+  }
+ ],
+ "total_s": 28.745,
+ "durationInFrames": 862,
+ "measured_track_s": 27.312,
+ "track": "/root/feature-demos/vo-k18/vo-k18.mp3"
+}

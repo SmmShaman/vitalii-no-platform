@@ -1,0 +1,57 @@
+{
+ "id": "k19",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.414,
+  "b2": 5.239,
+  "b3": 5.015,
+  "b4": 3.916,
+  "b5": 7.385
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "One AI writing an ad and also approving it can mean nobody catches its own mistakes.",
+   "start_s": 0.5,
+   "end_s": 5.914,
+   "start_f": 15,
+   "end_f": 177
+  },
+  {
+   "beat": "b2",
+   "text": "So Klient splits the job: one AI writes the prompt for image generation.",
+   "start_s": 6.214,
+   "end_s": 11.453,
+   "start_f": 186,
+   "end_f": 344
+  },
+  {
+   "beat": "b3",
+   "text": "A different AI reviews the result, blind, against the same house rules.",
+   "start_s": 11.753,
+   "end_s": 16.768,
+   "start_f": 353,
+   "end_f": 503
+  },
+  {
+   "beat": "b4",
+   "text": "A fix only ships once it passes those identical checks again.",
+   "start_s": 17.068,
+   "end_s": 20.984,
+   "start_f": 512,
+   "end_f": 630
+  },
+  {
+   "beat": "b5",
+   "text": "Now every campaign is double-checked, and each firm's spend is capped at 3,000,000 tokens and 150 image credits.",
+   "start_s": 21.284,
+   "end_s": 28.669,
+   "start_f": 639,
+   "end_f": 860
+  }
+ ],
+ "total_s": 30.169,
+ "durationInFrames": 905,
+ "measured_track_s": 28.728,
+ "track": "/root/feature-demos/vo-k19/vo-k19.mp3"
+}

@@ -1,0 +1,7 @@
+{"id": "k18", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "An AI writing a brand guide can state a color or a fact that simply isn't true."],
+ ["b2", "Klient now checks every claim the AI writes against real evidence gathered from the firm's own site and photos."],
+ ["b3", "A separate fact-checker, pure code, no AI, rejects anything not quoted verbatim in that evidence."],
+ ["b4", "The guide ships as a PDF, in two languages."],
+ ["b5", "Zero invented colors, zero invented facts."]
+]}
