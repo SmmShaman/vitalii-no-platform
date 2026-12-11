@@ -246,6 +246,51 @@ const Ledger: React.FC = () => {
   );
 };
 
+// b5's cornerTags leaves the two mid-height side bands empty (tags sit in the
+// true corners, the statement card sits dead-center) — two callouts restate
+// the same two numbers cornerTags already shows, just large enough to fill
+// that dead space (host flagged b5 at 26/48, below the 31 line).
+const SPEND_LEFT = { x: 120, y: 140, w: 340, h: 130 };
+const SPEND_RIGHT = { x: 820, y: 140, w: 340, h: 130 };
+const SpendCallouts: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B5 + 20) return null;
+  const box = (b: typeof SPEND_LEFT, value: string, label: string) => (
+    <div
+      style={{
+        position: "absolute",
+        left: b.x,
+        top: b.y,
+        width: b.w,
+        height: b.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 8,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 40, fontWeight: 800, color: ACCENT }}>{value}</div>
+      <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: 1, color: P.ink, marginTop: 4 }}>{label}</div>
+    </div>
+  );
+  return (
+    <>
+      <Arrive at={B5 + 20} kind="rise" box={SPEND_LEFT}>
+        {box(SPEND_LEFT, "3,000,000", "TOKENS / FIRM")}
+      </Arrive>
+      <Arrive at={B5 + 32} kind="rise" box={SPEND_RIGHT}>
+        {box(SPEND_RIGHT, "150", "IMAGE CREDITS / FIRM")}
+      </Arrive>
+    </>
+  );
+};
+
 /** "Klient" product-name plate — persists from b1, names the product in one
  * plain line (same pill as d07/d08/d10). */
 const ProductPlate: React.FC = () => {
@@ -360,6 +405,7 @@ const Inner: React.FC = () => {
 
       <ProductPlate />
       <Ledger />
+      <SpendCallouts />
     </AbsoluteFill>
   );
 };

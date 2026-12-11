@@ -53,6 +53,47 @@ const HUB_X = LT.x + LT.w - 150;
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
+// b3 (handoffExplain) and b4 (pipelineFlow) both leave row0 (y0-120) empty above
+// their own content, and a band clear on the right in row4 (y480-600) below it —
+// a small labelled card per empty band, restating that beat's own given text,
+// fills them without inventing facts.
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
+    </div>
+  );
+};
+
 const SplitDuelStrip: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -224,6 +265,8 @@ const Inner: React.FC = () => {
           points: ["Same checker reused", "Runs inline, mid-build", "Catches it before done"],
         }}
       />
+      <FillBand from={B3 + 40} box={{ x: 140, y: 32, w: 420, h: 68 }} text="BEFORE → NOW" />
+      <FillBand from={B3 + 55} box={{ x: 520, y: 522, w: 420, h: 68 }} text="Catches it before done" />
 
       {/* b4 — caught and fixed in the same pass, the one tech name with its gloss */}
       <MotionInsert
@@ -238,6 +281,8 @@ const Inner: React.FC = () => {
           system: "Claude — the AI writing the card",
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 140, y: 32, w: 420, h: 68 }} text="Claude — the AI writing the card" />
+      <FillBand from={B4 + 55} box={{ x: 520, y: 522, w: 420, h: 68 }} text="Fixed before reporting done" />
 
       {/* b5 — no more restarts: the mechanism, drawn (no feature page, no hub) */}
       {frame >= B5 && (

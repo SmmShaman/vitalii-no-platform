@@ -54,6 +54,40 @@ const BOUNDARIES = [B1, B2, B3, B4, B5];
 
 const COMMIT_BOX = { x: 290, y: 60, w: 700, h: 64 };
 
+// b3 (handoffExplain)'s points enter late in the beat (per the shared effect's own pacing) and
+// b5 (targetOverrun) leaves a band clear beside the gauge — a small card per gap, restating that
+// beat's own given text, fills them without inventing facts.
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, box, text }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < from) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily,
+        padding: "0 20px",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, lineHeight: 1.5, whiteSpace: "pre-line", textAlign: "center" }}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
 const LowerThird: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -226,6 +260,11 @@ const Inner: React.FC = () => {
             hash="011dc2c"
             text="identity gate — check CRM name vs site/brreg before billing (state held)"
           />
+          <FillBand
+            from={B3 + 40}
+            box={{ x: 560, y: 210, w: 600, h: 260 }}
+            text={"Case paused, not billed\nHuman renames or releases\nNo auto-proceed on mismatch"}
+          />
         </AbsoluteFill>
       )}
 
@@ -265,6 +304,9 @@ const Inner: React.FC = () => {
           hash="d2a6552"
           text="firm selection funnel — strategist fit score gating before paid work"
         />
+      )}
+      {frame >= B5 && (
+        <FillBand from={B5 + 40} box={{ x: 560, y: 490, w: 600, h: 90 }} text="Score ≥ 60 — work can start" />
       )}
 
       <LowerThird />

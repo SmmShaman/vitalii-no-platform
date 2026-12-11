@@ -85,6 +85,9 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+// b5's cornerTags only has 3 tags (TL/TR/BR) — the BL corner is empty, and
+// the old top-right placement overlapped cornerTags' own TR tag. Moved to
+// the empty BL corner, which also adds real content there.
 const CornerFact: React.FC<{ value: string; label: string; from: number; to: number }> = ({
   value, label, from, to,
 }) => {
@@ -93,9 +96,53 @@ const CornerFact: React.FC<{ value: string; label: string; from: number; to: num
   if (frame < from || frame >= to) return null;
   const t = tween(sec(frame, from, fps), 0, 0.3, ease.power3Out);
   return (
-    <div style={{ position: "absolute", top: 26, right: 48, textAlign: "right", opacity: t, fontFamily }}>
+    <div style={{ position: "absolute", bottom: 133, left: 64, textAlign: "left", opacity: t, fontFamily }}>
       <div style={{ fontSize: 44, fontWeight: 800, color: ACCENT, lineHeight: 1 }}>{value}</div>
       <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1.5, color: "#A8C5CF", marginTop: 4 }}>{label}</div>
+    </div>
+  );
+};
+
+// b2/b3/b5 each leave the y480-600 band (between the drawn content and the
+// lower third at y606) empty — one wide labelled strip per beat, restating
+// that beat's own given result/title text, fills it without inventing facts.
+const RESULT_BAND = { x: 300, y: 512, w: 920, h: 72 };
+// b5's cornerTags has a live BR tag ("PDF, two languages") at this same height on the
+// right side (3-tag layout uses TL/TR/BR, no BL) — narrower box keeps clear of it.
+const RESULT_BAND_B5 = { x: 300, y: 512, w: 540, h: 72 };
+const ResultBand: React.FC<{ from: number; text: string; sub?: string; box?: typeof RESULT_BAND }> = ({
+  from,
+  text,
+  sub,
+  box = RESULT_BAND,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 22, fontWeight: 800, color: P.ink, letterSpacing: 0.4 }}>{text}</div>
+      {sub && <div style={{ fontSize: 13, fontWeight: 700, color: "#A8C5CF", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
     </div>
   );
 };
@@ -264,6 +311,7 @@ const Inner: React.FC = () => {
           system: "Klient fact pipeline",
         }}
       />
+      <ResultBand from={B2 + 40} text="Evidence-checked list" sub="Klient fact pipeline" />
 
       {/* b3 — a separate fact-checker, pure code, rejects anything unquoted: drawn only */}
       <MotionInsert
@@ -280,6 +328,7 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <ResultBand from={B3 + 40} text="Pure code decides, not AI" sub="Quoted verbatim from evidence" />
 
       {/* b4 — ships as a PDF, two languages: back on the feature's own page, later scroll */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B4} hold={B5 - B4} focus={{ x: 0.5, y: 0.3 }} />}
@@ -305,6 +354,7 @@ const Inner: React.FC = () => {
         }}
       />
       <CornerFact value="0" label="INVENTED FACTS" from={B5 + 30} to={END} />
+      <ResultBand from={B5 + 40} text="Zero invented facts" box={RESULT_BAND_B5} />
 
       <LowerThird />
     </AbsoluteFill>

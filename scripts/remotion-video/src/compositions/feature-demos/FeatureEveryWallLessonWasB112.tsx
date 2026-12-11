@@ -48,6 +48,41 @@ const STAGE = "#17120B";
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
+// b3 (statusFocus) and b4 (pipelineFlow) both leave a band empty to the right of the
+// 280px sidebar — a small labelled card per empty band, restating that beat's own
+// given text, fills them without inventing facts.
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, box, text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+        padding: "0 16px",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+    </div>
+  );
+};
+
 type Tone = "danger" | "amber" | "accent" | "success";
 const CLAIMS: { value: string; label: string; tone: Tone }[] = [
   { value: "5", label: "STEPS\nEVERY LESSON, ALWAYS" },
@@ -185,6 +220,8 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <FillBand from={B3 + 40} box={{ x: 620, y: 32, w: 600, h: 68 }} text="CLAUDE — THE LESSON EDITOR" />
+      <FillBand from={B3 + 55} box={{ x: 620, y: 490, w: 600, h: 70 }} text="Skip past step 4-5 approved" />
 
       {/* b4 — a lazy shortcut gets rejected, a real step written instead */}
       <MotionInsert
@@ -199,6 +236,8 @@ const Inner: React.FC = () => {
           system: "Boytasks",
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 300, y: 32, w: 760, h: 72 }} text="Lazy skip rejected, real step written" />
+      <FillBand from={B4 + 55} box={{ x: 300, y: 520, w: 760, h: 160 }} text="Real step written instead" />
 
       {/* b5 — lessons now run three to five cards, as the topic earns (no feature page, no hub) */}
       {frame >= B5 && (
