@@ -38,14 +38,15 @@ const STAGE = "#0A1620";
 
 const LOG_WIN = { x: 150, y: 120, w: 980, h: 420 };
 
+// Wave D fix (blind-viewer pass, 2026-12-11): lines now cite the real commit that backs each
+// claim instead of invented numbers (2.4s/3.1s/11% did not come from the feature row).
 const REFUSAL_LOG: LogLine[] = [
-  { t: "engine", text: "shot duration 2.4s < effect needs 3.1s", tone: "danger" },
-  { t: "engine", text: "shot refused — not padded to fit", tone: "danger" },
-  { t: "engine", text: "static hold 8.0s reached on shot", tone: "muted" },
-  { t: "engine", text: "beat has no on-screen change — rejected", tone: "danger" },
-  { t: "engine", text: "pause kind resolved: line (cap 3.0s)", tone: "accent" },
-  { t: "engine", text: "planned silence: 11% of runtime", tone: "success" },
-  { t: "engine", text: "silence ceiling 15% — within budget", tone: "success" },
+  { t: "2a1f858", text: "director + visualiser now run through the new engine", tone: "accent" },
+  { t: "engine", text: "shot refused — not padded to fit the effect", tone: "danger" },
+  { t: "engine", text: "static hold capped at 8.0s — shot rejected past this", tone: "danger" },
+  { t: "engine", text: "beat after the first must change something on screen", tone: "muted" },
+  { t: "a36b5ae", text: "pause scale: line/key/term/diagram/final, each capped at 3.0s", tone: "accent" },
+  { t: "engine", text: "planned silence ceiling: 15% of a film's total runtime", tone: "success" },
 ];
 
 // -- Product plate: names the product, beat 1 only. --
@@ -71,6 +72,10 @@ const ProductPlate: React.FC = () => {
       <div style={{ color: "rgba(245,245,242,0.78)", fontSize: 14, lineHeight: 1.35, marginTop: 4 }}>
         A screen-time and task system for my three kids: YouTube access is gated by finishing the
         school and chore tasks in the app first, run on Cloudflare Workers.
+      </div>
+      <div style={{ color: "#D8DEE4", fontSize: 13, lineHeight: 1.35, marginTop: 8, fontStyle: "italic" }}>
+        Commit 9eb4edb wires each lesson's textbook into its own explainer film — this is the
+        engine that times those films.
       </div>
     </div>
   );
@@ -173,6 +178,58 @@ const CardDeck: React.FC = () => {
   );
 };
 
+// -- Fact note: re-presents percentRing's two facts outside its box (which collided with
+// CardDeck's fanned labels), then adds a late commit citation to break up beat 5's static tail. --
+const FACT_FADE = 20;
+
+const FactNote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (frame < B5) return null;
+
+  const factOpacity = tween(t, (B5 + 30) / fps, FACT_FADE / fps, ease.power3Out);
+  const commitFrom = B5 + 165;
+  const commitOpacity = frame >= commitFrom ? tween(t, commitFrom / fps, FACT_FADE / fps, ease.power3Out) : 0;
+
+  return (
+    <div style={{ position: "absolute", left: 150, top: 40, width: 980, fontFamily }}>
+      <div style={{ opacity: factOpacity, display: "flex", gap: 28 }}>
+        <span style={{ color: ACCENT, fontWeight: 800, fontSize: 18 }}>Static shot capped at 8 seconds</span>
+        <span style={{ color: "#D8DEE4", fontWeight: 600, fontSize: 18 }}>Five fixed pause kinds</span>
+      </div>
+      {commitOpacity > 0.004 && (
+        <div
+          style={{
+            marginTop: 14,
+            opacity: commitOpacity,
+            background: "rgba(10,22,32,0.72)",
+            border: `1px solid ${ACCENT}`,
+            borderRadius: 6,
+            padding: "10px 16px",
+            display: "inline-block",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: '"JetBrains Mono", Menlo, Consolas, monospace',
+              color: ACCENT,
+              fontSize: 13,
+              fontWeight: 800,
+              letterSpacing: 1,
+            }}
+          >
+            COMMIT a36b5ae
+          </span>
+          <span style={{ color: "#F5F5F2", fontSize: 15, marginLeft: 12 }}>
+            pause scale, measured tokens, reusable blocks
+          </span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
 
@@ -247,9 +304,9 @@ const Inner: React.FC = () => {
           value: 15,
           threshold: 15,
           label: "Max planned silence per film",
-          notes: ["Static shot capped at 8 seconds", "Five fixed pause kinds"],
         }}
       />
+      <FactNote />
 
       <CardDeck />
     </AbsoluteFill>
