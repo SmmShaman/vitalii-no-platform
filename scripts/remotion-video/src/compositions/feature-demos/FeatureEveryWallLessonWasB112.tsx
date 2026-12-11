@@ -11,11 +11,11 @@
 //
 // Beat → effect:
 // b1 15-197  "every wall lesson had to fill five steps... ran out after three"
-//            targetOverrun, over the feature's own page (backdrop). Sidebar: 5.
+//            cornerTags, over the feature's own page (backdrop). Sidebar: 5.
 // b2 197-381 "padded, repeated questions that taught nothing new, just the count"
 //            keywordCaption, drawn. Sidebar flips to 2 (wasted padding steps).
 // b3 381-581 "the planner can skip a thin step -- if Claude's editor agrees"
-//            handoffExplain, drawn. Sidebar flips to 1 (editor check).
+//            statusFocus, drawn (Claude's editor verdicts). Sidebar flips to 1 (editor check).
 // b4 581-726 "a lazy shortcut gets rejected... a real step instead"
 //            pipelineFlow, drawn. Sidebar stays 1 (real step written).
 // b5 726-926 "lessons now run three to five cards, as many as the topic earns"
@@ -144,12 +144,15 @@ const Inner: React.FC = () => {
       {/* b1 — forced to five, over the feature's own page */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
       <MotionInsert
-        effect="targetOverrun"
+        effect="cornerTags"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
         plate={0.72}
-        data={{ label: "Material lasted", value: 3, target: 5, unit: "steps" }}
+        data={{
+          statement: "Every lesson forced into five steps",
+          tags: ["5 steps required", "Material ran out at step 3", "Steps 4-5 padded anyway", "Same count, every lesson"],
+        }}
       />
 
       {/* b2 — the cost: padded, repeated questions */}
@@ -162,21 +165,24 @@ const Inner: React.FC = () => {
         data={{
           line1: "Padded, repeated questions",
           line2: "taught nothing new",
-          keywords: ["nothing new"],
+          keywords: ["padded questions"],
         }}
       />
 
-      {/* b3 — the fix: planner may skip, if the editor agrees */}
+      {/* b3 — the fix: Claude's editor decides whether a step can be skipped */}
       <MotionInsert
-        effect="handoffExplain"
+        effect="statusFocus"
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
         base={STAGE}
         data={{
-          from: "Always pad to 5 steps",
-          to: "Skip a step if the editor agrees",
-          points: ["Claude's editor checks first", "Must agree material is exhausted", "Skips only when earned"],
+          title: "CLAUDE — THE LESSON EDITOR",
+          claims: [
+            { text: "Material truly exhausted", verdict: "yes" },
+            { text: "Planner wants to stop at step 3", verdict: "yes" },
+            { text: "Skip past step 4-5 approved", verdict: "yes" },
+          ],
         }}
       />
 

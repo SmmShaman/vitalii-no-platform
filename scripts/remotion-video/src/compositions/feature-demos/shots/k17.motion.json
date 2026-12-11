@@ -1,0 +1,50 @@
+{
+  "id": "k17",
+  "composition": "FeatureKlientsIdentityGateCatchesK17",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "quoteMarker",
+      "backdrop": "page",
+      "data": {
+        "quote": "Firm on file: Nordlys Elektro AS — about to be treated as fact and billed.",
+        "highlight": "about to be treated as fact and billed",
+        "source": "pre-check firm record"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "pipelineFlow",
+      "backdrop": "hub",
+      "data": {
+        "steps": ["Read listed name", "Check firm website", "Check national registry"],
+        "result": "Name cross-checked",
+        "system": "Klient identity gate"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Mismatch found",
+        "to": "Held for human review",
+        "points": ["Case paused, not billed", "Human renames or releases", "No auto-proceed on mismatch"]
+      },
+      "note": "paired with a static commit card for 011dc2c — 'identity gate - check CRM name vs site/brreg ... (state held)' matches this beat"
+    },
+    {
+      "beat": "b4",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "LogWindow only (not a catalog effect) — the scoring gate running, lines built from the real mechanism and the 60-point threshold given in the feature row"
+    },
+    {
+      "beat": "b5",
+      "effect": "targetOverrun",
+      "backdrop": null,
+      "data": { "label": "Firm fit score", "value": 72, "target": 60, "unit": "pts" },
+      "note": "paired with a static commit card for d2a6552 — 'firm selection funnel ... strategist fit score gating' matches this beat"
+    }
+  ]
+}

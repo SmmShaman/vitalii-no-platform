@@ -365,6 +365,9 @@ import { FeatureCheckerUsedRunAfterB113 } from "./compositions/feature-demos/Fea
 import { FeatureNewListenButtonTurnsB121 } from "./compositions/feature-demos/FeatureNewListenButtonTurnsB121";
 import { FeatureEveryWallLessonWasB112 } from "./compositions/feature-demos/FeatureEveryWallLessonWasB112";
 import { FeatureKlientsClientCardFollowsK13 } from "./compositions/feature-demos/FeatureKlientsClientCardFollowsK13";
+import { FeatureKlientsCampaignPromptsWrittenK19 } from "./compositions/feature-demos/FeatureKlientsCampaignPromptsWrittenK19";
+import { FeatureKlientsBrandGuideWrittenK18 } from "./compositions/feature-demos/FeatureKlientsBrandGuideWrittenK18";
+import { FeatureKlientsIdentityGateCatchesK17 } from "./compositions/feature-demos/FeatureKlientsIdentityGateCatchesK17";
 import { FeatureKlientsAnalysisPicksOneK12 } from "./compositions/feature-demos/FeatureKlientsAnalysisPicksOneK12";
 import { FeatureKlientGivesEveryFirmK11 } from "./compositions/feature-demos/FeatureKlientGivesEveryFirmK11";
 import { FeatureHittingBackMidBonusB26 } from "./compositions/feature-demos/FeatureHittingBackMidBonusB26";
@@ -374,6 +377,7 @@ import { FeatureCabinetTracksWhichTermsK16 } from "./compositions/feature-demos/
 import { FeaturePublicPricePageExistsK15 } from "./compositions/feature-demos/FeaturePublicPricePageExistsK15";
 import { FeatureEveryPriceCabinetLeadsK14 } from "./compositions/feature-demos/FeatureEveryPriceCabinetLeadsK14";
 import { FeatureWhenOneLlmPoolV12 } from "./compositions/feature-demos/FeatureWhenOneLlmPoolV12";
+import { FeatureExplainerVideosStopPaddingB108 } from "./compositions/feature-demos/FeatureExplainerVideosStopPaddingB108";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -3629,6 +3633,33 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureKlientsCampaignPromptsWrittenK19"
+        component={FeatureKlientsCampaignPromptsWrittenK19}
+        durationInFrames={905}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsBrandGuideWrittenK18"
+        component={FeatureKlientsBrandGuideWrittenK18}
+        durationInFrames={862}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsIdentityGateCatchesK17"
+        component={FeatureKlientsIdentityGateCatchesK17}
+        durationInFrames={834}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientsAnalysisPicksOneK12"
         component={FeatureKlientsAnalysisPicksOneK12}
         durationInFrames={1034}
@@ -3704,6 +3735,15 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureWhenOneLlmPoolV12"
         component={FeatureWhenOneLlmPoolV12}
         durationInFrames={1004}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureExplainerVideosStopPaddingB108"
+        component={FeatureExplainerVideosStopPaddingB108}
+        durationInFrames={889}
         fps={30}
         width={1280}
         height={720}

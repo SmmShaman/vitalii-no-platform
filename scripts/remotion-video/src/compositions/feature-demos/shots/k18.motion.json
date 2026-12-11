@@ -1,0 +1,53 @@
+{
+  "id": "k18",
+  "composition": "FeatureKlientsBrandGuideWrittenK18",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "quoteMarker",
+      "backdrop": "page",
+      "data": {
+        "quote": "Our signature brand color is Alpine Teal, hex 2E8B74.",
+        "highlight": "Alpine Teal, hex 2E8B74",
+        "source": "AI-written brand guide draft"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "pipelineFlow",
+      "backdrop": "hub",
+      "data": {
+        "steps": ["Read AI's claim", "Gather site + photos", "Compare to evidence"],
+        "result": "Evidence-checked list",
+        "system": "Klient fact pipeline"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "Pure code decides, not AI",
+        "claims": [
+          { "text": "Quoted verbatim from evidence", "verdict": "yes" },
+          { "text": "Not found in evidence → rejected", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "titleTakeover",
+      "backdrop": "page2",
+      "data": { "title": "Ships as a PDF", "kicker": "Two languages, every guide" }
+    },
+    {
+      "beat": "b5",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "Zero invented colors, zero invented facts",
+        "tags": ["Evidence-checked claims", "Verbatim-only gate", "PDF, two languages"]
+      }
+    }
+  ]
+}

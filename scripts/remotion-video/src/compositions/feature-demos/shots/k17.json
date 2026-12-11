@@ -1,0 +1,37 @@
+{
+  "id": "k17",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-identity-gate-catches-the-wrong-firm-before-a-paid-analysis-ever-starts-k17",
+      "frames": 220,
+      "scroll": [
+        [0, 0],
+        [110, 200],
+        [219, 360]
+      ],
+      "mouse": [
+        [0, 560, 220],
+        [110, 600, 280],
+        [219, 580, 300]
+      ]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 177,
+      "scroll": [
+        [0, 0],
+        [88, 180],
+        [176, 340]
+      ],
+      "mouse": [
+        [0, 540, 200],
+        [88, 600, 260],
+        [176, 580, 300]
+      ]
+    }
+  ]
+}

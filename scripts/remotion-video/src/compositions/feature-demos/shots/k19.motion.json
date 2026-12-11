@@ -1,0 +1,56 @@
+{
+  "id": "k19",
+  "composition": "FeatureKlientsCampaignPromptsWrittenK19",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "titleTakeover",
+      "backdrop": "page",
+      "data": { "title": "No one else checks it", "kicker": "One AI writes the ad - and approves it too" }
+    },
+    {
+      "beat": "b2",
+      "effect": "pipelineFlow",
+      "backdrop": "hub",
+      "data": {
+        "steps": ["Write detailed prompt", "Attach reference photos", "Follow fixed safety brief", "Add brand-font headline"],
+        "result": "Image drafted",
+        "system": "Campaign pipeline"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "Second AI checks, blind",
+        "claims": [
+          { "text": "No music or lyric references", "verdict": "yes" },
+          { "text": "No text baked into the image", "verdict": "yes" },
+          { "text": "Fixed safety line appended", "verdict": "yes" }
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "page2",
+      "data": {
+        "from": "Flagged fix, not re-checked",
+        "to": "Fix passes the same checks again",
+        "points": ["Same house rules, same reviewer AI", "No shortcut for a flagged fix", "Worker re-checks every 3 minutes"],
+        "fromLabel": "FLAGGED",
+        "toLabel": "APPROVED"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "Spend is capped, per firm",
+        "tags": ["3,000,000 tokens", "150 image credits", "Logged automatically", "No open-ended spend"]
+      }
+    }
+  ]
+}
