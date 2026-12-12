@@ -1,0 +1,57 @@
+{
+ "id": "k20",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.315,
+  "b2": 4.797,
+  "b3": 5.81,
+  "b4": 4.986,
+  "b5": 5.925
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A full run burned up to a hundred twenty five credits on two videos built from a hero image I hadn't seen.",
+   "start_s": 0.5,
+   "end_s": 6.815,
+   "start_f": 15,
+   "end_f": 204
+  },
+  {
+   "beat": "b2",
+   "text": "If that hero was wrong, those video credits were gone before I got a say.",
+   "start_s": 7.115,
+   "end_s": 11.912,
+   "start_f": 213,
+   "end_f": 357
+  },
+  {
+   "beat": "b3",
+   "text": "Now a full run just makes the seven images and stops \u2014 video prompts wait, unspent.",
+   "start_s": 12.212,
+   "end_s": 18.022,
+   "start_f": 366,
+   "end_f": 541
+  },
+  {
+   "beat": "b4",
+   "text": "Only once I've looked do I order video through Higgsfield, reusing the hero frame.",
+   "start_s": 18.322,
+   "end_s": 23.308,
+   "start_f": 550,
+   "end_f": 699
+  },
+  {
+   "beat": "b5",
+   "text": "Images alone now run twelve to thirty seven credits, down from eighty eight to a hundred twenty five.",
+   "start_s": 23.608,
+   "end_s": 29.533,
+   "start_f": 708,
+   "end_f": 886
+  }
+ ],
+ "total_s": 31.033,
+ "durationInFrames": 931,
+ "measured_track_s": 29.592,
+ "track": "/root/feature-demos/vo-k20/vo-k20.mp3"
+}

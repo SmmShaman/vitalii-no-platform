@@ -1,0 +1,57 @@
+{
+ "id": "j56",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.125,
+  "b2": 6.943,
+  "b3": 6.166,
+  "b4": 5.876,
+  "b5": 5.335
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Weak job matches used to trigger a Telegram alert just as loud as a perfect fit.",
+   "start_s": 0.5,
+   "end_s": 5.625,
+   "start_f": 15,
+   "end_f": 169
+  },
+  {
+   "beat": "b2",
+   "text": "And once two people shared the same system, nothing stopped an assistant from touching someone else's application by mistake.",
+   "start_s": 5.925,
+   "end_s": 12.868,
+   "start_f": 178,
+   "end_f": 386
+  },
+  {
+   "beat": "b3",
+   "text": "Now everyone sets their own alert threshold \u2014 weak matches land in one evening summary line instead.",
+   "start_s": 13.168,
+   "end_s": 19.334,
+   "start_f": 395,
+   "end_f": 580
+  },
+  {
+   "beat": "b4",
+   "text": "And before acting on any application, the system checks whose it is, and stops on a mismatch.",
+   "start_s": 19.634,
+   "end_s": 25.51,
+   "start_f": 589,
+   "end_f": 765
+  },
+  {
+   "beat": "b5",
+   "text": "That threshold defaults to forty, tunable per person instead of fixed for everyone.",
+   "start_s": 25.81,
+   "end_s": 31.145,
+   "start_f": 774,
+   "end_f": 934
+  }
+ ],
+ "total_s": 32.645,
+ "durationInFrames": 979,
+ "measured_track_s": 31.2,
+ "track": "/root/feature-demos/vo-j56/vo-j56.mp3"
+}

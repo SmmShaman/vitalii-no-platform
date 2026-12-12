@@ -1,0 +1,57 @@
+{
+ "id": "k21",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.352,
+  "b2": 6.551,
+  "b3": 6.91,
+  "b4": 4.661,
+  "b5": 6.604
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Checking a client's campaign readiness meant hopping between three screens, with no single view across nine production roles.",
+   "start_s": 0.5,
+   "end_s": 7.852,
+   "start_f": 15,
+   "end_f": 236
+  },
+  {
+   "beat": "b2",
+   "text": "So I built one Node console instead, with every role beside the firm's own photo and its full verdict history.",
+   "start_s": 8.152,
+   "end_s": 14.703,
+   "start_f": 245,
+   "end_f": 441
+  },
+  {
+   "beat": "b3",
+   "text": "A sticky bar above six tabs shows what's actually ready: brand, images, video, credits.",
+   "start_s": 15.003,
+   "end_s": 21.913,
+   "start_f": 450,
+   "end_f": 657
+  },
+  {
+   "beat": "b4",
+   "text": "Reject one image, and only that role reruns \u2014 not the whole job.",
+   "start_s": 22.213,
+   "end_s": 26.874,
+   "start_f": 666,
+   "end_f": 806
+  },
+  {
+   "beat": "b5",
+   "text": "A single redo now costs just that role's own price, instead of the full twelve-to-thirty-seven-credit run.",
+   "start_s": 27.174,
+   "end_s": 33.778,
+   "start_f": 815,
+   "end_f": 1013
+  }
+ ],
+ "total_s": 35.278,
+ "durationInFrames": 1058,
+ "measured_track_s": 33.84,
+ "track": "/root/feature-demos/vo-k21/vo-k21.mp3"
+}
