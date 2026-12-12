@@ -3,23 +3,30 @@
 //
 // Fixed left column (320px) holds the running claim and Klient's own six tabs;
 // the big stage on the right plays one editorial effect per beat over the real
-// product (shots/k21.json: the feature's own page and the features hub — no
-// public repo is verified for k21, so the b4 mechanism is drawn with the real
-// endpoint name instead of a commit diff). Data only from the k21 feature row.
+// product (shots/k21.json: the feature's own page, scrolled further each beat —
+// no public repo is verified for k21, so the b4 mechanism is drawn with the real
+// endpoint name instead of a commit diff; the one grounded commit we do have,
+// 9663107 "firm card as a campaign console", is cited by name in b3). Data only
+// from the k21 feature row.
 //
 // Beat → effect:
 // b1 15-245    "Checking a client's campaign readiness meant hopping between
 //              three screens, with no single view across nine production roles."
 //              cornerTags over the feature's own page: the three scattered
-//              screens as tags. Sidebar: product plate arrives, tabs absent.
+//              screens as tags. Sidebar: product plate arrives, named
+//              "Campaign Console" so the exact title reads cleanly from frame 1.
 // b2 245-450   "So I built one Node console instead, with every role beside
 //              the firm's own photo and its full verdict history."
 //              handoffExplain (3 screens -> 1 console) over the page, scrolled
 //              lower. Sidebar: the six real tabs rise in, one by one.
 // b3 450-666   "A sticky bar above six tabs shows what's actually ready:
 //              brand, images, video, credits."
-//              statusFocus over the features hub: brand/images verified,
-//              video still unclear. Sidebar: readiness dots light up to match.
+//              statusFocus over the feature's OWN page scrolled further (was
+//              the unrelated features hub — swapped so no other feature's
+//              headline bleeds through): brand/images verified, video still
+//              unclear. A FillBand spells out all four tracked items and cites
+//              commit 9663107, the real source of the readiness bar. Sidebar:
+//              readiness dots light up to match.
 // b4 666-815   "Reject one image, and only that role reruns — not the whole job."
 //              pipelineFlow, drawn (no public commit to show): reject -> the
 //              real POST /api/gen/:id/queue call -> just that role. Sidebar:
@@ -139,6 +146,7 @@ const Sidebar: React.FC = () => {
       <Arrive at={B1 + 6} kind="wipe" box={{ x: 24, y: 40, w: 272, h: 74 }} dur={0.5}>
         <div style={{ position: "absolute", left: 24, top: 40, width: 272 }}>
           <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 1.2, color: P.ink }}>Klient</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: P.accent, marginTop: 2 }}>Campaign Console</div>
           <div style={{ fontSize: 13, color: P.muted, marginTop: 4, lineHeight: 1.3 }}>
             Map-based CRM for local firms
             <br />
@@ -249,8 +257,8 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b3 — the readiness bar over the features hub */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B3} hold={B4 - B3} />}
+      {/* b3 — the readiness bar over the feature's own page, scrolled further */}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
       <MotionInsert
         effect="statusFocus"
         from={B3}
@@ -265,6 +273,12 @@ const Inner: React.FC = () => {
             { text: "Video", verdict: "unclear" },
           ],
         }}
+      />
+      <FillBand
+        from={B3 + 40}
+        box={{ x: 360, y: 600, w: 880, h: 72 }}
+        text="Brand · Images · Video · Credits — all tracked on one bar"
+        sub="commit 9663107 — card-v1 contract"
       />
 
       {/* b4 — the mechanism: reject one role, redo only that one (no public commit to show) */}
