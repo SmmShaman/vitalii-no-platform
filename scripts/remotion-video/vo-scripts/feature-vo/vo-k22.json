@@ -1,0 +1,57 @@
+{
+ "id": "k22",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.825,
+  "b2": 6.606,
+  "b3": 4.58,
+  "b4": 5.857,
+  "b5": 5.842
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The AI reviewer checking every photo used to get a hint about the intended meaning.",
+   "start_s": 0.5,
+   "end_s": 5.325,
+   "start_f": 15,
+   "end_f": 160
+  },
+  {
+   "beat": "b2",
+   "text": "That hint let it excuse what wasn't real: invented gear, a bigger room, staff that don't exist.",
+   "start_s": 5.625,
+   "end_s": 12.231,
+   "start_f": 169,
+   "end_f": 367
+  },
+  {
+   "beat": "b3",
+   "text": "Now it looks at the photo cold, like a stranger with no context at all.",
+   "start_s": 12.531,
+   "end_s": 17.111,
+   "start_f": 376,
+   "end_f": 513
+  },
+  {
+   "beat": "b4",
+   "text": "A staged photo with even one unconfirmed claim gets blocked before a single image is generated.",
+   "start_s": 17.411,
+   "end_s": 23.268,
+   "start_f": 522,
+   "end_f": 698
+  },
+  {
+   "beat": "b5",
+   "text": "Every element is judged on four fixed, yes-or-no signals, not a hint, not an opinion.",
+   "start_s": 23.568,
+   "end_s": 29.41,
+   "start_f": 707,
+   "end_f": 882
+  }
+ ],
+ "total_s": 30.91,
+ "durationInFrames": 927,
+ "measured_track_s": 29.472,
+ "track": "/root/feature-demos/vo-k22/vo-k22.mp3"
+}

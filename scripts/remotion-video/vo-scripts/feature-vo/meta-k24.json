@@ -1,0 +1,7 @@
+{
+  "id": "k24",
+  "file": "yt-feature-k24.mp4",
+  "title": "Preview a Prompt Before It Costs You a Single Credit | vitalii.no",
+  "description": "Every time I wanted to try a different prompt for a role, the only way to see it was to actually generate the image or video — spending 1.75 credits on an image or 37.5 on a video just to read the words I'd written, before I even knew if the new direction was any better.\n\nI added a preview mode to the generation queue. It runs only the writing, review and translation steps for the roles I pick and stops there — no image, no video, no credits spent. The draft is saved next to the current prompt, in English and Ukrainian, with up to 10 past drafts kept per role so nothing gets overwritten.\n\nReading and comparing a new prompt now costs zero credits, down from 1.75 per image or 37.5 per video just to glance at it. Generation itself is unchanged — same cost, same quality — but it only happens once I've already decided the words are worth it.\n\n🔗 Full write-up: https://vitalii.no/features/klient-lets-you-preview-a-new-prompt-before-spending-a-single-credit-k24\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #ai #promptengineering #contentpipeline #workflow",
+  "tags": ["prompt engineering", "ai image generation", "workflow automation", "content pipeline", "credits system", "node.js", "express", "draft preview", "cost control", "generation queue", "vitalii berbeha"]
+}

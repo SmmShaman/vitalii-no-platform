@@ -1,0 +1,57 @@
+{
+ "id": "k23",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.47,
+  "b2": 7.0,
+  "b3": 6.395,
+  "b4": 5.615,
+  "b5": 2.268
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A campaign could score fine on paper while one photo quietly failed its actual job.",
+   "start_s": 0.5,
+   "end_s": 5.97,
+   "start_f": 15,
+   "end_f": 179
+  },
+  {
+   "beat": "b2",
+   "text": "The hero that doesn't stop the scroll. The promo shot with nothing to buy. Nobody knew which one, or why.",
+   "start_s": 6.27,
+   "end_s": 13.27,
+   "start_f": 188,
+   "end_f": 398
+  },
+  {
+   "beat": "b3",
+   "text": "Now the AI answers one question per photo first: does it deliver, yes or no, and why.",
+   "start_s": 13.57,
+   "end_s": 19.965,
+   "start_f": 407,
+   "end_f": 599
+  },
+  {
+   "beat": "b4",
+   "text": "Any photo that fails a hard truth check gets its own line, no matter how the rest scores.",
+   "start_s": 20.265,
+   "end_s": 25.88,
+   "start_f": 608,
+   "end_f": 776
+  },
+  {
+   "beat": "b5",
+   "text": "Five vague scores became eight.",
+   "start_s": 26.18,
+   "end_s": 28.448,
+   "start_f": 785,
+   "end_f": 853
+  }
+ ],
+ "total_s": 29.948,
+ "durationInFrames": 898,
+ "measured_track_s": 28.512,
+ "track": "/root/feature-demos/vo-k23/vo-k23.mp3"
+}
