@@ -1,0 +1,59 @@
+{
+  "id": "k23",
+  "composition": "FeatureKlientsCampaignReviewAsksK23",
+  "beats": [
+    {
+      "beat": "b1",
+      "frames": [15, 188],
+      "effect": "copyCorrection",
+      "backdrop": "hub",
+      "data": {
+        "wrong": "Scored fine on paper",
+        "right": "One photo quietly failed its job",
+        "label": "The gap"
+      }
+    },
+    {
+      "beat": "b2",
+      "frames": [188, 407],
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Which photo failed, and why?",
+        "tags": ["Hero doesn't stop the scroll", "Promo shot, nothing to buy", "No one knew which, or why"]
+      }
+    },
+    {
+      "beat": "b3",
+      "frames": [407, 608],
+      "effect": "keywordCaption",
+      "backdrop": "page2",
+      "data": {
+        "line1": "One question per photo",
+        "line2": "Yes, no, and why",
+        "keywords": ["one question", "yes or no", "why"]
+      }
+    },
+    {
+      "beat": "b4",
+      "frames": [608, 785],
+      "effect": "funnelAbsorption",
+      "backdrop": "page3",
+      "data": {
+        "inputs": ["Scores fine", "Scores great", "Scores perfect"],
+        "result": "Still flagged on its own line"
+      }
+    },
+    {
+      "beat": "b5",
+      "frames": [785, 898],
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "a": { "label": "Before", "value": 5 },
+        "b": { "label": "Now", "value": 8 },
+        "unit": "criteria"
+      }
+    }
+  ]
+}

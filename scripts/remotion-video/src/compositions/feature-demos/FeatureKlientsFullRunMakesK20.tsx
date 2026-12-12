@@ -1,12 +1,13 @@
 // FeatureKlientsFullRunMakesK20 — feature k20 — 1280x720, 931 frames @ 30fps, VOICE-SYNCED.
-// archetype 5 (ledger), mood dawn. Motion direction (feature-motion skill).
+// archetype 6 sidebar, mood dawn. Motion direction (feature-motion skill).
 //
-// A persistent receipt column (Ledger) on the right (300px) plays the archetype: cost
+// A fixed left column (Ledger, 300px) holds the running claim for the whole clip: cost
 // lines build up in red across b1-b2, then the same ledger is rewritten in green with
-// the old total struck through across b3-b5. The big stage on the left plays one
-// editorial effect per beat over the real product (shots/k20.json: the feature's own
-// page and the features hub — no public repo is verified for k20, so the b4/b5 beats
-// are drawn, no commit diff). Data only from the k20 feature row.
+// the old total struck through across b3-b5 — the only recurring element. The big stage
+// on the right swaps content per beat: one editorial effect over the real product
+// (shots/k20.json: the feature's own page and the features hub — no public repo is
+// verified for k20, so the b4/b5 beats are drawn, no commit diff). Data only from the
+// k20 feature row.
 //
 // Beat → effect:
 // b1 15-213   "A full run burned up to a hundred twenty five credits on two videos
@@ -39,7 +40,8 @@
 //             the single settled numbers 125/37. Ledger: the old total is fully
 //             struck through, the new green total goes bold and holds.
 //
-// Persistent element: the ledger receipt column (archetype 5), b1 through b5.
+// Persistent element: the ledger receipt column, fixed in the left sidebar
+// (archetype 6), b1 through b5.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -59,14 +61,14 @@ const END = 931;
 const ACCENT = "#B4531F";
 const STAGE = "#241C12";
 
-const SB = { x: 960, y: 40, w: 300, h: 640 };
+const SB = { x: 20, y: 40, w: 300, h: 640 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// handoffExplain (b4) and ratioBars (b5) both leave the stage area (left of the
+// handoffExplain (b4) and ratioBars (b5) both leave the stage area (right of the
 // 300px ledger column) mostly empty at the measured midpoint frame — a small
 // labelled card per empty band, restating only that beat's own given text,
-// fills them without inventing facts. Kept clear of the ledger (x>=960).
+// fills them without inventing facts. Kept clear of the ledger (x<340).
 const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
   from,
   box,
@@ -301,8 +303,8 @@ const Inner: React.FC = () => {
           points: ["Owner looks at the 7 images first", "Orders via Higgsfield", "Reuses the hero frame"],
         }}
       />
-      <FillBand from={B4 + 40} box={{ x: 40, y: 30, w: 860, h: 68 }} text="BEFORE → NOW" />
-      <FillBand from={B4 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="Orders via Higgsfield — reuses the hero frame" />
+      <FillBand from={B4 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="BEFORE → NOW" />
+      <FillBand from={B4 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Orders via Higgsfield — reuses the hero frame" />
 
       {/* b5 — the result: 12-37 vs 88-125 credits, holds to the end */}
       <MotionInsert
@@ -320,8 +322,8 @@ const Inner: React.FC = () => {
           caption: "88–125 → 12–37 credits, video ordered separately",
         }}
       />
-      <FillBand from={B5 + 40} box={{ x: 40, y: 30, w: 860, h: 68 }} text="Credits per full run" />
-      <FillBand from={B5 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="88–125 → 12–37 credits — video ordered separately" />
+      <FillBand from={B5 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Credits per full run" />
+      <FillBand from={B5 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="88–125 → 12–37 credits — video ordered separately" />
 
       <Ledger />
     </AbsoluteFill>

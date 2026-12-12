@@ -1,0 +1,59 @@
+{
+  "id": "k22",
+  "composition": "FeatureKlientsImageReviewerJudgesK22",
+  "beats": [
+    {
+      "beat": "b1",
+      "frames": [15, 169],
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "It knew what each photo should mean",
+        "tags": ["Hint given first", "Could excuse gaps", "Before judging photos"]
+      }
+    },
+    {
+      "beat": "b2",
+      "frames": [169, 376],
+      "effect": "funnelAbsorption",
+      "backdrop": "page2",
+      "data": {
+        "inputs": ["Invented gear", "Bigger room", "Staff that don't exist"],
+        "result": "All excused as real"
+      }
+    },
+    {
+      "beat": "b3",
+      "frames": [376, 522],
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "No hint. No excuse.",
+        "line2": "Judged cold, like a stranger.",
+        "keywords": ["cold", "stranger"]
+      }
+    },
+    {
+      "beat": "b4",
+      "frames": [522, 707],
+      "effect": "regionCallout",
+      "backdrop": "hub",
+      "data": {
+        "region": { "x": 58, "y": 28, "w": 32, "h": 22 },
+        "note": "One unconfirmed claim blocks the whole generation",
+        "label": "BLOCKED"
+      }
+    },
+    {
+      "beat": "b5",
+      "frames": [707, 927],
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "number": 4,
+        "label": "SIGNALS",
+        "chips": ["Fixed", "Yes or no", "No hint allowed", "No opinion allowed"]
+      }
+    }
+  ]
+}

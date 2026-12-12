@@ -1,0 +1,28 @@
+{
+  "id": "k22",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-image-reviewer-now-judges-every-photo-as-a-stranger-would-never-told-wha-k22",
+      "frames": 154,
+      "scroll": [[0, 0], [153, 500]],
+      "mouse": [[0, 560, 200], [80, 600, 300], [153, 560, 260]]
+    },
+    {
+      "name": "page2",
+      "url": "https://vitalii.no/features/klients-image-reviewer-now-judges-every-photo-as-a-stranger-would-never-told-wha-k22",
+      "frames": 207,
+      "scroll": [[0, 500], [206, 1100]],
+      "mouse": [[0, 560, 260], [100, 600, 300], [206, 560, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 185,
+      "scroll": [[0, 0], [184, 650]],
+      "mouse": [[0, 300, 180], [90, 600, 260], [184, 520, 220]]
+    }
+  ]
+}

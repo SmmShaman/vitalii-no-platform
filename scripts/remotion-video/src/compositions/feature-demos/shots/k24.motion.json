@@ -1,0 +1,64 @@
+{
+  "id": "k24",
+  "composition": "FeatureKlientLetsYouPreviewK24",
+  "beats": [
+    {
+      "beat": "b1",
+      "frames": [15, 161],
+      "effect": "titleTakeover",
+      "backdrop": "hub",
+      "data": {
+        "kicker": "Testing a new prompt meant generating first",
+        "title": "Pay just to read your own words"
+      }
+    },
+    {
+      "beat": "b2",
+      "frames": [161, 360],
+      "effect": "costLedger",
+      "backdrop": "page",
+      "data": {
+        "title": "Cost just to glance at a draft",
+        "unit": "credits",
+        "lines": [
+          { "label": "New image prompt", "value": 1.75 },
+          { "label": "New video prompt", "value": 37.5 }
+        ],
+        "totalLabel": "Spent before you even knew it was better"
+      }
+    },
+    {
+      "beat": "b3",
+      "frames": [360, 510],
+      "effect": "pipelineFlow",
+      "backdrop": "page2",
+      "data": {
+        "steps": ["AI writes it", "AI reviews it", "Translates it", "Stops here"],
+        "result": "Draft saved — no image, no video",
+        "system": "Generation queue (Node.js)"
+      }
+    },
+    {
+      "beat": "b4",
+      "frames": [510, 632],
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {
+        "note": "archetype-only: EN/UA draft panes side by side, up to 10 past drafts kept per role"
+      }
+    },
+    {
+      "beat": "b5",
+      "frames": [632, 825],
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Credits to preview one prompt",
+        "a": { "label": "Before", "value": 1.75 },
+        "b": { "label": "Now", "value": 0 },
+        "unit": "credits",
+        "caption": "Free to read, pay only once you generate"
+      }
+    }
+  ]
+}

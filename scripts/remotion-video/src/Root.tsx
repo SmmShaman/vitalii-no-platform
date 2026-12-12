@@ -236,6 +236,9 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureKlientLetsYouPreviewK24 } from "./compositions/feature-demos/FeatureKlientLetsYouPreviewK24";
+import { FeatureKlientsCampaignReviewAsksK23 } from "./compositions/feature-demos/FeatureKlientsCampaignReviewAsksK23";
+import { FeatureKlientsImageReviewerJudgesK22 } from "./compositions/feature-demos/FeatureKlientsImageReviewerJudgesK22";
 import { FeatureKlientsFirmCardBecomesK21 } from "./compositions/feature-demos/FeatureKlientsFirmCardBecomesK21";
 import { FeatureKlientsFullRunMakesK20 } from "./compositions/feature-demos/FeatureKlientsFullRunMakesK20";
 import { FeatureChildsOwnArchiveFinishedB28 } from "./compositions/feature-demos/FeatureChildsOwnArchiveFinishedB28";
@@ -383,6 +386,7 @@ import { FeatureExplainerVideosStopPaddingB108 } from "./compositions/feature-de
 import { FeatureSeventhAgentFactChecksB107 } from "./compositions/feature-demos/FeatureSeventhAgentFactChecksB107";
 import { FeatureNoTwoFilmsAtB106 } from "./compositions/feature-demos/FeatureNoTwoFilmsAtB106";
 import { FeatureExplainerVideosDrawRealB104 } from "./compositions/feature-demos/FeatureExplainerVideosDrawRealB104";
+import { FeatureAdminCanSwitchExplainerB103 } from "./compositions/feature-demos/FeatureAdminCanSwitchExplainerB103";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -2471,6 +2475,33 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureKlientLetsYouPreviewK24"
+        component={FeatureKlientLetsYouPreviewK24}
+        durationInFrames={825}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsCampaignReviewAsksK23"
+        component={FeatureKlientsCampaignReviewAsksK23}
+        durationInFrames={898}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsImageReviewerJudgesK22"
+        component={FeatureKlientsImageReviewerJudgesK22}
+        durationInFrames={927}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientsFirmCardBecomesK21"
         component={FeatureKlientsFirmCardBecomesK21}
         durationInFrames={1058}
@@ -3794,6 +3825,15 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureExplainerVideosDrawRealB104"
         component={FeatureExplainerVideosDrawRealB104}
         durationInFrames={957}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureAdminCanSwitchExplainerB103"
+        component={FeatureAdminCanSwitchExplainerB103}
+        durationInFrames={964}
         fps={30}
         width={1280}
         height={720}

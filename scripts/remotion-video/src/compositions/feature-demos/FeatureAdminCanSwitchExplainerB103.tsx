@@ -1,30 +1,32 @@
 // FeatureAdminCanSwitchExplainerB103 — feature b103 — 1280x720, 964 frames @ 30fps, VOICE-SYNCED.
-// archetype 6 sidebar, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 7 hero-number, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
-// A persistent admin-nav sidebar (archetype 6) lists the feature's three real parts —
-// Narration Voice, TTS Fallback, Cost Tracking — each moving from pending to done as
-// its own beat lands. One editorial effect per voice beat behind it, chosen by what
-// changes on screen; cuts not fades; a reading hold at the end.
+// One hero number owns the frame start to finish, changing value and label on every
+// beat boundary, ending on the feature's own real result (3 parts, one combined cost
+// card) — never the feature page, never the hub. One editorial effect per voice beat
+// behind it, chosen by what changes on screen; cuts not fades; a reading hold at the end.
 //
 // Beat -> effect (data only from the feature row, no invented numbers):
 // b1  15-252   "the voice was hardcoded, nobody could see the cost"
 //              cornerTags over the feature's own page (backdrop) — the only verified
-//              URL used tonight. Sidebar item 1 = problem state.
+//              URL used tonight. Hero number = 0 ("PARTS ADMIN CONTROLS").
 // b2  261-403  "an admin card swaps the voice per language, no deploy"
 //              copyCorrection (hardcoded in code -> admin switches, no deploy);
-//              sidebar item 1 flips to done.
+//              hero number steps to 1 ("VOICE — ADMIN SWITCH").
 // b3  403-589  "every render tries one TTS engine first, falls back if it fails"
 //              pipelineFlow (primary engine -> call fails -> fallback engine);
-//              sidebar item 2 = active, then done.
+//              hero number steps to 2 ("TTS — AUTO FALLBACK").
 // b4  589-786  "AI time, voice, and render minutes get logged instead of guessed"
 //              funnelAbsorption (three cost inputs -> one tracked number);
-//              sidebar item 3 = active.
+//              hero number steps to 3 ("COST INPUTS TRACKED").
 // b5  786-919  "one card now shows all three costs, added up, per video"
 //              no catalog effect — a LogWindow (no runtime log kept on the VPS for
 //              this project, so the lines are built from the feature's own parts)
-//              carries the result alone; sidebar item 3 flips to done; holds to END.
+//              carries the result alone; hero number holds at 3, relabeled to the
+//              final result; holds to END.
 //
-// Persistent element: the sidebar (archetype 6), b1 through b5, always on top.
+// Persistent element: the hero number card (archetype 7), b1 through b5, always on
+// top so it stays legible over whatever the beat's effect drew underneath it.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -47,85 +49,76 @@ const STAGE = "#17120B";
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-type ItemState = "pending" | "active" | "done";
-
-const SidebarItem: React.FC<{ y: number; title: string; note: string; state: ItemState; punch: number }> = ({
-  y,
-  title,
-  note,
-  state,
-  punch,
-}) => {
-  const P = usePalette();
-  const dot = state === "done" ? P.success : state === "active" ? P.accent : P.muted;
-  const bg = state === "done" ? P.successBg : state === "active" ? P.accentBg : "transparent";
-  const border = state === "done" ? P.successEdge : state === "active" ? P.accentEdge : "transparent";
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 20,
-        top: y,
-        width: 240,
-        height: 112,
-        background: bg,
-        border: `2px solid ${border}`,
-        borderRadius: 6,
-        padding: "16px 18px",
-        boxSizing: "border-box",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div
-          style={{
-            width: 16,
-            height: 16,
-            borderRadius: 8,
-            background: dot,
-            transform: `scale(${punch})`,
-          }}
-        />
-        <div style={{ fontSize: 18, fontWeight: 800, color: P.ink, letterSpacing: 0.2 }}>{title}</div>
-      </div>
-      <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.4, color: P.muted, marginTop: 10 }}>
-        {state === "pending" ? "PENDING" : note}
-      </div>
-    </div>
-  );
-};
-
-/** The sidebar: archetype 6, persistent for the whole clip, always on top. */
-const Sidebar: React.FC = () => {
+/** The hero-number card: one figure, one label, changing on every beat boundary. */
+const HeroNumber: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   if (frame < B1) return null;
 
-  const voiceState: ItemState = frame < B2 ? "active" : "done";
-  const fallbackState: ItemState = frame < B3 ? "pending" : frame < B4 ? "active" : "done";
-  const costState: ItemState = frame < B4 ? "pending" : frame < B5 ? "active" : "done";
+  const stage = frame >= B5 ? 4 : frame >= B4 ? 3 : frame >= B3 ? 2 : frame >= B2 ? 1 : 0;
+  const atStart = [B1, B2, B3, B4, B5][stage];
+  const value = ["0", "1", "2", "3", "3"][stage];
+  const label = [
+    "PARTS ADMIN CONTROLS",
+    "VOICE — ADMIN SWITCH",
+    "TTS — AUTO FALLBACK",
+    "COST INPUTS TRACKED",
+    "COSTS, ONE CARD PER VIDEO",
+  ][stage];
+  const tone = stage === 0 ? P.danger : stage === 4 ? P.success : P.accent;
+  const punch = punchScale(sec(frame, atStart, fps), 0);
 
-  const punchAt = (at: number) => punchScale(sec(frame, at, fps), 0);
+  const W = 580;
+  const H = 330;
+  const X = 650;
+  const Y = 350;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 0,
-          width: 280,
-          height: 720,
+          left: X,
+          top: Y,
+          width: W,
+          height: H,
           background: "rgba(14,11,7,0.94)",
-          borderRight: `2px solid ${P.border}`,
+          border: `2px solid ${tone}`,
+          borderRadius: 8,
+          boxShadow: "8px 8px 0 rgba(0,0,0,0.5)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
         }}
-      />
-      <div style={{ position: "absolute", left: 20, top: 52, fontSize: 15, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>
-        ADMIN · EXPLAIN
+      >
+        <div
+          style={{
+            fontSize: 208,
+            lineHeight: 1,
+            fontWeight: 800,
+            letterSpacing: -8,
+            color: tone,
+            fontVariantNumeric: "tabular-nums",
+            transform: `scale(${punch})`,
+          }}
+        >
+          {value}
+        </div>
+        <div
+          style={{
+            marginTop: 22,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: 2.4,
+            color: P.muted,
+            textAlign: "center",
+          }}
+        >
+          {label}
+        </div>
       </div>
-      <SidebarItem y={100} title="Narration Voice" note="PER LANGUAGE" state={voiceState} punch={punchAt(B2)} />
-      <SidebarItem y={236} title="TTS Fallback" note="AUTOMATIC" state={fallbackState} punch={punchAt(B4)} />
-      <SidebarItem y={372} title="Cost Tracking" note="PER VIDEO" state={costState} punch={punchAt(B5)} />
     </div>
   );
 };
@@ -204,12 +197,12 @@ const Inner: React.FC = () => {
           from={B5 + 10}
           every={28}
           opacity={1}
-          win={{ x: 340, y: 150, w: 560, h: 420 }}
+          win={{ x: 70, y: 150, w: 560, h: 420 }}
           fontSize={22}
         />
       )}
 
-      <Sidebar />
+      <HeroNumber />
     </AbsoluteFill>
   );
 };
