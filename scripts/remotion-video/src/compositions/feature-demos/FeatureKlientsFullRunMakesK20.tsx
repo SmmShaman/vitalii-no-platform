@@ -55,6 +55,47 @@ const SB = { x: 960, y: 40, w: 300, h: 640 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
+// handoffExplain (b4) and ratioBars (b5) both leave the stage area (left of the
+// 300px ledger column) mostly empty at the measured midpoint frame — a small
+// labelled card per empty band, restating only that beat's own given text,
+// fills them without inventing facts. Kept clear of the ledger (x>=960).
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const palette = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: palette.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: palette.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
+    </div>
+  );
+};
+
 const Ledger: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -251,6 +292,8 @@ const Inner: React.FC = () => {
           points: ["Owner looks at the 7 images first", "Orders via Higgsfield", "Reuses the hero frame"],
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 40, y: 30, w: 860, h: 68 }} text="BEFORE → NOW" />
+      <FillBand from={B4 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="Orders via Higgsfield — reuses the hero frame" />
 
       {/* b5 — the result: 12-37 vs 88-125 credits, holds to the end */}
       <MotionInsert
@@ -268,6 +311,8 @@ const Inner: React.FC = () => {
           caption: "Video ordered separately, 37.5/attempt",
         }}
       />
+      <FillBand from={B5 + 40} box={{ x: 40, y: 30, w: 860, h: 68 }} text="Credits per full run" />
+      <FillBand from={B5 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="125 → 37 credits — video ordered separately" />
 
       <Ledger />
     </AbsoluteFill>

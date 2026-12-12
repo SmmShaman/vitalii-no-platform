@@ -20,13 +20,15 @@
 // Persistent element: the viewfinder bracket (archetype 2), b1 through the end.
 
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, cut } from "./motion-primitives";
 import { LiveWindow, LogWindow, type LogLine } from "./live-primitives";
 import { tween, ease, mix } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/b107.json";
+
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
 const B1 = 15;
 const B2 = 195;
@@ -74,6 +76,47 @@ const ProductPlate: React.FC = () => {
         A screen-time and task system for my three kids: YouTube access is gated by finishing the
         school and chore tasks in the app first, run on Cloudflare Workers.
       </div>
+    </div>
+  );
+};
+
+// funnelAbsorption (b2), statusFocus (b3) and pipelineFlow (b5) each leave large
+// blank bands on this 1280x720 canvas (their own content is small/centered) — a
+// small labelled card per empty band, restating only that beat's own given text,
+// fills them without inventing facts.
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const palette = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: palette.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: palette.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
     </div>
   );
 };
@@ -164,6 +207,8 @@ const Inner: React.FC = () => {
           result: "Wrong fact reached the screen",
         }}
       />
+      <FillBand from={B2 + 40} box={{ x: 140, y: 560, w: 480, h: 72 }} text="Scriptwriter pass → Literary editor pass" />
+      <FillBand from={B2 + 55} box={{ x: 660, y: 560, w: 480, h: 72 }} text="Wrong fact reached the screen" />
 
       <MotionInsert
         effect="statusFocus"
@@ -179,6 +224,8 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <FillBand from={B3 + 40} box={{ x: 140, y: 30, w: 1000, h: 72 }} text="OLD ORDER" />
+      <FillBand from={B3 + 55} box={{ x: 140, y: 560, w: 1000, h: 90 }} text="Paper printed first — fact-checker reads it after" />
 
       {cut(frame, B4, B5) === 1 && (
         <LiveWindow
@@ -229,6 +276,8 @@ const Inner: React.FC = () => {
           result: "Checked before a single shot is drawn",
         }}
       />
+      <FillBand from={B5 + 40} box={{ x: 140, y: 32, w: 420, h: 68 }} text="Fact-check stage" />
+      <FillBand from={B5 + 55} box={{ x: 520, y: 540, w: 620, h: 72 }} text="Checked before a single shot is drawn" />
 
       <Viewfinder />
     </AbsoluteFill>

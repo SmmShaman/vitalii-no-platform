@@ -57,6 +57,47 @@ const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
 type TabState = "hidden" | "outline" | "yes" | "unclear" | "focus";
 
+// pipelineFlow (b4) and ratioBars (b5) both leave the stage area (right of the
+// 320px sidebar) mostly empty at the measured midpoint frame — a small labelled
+// card per empty band, restating only that beat's own given text, fills them
+// without inventing facts. Kept clear of the sidebar (x<320).
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const palette = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: palette.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: palette.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
+    </div>
+  );
+};
+
 const Sidebar: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -240,6 +281,8 @@ const Inner: React.FC = () => {
           system: "Node console",
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Node console" />
+      <FillBand from={B4 + 55} box={{ x: 360, y: 600, w: 880, h: 72 }} text="Redo just that role — not the whole job" />
 
       {/* b5 — the result: 1.75 vs 37 credits, holds to the end */}
       <MotionInsert
@@ -257,6 +300,8 @@ const Inner: React.FC = () => {
           caption: "Just that role's price",
         }}
       />
+      <FillBand from={B5 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Cost of one redo" />
+      <FillBand from={B5 + 55} box={{ x: 360, y: 600, w: 880, h: 72 }} text="37 → 1.75 credits — just that role's price" />
 
       <Sidebar />
     </AbsoluteFill>

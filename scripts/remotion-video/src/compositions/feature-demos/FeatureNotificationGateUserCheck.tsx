@@ -32,10 +32,11 @@
 // Persistent element: the hero number band (archetype 7), b1 through b5.
 
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/j56.json";
 
 const B1 = 15;
@@ -47,6 +48,49 @@ const END = 979;
 
 const ACCENT = "#0B7A5A";
 const STAGE = "#0F2017";
+
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+
+// handoffExplain (b4) and ratioBars (b5) both leave the band between the hero
+// number (top, y40-~300) and the tech caption (bottom-left, from b4) mostly
+// empty at the measured midpoint frame — a small labelled card per empty band,
+// restating only that beat's own given text, fills them without inventing facts.
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const palette = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: palette.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: palette.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
+    </div>
+  );
+};
 
 const Hero: React.FC = () => {
   const frame = useCurrentFrame();
@@ -176,6 +220,8 @@ const Inner: React.FC = () => {
           points: ["Checks application.user_id against the operator", "Flags manual_review on a mismatch"],
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 150, y: 340, w: 980, h: 80 }} text="BEFORE → NOW" />
+      <FillBand from={B4 + 55} box={{ x: 150, y: 560, w: 620, h: 72 }} text="Flags manual_review on a mismatch" />
 
       {/* b5 — the result: default threshold 40, tunable per person, holds to the end */}
       <MotionInsert
@@ -193,6 +239,8 @@ const Inner: React.FC = () => {
           caption: "Tunable per person",
         }}
       />
+      <FillBand from={B5 + 40} box={{ x: 150, y: 340, w: 980, h: 80 }} text="Alert threshold" />
+      <FillBand from={B5 + 55} box={{ x: 150, y: 560, w: 980, h: 72 }} text="40 default, 75 power user — tunable per person" />
 
       <ProductPlate />
       <TechCaption />
