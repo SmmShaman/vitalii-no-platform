@@ -22,6 +22,21 @@
       ]
     },
     {
+      "name": "page1",
+      "url": "https://vitalii.no/features/a-seventh-agent-now-fact-checks-every-explainer-script-before-it-reaches-the-dir-b107",
+      "frames": 180,
+      "scroll": [
+        [0, 0],
+        [89, 40],
+        [179, 90]
+      ],
+      "mouse": [
+        [0, 480, 60],
+        [89, 500, 65],
+        [179, 490, 70]
+      ]
+    },
+    {
       "name": "page",
       "url": "https://vitalii.no/features/a-seventh-agent-now-fact-checks-every-explainer-script-before-it-reaches-the-dir-b107",
       "frames": 153,

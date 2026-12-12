@@ -2,15 +2,16 @@
 // archetype 2 zoom-in, mood dawn. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
 // A camera-viewfinder bracket (four corner marks) survives every beat, continuously
-// converging from a wide rectangle around the whole features hub (b1) down to a tight
+// converging from a wide rectangle around the feature's own page (b1) down to a tight
 // rectangle around the final drawn result (b5) — the frame narrows beat by beat, never
-// resetting and never fading. Beat 1 plays the real hub recording wide; beat 4 plays the
-// feature's own page recording, framed tighter and zoomed further in, the one element
-// the bracket has been converging on. The metaphor beat (b3) and the invisible-pipeline
-// beat (b2) stay drawn, per STEP 0c.
+// resetting and never fading. Beat 1 plays THIS feature's own page wide (top of page,
+// on-topic from frame one — a blind-viewer pass flagged the old "hub" screenshot of an
+// unrelated product as confusing); beat 4 plays the same page scrolled lower and zoomed
+// further in, the one element the bracket has been converging on. The metaphor beat (b3)
+// and the invisible-pipeline beat (b2) stay drawn, per STEP 0c.
 //
 // Beat -> effect -> backdrop:
-//   b1  (15-195)   titleTakeover    + LiveWindow "hub"  (vitalii.no/features, wide)
+//   b1  (15-195)   titleTakeover    + LiveWindow "page1" (this feature's own page, top, wide)
 //   b2  (195-378)  funnelAbsorption (no backdrop — invisible pipeline stage)
 //   b3  (378-504)  statusFocus      (no backdrop — metaphor beat, stays drawn)
 //   b4  (504-657)  handoffExplain   + LiveWindow "page" (this feature's own page, zoomed in)
@@ -52,7 +53,9 @@ const REVIEW_LOG: LogLine[] = [
   { t: "director", text: "7th agent: script is now fact-checked", tone: "success" },
 ];
 
-// -- Product plate: names the product, beat 1 only. --
+// -- Product plate: names the product AND ties it to the script/render pipeline this
+// clip is actually about, beat 1 only — a bare "Boytasks" label with no context is what
+// confused the blind-viewer pass. --
 const ProductPlate: React.FC = () => {
   const palette = usePalette();
   return (
@@ -70,11 +73,11 @@ const ProductPlate: React.FC = () => {
       }}
     >
       <div style={{ color: ACCENT, fontSize: 18, fontWeight: 800, letterSpacing: "-0.01em" }}>
-        Boytasks
+        Boytasks' own explainer script
       </div>
       <div style={{ color: "rgba(245,245,242,0.78)", fontSize: 14, lineHeight: 1.35, marginTop: 4 }}>
-        A screen-time and task system for my three kids: YouTube access is gated by finishing the
-        school and chore tasks in the app first, run on Cloudflare Workers.
+        Boytasks: a screen-time and task system for my three kids, run on Cloudflare Workers.
+        This page is its video script — written and reviewed by the same AI pipeline shown here.
       </div>
     </div>
   );
@@ -177,12 +180,12 @@ const Inner: React.FC = () => {
       {cut(frame, B1, B2) === 1 && (
         <LiveWindow
           file={shotsFile}
-          shot="hub"
-          title="vitalii.no/features"
+          shot="page1"
+          title="this feature's page"
           from={B1}
           hold={B2 - B1}
           zoom={(t) => 1 + 0.12 * t}
-          focus={{ x: 0.5, y: 0.42 }}
+          focus={{ x: 0.5, y: 0.3 }}
           opacity={1}
           win={{ x: 60, y: 60, w: 1160, h: 580 }}
         />
@@ -204,11 +207,21 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           inputs: ["Scriptwriter pass", "Literary editor pass", "Render"],
-          result: "Wrong fact reached the screen",
+          result: "No one owned fact-checking",
         }}
       />
-      <FillBand from={B2 + 40} box={{ x: 140, y: 560, w: 480, h: 72 }} text="Scriptwriter pass → Literary editor pass" />
-      <FillBand from={B2 + 55} box={{ x: 660, y: 560, w: 480, h: 72 }} text="Wrong fact reached the screen" />
+      <FillBand
+        from={B2 + 40}
+        box={{ x: 140, y: 560, w: 480, h: 72 }}
+        text="Scriptwriter pass → Literary editor pass → Render"
+        sub="Two AI drafts, then rendering — all before any fact check"
+      />
+      <FillBand
+        from={B2 + 55}
+        box={{ x: 660, y: 560, w: 480, h: 72 }}
+        text="No one owned fact-checking"
+        sub="Cost: wasted render time once the mistake shipped"
+      />
 
       <MotionInsert
         effect="statusFocus"
@@ -224,8 +237,18 @@ const Inner: React.FC = () => {
           ],
         }}
       />
-      <FillBand from={B3 + 40} box={{ x: 140, y: 30, w: 1000, h: 72 }} text="OLD ORDER" />
-      <FillBand from={B3 + 55} box={{ x: 140, y: 560, w: 1000, h: 90 }} text="Paper printed first — fact-checker reads it after" />
+      <FillBand
+        from={B3 + 40}
+        box={{ x: 140, y: 30, w: 1000, h: 72 }}
+        text="OLD ORDER"
+        sub="A newsroom analogy for how this video's own script used to be checked"
+      />
+      <FillBand
+        from={B3 + 55}
+        box={{ x: 140, y: 560, w: 1000, h: 90 }}
+        text="Paper printed first — fact-checker reads it after"
+        sub="Same gap as b2: checked only once it's too late to stop"
+      />
 
       {cut(frame, B4, B5) === 1 && (
         <LiveWindow
@@ -252,6 +275,12 @@ const Inner: React.FC = () => {
           points: ["Reviewer touches only the spoken lines", "Can't add or remove a beat"],
         }}
       />
+      <FillBand
+        from={B4 + 40}
+        box={{ x: 1030, y: 16, w: 234, h: 64 }}
+        text="BEAT"
+        sub="One line of spoken script — the reviewer edits it, never adds or drops one"
+      />
       {cut(frame, B4, B5) === 1 && (
         <LogWindow
           lines={REVIEW_LOG}
@@ -273,11 +302,21 @@ const Inner: React.FC = () => {
         data={{
           system: "Fact-check stage",
           steps: ["Scriptwriter", "Literary editor", "Science reviewer (7th)", "Shots planned"],
-          result: "Checked before a single shot is drawn",
+          result: "Checked before Boytasks' own video is planned",
         }}
       />
-      <FillBand from={B5 + 40} box={{ x: 140, y: 32, w: 420, h: 68 }} text="Fact-check stage" />
-      <FillBand from={B5 + 55} box={{ x: 520, y: 540, w: 620, h: 72 }} text="Checked before a single shot is drawn" />
+      <FillBand
+        from={B5 + 40}
+        box={{ x: 140, y: 32, w: 420, h: 68 }}
+        text="Fact-check stage"
+        sub="New step added to the pipeline from beat 1"
+      />
+      <FillBand
+        from={B5 + 55}
+        box={{ x: 520, y: 540, w: 620, h: 72 }}
+        text="Checked before Boytasks' own video is planned"
+        sub="'Shot' = one planned clip — the 7th agent clears facts before any are drawn"
+      />
 
       <Viewfinder />
     </AbsoluteFill>
