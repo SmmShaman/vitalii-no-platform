@@ -76,8 +76,6 @@ const CHAOS_CHIPS: { label: string; x: number; y: number }[] = [
 
 const TALLY_STARTS: [number, number][] = [
   [B1, 5],
-  [B3, 6],
-  [B4, 7],
   [B5, 8],
 ];
 
@@ -155,14 +153,14 @@ const SplitDuel: React.FC = () => {
 
       {/* OLD plate, bottom-left-ish; hides once the chaos zone is too narrow to hold it */}
       {dx > 260 && (
-        <Arrive at={B1 + 4} kind="wipe" box={{ x: 24, y: 24, w: 200, h: 64 }} dur={0.4}>
+        <Arrive at={B1 + 4} kind="wipe" box={{ x: 24, y: 24, w: 200, h: 88 }} dur={0.4}>
           <div
             style={{
               position: "absolute",
               left: 24,
               top: 24,
               width: 200,
-              height: 64,
+              height: 88,
               background: P.card,
               border: `2px solid ${P.dangerEdge}`,
               borderRadius: 4,
@@ -172,6 +170,30 @@ const SplitDuel: React.FC = () => {
           >
             <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.8, color: P.danger }}>OLD</div>
             <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4 }}>5 vague scores, no weights</div>
+            <div style={{ fontSize: 11, fontWeight: 600, color: P.danger, marginTop: 4 }}>↓ the 5 below, unweighted</div>
+          </div>
+        </Arrive>
+      )}
+
+      {/* product plate, bottom-left in the chaos zone; b1 only, named once and clearly */}
+      {frame < B2 && (
+        <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 600, w: 280, h: 72 }} dur={0.4}>
+          <div
+            style={{
+              position: "absolute",
+              left: 24,
+              top: 600,
+              width: 280,
+              height: 72,
+              background: P.card,
+              border: `2px solid ${P.ink}`,
+              borderRadius: 4,
+              padding: "8px 14px",
+              boxSizing: "border-box",
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>Klient</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: P.ink, marginTop: 4 }}>map CRM — 6 Innlandet towns</div>
           </div>
         </Arrive>
       )}
@@ -278,7 +300,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           statement: "Which photo failed, and why?",
-          tags: ["Hero doesn't stop the scroll", "Promo shot, nothing to buy", "No one knew which, or why"],
+          tags: ["Hero doesn't stop scroll", "Promo shot, nothing to buy", "No one knew which, or why"],
         }}
       />
 
@@ -316,6 +338,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{ inputs: ["Scores fine", "Scores great", "Scores perfect"], result: "Still flagged on its own line" }}
       />
+      <FillBand from={B4 + 90} box={{ x: 40, y: 24, w: 960, h: 56 }} text="3 scores through — truth boundary flags it anyway" />
 
       {/* b5 — the result, no backdrop (never the page or hub), holds to the end */}
       <MotionInsert
