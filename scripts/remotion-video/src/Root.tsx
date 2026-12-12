@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureKlientsFirmCardBecomesK21 } from "./compositions/feature-demos/FeatureKlientsFirmCardBecomesK21";
+import { FeatureKlientsFullRunMakesK20 } from "./compositions/feature-demos/FeatureKlientsFullRunMakesK20";
 import { FeatureChildsOwnArchiveFinishedB28 } from "./compositions/feature-demos/FeatureChildsOwnArchiveFinishedB28";
 import { FeatureSplitWordLearnWordB27 } from "./compositions/feature-demos/FeatureSplitWordLearnWordB27";
 import { FeatureGhostInterviewerCanListenG31 } from "./compositions/feature-demos/FeatureGhostInterviewerCanListenG31";
@@ -378,6 +380,9 @@ import { FeaturePublicPricePageExistsK15 } from "./compositions/feature-demos/Fe
 import { FeatureEveryPriceCabinetLeadsK14 } from "./compositions/feature-demos/FeatureEveryPriceCabinetLeadsK14";
 import { FeatureWhenOneLlmPoolV12 } from "./compositions/feature-demos/FeatureWhenOneLlmPoolV12";
 import { FeatureExplainerVideosStopPaddingB108 } from "./compositions/feature-demos/FeatureExplainerVideosStopPaddingB108";
+import { FeatureSeventhAgentFactChecksB107 } from "./compositions/feature-demos/FeatureSeventhAgentFactChecksB107";
+import { FeatureNoTwoFilmsAtB106 } from "./compositions/feature-demos/FeatureNoTwoFilmsAtB106";
+import { FeatureExplainerVideosDrawRealB104 } from "./compositions/feature-demos/FeatureExplainerVideosDrawRealB104";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1367,7 +1372,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureNotificationGateUserCheck"
         component={FeatureNotificationGateUserCheck}
-        durationInFrames={450}
+        durationInFrames={979}
         fps={30}
         width={1280}
         height={720}
@@ -2460,6 +2465,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureFirst20SecondsUsedP75Motion"
         component={FeatureFirst20SecondsUsedP75Motion}
         durationInFrames={972}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsFirmCardBecomesK21"
+        component={FeatureKlientsFirmCardBecomesK21}
+        durationInFrames={1058}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsFullRunMakesK20"
+        component={FeatureKlientsFullRunMakesK20}
+        durationInFrames={931}
         fps={30}
         width={1280}
         height={720}
@@ -3744,6 +3767,33 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureExplainerVideosStopPaddingB108"
         component={FeatureExplainerVideosStopPaddingB108}
         durationInFrames={889}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureSeventhAgentFactChecksB107"
+        component={FeatureSeventhAgentFactChecksB107}
+        durationInFrames={852}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureNoTwoFilmsAtB106"
+        component={FeatureNoTwoFilmsAtB106}
+        durationInFrames={870}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureExplainerVideosDrawRealB104"
+        component={FeatureExplainerVideosDrawRealB104}
+        durationInFrames={957}
         fps={30}
         width={1280}
         height={720}

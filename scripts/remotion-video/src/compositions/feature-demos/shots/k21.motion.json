@@ -1,0 +1,62 @@
+{
+  "id": "k21",
+  "composition": "FeatureKlientsFirmCardBecomesK21",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "No single place for 9 roles",
+        "tags": ["Analysis tab", "Package view", "Cabinet link"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "handoffExplain",
+      "backdrop": "page2",
+      "data": {
+        "from": "3 scattered screens",
+        "to": "1 Node console",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["9 roles", "Reference photo", "Claude + Codex verdicts"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "statusFocus",
+      "backdrop": "hub",
+      "data": {
+        "title": "Readiness bar",
+        "claims": [
+          { "text": "Brand profile", "verdict": "yes" },
+          { "text": "Images", "verdict": "yes" },
+          { "text": "Video", "verdict": "unclear" }
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Reject image", "POST /api/gen/:id/queue", "Redo just that role"],
+        "result": "Not the whole job",
+        "system": "Node console"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Cost of one redo",
+        "a": { "label": "Full run", "value": 37 },
+        "b": { "label": "One role", "value": 1.75 },
+        "unit": "credits",
+        "caption": "Just that role's price"
+      }
+    }
+  ]
+}

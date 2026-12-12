@@ -1,0 +1,281 @@
+// FeatureKlientsFullRunMakesK20 — feature k20 — 1280x720, 931 frames @ 30fps, VOICE-SYNCED.
+// archetype 5 (ledger), mood dawn. Motion direction (feature-motion skill).
+//
+// A persistent receipt column (Ledger) on the right (300px) plays the archetype: cost
+// lines build up in red across b1-b2, then the same ledger is rewritten in green with
+// the old total struck through across b3-b5. The big stage on the left plays one
+// editorial effect per beat over the real product (shots/k20.json: the feature's own
+// page and the features hub — no public repo is verified for k20, so the b4/b5 beats
+// are drawn, no commit diff). Data only from the k20 feature row.
+//
+// Beat → effect:
+// b1 15-213   "A full run burned up to a hundred twenty five credits on two videos
+//             built from a hero image I hadn't seen."
+//             cornerTags over the feature's own page. Ledger: 7 images + 2 videos
+//             rows build in red, total 88-125 cr forms.
+// b2 213-366  "If that hero was wrong, those video credits were gone before I got
+//             a say."
+//             statusFocus over the page, scrolled lower: no review, no refund.
+//             Ledger: the 2-videos row stays red, flagged "hero not reviewed".
+// b3 366-550  "Now a full run just makes the seven images and stops — video
+//             prompts wait, unspent."
+//             pipelineFlow over the features hub. Ledger: 7-images row turns
+//             green/confirmed, 2-videos row struck through "stopped — unspent".
+// b4 550-708  "Only once I've looked do I order video through Higgsfield, reusing
+//             the hero frame."
+//             handoffExplain, drawn (no public commit to show). Ledger: a new
+//             green row appears — "Video (reviewed)" via Higgsfield, the one
+//             tech caption with its plain gloss.
+// b5 708-931  "Images alone now run twelve to thirty seven credits, down from
+//             eighty eight to a hundred twenty five."
+//             ratioBars, drawn, holds to the end. Ledger: the old total is fully
+//             struck through, the new green total goes bold and holds.
+//
+// Persistent element: the ledger receipt column (archetype 5), b1 through b5.
+
+import React from "react";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { tween, ease } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/k20.json";
+
+const B1 = 15;
+const B2 = 213;
+const B3 = 366;
+const B4 = 550;
+const B5 = 708;
+const END = 931;
+
+const ACCENT = "#B4531F";
+const STAGE = "#241C12";
+
+const SB = { x: 960, y: 40, w: 300, h: 640 };
+
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+
+const Ledger: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
+
+  const rowBStopped = frame >= B3;
+  const rowAConfirmed = frame >= B3;
+  const showRowC = frame >= B4;
+  const totalFinal = frame >= B3;
+  const totalBold = frame >= B5;
+
+  const scaleAt = (at: number) => tween(sec(frame, at, fps), 0.9, 1, ease.power3Out);
+
+  return (
+    <div style={{ position: "absolute", left: SB.x, top: SB.y, width: SB.w, height: SB.h, fontFamily }}>
+      <div style={{ position: "absolute", inset: 0, background: P.card, border: `2px solid ${P.border}`, borderRadius: 8 }} />
+
+      {/* product plate */}
+      <Arrive at={B1 + 6} kind="wipe" box={{ x: SB.x + 20, y: SB.y + 18, w: SB.w - 40, h: 56 }} dur={0.5}>
+        <div style={{ position: "absolute", left: SB.x + 20, top: SB.y + 18, width: SB.w - 40 }}>
+          <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: 1.1, color: P.ink }}>Klient — full run</div>
+          <div style={{ fontSize: 12, color: P.muted, marginTop: 2 }}>receipt per attempt</div>
+        </div>
+      </Arrive>
+
+      {/* row A: 7 images */}
+      <Arrive at={B1 + 20} kind="rise" box={{ x: SB.x + 20, y: 182, w: SB.w - 40, h: 40 }} dur={0.4}>
+        <div style={{ position: "absolute", left: SB.x + 20, top: 182, width: SB.w - 40, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: rowAConfirmed ? P.success : P.ink }}>
+            {rowAConfirmed ? "OK 7 images" : "7 images"}
+          </div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: rowAConfirmed ? P.success : P.muted }}>12–37 cr</div>
+        </div>
+      </Arrive>
+
+      {/* row B: 2 videos */}
+      <Arrive at={B1 + 36} kind="rise" box={{ x: SB.x + 20, y: 238, w: SB.w - 40, h: 52 }} dur={0.4}>
+        <div style={{ position: "absolute", left: SB.x + 20, top: 238, width: SB.w - 40 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div
+              style={{
+                fontSize: 15,
+                fontWeight: 700,
+                color: rowBStopped ? P.muted : P.danger,
+                textDecoration: rowBStopped ? "line-through" : "none",
+              }}
+            >
+              2 videos
+            </div>
+            <div
+              style={{
+                fontSize: 15,
+                fontWeight: 800,
+                color: rowBStopped ? P.muted : P.danger,
+                textDecoration: rowBStopped ? "line-through" : "none",
+              }}
+            >
+              51–88 cr
+            </div>
+          </div>
+          <div style={{ fontSize: 12, color: rowBStopped ? P.success : P.danger, marginTop: 2, fontWeight: 700 }}>
+            {rowBStopped ? "stopped — unspent" : "hero not reviewed"}
+          </div>
+        </div>
+      </Arrive>
+
+      {/* row C: video, reviewed, via Higgsfield */}
+      {showRowC && (
+        <Arrive at={B4 + 10} kind="rise" box={{ x: SB.x + 20, y: 298, w: SB.w - 40, h: 58 }} dur={0.4}>
+          <div style={{ position: "absolute", left: SB.x + 20, top: 298, width: SB.w - 40, transform: `scale(${scaleAt(B4 + 10)})` }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: P.success }}>+ Video (reviewed)</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: P.success }}>37.5/attempt</div>
+            </div>
+            <div
+              style={{
+                marginTop: 4,
+                display: "inline-block",
+                padding: "3px 8px",
+                borderRadius: 4,
+                background: P.accentBg,
+                border: `1px solid ${P.accentEdge}`,
+                fontSize: 11,
+                fontWeight: 700,
+                color: P.accent,
+              }}
+            >
+              Higgsfield — the video AI service
+            </div>
+          </div>
+        </Arrive>
+      )}
+
+      {/* divider */}
+      <div style={{ position: "absolute", left: SB.x + 20, top: 364, width: SB.w - 40, height: 1, background: P.border }} />
+
+      {/* totals */}
+      <div style={{ position: "absolute", left: SB.x + 20, top: 382, width: SB.w - 40 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+          Full run, total
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 6, flexWrap: "wrap" }}>
+          <div
+            style={{
+              fontSize: 22,
+              fontWeight: 800,
+              color: totalFinal ? P.muted : P.danger,
+              textDecoration: totalFinal ? "line-through" : "none",
+            }}
+          >
+            88–125 cr
+          </div>
+          {totalFinal && (
+            <div
+              style={{
+                fontSize: totalBold ? 28 : 22,
+                fontWeight: 800,
+                color: P.success,
+                transform: `scale(${totalBold ? scaleAt(B5 + 10) : 1})`,
+              }}
+            >
+              12–37 cr
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem: 125 credits on an unseen hero */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          statement: "125 credits on an unseen hero",
+          tags: ["7 images", "2 videos", "Hero not reviewed"],
+        }}
+      />
+
+      {/* b2 — before I got a say: no review, no refund */}
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
+      <MotionInsert
+        effect="statusFocus"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          title: "Before I got a say",
+          claims: [
+            { text: "Hero reviewed first", verdict: "no" },
+            { text: "Credits refundable", verdict: "no" },
+          ],
+        }}
+      />
+
+      {/* b3 — the fix: full run stops after images, unspent */}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B3} hold={B4 - B3} />}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          steps: ["Full run starts", "7 images render", "Video prompts wait"],
+          result: "Stops after images — unspent",
+        }}
+      />
+
+      {/* b4 — the mechanism: video ordered after review, via Higgsfield (no public commit to show) */}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.7}
+        base={STAGE}
+        data={{
+          from: "Video auto-queued",
+          to: "Video ordered after review",
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
+          points: ["Owner looks at the 7 images first", "Orders via Higgsfield", "Reuses the hero frame"],
+        }}
+      />
+
+      {/* b5 — the result: 12-37 vs 88-125 credits, holds to the end */}
+      <MotionInsert
+        effect="ratioBars"
+        from={B5}
+        dur={END - B5}
+        accent={ACCENT}
+        plate={0.7}
+        base={STAGE}
+        data={{
+          title: "Credits per full run",
+          a: { label: "Old full run", value: 125 },
+          b: { label: "Images only", value: 37 },
+          unit: "credits",
+          caption: "Video ordered separately, 37.5/attempt",
+        }}
+      />
+
+      <Ledger />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureKlientsFullRunMakesK20: React.FC = () => (
+  <PaletteProvider value={MOODS.dawn}>
+    <Inner />
+  </PaletteProvider>
+);

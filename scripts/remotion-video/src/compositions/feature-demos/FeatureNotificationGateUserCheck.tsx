@@ -1,180 +1,208 @@
-/**
- * FeatureNotificationGateUserCheck — feature j56 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: every analyzed job pushed its own Telegram card regardless of
- * score, and with two people's applications now flowing through the same
- * tables, nothing stopped the agent from hand-filling the wrong person's
- * form → a per-user card_notify_min_score (default 40) in
- * analyze_worker.py gates the per-job card, rolling low scorers into one
- * digest line instead → skills/application-pipeline now documents a
- * binding rule: verify application.user_id matches the operator before
- * hand-authoring or submitting anything, else flag manual_review.
- */
+// FeatureNotificationGateUserCheck — feature j56 — 1280x720, 979 frames @ 30fps, VOICE-SYNCED.
+// archetype 7 (hero number), mood mint. Motion direction (feature-motion skill).
+//
+// One enormous figure owns a full-width band at the top of the frame for the whole
+// clip and morphs — 0 (no threshold, every match sounds the same) -> 2 (two people,
+// one shared inbox) -> 1 (one evening summary line) -> 0 (zero touches on someone
+// else's application) -> 40 (card_notify_min_score, the default threshold, tunable
+// per person). Every beat below it is the evidence: the feature's own page and hub
+// for b1-b3 (shots/j56.json), a drawn handoffExplain for b4 (no public commit is
+// verified for j56, so the mechanism is drawn with the real field names —
+// application.user_id, manual_review — instead of a diff), and a drawn ratio for
+// b5 that holds to the end. Data only from the j56 feature row.
+//
+// Beat -> effect:
+// b1 15-178    "Weak job matches used to trigger a Telegram alert just as loud as
+//              a perfect fit."
+//              cornerTags over the feature's own page. Hero: 0.
+// b2 178-395   "And once two people shared the same system, nothing stopped an
+//              assistant from touching someone else's application by mistake."
+//              statusFocus over the hub. Hero: 2.
+// b3 395-589   "Now everyone sets their own alert threshold — weak matches land
+//              in one evening summary line instead."
+//              pipelineFlow over the page, scrolled lower. Hero: 1.
+// b4 589-774   "And before acting on any application, the system checks whose
+//              it is, and stops on a mismatch."
+//              handoffExplain, drawn: application.user_id checked before acting,
+//              flags manual_review on a mismatch (no public commit to show). Hero: 0.
+// b5 774-979   "That threshold defaults to forty, tunable per person instead of
+//              fixed for everyone."
+//              ratioBars, drawn, holds to the end. Hero: 40.
+//
+// Persistent element: the hero number band (archetype 7), b1 through b5.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import shotsFile from "./shots/j56.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const NOISE = { x: 60, y: 44, w: 340, h: 88 };
-const RISK = { x: 850, y: 44, w: 330, h: 88 };
+const B1 = 15;
+const B2 = 178;
+const B3 = 395;
+const B4 = 589;
+const B5 = 774;
+const END = 979;
 
-const SCORE = { x: 50, y: 250, w: 300, h: 96 };
-const WORKER = { x: 480, y: 250, w: 280, h: 96 };
-const DIGEST = { x: 900, y: 250, w: 280, h: 96 };
+const ACCENT = "#0B7A5A";
+const STAGE = "#0F2017";
 
-const NOISE_R: Pt = { x: NOISE.x + NOISE.w, y: NOISE.y + NOISE.h / 2 };
-const RISK_L: Pt = { x: RISK.x, y: RISK.y + RISK.h / 2 };
-const SCORE_R: Pt = { x: SCORE.x + SCORE.w, y: SCORE.y + SCORE.h / 2 };
-const WORKER_L: Pt = { x: WORKER.x, y: WORKER.y + WORKER.h / 2 };
-const WORKER_R: Pt = { x: WORKER.x + WORKER.w, y: WORKER.y + WORKER.h / 2 };
-const DIGEST_L: Pt = { x: DIGEST.x, y: DIGEST.y + DIGEST.h / 2 };
-
-const P_NR: Pt[] = [NOISE_R, RISK_L];
-const P_SW: Pt[] = [SCORE_R, WORKER_L];
-const P_WD: Pt[] = [WORKER_R, DIGEST_L];
-
-export const FeatureNotificationGateUserCheck: React.FC = () => {
+const Hero: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const P = usePalette();
+  if (frame < B1) return null;
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // ── Beat 1 (0–118): notification noise + no cross-user safeguard ──
-  const noiseOp = Math.min(1, pop(10)) * lf;
-  const noiseLit = 0.3 * lf;
-  const riskOp = appear(30, 18) * lf;
-  const riskLit = interpolate(frame, [40, 62, 96, 116], [0, 0.55, 0.55, 0.15], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tNr = seg(frame, 36, 58);
-  const tNrVis = frame >= 36 && frame < 96 ? 1 : 0;
-  const crossScale = pop(50) * interpolate(frame, [96, 116], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 42, 64, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [100, 120], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // ── Beat 2 (124–246): card_notify_min_score gates the per-job card ──
-  const scoreOp = appear(126, 18) * lf;
-  const scoreLit = interpolate(frame, [134, 156, 330, 350], [0, 0.7, 0.7, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tSw = seg(frame, 148, 172);
-  const tSwVis = frame >= 148 && frame < 206 ? 1 : 0;
-  const workerOp = appear(150, 18) * lf;
-  const workerLit = interpolate(frame, [158, 180, 330, 350], [0, 0.75, 0.75, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tWd = seg(frame, 182, 206);
-  const tWdVis = frame >= 182 && frame < 236 ? 1 : 0;
-  const digestOp = appear(184, 18) * lf;
-  const digestLit = interpolate(frame, [192, 214, 330, 350], [0, 0.75, 0.75, 0.25], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const cap2In = seg(frame, 154, 176, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [232, 252], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-  const defaultPillIn = seg(frame, 130, 152, Easing.out(Easing.cubic));
-  const defaultPillOp = defaultPillIn * interpolate(frame, [230, 250], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 3 (238–340): user_id check before hand-authoring/submitting ──
-  const checkScale = pop(250) * lf;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-  const mismatchPillIn = seg(frame, 246, 268, Easing.out(Easing.cubic));
-  const mismatchPillOp = mismatchPillIn * interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 4 (350–450): result ──
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricOp = seg(frame, 358, 380, Easing.out(Easing.cubic)) * lf;
+  const { value, caption, color } =
+    frame < B2
+      ? { value: "0", caption: "no threshold — every match sounds the same", color: P.danger }
+      : frame < B3
+      ? { value: "2", caption: "two people, one shared inbox", color: P.danger }
+      : frame < B4
+      ? { value: "1", caption: "one evening summary line instead of pings", color: P.accent }
+      : frame < B5
+      ? { value: "0", caption: "zero touches on someone else's application", color: P.success }
+      : { value: "40", caption: "card_notify_min_score — tunable per person", color: P.success };
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
+    <div style={{ position: "absolute", left: 0, top: 40, width: 1280, textAlign: "center", fontFamily }}>
+      <div style={{ fontSize: 210, fontWeight: 800, lineHeight: 1, color }}>{value}</div>
+      <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, marginTop: 8 }}>{caption}</div>
+    </div>
+  );
+};
 
-      <Connector pts={P_NR} color={T.danger} width={2.5} progress={tNr} opacity={0.8 * tNrVis * lf} />
-      <Connector pts={P_SW} color={T.accent} width={2.5} progress={tSw} opacity={0.8 * tSwVis * lf} />
-      <Connector pts={P_WD} color={T.accent} width={2.5} progress={tWd} opacity={0.8 * tWdVis * lf} />
-
-      <SchemaNode {...NOISE} state="danger" lit={noiseLit} opacity={noiseOp} label="Every job = own Telegram card" fontSize={16}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500 }}>low score, same notification weight</div>
-      </SchemaNode>
-      <SchemaNode {...RISK} state="danger" lit={riskLit} opacity={riskOp} label="No cross-user safeguard" fontSize={19}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>operator + Natalia, shared tables</div>
-      </SchemaNode>
-      <Token pts={P_NR} t={tNr} color={T.danger} opacity={tNrVis * lf} />
-      <Badge x={RISK.x + RISK.w / 2 - 18} y={RISK.y + RISK.h + 10} kind="cross" scale={crossScale} opacity={crossScale} />
-
-      <SchemaNode {...SCORE} state="accent" lit={scoreLit} opacity={scoreOp} label="card_notify_min_score" fontSize={17}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>per-user setting</div>
-      </SchemaNode>
-      <SchemaNode {...WORKER} state="accent" lit={workerLit} opacity={workerOp} label="analyze_worker.py" fontSize={18}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>gates the per-job card</div>
-      </SchemaNode>
-      <SchemaNode {...DIGEST} state="success" lit={digestLit} opacity={digestOp} label="Evening digest" fontSize={19}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>single filtered-count line</div>
-      </SchemaNode>
-      <Token pts={P_SW} t={tSw} opacity={tSwVis * lf} />
-      <Token pts={P_WD} t={tWd} opacity={tWdVis * lf} />
-      <Pill x={SCORE.x + 10} y={SCORE.y - 46} dx={0} text="default 40, still analyzed and stored" color={T.amber} opacity={defaultPillOp} fontSize={15} />
-
-      <div style={{ position: "absolute", left: DIGEST.x - 40, top: DIGEST.y + DIGEST.h + 40, opacity: checkScale, transform: `scale(${checkScale})`, fontFamily }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: T.success }}>verify application.user_id first</div>
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B1 || frame >= B3) return null;
+  return (
+    <Arrive at={B1 + 4} kind="wipe" box={{ x: 20, y: 4, w: 420, h: 32 }} dur={0.4}>
+      <div style={{ position: "absolute", left: 20, top: 4, fontSize: 14, fontWeight: 700, color: P.muted, fontFamily }}>
+        JobBot — applies to jobs in Norway on its own
       </div>
-      <Badge x={DIGEST.x - 34} y={DIGEST.y + DIGEST.h + 34} kind="check" scale={checkScale} opacity={checkScale} size={24} />
-      <Pill x={WORKER.x - 20} y={WORKER.y + WORKER.h + 14} text="mismatch → manual_review + bot notify" color={T.success} opacity={mismatchPillOp} fontSize={15} />
+    </Arrive>
+  );
+};
 
-      <Caption x={90} y={648} w={1100} text="Every job, high or low score, generated the same notification weight" color={T.danger} opacity={cap1} fontSize={20} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Low scorers now roll into a single digest line instead of their own card" color={T.text} opacity={cap2} fontSize={20} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Nothing acts on another user's application without an explicit check" color={T.success} opacity={cap3} fontSize={21} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Tunable notification volume · explicit cross-user check</div>
-      </div>
+const TechCaption: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B4) return null;
+  return (
+    <Arrive at={B4 + 4} kind="rise" box={{ x: 24, y: 672, w: 330, h: 32 }} dur={0.4}>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          left: 24,
+          top: 672,
+          padding: "5px 10px",
+          borderRadius: 4,
+          background: P.accentBg,
+          border: `1px solid ${P.accentEdge}`,
+          fontSize: 12,
+          fontWeight: 700,
+          color: P.accent,
+          fontFamily,
         }}
       >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
-        </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>Quieter inbox, safer multi-user data</div>
+        card_notify_min_score — the per-user alert threshold
       </div>
+    </Arrive>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem: every match sounds the same */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          statement: "Every match sounds the same",
+          tags: ["Weak match", "Strong match", "Same alert"],
+        }}
+      />
+
+      {/* b2 — nothing stopped a mistaken touch on a shared system */}
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2} hold={B3 - B2} />}
+      <MotionInsert
+        effect="statusFocus"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          title: "One shared inbox",
+          claims: [
+            { text: "Applications kept separate by owner", verdict: "no" },
+            { text: "Mistaken touches possible", verdict: "yes" },
+          ],
+        }}
+      />
+
+      {/* b3 — the fix: weak matches land in one evening summary line */}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B3} hold={B4 - B3} />}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          steps: ["Weak match found", "Checked against threshold", "Routed to evening summary"],
+          result: "No immediate alert",
+        }}
+      />
+
+      {/* b4 — the mechanism: application.user_id check before acting, stops on a mismatch (no public commit to show) */}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          from: "Any assistant could act",
+          to: "application.user_id checked first",
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
+          points: ["Checks application.user_id against the operator", "Flags manual_review on a mismatch"],
+        }}
+      />
+
+      {/* b5 — the result: default threshold 40, tunable per person, holds to the end */}
+      <MotionInsert
+        effect="ratioBars"
+        from={B5}
+        dur={END - B5}
+        accent={ACCENT}
+        plate={0.7}
+        base={STAGE}
+        data={{
+          title: "Alert threshold",
+          a: { label: "Default", value: 40 },
+          b: { label: "Power user", value: 75 },
+          unit: "score",
+          caption: "Tunable per person",
+        }}
+      />
+
+      <ProductPlate />
+      <TechCaption />
+      <Hero />
     </AbsoluteFill>
   );
 };
+
+export const FeatureNotificationGateUserCheck: React.FC = () => (
+  <PaletteProvider value={MOODS.mint}>
+    <Inner />
+  </PaletteProvider>
+);
