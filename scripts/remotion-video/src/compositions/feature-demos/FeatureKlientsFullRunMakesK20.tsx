@@ -15,11 +15,17 @@
 //             rows build in red, total 88-125 cr forms.
 // b2 213-366  "If that hero was wrong, those video credits were gone before I got
 //             a say."
-//             statusFocus over the page, scrolled lower: no review, no refund.
-//             Ledger: the 2-videos row stays red, flagged "hero not reviewed".
+//             statusFocus over the page, scrolled lower: no review, and the second
+//             claim states the fact directly ("Credits stayed spent" = yes) instead
+//             of the earlier double-negative phrasing. Ledger: the 2-videos row
+//             stays red, flagged "hero not reviewed".
 // b3 366-550  "Now a full run just makes the seven images and stops — video
 //             prompts wait, unspent."
-//             pipelineFlow over the features hub. Ledger: 7-images row turns
+//             pipelineFlow over a continuation of the feature's own page (shot
+//             "page3" — swapped off the global features hub, which was leaking
+//             other features' headlines through the plate). data.system="Full
+//             run" so the effect's own English title renders instead of its
+//             hardcoded Norwegian default. Ledger: 7-images row turns
 //             green/confirmed, 2-videos row struck through "stopped — unspent".
 // b4 550-708  "Only once I've looked do I order video through Higgsfield, reusing
 //             the hero frame."
@@ -28,7 +34,9 @@
 //             tech caption with its plain gloss.
 // b5 708-931  "Images alone now run twelve to thirty seven credits, down from
 //             eighty eight to a hundred twenty five."
-//             ratioBars, drawn, holds to the end. Ledger: the old total is fully
+//             ratioBars, drawn, holds to the end. Caption/FillBand now spell out
+//             both ends of both ranges ("88-125 -> 12-37 credits") instead of only
+//             the single settled numbers 125/37. Ledger: the old total is fully
 //             struck through, the new green total goes bold and holds.
 //
 // Persistent element: the ledger receipt column (archetype 5), b1 through b5.
@@ -257,13 +265,13 @@ const Inner: React.FC = () => {
           title: "Before I got a say",
           claims: [
             { text: "Hero reviewed first", verdict: "no" },
-            { text: "Credits refundable", verdict: "no" },
+            { text: "Credits stayed spent", verdict: "yes" },
           ],
         }}
       />
 
       {/* b3 — the fix: full run stops after images, unspent */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B3} hold={B4 - B3} />}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
       <MotionInsert
         effect="pipelineFlow"
         from={B3}
@@ -271,6 +279,7 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.7}
         data={{
+          system: "Full run",
           steps: ["Full run starts", "7 images render", "Video prompts wait"],
           result: "Stops after images — unspent",
         }}
@@ -308,11 +317,11 @@ const Inner: React.FC = () => {
           a: { label: "Old full run", value: 125 },
           b: { label: "Images only", value: 37 },
           unit: "credits",
-          caption: "Video ordered separately, 37.5/attempt",
+          caption: "88–125 → 12–37 credits, video ordered separately",
         }}
       />
       <FillBand from={B5 + 40} box={{ x: 40, y: 30, w: 860, h: 68 }} text="Credits per full run" />
-      <FillBand from={B5 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="125 → 37 credits — video ordered separately" />
+      <FillBand from={B5 + 55} box={{ x: 40, y: 560, w: 860, h: 72 }} text="88–125 → 12–37 credits — video ordered separately" />
 
       <Ledger />
     </AbsoluteFill>
