@@ -33,7 +33,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
-import { punchScale } from "../../components/effects/motion/grammar";
+import { punchScale, tween, ease } from "../../components/effects/motion/grammar";
 import { LogWindow, type LogLine } from "./live-primitives";
 import shotsFile from "./shots/b103.json";
 
@@ -123,6 +123,49 @@ const HeroNumber: React.FC = () => {
   );
 };
 
+/**
+ * pipelineFlow (b3), funnelAbsorption (b4) and the result log (b5) all leave the
+ * canvas mostly empty once the HeroNumber card (x:650-1230, y:350-680) is accounted
+ * for — a small labelled card per empty band, restating only that beat's own given
+ * text, fills them without inventing facts. Kept clear of the hero card's box.
+ */
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+  from,
+  box,
+  text,
+  sub,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: "rgba(14,11,7,0.9)",
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, marginTop: 4, letterSpacing: 1, textAlign: "center" }}>{sub}</div>}
+    </div>
+  );
+};
+
 /** Built from the feature's own parts — no runtime log kept on the VPS for this project. */
 const RESULT_LOG: LogLine[] = [
   { t: "01", text: "render start: engine = primary TTS", tone: "muted" },
@@ -176,6 +219,8 @@ const Inner: React.FC = () => {
           system: "TTS fallback chain",
         }}
       />
+      <FillBand from={B3 + 40} box={{ x: 40, y: 30, w: 1200, h: 70 }} text="TTS fallback chain" />
+      <FillBand from={B3 + 55} box={{ x: 40, y: 560, w: 580, h: 90 }} text="Line still spoken" />
 
       {/* b4 — three cost inputs funnel into one tracked number */}
       <MotionInsert
@@ -188,6 +233,8 @@ const Inner: React.FC = () => {
           result: "One cost number, per video",
         }}
       />
+      <FillBand from={B4 + 40} box={{ x: 40, y: 30, w: 1200, h: 70 }} text="AI time → Voice generation → Render minutes" />
+      <FillBand from={B4 + 55} box={{ x: 40, y: 560, w: 580, h: 90 }} text="One cost number, per video" />
 
       {/* b5 — the verified result, carried by the log alone; holds to the end, no fade */}
       {frame >= B5 && (
@@ -200,6 +247,22 @@ const Inner: React.FC = () => {
           win={{ x: 70, y: 150, w: 560, h: 420 }}
           fontSize={22}
         />
+      )}
+      {frame >= B5 && (
+        <>
+          <FillBand
+            from={B5 + 20}
+            box={{ x: 40, y: 30, w: 1200, h: 90 }}
+            text="AI time + Voice generation + Render minutes"
+            sub="cost_total: computed per video"
+          />
+          <FillBand
+            from={B5 + 35}
+            box={{ x: 70, y: 600, w: 560, h: 90 }}
+            text="Admin card shows combined total"
+            sub="one card, per video"
+          />
+        </>
       )}
 
       <HeroNumber />

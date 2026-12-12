@@ -65,10 +65,10 @@ const SB = { x: 20, y: 40, w: 300, h: 640 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// handoffExplain (b4) and ratioBars (b5) both leave the stage area (right of the
-// 300px ledger column) mostly empty at the measured midpoint frame — a small
-// labelled card per empty band, restating only that beat's own given text,
-// fills them without inventing facts. Kept clear of the ledger (x<340).
+// pipelineFlow (b3), handoffExplain (b4) and ratioBars (b5) all leave the stage
+// area (right of the 300px ledger column) mostly empty at the measured midpoint
+// frame — a small labelled card per empty band, restating only that beat's own
+// given text, fills them without inventing facts. Kept clear of the ledger (x<340).
 const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
   from,
   box,
@@ -286,6 +286,8 @@ const Inner: React.FC = () => {
           result: "Stops after images — unspent",
         }}
       />
+      <FillBand from={B3 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Full run" />
+      <FillBand from={B3 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Stops after images — unspent" />
 
       {/* b4 — the mechanism: video ordered after review, via Higgsfield (no public commit to show) */}
       <MotionInsert

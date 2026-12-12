@@ -212,13 +212,13 @@ const Inner: React.FC = () => {
       />
       <FillBand
         from={B2 + 40}
-        box={{ x: 140, y: 560, w: 480, h: 72 }}
+        box={{ x: 140, y: 30, w: 1000, h: 72 }}
         text="Scriptwriter pass → Literary editor pass → Render"
         sub="Two AI drafts, then rendering — all before any fact check"
       />
       <FillBand
         from={B2 + 55}
-        box={{ x: 660, y: 560, w: 480, h: 72 }}
+        box={{ x: 140, y: 560, w: 1000, h: 90 }}
         text="No one owned fact-checking"
         sub="Cost: wasted render time once the mistake shipped"
       />

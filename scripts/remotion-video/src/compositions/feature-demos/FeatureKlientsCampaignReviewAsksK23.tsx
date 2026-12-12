@@ -87,6 +87,43 @@ function tallyValue(frame: number): number {
   return v;
 }
 
+/**
+ * ratioBars (b5) self-centers within the stage, leaving the corners the split-duel's
+ * own "NEW" plate (top-right) and criteria tally (bottom-right) don't reach mostly
+ * empty — a small labelled card per empty band, restating only that beat's own given
+ * text, fills them without inventing facts. Kept clear of both corner elements.
+ */
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, box, text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power2Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+    </div>
+  );
+};
+
 const SplitDuel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -290,6 +327,8 @@ const Inner: React.FC = () => {
         base={STAGE}
         data={{ title: "Scoring criteria, per photo", a: { label: "Before", value: 5 }, b: { label: "Now", value: 8 }, unit: "criteria" }}
       />
+      <FillBand from={B5 + 20} box={{ x: 40, y: 24, w: 950, h: 64 }} text="Scoring criteria, per photo" />
+      <FillBand from={B5 + 35} box={{ x: 40, y: 630, w: 980, h: 72 }} text="Before 5 → Now 8 criteria" />
 
       <SplitDuel />
     </AbsoluteFill>
