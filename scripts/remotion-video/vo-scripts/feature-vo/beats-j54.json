@@ -1,0 +1,7 @@
+{"id": "j54", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Two different systems could try to submit the same job application at once."],
+ ["b2", "One was an old browser-automation worker; the other, a newer agent — both free to touch the same row."],
+ ["b3", "It was like two people racing to send the same email, neither knowing about the other."],
+ ["b4", "Now every outside application routes through one Playwright-driven agent, and the old worker stands down."],
+ ["b5", "A day later the old pipeline was removed entirely — not a partial fix, but a full handoff."]
+]}

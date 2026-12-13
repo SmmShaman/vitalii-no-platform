@@ -1,0 +1,57 @@
+{
+ "id": "j55",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.983,
+  "b2": 6.636,
+  "b3": 3.587,
+  "b4": 5.56,
+  "b5": 5.968
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "My job-search assistant kept pointing me at leadership roles I had no real shot at.",
+   "start_s": 0.5,
+   "end_s": 5.483,
+   "start_f": 15,
+   "end_f": 164
+  },
+  {
+   "beat": "b2",
+   "text": "It never checked two blockers: real hands-on experience, and the fluent Norwegian I don't actually speak.",
+   "start_s": 5.783,
+   "end_s": 12.419,
+   "start_f": 173,
+   "end_f": 373
+  },
+  {
+   "beat": "b3",
+   "text": "It was grading my exam without ever reading a single answer.",
+   "start_s": 12.719,
+   "end_s": 16.306,
+   "start_f": 382,
+   "end_f": 489
+  },
+  {
+   "beat": "b4",
+   "text": "Now every career-track job gets an honesty gate, right inside my Telegram job card.",
+   "start_s": 16.606,
+   "end_s": 22.166,
+   "start_f": 498,
+   "end_f": 665
+  },
+  {
+   "beat": "b5",
+   "text": "Those jobs can't auto-apply anymore, and their score is capped at sixty points \u2014 never higher.",
+   "start_s": 22.466,
+   "end_s": 28.434,
+   "start_f": 674,
+   "end_f": 853
+  }
+ ],
+ "total_s": 29.934,
+ "durationInFrames": 898,
+ "measured_track_s": 28.488,
+ "track": "/root/feature-demos/vo-j55/vo-j55.mp3"
+}

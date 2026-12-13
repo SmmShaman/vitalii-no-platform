@@ -1,0 +1,57 @@
+{
+ "id": "j54",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.589,
+  "b2": 6.48,
+  "b3": 4.865,
+  "b4": 6.22,
+  "b5": 5.911
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Two different systems could try to submit the same job application at once.",
+   "start_s": 0.5,
+   "end_s": 5.089,
+   "start_f": 15,
+   "end_f": 153
+  },
+  {
+   "beat": "b2",
+   "text": "One was an old browser-automation worker; the other, a newer agent \u2014 both free to touch the same row.",
+   "start_s": 5.389,
+   "end_s": 11.869,
+   "start_f": 162,
+   "end_f": 356
+  },
+  {
+   "beat": "b3",
+   "text": "It was like two people racing to send the same email, neither knowing about the other.",
+   "start_s": 12.169,
+   "end_s": 17.034,
+   "start_f": 365,
+   "end_f": 511
+  },
+  {
+   "beat": "b4",
+   "text": "Now every outside application routes through one Playwright-driven agent, and the old worker stands down.",
+   "start_s": 17.334,
+   "end_s": 23.554,
+   "start_f": 520,
+   "end_f": 707
+  },
+  {
+   "beat": "b5",
+   "text": "A day later the old pipeline was removed entirely \u2014 not a partial fix, but a full handoff.",
+   "start_s": 23.854,
+   "end_s": 29.765,
+   "start_f": 716,
+   "end_f": 893
+  }
+ ],
+ "total_s": 31.265,
+ "durationInFrames": 938,
+ "measured_track_s": 29.832,
+ "track": "/root/feature-demos/vo-j54/vo-j54.mp3"
+}

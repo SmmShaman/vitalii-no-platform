@@ -1,0 +1,57 @@
+{
+ "id": "b23",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.535,
+  "b2": 6.373,
+  "b3": 3.881,
+  "b4": 6.427,
+  "b5": 5.381
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "My kid unlocked YouTube time, and I had no idea why \u2014 or if they'd actually earned it.",
+   "start_s": 0.5,
+   "end_s": 6.035,
+   "start_f": 15,
+   "end_f": 181
+  },
+  {
+   "beat": "b2",
+   "text": "The bonus quiz was graded entirely behind the scenes; the admin page only showed regular homework.",
+   "start_s": 6.335,
+   "end_s": 12.708,
+   "start_f": 190,
+   "end_f": 381
+  },
+  {
+   "beat": "b3",
+   "text": "It was like a report card with the elective quietly left off.",
+   "start_s": 13.008,
+   "end_s": 16.889,
+   "start_f": 390,
+   "end_f": 507
+  },
+  {
+   "beat": "b4",
+   "text": "Now the admin dashboard queries Supabase directly: a bonus card per child, done or pending.",
+   "start_s": 17.189,
+   "end_s": 23.616,
+   "start_f": 516,
+   "end_f": 708
+  },
+  {
+   "beat": "b5",
+   "text": "A child only unlocks the reward after six correct answers \u2014 and now so do I.",
+   "start_s": 23.916,
+   "end_s": 29.297,
+   "start_f": 717,
+   "end_f": 879
+  }
+ ],
+ "total_s": 30.797,
+ "durationInFrames": 924,
+ "measured_track_s": 29.352,
+ "track": "/root/feature-demos/vo-b23/vo-b23.mp3"
+}

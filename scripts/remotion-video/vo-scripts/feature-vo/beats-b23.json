@@ -1,0 +1,7 @@
+{"id": "b23", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "My kid unlocked YouTube time, and I had no idea why — or if they'd actually earned it."],
+ ["b2", "The bonus quiz was graded entirely behind the scenes; the admin page only showed regular homework."],
+ ["b3", "It was like a report card with the elective quietly left off."],
+ ["b4", "Now the admin dashboard queries Supabase directly: a bonus card per child, done or pending."],
+ ["b5", "A child only unlocks the reward after six correct answers — and now so do I."]
+]}
