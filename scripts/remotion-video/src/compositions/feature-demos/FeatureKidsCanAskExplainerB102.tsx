@@ -30,8 +30,8 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
-import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
-import { punchScale } from "../../components/effects/motion/grammar";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { punchScale, tween, ease, mix } from "../../components/effects/motion/grammar";
 import { LogWindow, type LogLine } from "./live-primitives";
 import shotsFile from "./shots/b102.json";
 
@@ -212,6 +212,144 @@ const ReceiptFooter: React.FC = () => {
   );
 };
 
+/**
+ * A blind viewer noted "Ber" only ever appears as tiny 13px text in the
+ * ledger's subheader and is never explained. One clear plate in b1 — naming
+ * the product and tying its real description to this feature — fixes that
+ * before the ledger leans on the bare name for the rest of the clip.
+ */
+const ProductPlate: React.FC = () => {
+  const P = usePalette();
+  const frame = useCurrentFrame();
+  if (frame >= B2) return null;
+  return (
+    <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 548, w: 350, h: 124 }} dur={0.4}>
+      <div
+        style={{
+          position: "absolute",
+          left: 24,
+          top: 548,
+          width: 350,
+          height: 124,
+          background: P.card,
+          border: `2px solid ${P.ink}`,
+          borderRadius: 4,
+          padding: "10px 16px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1.6, color: P.muted }}>PRODUCT</div>
+        <div style={{ fontSize: 17, fontWeight: 800, color: P.ink, marginTop: 2 }}>Ber — Family Network</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: P.ink, marginTop: 4 }}>
+          Location, calls and a daily activity screen for the family
+        </div>
+        <div style={{ fontSize: 11, fontWeight: 600, color: P.muted, marginTop: 2 }}>this is its ask-to-explain feature</div>
+      </div>
+    </Arrive>
+  );
+};
+
+const MicIcon: React.FC<{ color: string; size: number }> = ({ color, size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <rect x="9" y="2" width="6" height="12" rx="3" fill={color} />
+    <path d="M5 11a7 7 0 0 0 14 0" stroke={color} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <line x1="12" y1="18" x2="12" y2="22" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    <line x1="8" y1="22" x2="16" y2="22" stroke={color} strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+/**
+ * A blind viewer said the clip never shows an actual child, a voice UI, or
+ * the explainer video itself — the voice beat is text-only flow cards. No
+ * such recording exists to show, so a drawn mic + glow schematic (the same
+ * fallback this pipeline uses when no commit or screen exists) gives
+ * pipelineFlow's own "Speak the question" step a visual anchor.
+ */
+const VoiceEvidence: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < B2 || frame >= B3) return null;
+  const P = usePalette();
+  const at = B2 + 8;
+  const t = tween(sec(frame, at, fps), 0, 0.3, ease.power3Out);
+  const pulse = 10 + 8 * (Math.sin(frame / 4) * 0.5 + 0.5);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 48,
+        top: 44,
+        width: 190,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 8,
+        opacity: t,
+        transform: `translateY(${mix(t, 12, 0)}px)`,
+        fontFamily,
+      }}
+    >
+      <div
+        style={{
+          width: 76,
+          height: 76,
+          borderRadius: "50%",
+          background: P.card,
+          border: `3px solid ${ACCENT}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: `0 0 ${pulse}px ${ACCENT}99`,
+        }}
+      >
+        <MicIcon color={ACCENT} size={34} />
+      </div>
+      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1, color: P.ink, textAlign: "center" }}>
+        KID SPEAKS THE QUESTION
+      </div>
+    </div>
+  );
+};
+
+/**
+ * A blind viewer said the b5 LogWindow "reads like developer debug output,
+ * not anything a real parent... would ever see". The facts stay exactly as
+ * logged (no runtime log exists for this product, nothing here is invented),
+ * but this card restates the same two facts (TTS confirms, the 2-per-child
+ * cap) as a parent would actually read them on a phone, not in a terminal.
+ */
+const ParentPhoneCard: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B5 + 40) return null;
+  const t = tween(sec(frame, B5 + 40, fps), 0, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 850,
+        top: 516,
+        width: 370,
+        height: 82,
+        background: P.card,
+        border: `2px solid ${P.success}`,
+        borderRadius: 8,
+        padding: "10px 16px",
+        boxSizing: "border-box",
+        opacity: t,
+        transform: `translateY(${mix(t, 10, 0)}px)`,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1.4, color: P.muted }}>ON THE PARENT&apos;S PHONE</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4 }}>✓ Voice question, confirmed by TTS</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color: P.success, marginTop: 2 }}>Daily cap: 2 per child, shared across family</div>
+    </div>
+  );
+};
+
 /** Built from the feature's own parts — no runtime log kept on the VPS for this product. */
 const RESULT_LOG: LogLine[] = [
   { t: "01", text: "explain_request: voice captured", tone: "muted" },
@@ -242,6 +380,7 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <ProductPlate />
 
       {/* b2 — the fix: one button, the question is spoken, the request is captured */}
       <MotionInsert
@@ -255,6 +394,7 @@ const Inner: React.FC = () => {
           system: "Voice ask",
         }}
       />
+      <VoiceEvidence />
 
       {/* b3 — TTS reads the question back before it is ever queued */}
       <MotionInsert
@@ -263,9 +403,9 @@ const Inner: React.FC = () => {
         dur={B4 - B3}
         accent={ACCENT}
         data={{
-          wrong: "Question submitted silently",
+          wrong: "NOT: Question submitted silently",
           right: "TTS reads it back before it's queued",
-          label: "Confirm step",
+          label: "Actually",
         }}
       />
 
@@ -293,6 +433,7 @@ const Inner: React.FC = () => {
           fontSize={24}
         />
       )}
+      <ParentPhoneCard />
 
       <Ledger />
       <ReceiptFooter />
