@@ -136,6 +136,92 @@ const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number;
   );
 };
 
+/**
+ * A blind viewer pointed out that every "photo" claim in this clip (hero/promo/
+ * staff) is represented only by text — never anything that reads as an actual
+ * image. No real photo asset exists for this product, so a small drawn photo
+ * frame (horizon + sun, tinted by verdict) stands in for one, next to its
+ * IMG line in the b3 LogWindow — the same fallback the brief calls for when
+ * there's no real evidence to show.
+ */
+const PhotoIcon: React.FC<{ tone: "success" | "danger"; size?: number }> = ({ tone, size = 48 }) => {
+  const P = usePalette();
+  const col = tone === "success" ? P.success : P.danger;
+  const h = Math.round(size * 0.72);
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: size,
+        height: h,
+        background: "#F2F0EA",
+        border: `2px solid ${col}`,
+        borderRadius: 4,
+        overflow: "hidden",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ position: "absolute", left: size * 0.14, top: h * 0.16, width: size * 0.16, height: size * 0.16, borderRadius: "50%", background: "#F4C430" }} />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 0,
+          width: "100%",
+          height: "58%",
+          background: col,
+          opacity: 0.55,
+          clipPath: "polygon(0% 100%, 32% 38%, 55% 70%, 76% 28%, 100% 100%)",
+        }}
+      />
+    </div>
+  );
+};
+
+/** b3's three IMG verdicts, paired with the PhotoIcon above — same tone, same reveal time. */
+const PHOTO_ROW: { label: string; tone: "success" | "danger"; at: number }[] = [
+  { label: "HERO", tone: "success", at: B3 + 46 },
+  { label: "PROMO", tone: "danger", at: B3 + 62 },
+  { label: "STAFF", tone: "success", at: B3 + 78 },
+];
+
+const PhotoEvidenceRow: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  return (
+    <div style={{ position: "absolute", left: 700, top: 500, width: 500, height: 90 }}>
+      {PHOTO_ROW.map((p, i) => {
+        if (frame < p.at) return null;
+        const t = tween(sec(frame, p.at, fps), 0, 0.3, ease.power3Out);
+        return (
+          <div
+            key={p.label}
+            style={{
+              position: "absolute",
+              left: i * 165,
+              top: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 6,
+              opacity: t,
+              transform: `translateY(${mix(t, 10, 0)}px)`,
+            }}
+          >
+            <PhotoIcon tone={p.tone} />
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 0.8, color: P.ink }}>{p.label}</div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: p.tone === "success" ? P.success : P.danger }}>
+              {p.tone === "success" ? "✓" : "✗"}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const TimelineRibbon: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -194,7 +280,7 @@ const TimelineRibbon: React.FC = () => {
                   background: P.card,
                   border: `2px solid ${P.successEdge}`,
                   borderRadius: 4,
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: 700,
                   color: P.ink,
                   textAlign: "center",
@@ -228,12 +314,12 @@ const TimelineRibbon: React.FC = () => {
               position: "absolute",
               left: 40,
               top: c.y,
-              width: 170,
+              width: 185,
               padding: "7px 10px",
               background: P.card,
               border: `2px solid ${P.dangerEdge}`,
               borderRadius: 4,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: 700,
               color: P.danger,
               opacity: op,
@@ -246,16 +332,20 @@ const TimelineRibbon: React.FC = () => {
         );
       })}
 
-      {/* product named once, clearly, b1 only */}
+      {/* product named once, clearly, b1 only — a blind viewer asked what "Klient" is
+          and why a CRM/town count matters here, so the plate now carries a "PRODUCT"
+          eyebrow and a line tying the CRM to this very feature (its own campaign
+          review). Box grew 72->104px for the extra line; Arrive's box must match the
+          rendered height exactly since kind="wipe" clips to it. */}
       {frame < B2 && (
-        <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 560, w: 280, h: 72 }} dur={0.4}>
+        <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 528, w: 300, h: 104 }} dur={0.4}>
           <div
             style={{
               position: "absolute",
               left: 24,
-              top: 560,
-              width: 280,
-              height: 72,
+              top: 528,
+              width: 300,
+              height: 104,
               background: P.card,
               border: `2px solid ${P.ink}`,
               borderRadius: 4,
@@ -263,8 +353,10 @@ const TimelineRibbon: React.FC = () => {
               boxSizing: "border-box",
             }}
           >
-            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>Klient</div>
+            <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1.6, color: P.muted }}>PRODUCT</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink, marginTop: 2 }}>Klient</div>
             <div style={{ fontSize: 12, fontWeight: 600, color: P.ink, marginTop: 4 }}>map CRM — 6 Innlandet towns</div>
+            <div style={{ fontSize: 11, fontWeight: 600, color: P.muted, marginTop: 2 }}>this is its campaign review feature</div>
           </div>
         </Arrive>
       )}
@@ -342,6 +434,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
+        plate={0.82}
         data={{ wrong: "Scored fine on paper", right: "One photo quietly failed its job", label: "The gap" }}
       />
 
@@ -352,7 +445,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.78}
         data={{
           statement: "Which photo failed, and why?",
           tags: ["Hero doesn't stop scroll", "Promo shot, nothing to buy", "No one knew which, or why"],
@@ -366,7 +459,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.78}
         data={{ line1: "One question per photo", line2: "Yes, no, and why", keywords: ["one question", "yes or no", "why"] }}
       />
       <LogWindow
@@ -377,11 +470,14 @@ const Inner: React.FC = () => {
         win={{ x: 700, y: 160, w: 500, h: 320 }}
         fontSize={20}
         lines={[
+          { t: "ROLE", text: "hero -> job: stop the scroll", tone: "accent" },
+          { t: "ROLE", text: "promo -> job: make them buy now", tone: "accent" },
           { t: "IMG 1", text: "hero — stops the scroll? yes", tone: "success" },
           { t: "IMG 2", text: "promo — nothing to buy? no", tone: "danger" },
           { t: "IMG 3", text: "staff — matches role? yes", tone: "success" },
         ]}
       />
+      <PhotoEvidenceRow />
 
       {/* b4 — any score, same outcome if the check fails, over the page scrolled further */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B4} hold={B5 - B4} />}
@@ -390,7 +486,7 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.78}
         data={{ inputs: ["Scores fine", "Scores great", "Scores perfect"], result: "Still flagged on its own line" }}
       />
       <FillBand from={B4 + 90} box={{ x: 40, y: 24, w: 960, h: 56 }} text="3 scores through — truth boundary flags it anyway" />
@@ -405,7 +501,7 @@ const Inner: React.FC = () => {
         base={STAGE}
         data={{ title: "Scoring criteria, per photo", a: { label: "Before", value: 5 }, b: { label: "Now", value: 8 }, unit: "criteria" }}
       />
-      <FillBand from={B5 + 20} box={{ x: 40, y: 24, w: 950, h: 64 }} text="Scoring criteria, per photo" />
+      <FillBand from={B5 + 20} box={{ x: 40, y: 24, w: 950, h: 64 }} text="Klient — scoring criteria, per photo" />
       <FillBand from={B5 + 35} box={{ x: 40, y: 630, w: 980, h: 72 }} text="Before 5 → Now 8 criteria" />
 
       <TimelineRibbon />
