@@ -46,6 +46,49 @@ const SB_W = 320;
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
+/**
+ * ratioBars (b5) self-centers in the virtual 1920x1080 stage and leaves the bands
+ * above and below it mostly empty once scaled into the real 1280x720 frame — and
+ * its own title starts at the stage's safeX, which sits UNDER the 320px sidebar
+ * and gets clipped. A small labelled card per empty band, restating only that
+ * beat's own given text, fills the voids and gives the title an unclipped home.
+ * Kept clear of the sidebar (x<320). Same fix as FeatureKlientsFirmCardBecomesK21.
+ */
+const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({
+  from,
+  box,
+  text,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < from) return null;
+  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        background: P.card,
+        border: `2px solid ${ACCENT}`,
+        borderRadius: 6,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: t,
+        fontFamily,
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+    </div>
+  );
+};
+
 const HEADLINES: { text: string; color: (p: ReturnType<typeof usePalette>) => string; at: number; next: number }[] = [
   { text: "Leadership roles I had no real shot at.", color: (p) => p.danger, at: B1, next: B2 },
   { text: "Two blockers it never checked.", color: (p) => p.danger, at: B2, next: B3 },
@@ -369,6 +412,8 @@ const Inner: React.FC = () => {
           caption: "Capped at 60 — never higher.",
         }}
       />
+      <FillBand from={B5 + 20} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Career-track score ceiling" />
+      <FillBand from={B5 + 35} box={{ x: 360, y: 600, w: 880, h: 72 }} text="100 → 60 pts, capped — never higher" />
 
       <Sidebar />
     </AbsoluteFill>

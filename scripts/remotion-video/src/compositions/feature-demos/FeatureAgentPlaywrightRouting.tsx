@@ -155,7 +155,40 @@ const RaceLog: React.FC = () => {
   );
 };
 
-/** b3 — metaphor, drawn: two envelopes chase one inbox, neither aware of the other. */
+/** b3 — metaphor, drawn: two envelopes chase one inbox, neither aware of the other.
+ * Both senders' lanes run corner-to-centre so the beat uses the whole 1280x720 stage,
+ * not just a narrow mid-height band (Wave C fix, 22/48 cells -> filled). */
+const LANE_LEFT = { x: 70, y: 150 };
+const LANE_RIGHT = { x: 1210, y: 150 };
+const CONVERGE = { x: 640, y: 400 };
+
+const LaneLine: React.FC<{ from: { x: number; y: number }; to: { x: number; y: number }; opacity: number; color: string }> = ({
+  from,
+  to,
+  opacity,
+  color,
+}) => {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.sqrt(dx * dx + dy * dy);
+  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: from.x,
+        top: from.y,
+        width: length,
+        height: 0,
+        borderTop: `2px dashed ${color}`,
+        transform: `rotate(${angle}deg)`,
+        transformOrigin: "0 0",
+        opacity,
+      }}
+    />
+  );
+};
+
 const RaceMetaphor: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -165,6 +198,17 @@ const RaceMetaphor: React.FC = () => {
   const sc = frame >= collideAt ? punchScale(sec(frame, collideAt, fps), 0) : 0;
   const envOp = tween(sec(frame, at, fps), 0, 0.3, ease.power3Out);
   const travel = Math.min(1, sec(frame, at, fps) / 2.2);
+  const labelOp = tween(sec(frame, B3 + 4, fps), 0, 0.3, ease.power3Out);
+  const linkOp = frame >= collideAt ? tween(sec(frame, collideAt, fps), 0, 0.3, ease.power3Out) : 0;
+
+  const envLeft = {
+    x: LANE_LEFT.x + travel * (CONVERGE.x - LANE_LEFT.x),
+    y: LANE_LEFT.y + travel * (CONVERGE.y - LANE_LEFT.y),
+  };
+  const envRight = {
+    x: LANE_RIGHT.x + travel * (CONVERGE.x - LANE_RIGHT.x),
+    y: LANE_RIGHT.y + travel * (CONVERGE.y - LANE_RIGHT.y),
+  };
 
   return (
     <AbsoluteFill style={{ background: STAGE }}>
@@ -175,7 +219,7 @@ const RaceMetaphor: React.FC = () => {
           top: 50,
           fontSize: 190,
           fontWeight: 900,
-          color: "rgba(255,255,255,0.045)",
+          color: "rgba(255,255,255,0.07)",
           letterSpacing: 4,
           lineHeight: 1,
           whiteSpace: "nowrap",
@@ -183,14 +227,27 @@ const RaceMetaphor: React.FC = () => {
       >
         RACE
       </div>
+
+      <div style={{ position: "absolute", left: 70, top: 104, width: 220, opacity: labelOp, fontFamily }}>
+        <div style={{ fontSize: 16, fontWeight: 800, color: P.danger, letterSpacing: 1 }}>LEGACY WORKER</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, marginTop: 2 }}>Skyvern claim attempt</div>
+      </div>
+      <div style={{ position: "absolute", right: 70, top: 104, width: 220, textAlign: "right", opacity: labelOp, fontFamily }}>
+        <div style={{ fontSize: 16, fontWeight: 800, color: P.danger, letterSpacing: 1 }}>PLAYWRIGHT AGENT</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, marginTop: 2 }}>Playwright claim attempt</div>
+      </div>
+
       {frame >= at && (
         <>
+          <LaneLine from={LANE_LEFT} to={CONVERGE} opacity={envOp * 0.6} color={P.danger} />
+          <LaneLine from={LANE_RIGHT} to={CONVERGE} opacity={envOp * 0.6} color={P.danger} />
+
           <div
             style={{
               position: "absolute",
-              left: 170 + travel * 430,
-              top: 220,
-              fontSize: 72,
+              left: envLeft.x,
+              top: envLeft.y,
+              fontSize: 76,
               opacity: envOp,
               transform: "translate(-50%, -50%)",
             }}
@@ -200,9 +257,9 @@ const RaceMetaphor: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              left: 1110 - travel * 430,
-              top: 220,
-              fontSize: 72,
+              left: envRight.x,
+              top: envRight.y,
+              fontSize: 76,
               opacity: envOp,
               transform: "translate(-50%, -50%)",
             }}
@@ -212,37 +269,37 @@ const RaceMetaphor: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              left: 640,
-              top: 400,
-              width: 280,
-              height: 140,
+              left: CONVERGE.x,
+              top: CONVERGE.y,
+              width: 320,
+              height: 168,
               borderRadius: 12,
               background: "#fff",
               boxShadow: cardShadow,
               transform: `translate(-50%, -50%) scale(${0.9 + sc * 0.1})`,
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 15,
-              fontWeight: 800,
-              color: P.ink,
+              fontFamily,
             }}
           >
-            One inbox
+            <div style={{ fontSize: 18, fontWeight: 800, color: P.ink }}>One inbox</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: P.muted, marginTop: 4 }}>Application row (shared)</div>
           </div>
           {frame >= collideAt && (
             <div
               style={{
                 position: "absolute",
-                left: 640,
-                top: 400,
+                left: CONVERGE.x,
+                top: CONVERGE.y,
                 transform: `translate(-50%, -50%) scale(${sc})`,
                 border: `6px solid ${P.danger}`,
                 borderRadius: 10,
                 color: P.danger,
-                fontSize: 44,
+                fontSize: 50,
                 fontWeight: 900,
-                padding: "8px 22px",
+                padding: "10px 26px",
                 letterSpacing: 2,
                 background: "rgba(10,20,32,0.9)",
               }}
@@ -250,9 +307,47 @@ const RaceMetaphor: React.FC = () => {
               COLLISION
             </div>
           )}
+
+          <div
+            style={{
+              position: "absolute",
+              left: CONVERGE.x,
+              top: CONVERGE.y + 84,
+              width: 0,
+              height: 46,
+              borderLeft: `2px dashed ${P.muted}`,
+              opacity: linkOp,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: CONVERGE.x,
+              top: CONVERGE.y + 118,
+              transform: "translate(-50%, 0)",
+              fontSize: 12,
+              fontWeight: 700,
+              color: P.muted,
+              opacity: linkOp,
+              whiteSpace: "nowrap",
+            }}
+          >
+            same row_id
+          </div>
         </>
       )}
-      <div style={{ position: "absolute", left: 420, top: 600, fontSize: 15, fontWeight: 700, color: P.muted }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 500,
+          width: 1280,
+          textAlign: "center",
+          fontSize: 16,
+          fontWeight: 700,
+          color: P.muted,
+        }}
+      >
         Neither side knew the other was typing.
       </div>
     </AbsoluteFill>

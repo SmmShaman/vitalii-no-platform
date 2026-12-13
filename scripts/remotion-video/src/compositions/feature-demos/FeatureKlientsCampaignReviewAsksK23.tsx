@@ -162,7 +162,11 @@ const TimelineRibbon: React.FC = () => {
       {NODES.map((n, i) => {
         const lit = frame >= n.frame;
         const sc = lit ? punchScale(sec(frame, n.frame, fps), 0) : 1;
-        const above = i % 2 === 0;
+        // Node 0 sits directly under the vague-score chip column (CHIPS, left:40-210,
+        // top:120-280) — placing its own label "above" at top:280 buried it behind
+        // "Idea clarity". Force it below the ribbon instead; every other node keeps
+        // the normal alternation.
+        const above = i === 0 ? false : i % 2 === 0;
         return (
           <React.Fragment key={n.label}>
             <div
@@ -288,7 +292,13 @@ const TimelineRibbon: React.FC = () => {
         </Arrive>
       )}
 
-      {/* running criteria tally, fixed top-right */}
+      {/* running criteria tally, fixed top-right — b2's cornerTags effect puts its own
+          tag in this same corner (right:96/top:104 on its 1920-stage, ~x:869-1216/
+          y:69-152 once scaled), which sat on top of the tally and clipped the tag text.
+          The tally's value doesn't change until B5 anyway, so it's cut for b2 only
+          (hard cut, no fade — matching this clip's own cut() grammar) and resumes
+          unchanged right after. */}
+      {!(frame >= B2 && frame < B3) && (
       <div
         style={{
           position: "absolute",
@@ -310,6 +320,7 @@ const TimelineRibbon: React.FC = () => {
         <div style={{ fontSize: 28, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{tally}</div>
         <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.2 }}>criteria</div>
       </div>
+      )}
 
       {/* small headline, bottom-left, not centered — the claim the playhead most recently reached */}
       <div style={{ position: "absolute", left: 340, bottom: 24, maxWidth: 500, fontSize: 18, fontWeight: 800, color: P.ink, letterSpacing: 0.3 }}>

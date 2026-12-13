@@ -37,19 +37,28 @@ const END = 810;
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// Lower-third flow-map geometry (1280x720, same safe-bottom band the old ledger used).
+// Flow-map geometry, 2026-12-13 gate fix: the machinery band (BLOCK/CHIPS/CONVERGE) still
+// sits low (y>=580, clear of the LogWindow box used at b3), but the route itself now runs
+// the FULL height of the canvas — a perimeter trace from the ASK node at the top, down both
+// edge columns, into the bottom band — instead of living only in a lower-third strip.
 const LT = { x: 40, y: 580, w: 1200, h: 130 };
 const LINE_Y = LT.y + 60;
-const START_X = LT.x + 34;
+const START_X = LT.x;
+const ROUTE_X = START_X + 20; // left edge of the perimeter route
+const RIGHT_X = 1250; // right edge of the perimeter route, clear of the converge node
+const TOP_Y = 90; // top edge of the perimeter route — where ASK sits
 const BLOCK_X = LT.x + 110;
 const BLOCK_W_OLD = 300;
 const BLOCK_W_NEW = 150;
 const BLOCK_Y = LT.y + 14;
+const ROW_H = 84; // block/chip/converge height — taller than the old 64 so the band itself reads thicker
 const NODE_W = 150;
 const NODE_GAP = 16;
 const NODE_X_OLD = BLOCK_X + BLOCK_W_OLD + 30;
 const NODE_X_NEW = BLOCK_X + BLOCK_W_NEW + 30;
 const FLIP_STEP = 20;
+// waypoints along the two vertical legs of the route (row centres between top and bottom)
+const WAYPOINTS_Y = [180, 300, 420, 540];
 
 const CHIPS = [
   { label: "THIS WEEK", good: "2 left" },
@@ -71,15 +80,28 @@ const FlowMap: React.FC = () => {
   const lit = frame >= B3;
   const blockW = mix(hand, BLOCK_W_OLD, BLOCK_W_NEW);
   const nodeX = mix(hand, NODE_X_OLD, NODE_X_NEW);
-  const tokenX = lit ? BLOCK_X - 12 : START_X + 20 + crawl * (BLOCK_X - (START_X + 20) - 8);
+  const tokenX = lit ? BLOCK_X - 12 : ROUTE_X + crawl * (BLOCK_X - ROUTE_X - 8);
   const tone = lit ? P.success : P.danger;
 
   const convergeX = nodeX + 4 * (NODE_W + NODE_GAP) + 20;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      {/* the route */}
-      <div style={{ position: "absolute", left: START_X + 20, top: LINE_Y - 1, width: LT.x + LT.w - 20 - (START_X + 20), height: 2, background: P.border }} />
+      {/* the route — bottom leg, left to right into the machinery band */}
+      <div style={{ position: "absolute", left: ROUTE_X, top: LINE_Y - 2, width: RIGHT_X - ROUTE_X, height: 4, background: P.border }} />
+      {/* the route — top leg, ASK's question travelling the width of the frame before it drops */}
+      <div style={{ position: "absolute", left: ROUTE_X, top: TOP_Y - 2, width: RIGHT_X - ROUTE_X, height: 4, background: P.border }} />
+      {/* the route — left leg, down the full height of the frame */}
+      <div style={{ position: "absolute", left: ROUTE_X - 2, top: TOP_Y, width: 4, height: LINE_Y - TOP_Y, background: P.border }} />
+      {/* the route — right leg, mirrors the left down to the machinery band */}
+      <div style={{ position: "absolute", left: RIGHT_X - 2, top: TOP_Y, width: 4, height: LINE_Y - TOP_Y, background: P.border }} />
+      {/* waypoints along both vertical legs — the route reads as a route, not a hairline, at every row */}
+      {WAYPOINTS_Y.map((y) => (
+        <React.Fragment key={y}>
+          <div style={{ position: "absolute", left: ROUTE_X - 7, top: y - 7, width: 14, height: 14, borderRadius: 7, background: P.border }} />
+          <div style={{ position: "absolute", left: RIGHT_X - 7, top: y - 7, width: 14, height: 14, borderRadius: 7, background: P.border }} />
+        </React.Fragment>
+      ))}
 
       {/* b4: the result banner, top-centre of the band */}
       {frame >= B4 && (
@@ -108,15 +130,15 @@ const FlowMap: React.FC = () => {
         </Arrive>
       )}
 
-      {/* ASK node, start of the route */}
+      {/* ASK node — top of the frame, start of the route: the question drops the full height before it crawls in */}
       <div
         style={{
           position: "absolute",
-          left: START_X - 16,
-          top: LINE_Y - 16,
-          width: 32,
-          height: 32,
-          borderRadius: 16,
+          left: ROUTE_X - 18,
+          top: TOP_Y - 18,
+          width: 36,
+          height: 36,
+          borderRadius: 18,
           background: P.ink,
           color: "#fff",
           display: "flex",
@@ -156,14 +178,14 @@ const FlowMap: React.FC = () => {
       )}
 
       {/* the status block: unknown (old) -> lit capacity feed (new), token travelling toward it */}
-      <Arrive at={B1 + 10} kind="wipe" box={{ x: BLOCK_X, y: BLOCK_Y, w: BLOCK_W_OLD, h: 64 }} dur={0.5}>
+      <Arrive at={B1 + 10} kind="wipe" box={{ x: BLOCK_X, y: BLOCK_Y, w: BLOCK_W_OLD, h: ROW_H }} dur={0.5}>
         <div
           style={{
             position: "absolute",
             left: BLOCK_X,
             top: BLOCK_Y,
             width: blockW,
-            height: 64,
+            height: ROW_H,
             background: lit ? P.successBg : P.dangerBg,
             border: `2px solid ${lit ? P.successEdge : P.dangerEdge}`,
             borderRadius: 4,
@@ -191,7 +213,7 @@ const FlowMap: React.FC = () => {
               left: x,
               top: BLOCK_Y,
               width: NODE_W,
-              height: 64,
+              height: ROW_H,
               borderRadius: 4,
               background: P.successBg,
               border: `2px solid ${P.successEdge}`,
@@ -218,14 +240,14 @@ const FlowMap: React.FC = () => {
 
       {/* b4: the four branches converge into one total node */}
       {frame >= B4 + 10 && (
-        <Arrive at={B4 + 10} kind="rise" box={{ x: convergeX, y: BLOCK_Y, w: 220, h: 64 }}>
+        <Arrive at={B4 + 10} kind="rise" box={{ x: convergeX, y: BLOCK_Y, w: 220, h: ROW_H }}>
           <div
             style={{
               position: "absolute",
               left: convergeX,
               top: BLOCK_Y,
               width: 220,
-              height: 64,
+              height: ROW_H,
               borderRadius: 4,
               background: P.success,
               color: "#fff",

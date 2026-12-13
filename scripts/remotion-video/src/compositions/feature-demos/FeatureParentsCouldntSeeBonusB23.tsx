@@ -192,7 +192,11 @@ const ReportCardMetaphor: React.FC = () => {
 const SupabaseQueryLog: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
-  const win = { x: 210, y: 360, w: 860, h: 300 };
+  // Local coords: this component renders inside an AbsoluteFill shifted `top: 300`
+  // (the hero band owns 0-300), so y is measured from THAT origin, not the canvas
+  // top — win.y=360 previously pushed the window to global y=660-960, off-canvas,
+  // which is what left the large empty gap under the hero number in beat 4.
+  const win = { x: 210, y: 56, w: 860, h: 330 };
   return (
     <AbsoluteFill style={{ background: STAGE, top: 300 }}>
       {frame >= B4 + 4 && (

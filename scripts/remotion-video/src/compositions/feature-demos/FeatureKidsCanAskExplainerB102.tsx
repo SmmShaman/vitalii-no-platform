@@ -97,7 +97,7 @@ const Ledger: React.FC = () => {
   const X = 860;
   const Y = 70;
   const W = 380;
-  const H = 400;
+  const H = 440;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
@@ -116,8 +116,8 @@ const Ledger: React.FC = () => {
           boxSizing: "border-box",
         }}
       >
-        <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>ASK TO EXPLAIN</div>
-        <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, marginTop: 4 }}>Ber · Family Network</div>
+        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>ASK TO EXPLAIN</div>
+        <div style={{ fontSize: 13, fontWeight: 700, color: P.muted, marginTop: 4 }}>Ber · Family Network</div>
 
         <LedgerRow y={76} label="Ask by voice" value="SPOKEN" state={askState} punch={punchAt(B2)} />
         <LedgerRow y={114} label="TTS confirms" value="PLAYED BACK" state={ttsState} punch={punchAt(B4)} />
@@ -126,13 +126,13 @@ const Ledger: React.FC = () => {
         <div style={{ position: "absolute", left: 28, top: 200, width: 324, borderTop: `2px solid ${P.border}` }} />
 
         <div style={{ position: "absolute", left: 28, top: 222, width: 324 }}>
-          <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.2, color: P.ink }}>DAILY CAP</div>
+          <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.ink }}>DAILY CAP</div>
           <div
             style={{
-              fontSize: 40,
+              fontSize: 54,
               fontWeight: 800,
               color: capState === "done" ? P.success : P.muted,
-              marginTop: 6,
+              marginTop: 8,
               transform: `scale(${punchAt(B5)})`,
             }}
           >
@@ -140,6 +140,74 @@ const Ledger: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
+  );
+};
+
+/** The footer strip's four chips — one per ledger line, same done-at frames as the rows above. */
+const FOOTER_ITEMS: { label: string; doneAt: number }[] = [
+  { label: "ASK BY VOICE", doneAt: B2 },
+  { label: "TTS CONFIRMS", doneAt: B4 },
+  { label: "PARENT SEES IT", doneAt: B5 },
+  { label: "DAILY CAP", doneAt: B5 },
+];
+
+/**
+ * A second, lower-third band of the same ledger: four status chips that spread the
+ * archetype across the bottom of the frame instead of leaving it black. Sits in the
+ * shared effects' reserved safeBottom margin, so it never collides with their content —
+ * except during b2 (pipelineFlow), whose own layout is centered high, so the strip
+ * grows taller there to use the extra room without reaching the Ledger panel at x=860.
+ */
+const ReceiptFooter: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  // b1 and b3 are left exactly as they were — this strip only covers the beats being fixed.
+  const inB2 = frame >= B2 && frame < B3;
+  const inB4plus = frame >= B4;
+  if (!inB2 && !inB4plus) return null;
+
+  const tall = inB2;
+  const left = 70;
+  const width = tall ? 760 : 1140;
+  const top = tall ? 478 : 608;
+  const bottom = 688;
+  const itemH = bottom - top;
+  const gap = 14;
+  const itemW = (width - gap * (FOOTER_ITEMS.length - 1)) / FOOTER_ITEMS.length;
+
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <div style={{ position: "absolute", left, top: top - 10, width, borderTop: `2px dotted ${P.border}` }} />
+      {FOOTER_ITEMS.map((item, i) => {
+        const done = frame >= item.doneAt;
+        return (
+          <div
+            key={item.label}
+            style={{
+              position: "absolute",
+              left: left + i * (itemW + gap),
+              top,
+              width: itemW,
+              height: itemH,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              padding: "0 10px",
+              background: done ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.1)",
+              border: `2px solid ${done ? P.success : P.border}`,
+              borderRadius: 8,
+              color: done ? P.success : P.muted,
+              fontSize: 14,
+              fontWeight: 800,
+              letterSpacing: 0.8,
+            }}
+          >
+            {item.label}
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -218,15 +286,16 @@ const Inner: React.FC = () => {
         <LogWindow
           lines={RESULT_LOG}
           title="explain-queue"
-          from={B5 + 10}
-          every={28}
+          from={B5 + 8}
+          every={16}
           opacity={1}
-          win={{ x: 70, y: 150, w: 560, h: 420 }}
-          fontSize={22}
+          win={{ x: 60, y: 110, w: 700, h: 480 }}
+          fontSize={24}
         />
       )}
 
       <Ledger />
+      <ReceiptFooter />
     </AbsoluteFill>
   );
 };
