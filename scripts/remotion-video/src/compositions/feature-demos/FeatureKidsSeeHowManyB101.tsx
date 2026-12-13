@@ -193,8 +193,13 @@ const FlowMap: React.FC = () => {
           }}
         >
           <div style={{ position: "absolute", left: 12, top: 8, fontSize: 12, fontWeight: 800, letterSpacing: 1.4, color: tone, whiteSpace: "nowrap" }}>
-            {lit ? "CAPACITY FEED" : "UNKNOWN STATUS"}
+            {lit ? "CAPACITY FEED" : "NO CAPACITY SHOWN"}
           </div>
+          {!lit && (
+            <div style={{ position: "absolute", left: 12, top: 28, fontSize: 10, fontWeight: 600, letterSpacing: 0.4, color: tone, whiteSpace: "nowrap" }}>
+              (before this feature)
+            </div>
+          )}
         </div>
         {!lit && <div style={{ position: "absolute", left: tokenX - 8, top: LINE_Y - 8, width: 16, height: 16, borderRadius: 8, background: tone }} />}
       </Arrive>
@@ -282,6 +287,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={P.accent}
+        plate={0.82}
         data={{ title: "Ber — Family Network", kicker: "Asking felt like a coin flip" }}
       />
 
@@ -292,14 +298,14 @@ const Inner: React.FC = () => {
         dur={B3 - B2}
         accent={P.accent}
         base="#0E1420"
-        data={{ steps: ["Record the question", "Send it", "Wait", "Find out it failed"], result: "Turn already spent" }}
+        data={{ steps: ["Record the question", "Send it", "Wait", "Find out it failed"], result: "Turn already spent", system: "routes/explain.js" }}
       />
 
       {/* b3 — drawn: live screenshot + plate + LogWindow, no catalog effect */}
       {cut(frame, B3, B4) === 1 && (
         <>
           <LiveBackdrop file={shotsFile as any} shot="page2" from={B3} hold={B4 - B3} />
-          <AbsoluteFill style={{ background: `rgba(8,8,8,${PLATE})` }} />
+          <AbsoluteFill style={{ background: `rgba(8,8,8,${PLATE * 0.6})` }} />
           <LogWindow
             title="explain capacity"
             from={B3}
@@ -334,6 +340,8 @@ const Inner: React.FC = () => {
             { label: "reset", value: 1 },
           ],
           totalLabel: "folded into one line",
+          countLabel: "facts",
+          summary: "2 left · free · 18:40 · Mon — now one line",
         }}
       />
 
