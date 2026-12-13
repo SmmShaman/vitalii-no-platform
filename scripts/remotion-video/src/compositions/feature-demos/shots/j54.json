@@ -1,0 +1,55 @@
+{
+  "id": "j54",
+  "viewport": {
+    "width": 1120,
+    "height": 466
+  },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/external-job-applications-now-get-an-agent-with-a-browser-not-a-legacy-worker-j54",
+      "frames": 147,
+      "scroll": [
+        [0, 0],
+        [74, 300],
+        [146, 600]
+      ],
+      "mouse": [
+        [0, 540, 220],
+        [70, 620, 280],
+        [146, 580, 320]
+      ]
+    },
+    {
+      "name": "commits",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commits",
+      "frames": 196,
+      "scroll": [
+        [0, 0],
+        [98, 260],
+        [195, 500]
+      ],
+      "mouse": [
+        [0, 400, 60],
+        [98, 480, 75],
+        [195, 440, 50]
+      ]
+    },
+    {
+      "name": "actions",
+      "url": "https://github.com/SmmShaman/jobbot-norway/actions",
+      "frames": 222,
+      "scroll": [
+        [0, 0],
+        [110, 220],
+        [221, 440]
+      ],
+      "mouse": [
+        [0, 380, 55],
+        [108, 460, 70],
+        [221, 420, 45]
+      ]
+    }
+  ]
+}

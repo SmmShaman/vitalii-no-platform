@@ -1,0 +1,40 @@
+{
+  "id": "b23",
+  "viewport": {
+    "width": 1120,
+    "height": 466
+  },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/parents-couldnt-see-the-bonus-quiz-kids-were-actually-doing-b23",
+      "frames": 175,
+      "scroll": [
+        [0, 0],
+        [88, 320],
+        [174, 640]
+      ],
+      "mouse": [
+        [0, 540, 220],
+        [85, 620, 280],
+        [174, 580, 320]
+      ]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 200,
+      "scroll": [
+        [0, 0],
+        [100, 300],
+        [199, 580]
+      ],
+      "mouse": [
+        [0, 520, 200],
+        [95, 600, 260],
+        [199, 560, 300]
+      ]
+    }
+  ]
+}

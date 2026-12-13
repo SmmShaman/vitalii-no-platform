@@ -1,0 +1,7 @@
+{"id":"j55","composition":"FeatureCareerTrackScoring","beats":[
+ {"beat":"b1","effect":"keywordCaption","backdrop":"hub","data":{"line1":"Pointed at leadership roles with no real shot.","keywords":["no real shot"]}},
+ {"beat":"b2","effect":"cornerTags","backdrop":"page","data":{"statement":"Two blockers it never checked.","tags":["Real hands-on experience","Fluent Norwegian I don't speak"]}},
+ {"beat":"b3","effect":"drawn","backdrop":null,"data":{"note":"metaphor: an exam stamped PASS by a hand that never opens the answer sheet, drawn in-composition, no live recording"}},
+ {"beat":"b4","effect":"drawn","backdrop":null,"data":{"note":"LogWindow terminal panel: the honesty gate running inside the Telegram job card pipeline, lines built from the feature's own facts (classify_track(), seniority gate, language gate, /automode)"}},
+ {"beat":"b5","effect":"ratioBars","backdrop":null,"data":{"title":"Career-track score ceiling","a":{"label":"old max","value":100},"b":{"label":"hard ceiling","value":60},"unit":"pts","caption":"Capped at 60 — never higher."}}
+]}

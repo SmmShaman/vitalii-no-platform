@@ -1,0 +1,7 @@
+{"id":"j54","composition":"FeatureAgentPlaywrightRouting","beats":[
+ {"beat":"b1","effect":"keywordCaption","backdrop":"page","data":{"line1":"Two systems could submit the same application at once.","keywords":["same application"]}},
+ {"beat":"b2","effect":"drawn","backdrop":null,"data":{"note":"LogWindow terminal panel: JobBot Norway running, two claimants touching one row, lines built from the feature's own facts (submission_method tag, claim_applications() skip, FALLBACK_TO_SKYVERN_WORKER flag)"}},
+ {"beat":"b3","effect":"drawn","backdrop":null,"data":{"note":"metaphor: two people racing to send the same email, neither knowing the other is typing, drawn in-composition, no live recording"}},
+ {"beat":"b4","effect":"handoffExplain","backdrop":"commits","data":{"from":"Legacy browser worker","to":"Playwright-driven agent","fromLabel":"BEFORE","toLabel":"NOW","points":["One agent, one path","Old worker stands down","Non-FINN applications only"]}},
+ {"beat":"b5","effect":"copyCorrection","backdrop":"actions","data":{"wrong":"Old path kept as fallback flag","right":"Legacy worker fully removed","label":"One day later"}}
+]}

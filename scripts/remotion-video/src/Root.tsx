@@ -387,6 +387,9 @@ import { FeatureSeventhAgentFactChecksB107 } from "./compositions/feature-demos/
 import { FeatureNoTwoFilmsAtB106 } from "./compositions/feature-demos/FeatureNoTwoFilmsAtB106";
 import { FeatureExplainerVideosDrawRealB104 } from "./compositions/feature-demos/FeatureExplainerVideosDrawRealB104";
 import { FeatureAdminCanSwitchExplainerB103 } from "./compositions/feature-demos/FeatureAdminCanSwitchExplainerB103";
+import { FeatureKidsCanAskExplainerB102 } from "./compositions/feature-demos/FeatureKidsCanAskExplainerB102";
+import { FeatureKidsSeeHowManyB101 } from "./compositions/feature-demos/FeatureKidsSeeHowManyB101";
+import { FeatureParentsCouldntSeeBonusB23 } from "./compositions/feature-demos/FeatureParentsCouldntSeeBonusB23";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1358,7 +1361,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureAgentPlaywrightRouting"
         component={FeatureAgentPlaywrightRouting}
-        durationInFrames={450}
+        durationInFrames={938}
         fps={30}
         width={1280}
         height={720}
@@ -1367,7 +1370,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureCareerTrackScoring"
         component={FeatureCareerTrackScoring}
-        durationInFrames={450}
+        durationInFrames={898}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureParentsCouldntSeeBonusB23"
+        component={FeatureParentsCouldntSeeBonusB23}
+        durationInFrames={924}
         fps={30}
         width={1280}
         height={720}
@@ -3834,6 +3846,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureAdminCanSwitchExplainerB103"
         component={FeatureAdminCanSwitchExplainerB103}
         durationInFrames={964}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKidsCanAskExplainerB102"
+        component={FeatureKidsCanAskExplainerB102}
+        durationInFrames={901}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKidsSeeHowManyB101"
+        component={FeatureKidsSeeHowManyB101}
+        durationInFrames={810}
         fps={30}
         width={1280}
         height={720}

@@ -1,26 +1,28 @@
 // FeatureKlientsCampaignReviewAsksK23 — feature k23 — 1280x720, 898 frames @ 30fps, VOICE-SYNCED.
-// archetype 0 split duel, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 1 timeline ribbon, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
 // Beat → effect (data only from the feature row — no invented numbers):
 // b1 15-188   "a campaign could score fine on paper while one photo failed its job"
-//             copyCorrection over the features hub (backdrop). The divider sits near
-//             centre — chaos and order still roughly even.
+//             copyCorrection over the features hub (backdrop). First ribbon stamp lands.
 // b2 188-407  "the hero that doesn't stop the scroll... nobody knew which, or why"
-//             cornerTags over the feature's own page — the two concrete failures named.
+//             cornerTags over the feature's own page — second stamp names the two failures.
 // b3 407-608  "the AI answers one question per photo first: deliver, yes or no, why"
 //             keywordCaption over the page, scrolled on, plus a LogWindow ("image-review")
-//             showing three photos getting their yes/no verdict — the product running.
+//             showing three photos getting their yes/no verdict — third stamp, the product
+//             actually running the check.
 // b4 608-785  "any photo that fails a hard truth check gets its own line regardless"
-//             funnelAbsorption over the page, scrolled further — three different scores,
-//             one outcome.
+//             funnelAbsorption over the page, scrolled further — fourth stamp, same outcome
+//             no matter the score.
 // b5 785-898  "five vague scores became eight"
-//             ratioBars, no backdrop — 5 before vs 8 now. Holds to the end.
+//             ratioBars, no backdrop — fifth stamp, 5 before vs 8 now. Holds to the end.
 //
-// Persistent element: the split duel (archetype 0) — a sliding vertical divider,
-// chaos (danger wash, left) vs order (success wash, right); the divider slides left
-// across the whole clip as order wins, b1 through b5. A shrinking "OLD" plate and
-// five scattered vague-score chips live only in the chaos half; a running criteria
-// tally (5 -> 8) lives bottom-right in the order half.
+// Persistent element: the timeline ribbon (archetype 1) — a horizontal time band crossing
+// the whole frame left to right; a moving playhead travels it in real time and five stamp
+// nodes light up as each beat's claim lands, b1 through b5. A shrinking row of five
+// vague-score chips sits over the ribbon's early stretch and is absorbed one by one as the
+// playhead passes; a running criteria tally (5 -> 8) sits fixed top-right. A small,
+// bottom-left headline (never centered) restates whichever stamp the playhead most
+// recently reached.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -44,34 +46,46 @@ const STAGE = "#0A1812";
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// Divider path: starts near centre, slides left as the new system wins.
-const DIVIDER_KEYS: [number, number][] = [
-  [B1, 640],
-  [B2, 560],
-  [B3, 420],
-  [B4, 260],
-  [B5, 150],
+// Ribbon nodes: one per beat, evenly spaced left -> right across the frame.
+const RIBBON_Y = 400;
+const RIBBON_X0 = 90;
+const RIBBON_X1 = 1190;
+
+const NODES: { frame: number; x: number; label: string }[] = [
+  { frame: B1, x: 90, label: "Looked fine on paper" },
+  { frame: B2, x: 365, label: "Two failures named" },
+  { frame: B3, x: 640, label: "One question per photo" },
+  { frame: B4, x: 915, label: "Flagged regardless" },
+  { frame: B5, x: 1190, label: "5 -> 8 criteria" },
 ];
 
-function dividerX(frame: number, fps: number): number {
-  if (frame <= DIVIDER_KEYS[0][0]) return DIVIDER_KEYS[0][1];
-  for (let i = 1; i < DIVIDER_KEYS.length; i++) {
-    const [f0, x0] = DIVIDER_KEYS[i - 1];
-    const [f1, x1] = DIVIDER_KEYS[i];
-    if (frame <= f1) {
-      const t = tween(sec(frame, f0, fps), 0, (f1 - f0) / fps, ease.power2Out);
-      return mix(t, x0, x1);
+function playheadX(frame: number, fps: number): number {
+  if (frame <= B1) return RIBBON_X0;
+  if (frame >= END) return RIBBON_X1;
+  for (let i = 1; i < NODES.length; i++) {
+    const prev = NODES[i - 1];
+    const next = NODES[i];
+    const upper = i === NODES.length - 1 ? END : next.frame;
+    if (frame <= upper) {
+      const t = tween(sec(frame, prev.frame, fps), 0, (upper - prev.frame) / fps, ease.power2Out);
+      return mix(t, prev.x, next.x);
     }
   }
-  return DIVIDER_KEYS[DIVIDER_KEYS.length - 1][1];
+  return RIBBON_X1;
 }
 
-const CHAOS_CHIPS: { label: string; x: number; y: number }[] = [
-  { label: "Coherence", x: 50, y: 170 },
-  { label: "Diversity", x: 140, y: 250 },
-  { label: "Role completeness", x: 50, y: 330 },
-  { label: "Repeated concepts", x: 140, y: 410 },
-  { label: "Idea clarity", x: 50, y: 490 },
+function currentLabel(frame: number): string {
+  let label = NODES[0].label;
+  for (const n of NODES) if (frame >= n.frame) label = n.label;
+  return label;
+}
+
+const CHIPS: { label: string; y: number; absorbAt: number }[] = [
+  { label: "Coherence", y: 120, absorbAt: 220 },
+  { label: "Diversity", y: 160, absorbAt: 260 },
+  { label: "Role completeness", y: 200, absorbAt: 300 },
+  { label: "Repeated concepts", y: 240, absorbAt: 340 },
+  { label: "Idea clarity", y: 280, absorbAt: 380 },
 ];
 
 const TALLY_STARTS: [number, number][] = [
@@ -86,10 +100,10 @@ function tallyValue(frame: number): number {
 }
 
 /**
- * ratioBars (b5) self-centers within the stage, leaving the corners the split-duel's
- * own "NEW" plate (top-right) and criteria tally (bottom-right) don't reach mostly
- * empty — a small labelled card per empty band, restating only that beat's own given
- * text, fills them without inventing facts. Kept clear of both corner elements.
+ * ratioBars (b5) self-centers within the stage, leaving the bands the timeline ribbon's
+ * own node stamps and the fixed top-right tally don't reach mostly empty — a small
+ * labelled card per empty band, restating only that beat's own given text, fills them
+ * without inventing facts. Kept clear of the ribbon and the tally.
  */
 const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, box, text }) => {
   const frame = useCurrentFrame();
@@ -122,67 +136,120 @@ const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number;
   );
 };
 
-const SplitDuel: React.FC = () => {
+const TimelineRibbon: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   if (frame < B1) return null;
 
-  const dx = dividerX(frame, fps);
+  const px = playheadX(frame, fps);
+  const label = currentLabel(frame);
   const tally = tallyValue(frame);
-  const tallyAt = TALLY_STARTS.find(([f]) => f === Math.max(...TALLY_STARTS.filter(([f]) => f <= frame).map(([f]) => f)))?.[0] ?? B1;
+  const tallyAt = TALLY_STARTS.filter(([f]) => f <= frame).reduce((m, [f]) => Math.max(m, f), B1);
   const tallyScale = punchScale(sec(frame, tallyAt, fps), 0);
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      {/* the two washes */}
-      <div style={{ position: "absolute", left: 0, top: 0, width: dx, height: 720, background: P.dangerBg, opacity: 0.4 }} />
-      <div style={{ position: "absolute", left: dx, top: 0, width: 1280 - dx, height: 720, background: P.successBg, opacity: 0.32 }} />
-      <div style={{ position: "absolute", left: dx - 2, top: 0, width: 4, height: 720, background: P.ink }} />
-      <div
-        style={{
-          position: "absolute",
-          left: dx - 14,
-          top: 346,
-          width: 28,
-          height: 28,
-          borderRadius: 14,
-          background: P.ink,
-        }}
-      />
+      {/* whole-canvas wash: order (success) bleeding in from the left as the playhead advances */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, background: P.dangerBg, opacity: 0.16 }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: px, height: 720, background: P.successBg, opacity: 0.2 }} />
 
-      {/* OLD plate, bottom-left-ish; hides once the chaos zone is too narrow to hold it */}
-      {dx > 260 && (
-        <Arrive at={B1 + 4} kind="wipe" box={{ x: 24, y: 24, w: 200, h: 88 }} dur={0.4}>
+      {/* the ribbon track */}
+      <div style={{ position: "absolute", left: RIBBON_X0, top: RIBBON_Y - 3, width: RIBBON_X1 - RIBBON_X0, height: 6, borderRadius: 3, background: P.border }} />
+      <div style={{ position: "absolute", left: RIBBON_X0, top: RIBBON_Y - 3, width: Math.max(0, px - RIBBON_X0), height: 6, borderRadius: 3, background: P.success }} />
+
+      {/* five stamp nodes, lighting up as the timeline reaches each beat */}
+      {NODES.map((n, i) => {
+        const lit = frame >= n.frame;
+        const sc = lit ? punchScale(sec(frame, n.frame, fps), 0) : 1;
+        const above = i % 2 === 0;
+        return (
+          <React.Fragment key={n.label}>
+            <div
+              style={{
+                position: "absolute",
+                left: n.x - 12,
+                top: RIBBON_Y - 12,
+                width: 24,
+                height: 24,
+                borderRadius: 12,
+                background: lit ? P.success : P.card,
+                border: `3px solid ${lit ? P.success : P.border}`,
+                transform: `scale(${sc})`,
+                boxShadow: lit ? `0 0 16px ${P.success}88` : "none",
+              }}
+            />
+            {lit && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: Math.min(Math.max(n.x - 95, 10), 1080),
+                  top: above ? RIBBON_Y - 120 : RIBBON_Y + 50,
+                  width: 190,
+                  padding: "6px 10px",
+                  background: P.card,
+                  border: `2px solid ${P.successEdge}`,
+                  borderRadius: 4,
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: P.ink,
+                  textAlign: "center",
+                  opacity: tween(sec(frame, n.frame, fps), 0, 0.3, ease.power3Out),
+                  boxSizing: "border-box",
+                }}
+              >
+                {n.label}
+              </div>
+            )}
+          </React.Fragment>
+        );
+      })}
+
+      {/* moving playhead — "now" on the timeline */}
+      <div style={{ position: "absolute", left: px - 3, top: RIBBON_Y - 34, width: 6, height: 68, borderRadius: 3, background: P.ink }} />
+
+      {/* five vague-score chips, absorbed one by one as the playhead passes */}
+      {CHIPS.map((c, i) => {
+        const appearAt = B1 + 10 + i * 8;
+        if (frame < appearAt) return null;
+        const appearT = tween(sec(frame, appearAt, fps), 0, 0.3, ease.power3Out);
+        const absorbT = frame >= c.absorbAt ? tween(sec(frame, c.absorbAt, fps), 0, 0.3, ease.power3Out) : 0;
+        const op = appearT * (1 - absorbT);
+        if (op <= 0.01) return null;
+        const sc = (1 - absorbT * 0.6) * (0.6 + 0.4 * appearT);
+        return (
           <div
+            key={c.label}
             style={{
               position: "absolute",
-              left: 24,
-              top: 24,
-              width: 200,
-              height: 88,
+              left: 40,
+              top: c.y,
+              width: 170,
+              padding: "7px 10px",
               background: P.card,
               border: `2px solid ${P.dangerEdge}`,
               borderRadius: 4,
-              padding: "8px 14px",
+              fontSize: 12,
+              fontWeight: 700,
+              color: P.danger,
+              opacity: op,
+              transform: `scale(${sc})`,
               boxSizing: "border-box",
             }}
           >
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.8, color: P.danger }}>OLD</div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4 }}>5 vague scores, no weights</div>
-            <div style={{ fontSize: 11, fontWeight: 600, color: P.danger, marginTop: 4 }}>↓ the 5 below, unweighted</div>
+            {c.label}
           </div>
-        </Arrive>
-      )}
+        );
+      })}
 
-      {/* product plate, bottom-left in the chaos zone; b1 only, named once and clearly */}
+      {/* product named once, clearly, b1 only */}
       {frame < B2 && (
-        <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 600, w: 280, h: 72 }} dur={0.4}>
+        <Arrive at={B1 + 2} kind="wipe" box={{ x: 24, y: 560, w: 280, h: 72 }} dur={0.4}>
           <div
             style={{
               position: "absolute",
               left: 24,
-              top: 600,
+              top: 560,
               width: 280,
               height: 72,
               background: P.card,
@@ -198,65 +265,37 @@ const SplitDuel: React.FC = () => {
         </Arrive>
       )}
 
-      {/* NEW plate, top-right; the order zone only ever grows */}
-      <Arrive at={B1 + 10} kind="wipe" box={{ x: 1024, y: 24, w: 232, h: 64 }} dur={0.4}>
-        <div
-          style={{
-            position: "absolute",
-            left: 1024,
-            top: 24,
-            width: 232,
-            height: 64,
-            background: P.card,
-            border: `2px solid ${P.successEdge}`,
-            borderRadius: 4,
-            padding: "8px 14px",
-            boxSizing: "border-box",
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.8, color: P.success }}>NEW</div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4 }}>8 weighted, one job each</div>
-        </div>
-      </Arrive>
-
-      {/* scattered vague-score chips: swallowed one by one as the divider passes them */}
-      {CHAOS_CHIPS.map((c, i) => {
-        if (c.x + 90 > dx) return null;
-        const at = B1 + 20 + i * 10;
-        if (frame < at) return null;
-        const sc = punchScale(sec(frame, at, fps), 0);
-        return (
+      {/* NEW criteria plate, grows in once the ribbon reaches the final stretch */}
+      {frame >= B4 && (
+        <Arrive at={B4 + 10} kind="wipe" box={{ x: 976, y: 560, w: 232, h: 64 }} dur={0.4}>
           <div
-            key={c.label}
             style={{
               position: "absolute",
-              left: c.x,
-              top: c.y,
-              width: 150,
-              padding: "8px 12px",
+              left: 976,
+              top: 560,
+              width: 232,
+              height: 64,
               background: P.card,
-              border: `2px solid ${P.dangerEdge}`,
+              border: `2px solid ${P.successEdge}`,
               borderRadius: 4,
-              fontSize: 13,
-              fontWeight: 700,
-              color: P.danger,
-              transform: `scale(${sc})`,
+              padding: "8px 14px",
               boxSizing: "border-box",
             }}
           >
-            {c.label}
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.8, color: P.success }}>NEW</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4 }}>8 weighted, one job each</div>
           </div>
-        );
-      })}
+        </Arrive>
+      )}
 
-      {/* running criteria tally, bottom-right in the order zone */}
+      {/* running criteria tally, fixed top-right */}
       <div
         style={{
           position: "absolute",
-          left: 1060,
-          top: 630,
-          width: 196,
-          height: 64,
+          left: 1080,
+          top: 40,
+          width: 160,
+          height: 76,
           borderRadius: 4,
           background: P.success,
           color: "#fff",
@@ -268,8 +307,13 @@ const SplitDuel: React.FC = () => {
           boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
         }}
       >
-        <div style={{ fontSize: 26, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{tally}</div>
+        <div style={{ fontSize: 28, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{tally}</div>
         <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.2 }}>criteria</div>
+      </div>
+
+      {/* small headline, bottom-left, not centered — the claim the playhead most recently reached */}
+      <div style={{ position: "absolute", left: 340, bottom: 24, maxWidth: 500, fontSize: 18, fontWeight: 800, color: P.ink, letterSpacing: 0.3 }}>
+        {label.toUpperCase()}
       </div>
     </div>
   );
@@ -353,7 +397,7 @@ const Inner: React.FC = () => {
       <FillBand from={B5 + 20} box={{ x: 40, y: 24, w: 950, h: 64 }} text="Scoring criteria, per photo" />
       <FillBand from={B5 + 35} box={{ x: 40, y: 630, w: 980, h: 72 }} text="Before 5 → Now 8 criteria" />
 
-      <SplitDuel />
+      <TimelineRibbon />
     </AbsoluteFill>
   );
 };

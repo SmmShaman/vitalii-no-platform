@@ -1,0 +1,7 @@
+{"id":"b23","composition":"FeatureParentsCouldntSeeBonusB23","beats":[
+ {"beat":"b1","effect":"keywordCaption","backdrop":"page","data":{"line1":"My kid unlocked YouTube time.","line2":"I had no idea why.","keywords":["no idea why"]}},
+ {"beat":"b2","effect":"cornerTags","backdrop":"hub","data":{"statement":"Admin page hid the bonus quiz.","tags":["Graded in secret","Homework only shown"]}},
+ {"beat":"b3","effect":"drawn","backdrop":null,"data":{"note":"metaphor: a report card with the elective quietly left off, drawn in-composition, no live recording"}},
+ {"beat":"b4","effect":"drawn","backdrop":null,"data":{"note":"LogWindow terminal panel: the admin dashboard querying Supabase directly, lines built from the feature's own facts (bonus card per child, six correct answers, done/pending) — no public admin panel to record"}},
+ {"beat":"b5","effect":"copyCorrection","backdrop":null,"data":{"wrong":"Hidden from the admin page","right":"Six correct answers — visible now","label":"Per child, done or pending"}}
+]}

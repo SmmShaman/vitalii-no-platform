@@ -1,180 +1,322 @@
-/**
- * FeatureAgentPlaywrightRouting — feature j54 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: external-site applications ran through a legacy Python
- * worker + Skyvern pipeline alongside newer agent-driven tooling, so two
- * code paths could both act on the same row → commit 7a371ef routes
- * non-FINN applications to the agent (Playwright) and tags them
- * submission_method='agent' so claim_applications() explicitly skips them →
- * the old Skyvern path stays behind a FALLBACK_TO_SKYVERN_WORKER flag
- * (default false), FINN's own flow untouched → the same-day follow-up
- * commit 1235c80 fully decommissions Skyvern.
- */
+// FeatureAgentPlaywrightRouting — feature j54 — 1280x720, 938 frames @ 30fps, VOICE-SYNCED.
+// archetype 3 card-deck, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
+//
+// A three-card rail along the bottom carries the whole claim: a "Legacy worker" card
+// and a "Playwright agent" card both reaching for one "Application row" card. The pile
+// shrinks as the story moves — the legacy card fades and is discarded, and a third,
+// never-touched "FINN quick-apply" card fans in beside the agent at the end.
+//
+// Beat → effect (data only from the feature row, no invented numbers):
+// b1 15-162   "two systems could submit the same application at once"
+//             keywordCaption over the feature's own page (backdrop) — the problem, named.
+//             Product named in plain language: JobBot Norway — my own job-search system.
+// b2 162-365  "an old browser-automation worker, a newer agent — both free to touch one row"
+//             drawn (no public UI to record): a LogWindow terminal reveals the race,
+//             lines built from submission_method tagging, claim_applications(), the
+//             FALLBACK_TO_SKYVERN_WORKER flag.
+// b3 365-520  "like two people racing to send the same email" (metaphor, drawn — no live
+//             recording for a pure analogy): two envelopes chase one inbox.
+// b4 520-716  "every outside application now routes through one Playwright agent, the old
+//             worker stands down" — handoffExplain over the real commit history (backdrop).
+// b5 716-938  "a day later, the old pipeline was removed entirely — a full handoff" —
+//             copyCorrection over the real Actions run (backdrop); holds to the end, no fade.
+//
+// Persistent element: the card rail (archetype 3), b1 through the end.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette, cardShadow } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LogWindow, type ShotsFile } from "./live-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/j54.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const APP = { x: 80, y: 44, w: 280, h: 88 };
-const RACE = { x: 830, y: 44, w: 330, h: 88 };
+const B1 = 15;
+const B2 = 162;
+const B3 = 365;
+const B4 = 520;
+const B5 = 716;
+const END = 938;
 
-const TAG = { x: 50, y: 250, w: 300, h: 96 };
-const CLAIM = { x: 480, y: 250, w: 300, h: 96 };
-const PLAYWRIGHT = { x: 900, y: 250, w: 280, h: 96 };
+const ACCENT = "#10B981";
+const STAGE = "#0A1420";
 
-const APP_R: Pt = { x: APP.x + APP.w, y: APP.y + APP.h / 2 };
-const RACE_L: Pt = { x: RACE.x, y: RACE.y + RACE.h / 2 };
-const TAG_R: Pt = { x: TAG.x + TAG.w, y: TAG.y + TAG.h / 2 };
-const CLAIM_L: Pt = { x: CLAIM.x, y: CLAIM.y + CLAIM.h / 2 };
-const CLAIM_R: Pt = { x: CLAIM.x + CLAIM.w, y: CLAIM.y + CLAIM.h / 2 };
-const PLAY_L: Pt = { x: PLAYWRIGHT.x, y: PLAYWRIGHT.y + PLAYWRIGHT.h / 2 };
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const P_AR: Pt[] = [APP_R, RACE_L];
-const P_TC: Pt[] = [TAG_R, CLAIM_L];
-const P_CP: Pt[] = [CLAIM_R, PLAY_L];
+const LEGACY = { x: 130, y: 566, w: 260, h: 116 };
+const ROW = { x: 510, y: 566, w: 260, h: 116 };
+const AGENT = { x: 890, y: 566, w: 260, h: 116 };
 
-export const FeatureAgentPlaywrightRouting: React.FC = () => {
+/** Persistent card rail (archetype 3) — the pile shrinks as the story moves. */
+const CardRail: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const legacyOp = frame >= B4 ? Math.max(0, tween(sec(frame, B4, fps), 0, 0.6, ease.power3Out) * -1 + 1) : tween(sec(frame, B1, fps), 0, 0.3, ease.power3Out);
+  const legacyFaded = frame >= B4 + 20;
+  const finnOp = frame >= B5 + 10 ? tween(sec(frame, B5 + 10, fps), 0, 0.4, ease.power3Out) : 0;
+  const agentGlow = frame >= B4;
+  const rowClaimed = frame >= B4;
 
-  // ── Beat 1 (0–118): two independent pipelines could race on one row ──
-  const appOp = Math.min(1, pop(10)) * lf;
-  const appLit = 0.3 * lf;
-  const raceOp = appear(30, 18) * lf;
-  const raceLit = interpolate(frame, [40, 62, 96, 116], [0, 0.55, 0.55, 0.15], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tAr = seg(frame, 36, 58);
-  const tArVis = frame >= 36 && frame < 96 ? 1 : 0;
-  const crossScale = pop(50) * interpolate(frame, [96, 116], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 42, 64, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [100, 120], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // ── Beat 2 (124–246): tagged agent rows, claim_applications() skips them ──
-  const tagOp = appear(126, 18) * lf;
-  const tagLit = interpolate(frame, [134, 156, 330, 350], [0, 0.7, 0.7, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tTc = seg(frame, 148, 172);
-  const tTcVis = frame >= 148 && frame < 206 ? 1 : 0;
-  const claimOp = appear(150, 18) * lf;
-  const claimLit = interpolate(frame, [158, 180, 330, 350], [0, 0.75, 0.75, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tCp = seg(frame, 182, 206);
-  const tCpVis = frame >= 182 && frame < 236 ? 1 : 0;
-  const playOp = appear(184, 18) * lf;
-  const playLit = interpolate(frame, [192, 214, 330, 350], [0, 0.75, 0.75, 0.25], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const cap2In = seg(frame, 154, 176, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [232, 252], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-  const commitPillIn = seg(frame, 130, 152, Easing.out(Easing.cubic));
-  const commitPillOp = commitPillIn * interpolate(frame, [230, 250], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 3 (238–340): old path kept as flag, FINN untouched ──
-  const flagScale = pop(250) * lf;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-  const flagPillIn = seg(frame, 246, 268, Easing.out(Easing.cubic));
-  const flagPillOp = flagPillIn * interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 4 (350–450): result ──
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricOp = seg(frame, 358, 380, Easing.out(Easing.cubic)) * lf;
+  const card = (
+    box: { x: number; y: number; w: number; h: number },
+    title: string,
+    sub: string,
+    opacity: number,
+    tone: "danger" | "success" | "accent" | "muted" = "muted"
+  ) => (
+    <div
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        opacity,
+        borderRadius: 12,
+        background: P.card,
+        border: `2px solid ${tone === "danger" ? P.danger : tone === "success" ? P.success : tone === "accent" ? P.accent : P.border}`,
+        boxShadow: cardShadow,
+        padding: "14px 18px",
+        boxSizing: "border-box",
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 17, fontWeight: 800, color: P.ink }}>{title}</div>
+      <div
+        style={{
+          marginTop: 6,
+          fontSize: 12,
+          fontWeight: 700,
+          color: tone === "danger" ? P.danger : tone === "success" ? P.success : P.muted,
+        }}
+      >
+        {sub}
+      </div>
+    </div>
+  );
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720 }}>
+      <Arrive at={B1} kind="wipe" box={LEGACY} dur={0.4}>
+        {legacyFaded
+          ? card(LEGACY, "Legacy worker", "Stands down", legacyOp, "muted")
+          : card(LEGACY, "Legacy worker", "Browser automation", legacyOp, frame < B4 ? "danger" : "muted")}
+      </Arrive>
 
-      <Connector pts={P_AR} color={T.danger} width={2.5} progress={tAr} opacity={0.8 * tArVis * lf} />
-      <Connector pts={P_TC} color={T.accent} width={2.5} progress={tTc} opacity={0.8 * tTcVis * lf} />
-      <Connector pts={P_CP} color={T.accent} width={2.5} progress={tCp} opacity={0.8 * tCpVis * lf} />
+      {frame < B5 || finnOp < 0.02 ? null : (
+        <div style={{ position: "absolute", left: LEGACY.x, top: LEGACY.y, width: LEGACY.w, height: LEGACY.h, opacity: finnOp }}>
+          {card(LEGACY, "FINN quick-apply", "Untouched the whole time", 1, "muted")}
+        </div>
+      )}
 
-      <SchemaNode {...APP} state="accent" lit={appLit} opacity={appOp} label="External application" fontSize={18}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500 }}>non-FINN job site</div>
-      </SchemaNode>
-      <SchemaNode {...RACE} state="danger" lit={raceLit} opacity={raceOp} label="Two pipelines could race" fontSize={18}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>worker/Skyvern + agent tooling</div>
-      </SchemaNode>
-      <Token pts={P_AR} t={tAr} color={T.danger} opacity={tArVis * lf} />
-      <Badge x={RACE.x + RACE.w / 2 - 18} y={RACE.y + RACE.h + 10} kind="cross" scale={crossScale} opacity={crossScale} />
+      <Arrive at={B1 + 6} kind="rise" box={ROW} dur={0.4}>
+        {card(ROW, "Application row", rowClaimed ? "One claimant, cleanly" : "Two claimants", 1, rowClaimed ? "success" : "danger")}
+      </Arrive>
 
-      <SchemaNode {...TAG} state="accent" lit={tagLit} opacity={tagOp} label="submission_method='agent'" fontSize={16}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>commit 7a371ef</div>
-      </SchemaNode>
-      <SchemaNode {...CLAIM} state="success" lit={claimLit} opacity={claimOp} label="claim_applications()" fontSize={18}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>explicitly skips agent rows</div>
-      </SchemaNode>
-      <SchemaNode {...PLAYWRIGHT} state="success" lit={playLit} opacity={playOp} label="Agent + Playwright" fontSize={18}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>browser automation</div>
-      </SchemaNode>
-      <Token pts={P_TC} t={tTc} opacity={tTcVis * lf} />
-      <Token pts={P_CP} t={tCp} opacity={tCpVis * lf} />
-      <Pill x={TAG.x + 10} y={TAG.y - 46} dx={0} text="no race between the two pipelines" color={T.amber} opacity={commitPillOp} fontSize={15} />
+      <Arrive at={B1 + 12} kind="wipe" box={AGENT} dur={0.4}>
+        {card(AGENT, "Playwright agent", agentGlow ? "Routes every application" : "New agent tooling", 1, agentGlow ? "success" : "accent")}
+      </Arrive>
+    </div>
+  );
+};
 
-      <div style={{ position: "absolute", left: PLAYWRIGHT.x - 40, top: PLAYWRIGHT.y + PLAYWRIGHT.h + 40, opacity: flagScale, transform: `scale(${flagScale})`, fontFamily }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: T.success }}>FINN's own flow stays untouched</div>
-      </div>
-      <Badge x={PLAYWRIGHT.x - 34} y={PLAYWRIGHT.y + PLAYWRIGHT.h + 34} kind="check" scale={flagScale} opacity={flagScale} size={24} />
-      <Pill x={CLAIM.x - 20} y={CLAIM.y + CLAIM.h + 14} text="FALLBACK_TO_SKYVERN_WORKER — off by default" color={T.amber} opacity={flagPillOp} fontSize={15} />
+/** b2 — drawn: the race condition running, no public UI to record from. */
+const RaceLog: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const win = { x: 210, y: 140, w: 860, h: 360 };
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {frame >= B2 + 4 && (
+        <div style={{ position: "absolute", left: win.x, top: win.y - 44, fontSize: 15, fontWeight: 800, letterSpacing: 1.6, color: P.muted }}>
+          JOBBOT NORWAY — ONE ROW, TWO CLAIMANTS
+        </div>
+      )}
+      <LogWindow
+        title="submit_application.py"
+        from={B2 + 10}
+        every={18}
+        opacity={1}
+        win={win}
+        lines={[
+          { t: "01", text: "detect: non-FINN external site", tone: "muted" },
+          { t: "02", text: "legacy worker: Skyvern claim attempt", tone: "danger" },
+          { t: "03", text: "agent pipeline: Playwright claim attempt", tone: "danger" },
+          { t: "04", text: "same row_id — no lock between paths", tone: "danger" },
+          { t: "05", text: "submission_method: unset", tone: "muted" },
+          { t: "06", text: "claim_applications() does not know to skip", tone: "danger" },
+        ]}
+      />
+    </AbsoluteFill>
+  );
+};
 
-      <Caption x={90} y={648} w={1100} text="Legacy worker/Skyvern and newer agent tooling could both claim one row" color={T.danger} opacity={cap1} fontSize={20} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Agent rows are tagged, and the legacy claimer explicitly skips them" color={T.text} opacity={cap2} fontSize={21} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Skyvern remains only as a disabled emergency escape hatch" color={T.amber} opacity={cap3} fontSize={22} weight={600} />
+/** b3 — metaphor, drawn: two envelopes chase one inbox, neither aware of the other. */
+const RaceMetaphor: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  const at = B3 + 10;
+  const collideAt = B3 + 70;
+  const sc = frame >= collideAt ? punchScale(sec(frame, collideAt, fps), 0) : 0;
+  const envOp = tween(sec(frame, at, fps), 0, 0.3, ease.power3Out);
+  const travel = Math.min(1, sec(frame, at, fps) / 2.2);
 
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Same-day follow-up fully decommissions Skyvern</div>
-      </div>
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          left: 380,
+          top: 50,
+          fontSize: 190,
+          fontWeight: 900,
+          color: "rgba(255,255,255,0.045)",
+          letterSpacing: 4,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
         }}
       >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
-        </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>One pipeline, one browser agent, no races</div>
+        RACE
+      </div>
+      {frame >= at && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 170 + travel * 430,
+              top: 220,
+              fontSize: 72,
+              opacity: envOp,
+              transform: "translate(-50%, -50%)",
+            }}
+          >
+            ✉️
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 1110 - travel * 430,
+              top: 220,
+              fontSize: 72,
+              opacity: envOp,
+              transform: "translate(-50%, -50%)",
+            }}
+          >
+            ✉️
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 640,
+              top: 400,
+              width: 280,
+              height: 140,
+              borderRadius: 12,
+              background: "#fff",
+              boxShadow: cardShadow,
+              transform: `translate(-50%, -50%) scale(${0.9 + sc * 0.1})`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 15,
+              fontWeight: 800,
+              color: P.ink,
+            }}
+          >
+            One inbox
+          </div>
+          {frame >= collideAt && (
+            <div
+              style={{
+                position: "absolute",
+                left: 640,
+                top: 400,
+                transform: `translate(-50%, -50%) scale(${sc})`,
+                border: `6px solid ${P.danger}`,
+                borderRadius: 10,
+                color: P.danger,
+                fontSize: 44,
+                fontWeight: 900,
+                padding: "8px 22px",
+                letterSpacing: 2,
+                background: "rgba(10,20,32,0.9)",
+              }}
+            >
+              COLLISION
+            </div>
+          )}
+        </>
+      )}
+      <div style={{ position: "absolute", left: 420, top: 600, fontSize: 15, fontWeight: 700, color: P.muted }}>
+        Neither side knew the other was typing.
       </div>
     </AbsoluteFill>
   );
 };
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const file = shotsFile as ShotsFile;
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem, over the feature's own page */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={file} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        data={{ line1: "Two systems could submit the same application at once.", keywords: ["same application"] }}
+      />
+
+      {/* b2 — the race, drawn (no public UI to record) */}
+      {cut(frame, B2, B3) === 1 && <RaceLog />}
+
+      {/* b3 — metaphor, drawn */}
+      {cut(frame, B3, B4) === 1 && <RaceMetaphor />}
+
+      {/* b4 — the handoff, over the real commit history */}
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={file} shot="commits" from={B4} hold={B5 - B4} />}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        data={{
+          from: "Legacy browser worker",
+          to: "Playwright-driven agent",
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
+          points: ["One agent, one path", "Old worker stands down", "Non-FINN applications only"],
+        }}
+      />
+
+      {/* b5 — the result, over the real Actions run, holds to the end, no fade */}
+      {cut(frame, B5, END) === 1 && <LiveBackdrop file={file} shot="actions" from={B5} hold={END - B5} />}
+      <MotionInsert
+        effect="copyCorrection"
+        from={B5}
+        dur={END - B5}
+        accent={ACCENT}
+        data={{
+          wrong: "Old path kept as fallback flag",
+          right: "Legacy worker fully removed",
+          label: "One day later",
+        }}
+      />
+
+      <CardRail />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureAgentPlaywrightRouting: React.FC = () => (
+  <PaletteProvider value={MOODS.mint}>
+    <Inner />
+  </PaletteProvider>
+);

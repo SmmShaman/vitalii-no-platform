@@ -1,180 +1,382 @@
-/**
- * FeatureCareerTrackScoring — feature j55 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: every job scored the same way regardless of role, and scoring for
- * higher-level "career" roles stayed optimistic on two real blockers — years
- * of paid craft experience and native-level Norwegian → classify_track() in
- * analyze_worker.py adds a jobs.track column, splitting vocational from
- * career-track roles → a seniority gate caps career-track scores at 60 and
- * a language gate caps them at 50, backed by both a prompt instruction and a
- * deterministic keyword backstop, applied during scoring itself →
- * career-track jobs are now structurally blocked from auto-submit.
- */
+// FeatureCareerTrackScoring — feature j55 — 1280x720, 898 frames @ 30fps, VOICE-SYNCED.
+// archetype 6 sidebar narrative, mood slate. Motion direction v2 (feature-motion skill, 2026-10-07).
+//
+// A fixed 320px left column carries the running claim for the whole clip — JobBot
+// Norway, the track badge, the honesty-gate chips, and the final hard-ceiling stamp.
+// The stage on the right is the only thing that changes, one editorial effect per
+// voice beat, over the real product as evidence where one exists.
+//
+// Beat → effect (data only from the feature row, no invented numbers):
+// b1 15-172   "pointed at leadership roles I had no real shot at"
+//             keywordCaption over the features hub (backdrop) — the problem, named.
+// b2 173-381  "never checked two blockers: hands-on experience, fluent Norwegian"
+//             cornerTags: the two real gates, over the feature's own page.
+// b3 382-497  "grading my exam without reading a single answer" (metaphor, drawn —
+//             no live recording for a pure analogy): a stamp slams PASS on a sheet
+//             no hand ever opens.
+// b4 498-673  "every career-track job gets an honesty gate, in the job card" (drawn —
+//             no public UI to record): a LogWindow terminal reveals the gate running,
+//             lines built from classify_track() / the seniority + language gates / /automode.
+// b5 674-897  "capped at sixty points — never higher"
+//             ratioBars 100 (old max) vs 60 (hard ceiling); holds to the end, no fade.
+//
+// Persistent element: the sidebar (archetype 6), b1 through the end.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette, cardShadow } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LogWindow, type ShotsFile } from "./live-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/j55.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const JOB = { x: 80, y: 44, w: 280, h: 88 };
-const BLOCKERS = { x: 820, y: 44, w: 340, h: 88 };
+const B1 = 15;
+const B2 = 173;
+const B3 = 382;
+const B4 = 498;
+const B5 = 674;
+const END = 898;
 
-const CLASSIFY = { x: 50, y: 250, w: 300, h: 96 };
-const TRACK = { x: 490, y: 250, w: 280, h: 96 };
-const GATES = { x: 900, y: 250, w: 290, h: 96 };
+/** Tuned bright on the dark plate — slate's own #0E7490 reads muddy there. */
+const ACCENT = "#22D3EE";
+const STAGE = "#0A1420";
 
-const JOB_R: Pt = { x: JOB.x + JOB.w, y: JOB.y + JOB.h / 2 };
-const BLOCK_L: Pt = { x: BLOCKERS.x, y: BLOCKERS.y + BLOCKERS.h / 2 };
-const CLASSIFY_R: Pt = { x: CLASSIFY.x + CLASSIFY.w, y: CLASSIFY.y + CLASSIFY.h / 2 };
-const TRACK_L: Pt = { x: TRACK.x, y: TRACK.y + TRACK.h / 2 };
-const TRACK_R: Pt = { x: TRACK.x + TRACK.w, y: TRACK.y + TRACK.h / 2 };
-const GATES_L: Pt = { x: GATES.x, y: GATES.y + GATES.h / 2 };
+const SB_W = 320;
 
-const P_JB: Pt[] = [JOB_R, BLOCK_L];
-const P_CT: Pt[] = [CLASSIFY_R, TRACK_L];
-const P_TG: Pt[] = [TRACK_R, GATES_L];
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-export const FeatureCareerTrackScoring: React.FC = () => {
+const HEADLINES: { text: string; color: (p: ReturnType<typeof usePalette>) => string; at: number; next: number }[] = [
+  { text: "Leadership roles I had no real shot at.", color: (p) => p.danger, at: B1, next: B2 },
+  { text: "Two blockers it never checked.", color: (p) => p.danger, at: B2, next: B3 },
+  { text: "Grading an exam no one read.", color: (p) => p.accent, at: B3, next: B4 },
+  { text: "An honesty gate — now in the job card.", color: (p) => p.accent, at: B4, next: B5 },
+  { text: "Score capped at 60. Never higher.", color: (p) => p.success, at: B5, next: END + 1 },
+];
+
+const Sidebar: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
-
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // ── Beat 1 (0–118): one scoring style, real blockers ignored ──
-  const jobOp = Math.min(1, pop(10)) * lf;
-  const jobLit = 0.3 * lf;
-  const blockOp = appear(30, 18) * lf;
-  const blockLit = interpolate(frame, [40, 62, 96, 116], [0, 0.55, 0.55, 0.15], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tJb = seg(frame, 36, 58);
-  const tJbVis = frame >= 36 && frame < 96 ? 1 : 0;
-  const crossScale = pop(50) * interpolate(frame, [96, 116], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 42, 64, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [100, 120], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // ── Beat 2 (124–246): classify_track() -> jobs.track -> gates ──
-  const classifyOp = appear(126, 18) * lf;
-  const classifyLit = interpolate(frame, [134, 156, 330, 350], [0, 0.7, 0.7, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tCt = seg(frame, 148, 172);
-  const tCtVis = frame >= 148 && frame < 206 ? 1 : 0;
-  const trackOp = appear(150, 18) * lf;
-  const trackLit = interpolate(frame, [158, 180, 330, 350], [0, 0.7, 0.7, 0.2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const tTg = seg(frame, 182, 206);
-  const tTgVis = frame >= 182 && frame < 236 ? 1 : 0;
-  const gatesOp = appear(184, 18) * lf;
-  const gatesLit = interpolate(frame, [192, 214, 330, 350], [0, 0.75, 0.75, 0.25], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) * lf;
-  const cap2In = seg(frame, 154, 176, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [232, 252], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-  const signalPillIn = seg(frame, 130, 152, Easing.out(Easing.cubic));
-  const signalPillOp = signalPillIn * interpolate(frame, [230, 250], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 3 (238–340): hard score caps 60 / 50, applied during scoring ──
-  const capScale = pop(250) * lf;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-  const automodePillIn = seg(frame, 246, 268, Easing.out(Easing.cubic));
-  const automodePillOp = automodePillIn * interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-
-  // ── Beat 4 (350–450): result ──
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricOp = seg(frame, 358, 380, Easing.out(Easing.cubic)) * lf;
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: SB_W,
+        height: 720,
+        background: P.card,
+        borderRight: `2px solid ${P.border}`,
+        boxShadow: "8px 0 28px rgba(0,0,0,0.16)",
+        fontFamily,
+      }}
+    >
+      {/* product plate */}
+      <Arrive at={B1} kind="rise" box={{ x: 28, y: 40, w: 264, h: 70 }}>
+        <div style={{ position: "absolute", left: 28, top: 40, width: 264 }}>
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: P.muted }}>JOB-SEARCH ASSISTANT</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: P.ink, marginTop: 4 }}>JobBot Norway</div>
+        </div>
+      </Arrive>
 
-      <Connector pts={P_JB} color={T.danger} width={2.5} progress={tJb} opacity={0.8 * tJbVis * lf} />
-      <Connector pts={P_CT} color={T.accent} width={2.5} progress={tCt} opacity={0.8 * tCtVis * lf} />
-      <Connector pts={P_TG} color={T.accent} width={2.5} progress={tTg} opacity={0.8 * tTgVis * lf} />
-
-      <SchemaNode {...JOB} state="accent" lit={jobLit} opacity={jobOp} label="Every job, one scoring style" fontSize={16}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500 }}>vocational and career alike</div>
-      </SchemaNode>
-      <SchemaNode {...BLOCKERS} state="danger" lit={blockLit} opacity={blockOp} label="Seniority + Norwegian gaps ignored" fontSize={16}>
-        <div style={{ fontSize: 12, color: T.muted, fontWeight: 500, marginTop: 2 }}>self-taught skill, B1 fluency</div>
-      </SchemaNode>
-      <Token pts={P_JB} t={tJb} color={T.danger} opacity={tJbVis * lf} />
-      <Badge x={BLOCKERS.x + BLOCKERS.w / 2 - 18} y={BLOCKERS.y + BLOCKERS.h + 10} kind="cross" scale={crossScale} opacity={crossScale} />
-
-      <SchemaNode {...CLASSIFY} state="accent" lit={classifyLit} opacity={classifyOp} label="classify_track()" fontSize={18}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>analyze_worker.py</div>
-      </SchemaNode>
-      <SchemaNode {...TRACK} state="amber" lit={trackLit} opacity={trackOp} label="jobs.track" fontSize={19}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>vocational vs career</div>
-      </SchemaNode>
-      <SchemaNode {...GATES} state="success" lit={gatesLit} opacity={gatesOp} label="seniority + language gates" fontSize={15}>
-        <div style={{ fontSize: 11, color: T.muted, fontWeight: 500, marginTop: 2 }}>cap score at 60 / 50</div>
-      </SchemaNode>
-      <Token pts={P_CT} t={tCt} opacity={tCtVis * lf} />
-      <Token pts={P_TG} t={tTg} opacity={tTgVis * lf} />
-      <Pill x={CLASSIFY.x + 10} y={CLASSIFY.y - 46} dx={0} text="leadership / IT / education-leadership signal" color={T.amber} opacity={signalPillOp} fontSize={14} />
-
-      <div style={{ position: "absolute", left: GATES.x - 40, top: GATES.y + GATES.h + 40, opacity: capScale, transform: `scale(${capScale})`, fontFamily }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: T.success }}>applied during scoring, not after</div>
-      </div>
-      <Badge x={GATES.x - 34} y={GATES.y + GATES.h + 34} kind="check" scale={capScale} opacity={capScale} size={24} />
-      <Pill x={TRACK.x - 20} y={TRACK.y + TRACK.h + 14} text="/automode hard-blocks career-track auto-submit" color={T.success} opacity={automodePillOp} fontSize={14} />
-
-      <Caption x={90} y={648} w={1100} text="A career job could score well despite disqualifying real-world gaps" color={T.danger} opacity={cap1} fontSize={20} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Every job now gets classified as vocational or career-track first" color={T.text} opacity={cap2} fontSize={21} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Career-track scores hit a hard ceiling — not a scoring nudge" color={T.success} opacity={cap3} fontSize={22} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Code-enforced ceiling: 60 (seniority) / 50 (language)</div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
-        }}
-      >
+      {/* track badge */}
+      <Arrive at={B1 + 10} kind="wipe" box={{ x: 28, y: 128, w: 170, h: 38 }} dur={0.4}>
         <div
           style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
+            position: "absolute",
+            left: 28,
+            top: 128,
+            width: 170,
+            height: 38,
+            borderRadius: 19,
+            background: P.accentBg,
+            border: `1.5px solid ${P.accentEdge}`,
+            color: P.accent,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
+            fontSize: 14,
+            fontWeight: 800,
+            letterSpacing: 1.2,
           }}
         >
-          ✓
+          CAREER TRACK
         </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>Honest scores, not sugarcoated odds</div>
+      </Arrive>
+
+      {/* honesty-gate chips, light up at b4 */}
+      {frame >= B4 && (
+        <Arrive at={B4} kind="rise" box={{ x: 28, y: 178, w: 264, h: 76 }}>
+          <div style={{ position: "absolute", left: 28, top: 178, width: 264, display: "flex", flexDirection: "column", gap: 8 }}>
+            {["Seniority gate", "Language gate"].map((label) => (
+              <div
+                key={label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 12px",
+                  borderRadius: 8,
+                  background: P.successBg,
+                  border: `1.5px solid ${P.successEdge}`,
+                  color: P.success,
+                  fontSize: 13,
+                  fontWeight: 700,
+                }}
+              >
+                <span>🔒</span>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </Arrive>
+      )}
+
+      {/* running claim, swaps per beat — cut, not fade */}
+      <div style={{ position: "absolute", left: 28, top: 300, width: 264, height: 180 }}>
+        {HEADLINES.map((h) =>
+          cut(frame, h.at, h.next) === 1 ? (
+            <Arrive key={h.at} at={h.at} kind="wipe" box={{ x: 28, y: 300, w: 264, h: 180 }} dur={0.4}>
+              <div style={{ fontSize: 23, fontWeight: 800, color: h.color(P), lineHeight: 1.32 }}>{h.text}</div>
+            </Arrive>
+          ) : null
+        )}
+      </div>
+
+      {/* hard-ceiling stamp, punches in and holds to the end */}
+      {frame >= B5 + 60 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 28,
+            top: 580,
+            width: 264,
+            height: 100,
+            borderRadius: 10,
+            background: P.success,
+            color: "#fff",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: `scale(${punchScale(sec(frame, B5 + 60, fps), 0)})`,
+          }}
+        >
+          <div style={{ fontSize: 36, fontWeight: 900 }}>≤ 60</div>
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.6 }}>HARD SCORE CEILING</div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/** b3 — metaphor, drawn: a stamp slams PASS on a sheet no hand ever opens. */
+const ExamMetaphor: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  const at = B3 + 10;
+  const stampAt = B3 + 55;
+  const sc = frame >= stampAt ? punchScale(sec(frame, stampAt, fps), 0) : 0;
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 440,
+          top: 40,
+          fontSize: 220,
+          fontWeight: 900,
+          color: "rgba(255,255,255,0.045)",
+          letterSpacing: 4,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+        }}
+      >
+        CAREER
+      </div>
+      {frame >= at && (
+        <div
+          style={{
+            position: "absolute",
+            left: 420,
+            top: 120,
+            width: 500,
+            height: 440,
+            background: "#fff",
+            borderRadius: 10,
+            boxShadow: cardShadow,
+            padding: 32,
+            boxSizing: "border-box",
+            opacity: tween(sec(frame, at, fps), 0, 0.3, ease.power3Out),
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1.8, color: P.muted }}>EXAM — CAREER TRACK</div>
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              style={{
+                marginTop: 22,
+                height: 14,
+                width: `${92 - i * 8}%`,
+                borderRadius: 7,
+                background: "#E7EAF0",
+              }}
+            />
+          ))}
+          <div style={{ position: "absolute", right: 28, top: 24, fontSize: 13, fontWeight: 800, color: P.danger }}>
+            0 answers reviewed
+          </div>
+          {frame >= stampAt && (
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "58%",
+                transform: `translate(-50%, -50%) rotate(-10deg) scale(${sc})`,
+                border: `6px solid ${P.danger}`,
+                borderRadius: 10,
+                color: P.danger,
+                fontSize: 54,
+                fontWeight: 900,
+                padding: "10px 28px",
+                letterSpacing: 4,
+              }}
+            >
+              PASS
+            </div>
+          )}
+        </div>
+      )}
+      <div
+        style={{
+          position: "absolute",
+          left: 360,
+          top: 600,
+          fontSize: 15,
+          fontWeight: 700,
+          color: P.muted,
+        }}
+      >
+        Scored the same way — career or not.
       </div>
     </AbsoluteFill>
   );
 };
+
+/** b4 — drawn: the honesty gate running, no public UI to record from. */
+const HonestyGateLog: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const win = { x: 360, y: 150, w: 860, h: 420 };
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {frame >= B4 + 4 && (
+        <div style={{ position: "absolute", left: win.x, top: win.y - 44, fontSize: 15, fontWeight: 800, letterSpacing: 1.6, color: P.muted }}>
+          HONESTY GATE — RUNNING BEFORE SCORING
+        </div>
+      )}
+      <LogWindow
+        title="analyze_worker.py"
+        from={B4 + 10}
+        every={16}
+        opacity={1}
+        win={win}
+        lines={[
+          { t: "01", text: "classify_track(job) -> career", tone: "accent" },
+          { t: "02", text: "seniority_gate: checking leadership signals", tone: "muted" },
+          { t: "03", text: "seniority_gate: no hands-on craft years -> BLOCK", tone: "danger" },
+          { t: "04", text: "language_gate: requires native-level Norwegian", tone: "muted" },
+          { t: "05", text: "language_gate: profile is B1 -> BLOCK", tone: "danger" },
+          { t: "06", text: "auto_submit: disabled for this track", tone: "danger" },
+          { t: "07", text: "score_cap(career) = 60 pts", tone: "success" },
+        ]}
+      />
+      {frame >= B4 + 10 + 7 * 16 + 20 && (
+        <div style={{ position: "absolute", left: win.x, top: win.y + win.h + 16, display: "flex", gap: 14 }}>
+          {["/automode can block this track", "Card shown in Telegram"].map((t) => (
+            <div
+              key={t}
+              style={{
+                padding: "9px 14px",
+                borderRadius: 8,
+                background: P.chipBg,
+                border: `1.5px solid ${P.border}`,
+                color: P.ink,
+                fontSize: 13,
+                fontWeight: 700,
+              }}
+            >
+              {t}
+            </div>
+          ))}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const file = shotsFile as ShotsFile;
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem, over the features hub */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={file} shot="hub" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        data={{ line1: "Pointed at leadership roles with no real shot.", keywords: ["no real shot"] }}
+      />
+
+      {/* b2 — the two blockers, over the feature's own page */}
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={file} shot="page" from={B2} hold={B3 - B2} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          statement: "Two blockers it never checked.",
+          tags: ["Real hands-on experience", "Fluent Norwegian I don't speak"],
+        }}
+      />
+
+      {/* b3 — metaphor, drawn */}
+      {cut(frame, B3, B4) === 1 && <ExamMetaphor />}
+
+      {/* b4 — the honesty gate running, drawn (no public UI to record) */}
+      {cut(frame, B4, B5) === 1 && <HonestyGateLog />}
+
+      {/* b5 — the result, holds to the end, no fade */}
+      <MotionInsert
+        effect="ratioBars"
+        from={B5}
+        dur={END - B5}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          title: "Career-track score ceiling",
+          a: { label: "old max", value: 100 },
+          b: { label: "hard ceiling", value: 60 },
+          unit: "pts",
+          caption: "Capped at 60 — never higher.",
+        }}
+      />
+
+      <Sidebar />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureCareerTrackScoring: React.FC = () => (
+  <PaletteProvider value={MOODS.slate}>
+    <Inner />
+  </PaletteProvider>
+);
