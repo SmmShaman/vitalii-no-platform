@@ -1,0 +1,7 @@
+{
+  "id": "k27",
+  "file": "yt-feature-k27.mp4",
+  "title": "Approve One Firm, Start the Next One Automatically | vitalii.no",
+  "description": "Every firm I approved used to just sit there, waiting. I had to go click into the next business myself before its analysis would even start — the whole queue depended on me staying in the loop between every single firm.\n\nI built conveyor.mjs, letter.mjs and outbox.mjs: clicking \"Send\" on an approved package now drafts its first letter from the analysis and queues it in a provider-independent outbox, while actual sending stays off until a mail provider is chosen. If the next firm in line clears the fit threshold, its analysis starts automatically. Every firm sits in exactly one status (queued, analysing, ready, sent), shown in a live bar that refreshes every 5 seconds.\n\nI can now approve one package and walk away — up to 3 more firms get analysed on their own before the conveyor pauses for a look, instead of me babysitting each one by hand.\n\n🔗 Full write-up: https://vitalii.no/features/clicking-send-on-one-firm-now-starts-the-next-firms-analysis-by-itself-k27\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #nodejs #workflow #leadgen #contentpipeline",
+  "tags": ["workflow automation", "node.js", "lead pipeline", "campaign automation", "queue management", "business automation", "sales automation", "outbox pattern", "client onboarding", "vitalii berbeha"]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "k27",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.218,
+  "b2": 4.618,
+  "b3": 4.558,
+  "b4": 5.604,
+  "b5": 5.808
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every firm I approved just sat there. I still had to click into the next one myself.",
+   "start_s": 0.5,
+   "end_s": 5.718,
+   "start_f": 15,
+   "end_f": 172
+  },
+  {
+   "beat": "b2",
+   "text": "The whole queue depended on me staying in the loop, one firm at a time.",
+   "start_s": 6.018,
+   "end_s": 10.636,
+   "start_f": 181,
+   "end_f": 319
+  },
+  {
+   "beat": "b3",
+   "text": "Now a small Node.js conveyor takes that click for me.",
+   "start_s": 10.936,
+   "end_s": 15.494,
+   "start_f": 328,
+   "end_f": 465
+  },
+  {
+   "beat": "b4",
+   "text": "Approve one firm, and if the next one clears the bar, its analysis starts on its own.",
+   "start_s": 15.794,
+   "end_s": 21.398,
+   "start_f": 474,
+   "end_f": 642
+  },
+  {
+   "beat": "b5",
+   "text": "I approve one package and walk away \u2014 up to three more firms get handled before it pauses.",
+   "start_s": 21.698,
+   "end_s": 27.506,
+   "start_f": 651,
+   "end_f": 825
+  }
+ ],
+ "total_s": 29.006,
+ "durationInFrames": 870,
+ "measured_track_s": 27.576,
+ "track": "/root/feature-demos/vo-k27/vo-k27.mp3"
+}

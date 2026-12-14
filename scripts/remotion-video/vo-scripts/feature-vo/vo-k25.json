@@ -1,0 +1,57 @@
+{
+ "id": "k25",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.237,
+  "b2": 5.14,
+  "b3": 3.681,
+  "b4": 7.531,
+  "b5": 5.912
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every free campaign page I sent out just sat there, silent.",
+   "start_s": 0.5,
+   "end_s": 4.737,
+   "start_f": 15,
+   "end_f": 142
+  },
+  {
+   "beat": "b2",
+   "text": "Price, gift details, how to download \u2014 only email, and a wait.",
+   "start_s": 5.037,
+   "end_s": 10.177,
+   "start_f": 151,
+   "end_f": 305
+  },
+  {
+   "beat": "b3",
+   "text": "Now Claude runs a live chat right inside that same page.",
+   "start_s": 10.477,
+   "end_s": 14.158,
+   "start_f": 314,
+   "end_f": 425
+  },
+  {
+   "beat": "b4",
+   "text": "It answers from the firm's own facts \u2014 even a video's exact length \u2014 and gives a clear no, never a made-up discount.",
+   "start_s": 14.458,
+   "end_s": 21.989,
+   "start_f": 434,
+   "end_f": 660
+  },
+  {
+   "beat": "b5",
+   "text": "I only get a Telegram ping when a visitor actually needs me, once every fifteen minutes at most.",
+   "start_s": 22.289,
+   "end_s": 28.201,
+   "start_f": 669,
+   "end_f": 846
+  }
+ ],
+ "total_s": 29.701,
+ "durationInFrames": 891,
+ "measured_track_s": 28.272,
+ "track": "/root/feature-demos/vo-k25/vo-k25.mp3"
+}

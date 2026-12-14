@@ -1,0 +1,57 @@
+{
+ "id": "k26",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.839,
+  "b2": 6.377,
+  "b3": 5.709,
+  "b4": 5.554,
+  "b5": 5.047
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The AI-written posts I sent firms sometimes claimed something the firm never actually said.",
+   "start_s": 0.5,
+   "end_s": 6.339,
+   "start_f": 15,
+   "end_f": 190
+  },
+  {
+   "beat": "b2",
+   "text": "An invented feature, a made-up result \u2014 if it reached a real client, it was a quote I couldn't defend.",
+   "start_s": 6.639,
+   "end_s": 13.016,
+   "start_f": 199,
+   "end_f": 390
+  },
+  {
+   "beat": "b3",
+   "text": "Now a JavaScript check traces every claim back to a line the firm itself actually published.",
+   "start_s": 13.316,
+   "end_s": 19.025,
+   "start_f": 399,
+   "end_f": 571
+  },
+  {
+   "beat": "b4",
+   "text": "Unproven text just can't pass review anymore \u2014 it's caught before I ever see the package.",
+   "start_s": 19.325,
+   "end_s": 24.879,
+   "start_f": 580,
+   "end_f": 746
+  },
+  {
+   "beat": "b5",
+   "text": "Even a wrong product name gets caught, matched against the firm's own real words.",
+   "start_s": 25.179,
+   "end_s": 30.226,
+   "start_f": 755,
+   "end_f": 907
+  }
+ ],
+ "total_s": 31.726,
+ "durationInFrames": 952,
+ "measured_track_s": 30.288,
+ "track": "/root/feature-demos/vo-k26/vo-k26.mp3"
+}
