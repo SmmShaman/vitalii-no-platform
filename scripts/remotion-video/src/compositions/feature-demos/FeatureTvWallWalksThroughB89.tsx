@@ -159,6 +159,7 @@ const RESULT_LINES: LogLine[] = [
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
+  const P = usePalette();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the mismatch, over the feature's own page */}
@@ -220,6 +221,56 @@ const Inner: React.FC = () => {
           notes: ["Same day, same subject"],
         }}
       />
+      {frame >= B4 && frame < B5 && (
+        <>
+          <Arrive at={B4 + 10} kind="rise" box={{ x: 40, y: 260, w: 260, h: 200 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 40,
+                top: 260,
+                width: 260,
+                height: 200,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 14,
+                background: P.successBg,
+                border: `2px solid ${P.successEdge}`,
+                borderRadius: 12,
+                fontFamily,
+              }}
+            >
+              <div style={{ fontSize: 44 }}>📅</div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: P.success, textAlign: "center" }}>Family calendar</div>
+            </div>
+          </Arrive>
+          <Arrive at={B4 + 20} kind="rise" box={{ x: 980, y: 260, w: 260, h: 200 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 980,
+                top: 260,
+                width: 260,
+                height: 200,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 14,
+                background: P.successBg,
+                border: `2px solid ${P.successEdge}`,
+                borderRadius: 12,
+                fontFamily,
+              }}
+            >
+              <div style={{ fontSize: 44 }}>📺</div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: P.success, textAlign: "center" }}>Quiz wall</div>
+            </div>
+          </Arrive>
+        </>
+      )}
 
       {/* b5 — drawn LogWindow, holds to the end at full brightness */}
       {frame >= B5 && (

@@ -228,6 +228,58 @@ const Inner: React.FC = () => {
           points: ["letter.mjs drafts the first letter", "outbox.mjs queues it, provider-independent"],
         }}
       />
+      {frame >= B3 + 10 && frame < B3 + 70 && (
+        <>
+          <Arrive at={B3 + 10} kind="wipe" box={{ x: 560, y: 220, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 220,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 22,
+                fontWeight: 700,
+                color: STAGE,
+              }}
+            >
+              letter.mjs drafts the first letter
+            </div>
+          </Arrive>
+          <Arrive at={B3 + 20} kind="wipe" box={{ x: 560, y: 330, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 330,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 22,
+                fontWeight: 700,
+                color: STAGE,
+              }}
+            >
+              outbox.mjs queues it, provider-independent
+            </div>
+          </Arrive>
+        </>
+      )}
 
       {/* b4 — how it works stage by stage, over the feature's own page again */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B4} hold={B5 - B4} />}
@@ -260,6 +312,37 @@ const Inner: React.FC = () => {
           caption: "Then the conveyor pauses for a look",
         }}
       />
+      {frame >= B5 && frame < END && (
+        <>
+          {[0, 1, 2].map((i) => (
+            <Arrive key={i} at={B5 + 10 + i * 10} kind="rise" box={{ x: 270 + i * 260, y: 40, w: 220, h: 160 }}>
+              <div
+                style={{
+                  position: "absolute",
+                  left: 270 + i * 260,
+                  top: 40,
+                  width: 220,
+                  height: 160,
+                  boxSizing: "border-box",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 10,
+                  background: "rgba(255,255,255,0.08)",
+                  border: `2px solid ${ACCENT}`,
+                  borderRadius: 14,
+                  fontFamily,
+                }}
+              >
+                <div style={{ fontSize: 40 }}>🏢</div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: ACCENT, textAlign: "center" }}>Firm {i + 1}</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", textAlign: "center" }}>auto-started</div>
+              </div>
+            </Arrive>
+          ))}
+        </>
+      )}
 
       <LowerThird />
     </AbsoluteFill>

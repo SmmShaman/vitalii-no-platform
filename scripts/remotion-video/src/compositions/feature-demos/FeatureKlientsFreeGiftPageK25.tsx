@@ -36,7 +36,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily, seg } from "./bright-primitives";
-import { MotionInsert } from "./motion-primitives";
+import { MotionInsert, Arrive } from "./motion-primitives";
 import { LiveWindow, LogWindow, type LogLine } from "./live-primitives";
 import { tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/k25.json";
@@ -50,7 +50,7 @@ const B5 = 669;
 const END = 891;
 
 const ACCENT = "#2563EB"; // dawn's own accent.
-const WIN = { x: 150, y: 140, w: 980, h: 440 };
+const WIN = { x: 50, y: 60, w: 1180, h: 600 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -146,6 +146,33 @@ const Inner: React.FC = () => {
           output: "Then a wait",
         }}
       />
+      {frame >= B2 + 15 && frame < B3 && (
+        <Arrive at={B2 + 15} kind="wipe" box={{ x: 300, y: 40, w: 680, h: 64 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 300,
+              top: 40,
+              width: 680,
+              height: 64,
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(255,255,255,0.95)",
+              border: `1px solid ${ACCENT}`,
+              borderRadius: 10,
+              fontFamily,
+              fontSize: 22,
+              fontWeight: 800,
+              color: "#111827",
+              textAlign: "center",
+            }}
+          >
+            Then a wait
+          </div>
+        </Arrive>
+      )}
 
       <MotionInsert
         effect="handoffExplain"
@@ -180,6 +207,58 @@ const Inner: React.FC = () => {
         >
           Claude — the AI model that writes the replies
         </div>
+      )}
+      {frame >= B3 + 10 && frame < B3 + 70 && (
+        <>
+          <Arrive at={B3 + 10} kind="wipe" box={{ x: 560, y: 220, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 220,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#111827",
+              }}
+            >
+              cabinet.mjs opens the chat widget
+            </div>
+          </Arrive>
+          <Arrive at={B3 + 20} kind="wipe" box={{ x: 560, y: 330, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 330,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#111827",
+              }}
+            >
+              chat.mjs runs the conversation with Claude
+            </div>
+          </Arrive>
+        </>
       )}
 
       <MotionInsert

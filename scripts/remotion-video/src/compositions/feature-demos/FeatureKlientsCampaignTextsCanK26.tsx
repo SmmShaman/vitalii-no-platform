@@ -34,7 +34,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily, seg } from "./bright-primitives";
-import { MotionInsert, cut } from "./motion-primitives";
+import { MotionInsert, Arrive, cut } from "./motion-primitives";
 import { LiveWindow, LogWindow, type LogLine } from "./live-primitives";
 import { tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/k26.json";
@@ -231,6 +231,33 @@ const Inner: React.FC = () => {
           output: "A quote I couldn't defend",
         }}
       />
+      {frame >= B2 + 15 && frame < B2_END && (
+        <Arrive at={B2 + 15} kind="wipe" box={{ x: 240, y: 40, w: 800, h: 70 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 240,
+              top: 40,
+              width: 800,
+              height: 70,
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(255,255,255,0.95)",
+              border: `1px solid ${ACCENT}`,
+              borderRadius: 10,
+              fontFamily,
+              fontSize: 24,
+              fontWeight: 800,
+              color: "#1C1208",
+              textAlign: "center",
+            }}
+          >
+            A quote I couldn't defend
+          </div>
+        </Arrive>
+      )}
 
       {/* b3 — the fix, drawn with the real file names (no commit matches this feature) */}
       <MotionInsert
@@ -250,6 +277,58 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {frame >= B3 + 10 && frame < B3 + 70 && (
+        <>
+          <Arrive at={B3 + 10} kind="wipe" box={{ x: 560, y: 220, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 220,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#1C1208",
+              }}
+            >
+              evidence-core.mjs matches each sentence to the firm's own text
+            </div>
+          </Arrive>
+          <Arrive at={B3 + 20} kind="wipe" box={{ x: 560, y: 330, w: 620, h: 90 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 560,
+                top: 330,
+                width: 620,
+                height: 90,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 24px",
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#1C1208",
+              }}
+            >
+              assemble.mjs blocks the package if a claim doesn't trace
+            </div>
+          </Arrive>
+        </>
+      )}
 
       {/* b4 — the gate closes before the package ever reaches me, over the features hub */}
       {cut(frame, B4, B5) === 1 && (
@@ -277,6 +356,59 @@ const Inner: React.FC = () => {
           system: "runner pipeline (JavaScript)",
         }}
       />
+      {frame >= B4 && frame < B5 && (
+        <>
+          <Arrive at={B4 + 10} kind="wipe" box={{ x: 60, y: 50, w: 560, h: 60 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 50,
+                width: 560,
+                height: 60,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                paddingLeft: 20,
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#1C1208",
+              }}
+            >
+              evidence.mjs checks the source
+            </div>
+          </Arrive>
+          <Arrive at={B4 + 20} kind="wipe" box={{ x: 660, y: 50, w: 560, h: 60 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 660,
+                top: 50,
+                width: 560,
+                height: 60,
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                paddingRight: 20,
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#1C1208",
+              }}
+            >
+              Review gate closes before I see it
+            </div>
+          </Arrive>
+        </>
+      )}
 
       {/* b5 — the result: agents.mjs catches a wrong product name, holds to the end */}
       {frame >= B5 && (

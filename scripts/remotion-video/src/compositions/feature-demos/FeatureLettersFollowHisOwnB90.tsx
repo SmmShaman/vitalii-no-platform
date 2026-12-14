@@ -174,8 +174,10 @@ const FlowMap: React.FC = () => {
   const endTShow = seg(frame, B1 + 110, B1 + 140);
   const topToken = seg(frame, B1 + 16, B1 + 150);
 
-  const bottomDraw = seg(frame, B2 + 10, B2 + 130);
-  const midBShow = seg(frame, B2 + 70, B2 + 95);
+  const bottomDraw = seg(frame, B2 + 10, B2 + 75);
+  const midBShow = seg(frame, B2 + 20, B2 + 45);
+  const mutedReveal = seg(frame, B2 + 30, B2 + 60);
+  const mutedShow = frame < B4 ? mutedReveal : 0;
   const bottomDim = frame < B4 ? 0.4 : 1;
   const syncShow = seg(frame, B4, B4 + 30);
   const bottomActivate = seg(frame, B4, B4 + 60);
@@ -201,6 +203,8 @@ const FlowMap: React.FC = () => {
       <NodePill pt={MID_T} label="Assumed start: week 1" color={P.danger} bg={P.dangerBg} border={P.dangerEdge} show={midTShow} />
       <NodePill pt={END_T} label="+15 letters ahead" color={P.danger} bg={P.dangerBg} border={P.dangerEdge} show={endTShow * topFade} />
       <NodePill pt={MID_B} label="Real class: week 42" color={P.ink} bg={P.card} border={P.border} show={midBShow} />
+      <NodePill pt={SYNC_B} label="Workers: nightly re-sync" color={P.ink} bg={P.card} border={P.border} show={mutedShow} />
+      <NodePill pt={END_B} label="Known list" color={P.ink} bg={P.card} border={P.border} show={mutedShow} />
       <NodePill pt={SYNC_B} label="Workers: nightly re-sync" color={P.success} bg={P.successBg} border={P.successEdge} show={syncShow} />
       <NodePill
         pt={END_B}

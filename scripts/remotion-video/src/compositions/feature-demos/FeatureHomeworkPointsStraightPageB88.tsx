@@ -40,7 +40,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
-import { Headline, IconCard } from "./bright-primitives";
+import { Headline, IconCard, fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { LogWindow, type LogLine } from "./live-primitives";
 import { punchScale } from "../../components/effects/motion/grammar";
@@ -92,29 +92,48 @@ const ZoomStage: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   );
 };
 
+const CARD_W = 340;
+const CARD_Y = 160;
+const CARD_H = 460;
+
 const CardFlip: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   const items = [
-    { x: 120, emoji: "📐" },
-    { x: 510, emoji: "🔤" },
-    { x: 900, emoji: "📖" },
+    { x: 60, emoji: "📐" },
+    { x: 470, emoji: "🔤" },
+    { x: 880, emoji: "📖" },
   ];
   return (
     <>
       <Headline y={56} text="Every card names the chapter" accentColor={P.success} fontSize={34} />
       {items.map((it, i) => (
         <React.Fragment key={i}>
-          <Arrive at={B4 + 4 + i * 10} kind="rise" box={{ x: it.x, y: 190, w: 260, h: 220 }}>
-            <IconCard x={it.x} y={190} w={260} emoji={it.emoji} title="Homework card" sub="chapter, not page" tone="success" />
+          <Arrive at={B4 + 4 + i * 10} kind="rise" box={{ x: it.x, y: CARD_Y, w: CARD_W, h: CARD_H }}>
+            <div
+              style={{
+                position: "relative",
+                left: it.x,
+                top: CARD_Y,
+                width: CARD_W,
+                height: CARD_H,
+                boxSizing: "border-box",
+                background: P.card,
+                border: `2px solid ${P.successEdge}`,
+                borderRadius: 20,
+                boxShadow: "0 12px 28px rgba(0,0,0,0.3)",
+              }}
+            >
+              <IconCard x={(CARD_W - 230) / 2} y={137} w={230} emoji={it.emoji} title="Homework card" sub="chapter, not page" tone="success" />
+            </div>
           </Arrive>
           {frame >= B4 + 24 + i * 10 && (
             <div
               style={{
                 position: "absolute",
-                left: it.x + 260 - 18,
-                top: 190 - 14,
+                left: it.x + CARD_W - 18,
+                top: CARD_Y - 18,
                 width: 36,
                 height: 36,
                 borderRadius: 18,
@@ -194,6 +213,57 @@ const Inner: React.FC = () => {
           system: "Cloudflare Workers",
         }}
       />
+      {frame >= B3 && frame < B4 && (
+        <>
+          <Arrive at={B3 + 10} kind="wipe" box={{ x: 60, y: 60, w: 560, h: 60 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 60,
+                top: 60,
+                width: 560,
+                height: 60,
+                display: "flex",
+                alignItems: "center",
+                paddingLeft: 20,
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: STAGE,
+              }}
+            >
+              📖 matematikk4a_cappelen.json
+            </div>
+          </Arrive>
+          <Arrive at={B3 + 20} kind="wipe" box={{ x: 660, y: 600, w: 560, h: 60 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 660,
+                top: 600,
+                width: 560,
+                height: 60,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                paddingRight: 20,
+                background: "rgba(255,255,255,0.95)",
+                border: `1px solid ${ACCENT}`,
+                borderRadius: 10,
+                fontFamily,
+                fontSize: 20,
+                fontWeight: 700,
+                color: STAGE,
+              }}
+            >
+              Chapter titles + grammar focus
+            </div>
+          </Arrive>
+        </>
+      )}
 
       {/* b4 — drawn only: no verified commit URL, so no diff is shown */}
       {frame >= B4 && frame < B5 && <CardFlip />}
@@ -206,7 +276,7 @@ const Inner: React.FC = () => {
           from={B5 + 10}
           every={16}
           opacity={1}
-          win={{ x: 160, y: 130, w: 960, h: 430 }}
+          win={{ x: 60, y: 80, w: 1160, h: 560 }}
         />
       )}
     </AbsoluteFill>
