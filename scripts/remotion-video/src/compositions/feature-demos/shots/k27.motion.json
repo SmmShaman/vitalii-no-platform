@@ -1,0 +1,72 @@
+{
+ "id": "k27",
+ "composition": "FeatureClickingSendOneFirmK27",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Approved, then stuck",
+    "tags": [
+     "I had to click myself",
+     "One firm at a time",
+     "No start without me"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "drawn",
+   "backdrop": "hub",
+   "note": "archetype element only: the token idles at node 0 — the queue going nowhere without a click"
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": null,
+   "data": {
+    "from": "Manual click, firm by firm",
+    "to": "conveyor.mjs starts the next one",
+    "points": [
+     "letter.mjs drafts the first letter",
+     "outbox.mjs queues it, provider-independent"
+    ],
+    "fromLabel": "BEFORE",
+    "toLabel": "NOW"
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "pipelineFlow",
+   "backdrop": "page",
+   "data": {
+    "steps": [
+     "Approve one firm",
+     "Next firm clears the fit bar",
+     "Its analysis starts itself"
+    ],
+    "result": "Queue keeps moving",
+    "system": "conveyor.mjs (Node.js)"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "ratioBars",
+   "backdrop": null,
+   "data": {
+    "title": "Firms analysed without me",
+    "a": {
+     "label": "Before: one at a time",
+     "value": 1
+    },
+    "b": {
+     "label": "Now: up to three",
+     "value": 3
+    },
+    "unit": "firms",
+    "caption": "Then the conveyor pauses for a look"
+   }
+  }
+ ]
+}

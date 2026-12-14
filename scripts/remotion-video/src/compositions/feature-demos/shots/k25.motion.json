@@ -1,0 +1,69 @@
+{
+ "id": "k25",
+ "composition": "FeatureKlientsFreeGiftPageK25",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Sent, then silent",
+    "tags": [
+     "No live chat",
+     "No answers",
+     "Just sat there"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "hubRouting",
+   "backdrop": "page",
+   "data": {
+    "inputs": [
+     "Price",
+     "Gift details",
+     "How to download"
+    ],
+    "hub": "Email only",
+    "output": "Then a wait"
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": "page",
+   "data": {
+    "from": "Only email, then a wait",
+    "to": "Claude chats live, on the page",
+    "points": [
+     "cabinet.mjs opens the chat widget",
+     "chat.mjs runs the conversation with Claude"
+    ],
+    "fromLabel": "BEFORE",
+    "toLabel": "NOW"
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "featureMatrix",
+   "backdrop": "page",
+   "data": {
+    "options": [
+     "Generic bot",
+     "Klient chat"
+    ],
+    "rows": [
+     { "label": "Knows the gift's exact facts", "values": [false, true] },
+     { "label": "Invents a discount", "values": [true, false] }
+    ]
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "drawn",
+   "backdrop": null,
+   "note": "LogWindow: chat.mjs answers without a ping, then flags a real handoff and chatlog.mjs throttles the Telegram ping to once per 15 minutes; held result caption to the end."
+  }
+ ]
+}

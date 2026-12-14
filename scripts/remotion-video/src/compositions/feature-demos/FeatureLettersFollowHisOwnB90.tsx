@@ -1,19 +1,28 @@
 // FeatureLettersFollowHisOwnB90 — feature b90 — 1280x720, 968 frames @ 30fps, VOICE-SYNCED.
 //
-// archetype 3 card-deck, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
-// NEW FILE (2026-11-22): no prior composition existed for b90.
+// archetype 4 flow map, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
+// REBUILT (2026-12-14): the previous draft staged this as archetype 3 (card-deck) by
+// mistake, and left the planned keywordCaption effect unstaged. Fixed: the persistent
+// element is now a route map spanning the whole 1280x720 canvas — one branch node on
+// the left, a WRONG route arcing to the top-right ("+15 ahead", stays red) and a RIGHT
+// route arcing to the bottom-right through the nightly-sync fix, with a token traveling
+// each route in turn. b3 now plays the planned keywordCaption.
 //
 // b1 (15-211)   timelineNodes over LiveBackdrop "page" — the app's fixed calendar, +2 letters/week from day 1
 // b2 (211-371)  handoffExplain, drawn — app assumed week 1, real classroom starts week 42
-// b3 (371-529)  targetOverrun, drawn over LiveBackdrop "page2" (+ plate) — app already 15 letters ahead of class
+// b3 (371-529)  keywordCaption, drawn over LiveBackdrop "page2" (+ plate) — "Quizzing him on
+//               letters his class hasn't reached yet / By November"
 // b4 (529-734)  drawn: LogWindow "school-sync nightly" — the real Cloudflare Workers fix, no catalog effect
 // b5 (734-968, LAST beat) cardCounter, drawn, no backdrop — gap folds from 15 to 0, holds to the final frame
 //
-// Persistent element (archetype 3, card-deck): six letter cards (B F H L P V) sit in a
-// tight rotated STACK, red, through b1-b3 ("WEEK 42" flag pins in for b2, "+15 ahead"
-// badge for b3). During b4 they actively FAN OUT into a 2x3 grid while the color
-// sweeps red -> amber -> green; by b5 they are settled, green, evenly spaced, with a
-// "15 CLOSED" banner above — the pile shrinking into the fan tells the whole story.
+// Persistent element (archetype 4, flow map): a branch node on the left ("App's
+// calendar") feeds two routes that use the whole frame. The WRONG route arcs to the
+// top-right and dead-ends at "+15 letters ahead" (red) — drawn and lit during b1-b3. The
+// RIGHT route arcs to the bottom-right through "Real class: week 42" and "Workers:
+// nightly re-sync" before reaching "Known list ✓" — it is revealed muted in b2, then
+// solidifies green and carries its own token to the end once the fix lands in b4-b5,
+// while the wrong route dims. The map is the biggest, most central, longest-lived thing
+// on screen throughout.
 //
 // Single tech name in the whole clip: Cloudflare Workers (the nightly job that fixes
 // the order) — named once, in the LogWindow.
@@ -21,7 +30,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
-import { fontFamily } from "./bright-primitives";
+import { fontFamily, seg } from "./bright-primitives";
 import { LogWindow } from "./live-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut, PLATE } from "./motion-primitives";
 import shotsFile from "./shots/b90.json";
@@ -33,120 +42,183 @@ const B4 = 529;
 const B5 = 734;
 const END = 968;
 
-const CARDS = ["B", "F", "H", "L", "P", "V"];
-const GRID_COLS = [1000, 1150];
-const GRID_ROWS = [160, 320, 480];
-const GRID_POS = CARDS.map((_, i) => ({ x: GRID_COLS[i % 2], y: GRID_ROWS[Math.floor(i / 2)] }));
-const STACK_CENTER = { x: 1075, y: 320 };
-const CARD_W = 108;
-const CARD_H = 128;
-const BADGE_BOX = { x: 995, y: 40, w: 160, h: 34 };
+type Pt = { x: number; y: number };
 
-const CardDeck: React.FC = () => {
+const BRANCH: Pt = { x: 150, y: 370 };
+const MID_T: Pt = { x: 560, y: 110 };
+const END_T: Pt = { x: 1000, y: 110 };
+const MID_B: Pt = { x: 560, y: 630 };
+const SYNC_B: Pt = { x: 850, y: 630 };
+const END_B: Pt = { x: 1130, y: 370 };
+
+const ROUTE_TOP: Pt[] = [BRANCH, MID_T, END_T];
+const ROUTE_BOTTOM: Pt[] = [BRANCH, MID_B, SYNC_B, END_B];
+
+const polylineD = (pts: Pt[]) => pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+
+const segLens = (pts: Pt[]) => pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.y - pts[i].y));
+
+/** Point at fraction `t` (0..1) along a multi-segment polyline's total length. */
+const pointAt = (pts: Pt[], t: number): Pt => {
+  const lens = segLens(pts);
+  const total = lens.reduce((a, l) => a + l, 0) || 1;
+  let remain = Math.max(0, Math.min(1, t)) * total;
+  for (let i = 0; i < lens.length; i++) {
+    const len = lens[i] || 1;
+    if (remain <= len || i === lens.length - 1) {
+      const r = Math.max(0, Math.min(1, remain / len));
+      const a = pts[i];
+      const b = pts[i + 1];
+      return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r };
+    }
+    remain -= len;
+  }
+  return pts[pts.length - 1];
+};
+
+/** Route drawn on with `progress` 0..1, dims/colors by `opacity`/`color`. */
+const RoutePath: React.FC<{ pts: Pt[]; progress: number; color: string; opacity?: number }> = ({
+  pts,
+  progress,
+  color,
+  opacity = 1,
+}) => {
+  if (progress <= 0.004 || opacity <= 0.004) return null;
+  return (
+    <path
+      d={polylineD(pts)}
+      fill="none"
+      stroke={color}
+      strokeWidth={6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      pathLength={1}
+      strokeDasharray={1}
+      strokeDashoffset={1 - Math.max(0, Math.min(1, progress))}
+      opacity={opacity}
+    />
+  );
+};
+
+const Token: React.FC<{ pts: Pt[]; t: number; color: string }> = ({ pts, t, color }) => {
+  if (t <= 0 || t >= 1) return null;
+  const p = pointAt(pts, t);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: p.x - 9,
+        top: p.y - 9,
+        width: 18,
+        height: 18,
+        borderRadius: "50%",
+        background: color,
+        boxShadow: `0 0 16px ${color}`,
+      }}
+    />
+  );
+};
+
+const NODE_W = 230;
+const NODE_H = 58;
+
+const NodePill: React.FC<{ pt: Pt; label: string; color: string; bg: string; border: string; show: number }> = ({
+  pt,
+  label,
+  color,
+  bg,
+  border,
+  show,
+}) => {
+  if (show <= 0.004) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: pt.x - NODE_W / 2,
+        top: pt.y - NODE_H / 2,
+        width: NODE_W,
+        height: NODE_H,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        padding: "0 14px",
+        background: bg,
+        border: `2px solid ${border}`,
+        borderRadius: 12,
+        color,
+        fontFamily,
+        fontSize: 17,
+        fontWeight: 700,
+        lineHeight: 1.15,
+        boxShadow: "0 8px 20px rgba(0,0,0,0.28)",
+        opacity: show,
+        transform: `scale(${0.85 + 0.15 * show})`,
+      }}
+    >
+      {label}
+    </div>
+  );
+};
+
+/** archetype 4, flow map: one branch feeding a wrong route and a right route, each
+ * carrying its own token, spanning the whole 1280x720 canvas for the whole clip. */
+const FlowMap: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
-  const p = frame < B4 ? 0 : frame >= B5 ? 1 : (frame - B4) / (B5 - B4);
-  const color = frame < B4 ? P.danger : frame < B5 ? P.amber : P.success;
+
+  const branchShow = seg(frame, B1 + 4, B1 + 20);
+  const topDraw = seg(frame, B1 + 16, B1 + 90);
+  const midTShow = seg(frame, B1 + 60, B1 + 80);
+  const endTShow = seg(frame, B1 + 110, B1 + 140);
+  const topToken = seg(frame, B1 + 16, B1 + 150);
+
+  const bottomDraw = seg(frame, B2 + 10, B2 + 130);
+  const midBShow = seg(frame, B2 + 70, B2 + 95);
+  const bottomDim = frame < B4 ? 0.4 : 1;
+  const syncShow = seg(frame, B4, B4 + 30);
+  const bottomActivate = seg(frame, B4, B4 + 60);
+  const endBShow = seg(frame, B5 - 90, B5 - 60);
+  const bottomToken = seg(frame, B4 + 20, B5 - 20);
+
+  const topFade = 1 - seg(frame, B4 + 20, B5 - 40) * 0.75;
+
+  const wrongColor = P.danger;
+  const rightActiveColor = P.success;
 
   return (
     <>
-      {CARDS.map((letter, i) => {
-        const stackX = STACK_CENTER.x + (i - 2.5) * 6;
-        const stackY = STACK_CENTER.y + (i - 2.5) * 4;
-        const stackRot = (i - 2.5) * 9;
-        const grid = GRID_POS[i];
-        const x = stackX + (grid.x - stackX) * p;
-        const y = stackY + (grid.y - stackY) * p;
-        const rot = stackRot * (1 - p);
-        return (
-          <div
-            key={letter}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              width: CARD_W,
-              height: CARD_H,
-              transform: `translate(-50%, -50%) rotate(${rot}deg)`,
-              background: P.card,
-              border: `2px solid ${color}`,
-              borderRadius: 14,
-              boxShadow: "0 10px 26px rgba(0,0,0,0.3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily,
-              fontSize: 54,
-              fontWeight: 800,
-              color,
-              zIndex: i,
-            }}
-          >
-            {letter}
-          </div>
-        );
-      })}
+      <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
+        <RoutePath pts={ROUTE_TOP} progress={topDraw} color={wrongColor} opacity={topFade} />
+        <RoutePath pts={ROUTE_BOTTOM} progress={bottomDraw} color={P.border} opacity={Math.max(0.001, bottomDim * (1 - bottomActivate))} />
+        <RoutePath pts={ROUTE_BOTTOM} progress={bottomDraw} color={rightActiveColor} opacity={bottomActivate} />
+        <Token pts={ROUTE_TOP} t={topToken} color={wrongColor} />
+        <Token pts={ROUTE_BOTTOM} t={bottomToken} color={rightActiveColor} />
+      </svg>
 
-      {cut(frame, B2, B3) === 1 && (
-        <Arrive at={B2} kind="punch" box={BADGE_BOX}>
-          <div
-            style={{
-              position: "absolute",
-              left: BADGE_BOX.x,
-              top: BADGE_BOX.y,
-              width: BADGE_BOX.w,
-              height: BADGE_BOX.h,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: P.noteBg,
-              border: `1px solid ${P.noteBorder}`,
-              borderRadius: 999,
-              color: P.ink,
-              fontSize: 15,
-              fontWeight: 700,
-              fontFamily,
-            }}
-          >
-            WEEK 42
-          </div>
-        </Arrive>
-      )}
-
-      {cut(frame, B3, B4) === 1 && (
-        <Arrive at={B3} kind="punch" box={BADGE_BOX}>
-          <div
-            style={{
-              position: "absolute",
-              left: BADGE_BOX.x,
-              top: BADGE_BOX.y,
-              width: BADGE_BOX.w,
-              height: BADGE_BOX.h,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: P.dangerBg,
-              border: `1px solid ${P.dangerEdge}`,
-              borderRadius: 999,
-              color: P.danger,
-              fontSize: 15,
-              fontWeight: 700,
-              fontFamily,
-            }}
-          >
-            +15 ahead
-          </div>
-        </Arrive>
-      )}
+      <NodePill pt={BRANCH} label="App's calendar: +2/week" color={P.ink} bg={P.card} border={P.border} show={branchShow} />
+      <NodePill pt={MID_T} label="Assumed start: week 1" color={P.danger} bg={P.dangerBg} border={P.dangerEdge} show={midTShow} />
+      <NodePill pt={END_T} label="+15 letters ahead" color={P.danger} bg={P.dangerBg} border={P.dangerEdge} show={endTShow * topFade} />
+      <NodePill pt={MID_B} label="Real class: week 42" color={P.ink} bg={P.card} border={P.border} show={midBShow} />
+      <NodePill pt={SYNC_B} label="Workers: nightly re-sync" color={P.success} bg={P.successBg} border={P.successEdge} show={syncShow} />
+      <NodePill
+        pt={END_B}
+        label="Known list ✓"
+        color={P.success}
+        bg={P.successBg}
+        border={P.successEdge}
+        show={endBShow}
+      />
 
       {frame >= B5 && (
-        <Arrive at={B5} kind="punch" box={{ x: 965, y: 40, w: 220, h: 34 }}>
+        <Arrive at={B5} kind="punch" box={{ x: END_B.x - 70, y: END_B.y - 70, w: 140, h: 34 }}>
           <div
             style={{
               position: "absolute",
-              left: 965,
-              top: 40,
-              width: 220,
+              left: END_B.x - 70,
+              top: END_B.y - 70,
+              width: 140,
               height: 34,
               display: "flex",
               alignItems: "center",
@@ -155,13 +227,13 @@ const CardDeck: React.FC = () => {
               border: `1px solid ${P.successEdge}`,
               borderRadius: 999,
               color: P.success,
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: 800,
               letterSpacing: 0.3,
               fontFamily,
             }}
           >
-            15 CLOSED ✓
+            15 CLOSED
           </div>
         </Arrive>
       )}
@@ -236,7 +308,7 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b3 — live screenshot + plate + targetOverrun */}
+      {/* b3 — live screenshot + plate + keywordCaption (planned effect, now staged) */}
       {cut(frame, B3, B4) === 1 && (
         <>
           <LiveBackdrop file={shotsFile as any} shot="page2" from={B3} hold={B4 - B3} />
@@ -244,11 +316,15 @@ const Inner: React.FC = () => {
         </>
       )}
       <MotionInsert
-        effect="targetOverrun"
+        effect="keywordCaption"
         from={B3}
         dur={B4 - B3}
         accent={P.accent}
-        data={{ label: "letters quizzed vs class progress", value: 20, target: 5, unit: "letters" }}
+        data={{
+          line1: "Quizzing him on letters his class hasn't reached yet",
+          line2: "By November",
+          keywords: ["hasn't", "reached"],
+        }}
       />
 
       {/* b4 — drawn: LogWindow only, no catalog effect */}
@@ -287,7 +363,7 @@ const Inner: React.FC = () => {
         }}
       />
 
-      <CardDeck />
+      <FlowMap />
     </AbsoluteFill>
   );
 };

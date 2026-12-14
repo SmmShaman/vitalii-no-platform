@@ -1,0 +1,40 @@
+{
+  "id": "k26",
+  "viewport": {
+    "width": 1120,
+    "height": 466
+  },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-campaign-texts-can-no-longer-claim-something-the-firm-never-said-k26",
+      "frames": 175,
+      "scroll": [
+        [0, 0],
+        [90, 240],
+        [174, 460]
+      ],
+      "mouse": [
+        [0, 520, 200],
+        [90, 580, 260],
+        [174, 560, 300]
+      ]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 166,
+      "scroll": [
+        [0, 0],
+        [80, 360],
+        [165, 760]
+      ],
+      "mouse": [
+        [0, 600, 240],
+        [80, 640, 320],
+        [165, 600, 380]
+      ]
+    }
+  ]
+}

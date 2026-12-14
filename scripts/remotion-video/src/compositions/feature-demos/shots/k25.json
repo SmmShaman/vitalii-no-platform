@@ -1,0 +1,30 @@
+{
+  "id": "k25",
+  "viewport": {
+    "width": 1120,
+    "height": 466
+  },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-free-gift-page-now-talks-back-and-knows-when-to-call-me-k25",
+      "frames": 645,
+      "scroll": [
+        [0, 0],
+        [130, 160],
+        [300, 420],
+        [450, 420],
+        [644, 420]
+      ],
+      "mouse": [
+        [0, 560, 220],
+        [130, 600, 260],
+        [300, 820, 560],
+        [450, 760, 420],
+        [644, 740, 400]
+      ],
+      "clicks": [300]
+    }
+  ]
+}

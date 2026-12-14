@@ -9,18 +9,19 @@
 //
 // Beat -> picture (data only from the feature row, no invented numbers):
 // b1 15-164   "a quiz wall and the family calendar told two different stories"
-//             titleTakeover over the feature's own page (backdrop); the kicker
-//             names Boytasks. Card-deck lower third appears as a messy, red pile.
+//             keywordCaption over the feature's own page (backdrop), keying on
+//             "two different stories". Card-deck lower third appears as a messy pile.
 // b2 164-342  "the wall just grabbed the next card, never checking tomorrow"
-//             cornerTags: the claim + 3 facts from problem_en, over the page
-//             scrolled further down. One deck card flips a "wrong day" tag.
+//             timelineNodes over the page scrolled further down — the wall's own
+//             deck of kid/subject cards, one flagged active with no link to the
+//             real calendar. One deck card flips a "wrong day" tag.
 // b3 342-557  "it walks tomorrow's real timetable, child by child, subject by subject"
 //             pipelineFlow over the features hub (backdrop) — three steps, naming
 //             Cloudflare Workers once. Deck cards align into a green, ordered row.
 // b4 557-717  "a glowing ring lights the matching day, calendar and wall agree"
-//             DRAWN (no backdrop — no verified commit URL): today's wall card and
-//             tomorrow's calendar tile punch in together under a glowing ring.
-//             A check badge lands on the deck row below.
+//             percentRing, drawn (no backdrop — no verified commit URL): a 100%
+//             glowing ring lands on "Calendar and wall now agree". A check badge
+//             lands on the deck row below.
 // b5 717-935  "a small Cloudflare Workers job now catches up two drifted
 //             schedules a night instead of one"
 //             DRAWN LogWindow, lines built only from the feature's own numbers
@@ -35,7 +36,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
-import { fontFamily, Headline, IconCard } from "./bright-primitives";
+import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { LogWindow, type LogLine } from "./live-primitives";
 import { tween, ease, mix, punchScale } from "../../components/effects/motion/grammar";
@@ -147,37 +148,6 @@ const CardDeck: React.FC = () => {
   );
 };
 
-const GlowMatch: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  const ringScale = punchScale(sec(frame, B4 + 24, fps), 0);
-  return (
-    <>
-      <Headline y={56} text="Wall and calendar agree" accentColor={P.success} fontSize={34} />
-      <Arrive at={B4 + 4} kind="rise" box={{ x: 300, y: 190, w: 260, h: 220 }}>
-        <IconCard x={300} y={190} w={260} emoji="📅" title="Today's wall card" sub="matched" tone="success" />
-      </Arrive>
-      <Arrive at={B4 + 4} kind="rise" box={{ x: 720, y: 190, w: 260, h: 220 }}>
-        <IconCard x={720} y={190} w={260} emoji="🗓️" title="Tomorrow's class" sub="matched" tone="success" />
-      </Arrive>
-      <div
-        style={{
-          position: "absolute",
-          left: 540,
-          top: 220,
-          width: 200,
-          height: 200,
-          borderRadius: 100,
-          border: `6px solid ${P.success}`,
-          boxShadow: `0 0 50px ${P.success}`,
-          transform: `scale(${ringScale})`,
-        }}
-      />
-    </>
-  );
-};
-
 const RESULT_LINES: LogLine[] = [
   { t: "02:00", text: "nightly sync: scan family calendars", tone: "muted" },
   { t: "02:00", text: "drifted schedule found", tone: "danger" },
@@ -194,24 +164,32 @@ const Inner: React.FC = () => {
       {/* b1 — the mismatch, over the feature's own page */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
       <MotionInsert
-        effect="titleTakeover"
+        effect="keywordCaption"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        data={{ title: "Wall and calendar disagree", kicker: "Boytasks: the kids' quiz wall vs. the family calendar" }}
+        data={{
+          line1: "A quiz wall and the family calendar",
+          line2: "told two different stories about the same day",
+          keywords: ["two different stories"],
+        }}
       />
 
       {/* b2 — what the wall actually did (problem_en) */}
       {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
       <MotionInsert
-        effect="cornerTags"
+        effect="timelineNodes"
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
         plate={0.7}
         data={{
-          statement: "The wall just grabs the next card in the deck",
-          tags: ["No link to tomorrow's class", "Same subject, wrong day", "Calendar says otherwise"],
+          nodes: [
+            { date: "Тимур", label: "Matematikk" },
+            { date: "Артемій", label: "Norsk" },
+            { date: "Артемій", label: "Engelsk" },
+          ],
+          activeIndex: 1,
         }}
       />
 
@@ -230,8 +208,18 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b4 — drawn only: no verified commit URL, so no diff is shown */}
-      {frame >= B4 && frame < B5 && <GlowMatch />}
+      {/* b4 — no verified commit URL, so no diff is shown — percentRing instead */}
+      <MotionInsert
+        effect="percentRing"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        data={{
+          value: 100,
+          label: "Calendar and wall now agree",
+          notes: ["Same day, same subject"],
+        }}
+      />
 
       {/* b5 — drawn LogWindow, holds to the end at full brightness */}
       {frame >= B5 && (

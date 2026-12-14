@@ -237,6 +237,9 @@ import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/F
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
 import { FeatureKlientLetsYouPreviewK24 } from "./compositions/feature-demos/FeatureKlientLetsYouPreviewK24";
+import { FeatureClickingSendOneFirmK27 } from "./compositions/feature-demos/FeatureClickingSendOneFirmK27";
+import { FeatureKlientsCampaignTextsCanK26 } from "./compositions/feature-demos/FeatureKlientsCampaignTextsCanK26";
+import { FeatureKlientsFreeGiftPageK25 } from "./compositions/feature-demos/FeatureKlientsFreeGiftPageK25";
 import { FeatureKlientsCampaignReviewAsksK23 } from "./compositions/feature-demos/FeatureKlientsCampaignReviewAsksK23";
 import { FeatureKlientsImageReviewerJudgesK22 } from "./compositions/feature-demos/FeatureKlientsImageReviewerJudgesK22";
 import { FeatureKlientsFirmCardBecomesK21 } from "./compositions/feature-demos/FeatureKlientsFirmCardBecomesK21";
@@ -390,6 +393,9 @@ import { FeatureAdminCanSwitchExplainerB103 } from "./compositions/feature-demos
 import { FeatureKidsCanAskExplainerB102 } from "./compositions/feature-demos/FeatureKidsCanAskExplainerB102";
 import { FeatureKidsSeeHowManyB101 } from "./compositions/feature-demos/FeatureKidsSeeHowManyB101";
 import { FeatureParentsCouldntSeeBonusB23 } from "./compositions/feature-demos/FeatureParentsCouldntSeeBonusB23";
+import { FeatureLettersFollowHisOwnB90 } from "./compositions/feature-demos/FeatureLettersFollowHisOwnB90";
+import { FeatureTvWallWalksThroughB89 } from "./compositions/feature-demos/FeatureTvWallWalksThroughB89";
+import { FeatureHomeworkPointsStraightPageB88 } from "./compositions/feature-demos/FeatureHomeworkPointsStraightPageB88";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -2487,6 +2493,33 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureClickingSendOneFirmK27"
+        component={FeatureClickingSendOneFirmK27}
+        durationInFrames={870}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsCampaignTextsCanK26"
+        component={FeatureKlientsCampaignTextsCanK26}
+        durationInFrames={952}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsFreeGiftPageK25"
+        component={FeatureKlientsFreeGiftPageK25}
+        durationInFrames={891}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientLetsYouPreviewK24"
         component={FeatureKlientLetsYouPreviewK24}
         durationInFrames={825}
@@ -3864,6 +3897,33 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureKidsSeeHowManyB101"
         component={FeatureKidsSeeHowManyB101}
         durationInFrames={810}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureLettersFollowHisOwnB90"
+        component={FeatureLettersFollowHisOwnB90}
+        durationInFrames={968}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureTvWallWalksThroughB89"
+        component={FeatureTvWallWalksThroughB89}
+        durationInFrames={935}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureHomeworkPointsStraightPageB88"
+        component={FeatureHomeworkPointsStraightPageB88}
+        durationInFrames={1074}
         fps={30}
         width={1280}
         height={720}

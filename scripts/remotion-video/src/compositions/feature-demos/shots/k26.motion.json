@@ -1,0 +1,67 @@
+{
+ "id": "k26",
+ "composition": "FeatureKlientsCampaignTextsCanK26",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Claimed, not verified",
+    "tags": [
+     "Written by AI",
+     "Not checked against firm",
+     "Could be wrong"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "hubRouting",
+   "backdrop": null,
+   "data": {
+    "inputs": [
+     "Invented feature",
+     "Made-up result"
+    ],
+    "hub": "Manual review (no check)",
+    "output": "A quote I couldn't defend"
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": null,
+   "data": {
+    "from": "Trusted the model's memory",
+    "to": "evidence.mjs traces every claim",
+    "points": [
+     "evidence-core.mjs matches each sentence to the firm's own text",
+     "assemble.mjs blocks the package if a claim doesn't trace"
+    ],
+    "fromLabel": "BEFORE",
+    "toLabel": "NOW"
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "pipelineFlow",
+   "backdrop": "hub",
+   "data": {
+    "steps": [
+     "Claim drafted",
+     "evidence.mjs checks the source",
+     "assemble.mjs blocks if unproven"
+    ],
+    "result": "Review gate closes before I see it",
+    "system": "runner pipeline (JavaScript)"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "drawn",
+   "backdrop": null,
+   "note": "LogWindow: agents.mjs catches a wrong product name against the firm's own text; the archetype card-band ends with all 3 example claims CAUGHT, held to the end."
+  }
+ ]
+}
