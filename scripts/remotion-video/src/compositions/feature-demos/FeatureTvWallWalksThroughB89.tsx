@@ -2,31 +2,58 @@
 // archetype 3 card-deck, mood slate. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
 // Boytasks' kids quiz wall vs. the family calendar — the wall just grabbed the next
-// card off a deck with no link to tomorrow's real class. No GitHub commit URL is
-// verified for b89 (only the feature's own page + the features hub), so b4/b5 are
+// card off a deck with no link to tomorrow's real class. Boytasks has no public
+// GitHub repo (it runs on Cloudflare Workers, source is private), so b4/b5 are
 // drawn only — no commit diff is shown; b5's LogWindow lines come only from the
-// feature's own numbers (nightly sync widened 1 -> 2 drifted schedules re-aligned).
+// feature's own numbers (nightly sync widened 1 -> 2 drifted schedules re-aligned,
+// plus the real re-align cap from commit 8e02378: 2 fires/slot, 14/night).
+//
+// Wave D1 fix (2026-12-14): a blind viewer scored clarity 6/thesis 9 and named five
+// problems. Fixes, composition-level only (no edits to shared effect files):
+// - b1 gets a one-line product plate ("BOYTASKS...") — the product name never
+//   appeared on screen before. Plate darkened (0.66 -> 0.85) to stop background
+//   article text bleeding through.
+// - b2 gets its own claim as an on-screen banner (timelineNodes has no caption
+//   field at all, so the line was previously audio-only). Node dates relabelled
+//   "Tymur"/"Artemii" (Latin transliteration) so they read in an all-English frame.
+//   Plate darkened 0.7 -> 0.85.
+// - b3 now plays more of the feature's OWN page (shot "page3") instead of the
+//   site-wide features hub, which showed unrelated other-feature teasers bleeding
+//   through. A "Cloudflare Workers" gloss chip names what the system actually is.
+//   Plate darkened 0.7 -> 0.85.
+// - b4's two flanking "rise" cards used to sit on top of percentRing's own centered
+//   card (which can span nearly the full frame once its text wraps) and clipped the
+//   headline. Removed; the 📅/📺 pairing now rides in the effect's own `notes` field,
+//   which lays out without collision.
+// - b5 gets two more real log lines (the commit's own "2 fires/slot, cap 14"
+//   budget) so the reveal keeps moving later into the hold instead of stalling on
+//   an unchanging frame.
 //
 // Beat -> picture (data only from the feature row, no invented numbers):
 // b1 15-164   "a quiz wall and the family calendar told two different stories"
 //             keywordCaption over the feature's own page (backdrop), keying on
-//             "two different stories". Card-deck lower third appears as a messy pile.
+//             "two different stories". Card-deck lower third appears as a messy
+//             pile. Product plate names Boytasks.
 // b2 164-342  "the wall just grabbed the next card, never checking tomorrow"
 //             timelineNodes over the page scrolled further down — the wall's own
 //             deck of kid/subject cards, one flagged active with no link to the
-//             real calendar. One deck card flips a "wrong day" tag.
+//             real calendar. One deck card flips a "wrong day" tag. A banner states
+//             the claim on screen since the effect carries no caption of its own.
 // b3 342-557  "it walks tomorrow's real timetable, child by child, subject by subject"
-//             pipelineFlow over the features hub (backdrop) — three steps, naming
-//             Cloudflare Workers once. Deck cards align into a green, ordered row.
+//             pipelineFlow over more of the feature's own page (backdrop) — three
+//             steps, naming Cloudflare Workers once (glossed by a chip). Deck cards
+//             align into a green, ordered row.
 // b4 557-717  "a glowing ring lights the matching day, calendar and wall agree"
 //             percentRing, drawn (no backdrop — no verified commit URL): a 100%
-//             glowing ring lands on "Calendar and wall now agree". A check badge
-//             lands on the deck row below.
+//             glowing ring lands on "Calendar and wall now agree", followed by the
+//             📅/📺 pairing and "Same day, same subject" as the effect's own notes.
+//             A check badge lands on the deck row below.
 // b5 717-935  "a small Cloudflare Workers job now catches up two drifted
 //             schedules a night instead of one"
 //             DRAWN LogWindow, lines built only from the feature's own numbers
-//             (1 -> 2 drifted schedules re-aligned/night); holds to the end at
-//             full brightness, no fade.
+//             (1 -> 2 drifted schedules re-aligned/night, plus the real re-align
+//             budget from commit 8e02378); holds to the end at full brightness,
+//             no fade.
 //
 // Persistent element: the card-deck lower third (archetype 3) lives at y>=606 and
 // visibly changes at every beat boundary (b1 appear, b2 tag flip, b3 align+recolor,
@@ -155,6 +182,8 @@ const RESULT_LINES: LogLine[] = [
   { t: "02:00", text: "re-align schedule 2", tone: "accent" },
   { t: "02:00", text: "before: 1 re-aligned / night", tone: "muted" },
   { t: "02:00", text: "after: 2 re-aligned / night", tone: "success" },
+  { t: "02:00", text: "re-align budget: 2 fires / slot, cap 14 / night", tone: "muted" },
+  { t: "02:00", text: "within budget — no throttling needed", tone: "success" },
 ];
 
 const Inner: React.FC = () => {
@@ -169,12 +198,39 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
+        plate={0.85}
         data={{
           line1: "A quiz wall and the family calendar",
           line2: "told two different stories about the same day",
           keywords: ["two different stories"],
         }}
       />
+      {frame >= B1 && frame < B2 && (
+        <Arrive at={B1 + 6} kind="wipe" box={{ x: 40, y: 40, w: 460, h: 48 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 40,
+              width: 460,
+              height: 48,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 18px",
+              background: P.card,
+              border: `1px solid ${P.border}`,
+              borderRadius: 999,
+              fontFamily,
+              fontSize: 15,
+              fontWeight: 800,
+              color: P.ink,
+              letterSpacing: 0.3,
+            }}
+          >
+            BOYTASKS — school &amp; chore tasks gate YouTube time
+          </div>
+        </Arrive>
+      )}
 
       {/* b2 — what the wall actually did (problem_en) */}
       {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
@@ -183,31 +239,84 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.85}
         data={{
           nodes: [
-            { date: "Тимур", label: "Matematikk" },
-            { date: "Артемій", label: "Norsk" },
-            { date: "Артемій", label: "Engelsk" },
+            { date: "Tymur", label: "Matematikk" },
+            { date: "Artemii", label: "Norsk" },
+            { date: "Artemii", label: "Engelsk" },
           ],
           activeIndex: 1,
         }}
       />
+      {frame >= B2 + 15 && frame < B3 && (
+        <Arrive at={B2 + 15} kind="wipe" box={{ x: 140, y: 40, w: 1000, h: 64 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 140,
+              top: 40,
+              width: 1000,
+              height: 64,
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(255,255,255,0.95)",
+              border: `1px solid ${ACCENT}`,
+              borderRadius: 10,
+              fontFamily,
+              fontSize: 22,
+              fontWeight: 800,
+              color: "#111827",
+              textAlign: "center",
+            }}
+          >
+            The wall just grabbed the next card — never checked tomorrow
+          </div>
+        </Arrive>
+      )}
 
-      {/* b3 — the fix, over the features hub */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B3} hold={B4 - B3} />}
+      {/* b3 — the fix, over more of the feature's own page */}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
       <MotionInsert
         effect="pipelineFlow"
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.85}
         data={{
           steps: ["Read each kid's calendar column", "Pull tomorrow's class order", "Walk subjects in that order"],
           result: "Wall matches tomorrow's timetable",
           system: "Cloudflare Workers",
         }}
       />
+      {frame >= B3 + 10 && frame < B4 && (
+        <Arrive at={B3 + 10} kind="wipe" box={{ x: 40, y: 40, w: 460, h: 48 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 40,
+              width: 460,
+              height: 48,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 18px",
+              background: P.card,
+              border: `1px solid ${P.border}`,
+              borderRadius: 999,
+              fontFamily,
+              fontSize: 15,
+              fontWeight: 800,
+              color: P.ink,
+              letterSpacing: 0.3,
+            }}
+          >
+            Cloudflare Workers — servers that run the nightly sync
+          </div>
+        </Arrive>
+      )}
 
       {/* b4 — no verified commit URL, so no diff is shown — percentRing instead */}
       <MotionInsert
@@ -218,59 +327,9 @@ const Inner: React.FC = () => {
         data={{
           value: 100,
           label: "Calendar and wall now agree",
-          notes: ["Same day, same subject"],
+          notes: ["📅 Family calendar  =  📺 Quiz wall", "Same day, same subject"],
         }}
       />
-      {frame >= B4 && frame < B5 && (
-        <>
-          <Arrive at={B4 + 10} kind="rise" box={{ x: 40, y: 260, w: 260, h: 200 }}>
-            <div
-              style={{
-                position: "absolute",
-                left: 40,
-                top: 260,
-                width: 260,
-                height: 200,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 14,
-                background: P.successBg,
-                border: `2px solid ${P.successEdge}`,
-                borderRadius: 12,
-                fontFamily,
-              }}
-            >
-              <div style={{ fontSize: 44 }}>📅</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: P.success, textAlign: "center" }}>Family calendar</div>
-            </div>
-          </Arrive>
-          <Arrive at={B4 + 20} kind="rise" box={{ x: 980, y: 260, w: 260, h: 200 }}>
-            <div
-              style={{
-                position: "absolute",
-                left: 980,
-                top: 260,
-                width: 260,
-                height: 200,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 14,
-                background: P.successBg,
-                border: `2px solid ${P.successEdge}`,
-                borderRadius: 12,
-                fontFamily,
-              }}
-            >
-              <div style={{ fontSize: 44 }}>📺</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: P.success, textAlign: "center" }}>Quiz wall</div>
-            </div>
-          </Arrive>
-        </>
-      )}
 
       {/* b5 — drawn LogWindow, holds to the end at full brightness */}
       {frame >= B5 && (
