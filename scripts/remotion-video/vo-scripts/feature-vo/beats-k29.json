@@ -1,0 +1,7 @@
+{"id": "k29", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "A stuck crawl or silent worker used to fail quietly — I'd only find out by accident, hours later."],
+  ["b2", "Talking to the system was one-way too — my words never started real work."],
+  ["b3", "So I built a JavaScript watchdog that flags exactly one incident, never a flood of alerts."],
+  ["b4", "An AI assistant explains it simply and can ask for one retry — never an open loop."],
+  ["b5", "Now, instead of finding out hours later by accident, I get the alert within 15 seconds."]
+]}

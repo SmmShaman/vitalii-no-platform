@@ -1,0 +1,57 @@
+{
+ "id": "k30",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.47,
+  "b2": 4.03,
+  "b3": 5.056,
+  "b4": 7.671,
+  "b5": 5.755
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "My firm screen made me scroll past five rows of buttons before I even saw the firm's data.",
+   "start_s": 0.5,
+   "end_s": 5.97,
+   "start_f": 15,
+   "end_f": 179
+  },
+  {
+   "beat": "b2",
+   "text": "On a phone it just got cramped \u2014 no separate touch design.",
+   "start_s": 6.27,
+   "end_s": 10.3,
+   "start_f": 188,
+   "end_f": 309
+  },
+  {
+   "beat": "b3",
+   "text": "Worse, a photo that failed a critical check could still slip through to a client letter.",
+   "start_s": 10.6,
+   "end_s": 15.656,
+   "start_f": 318,
+   "end_f": 470
+  },
+  {
+   "beat": "b4",
+   "text": "I rebuilt it in JavaScript: everything now lives in one fixed side panel, and a failed frame gets blocked automatically.",
+   "start_s": 15.956,
+   "end_s": 23.627,
+   "start_f": 479,
+   "end_f": 709
+  },
+  {
+   "beat": "b5",
+   "text": "Now I run the whole firm card from one 148-pixel panel that never scrolls away.",
+   "start_s": 23.927,
+   "end_s": 29.682,
+   "start_f": 718,
+   "end_f": 890
+  }
+ ],
+ "total_s": 31.182,
+ "durationInFrames": 935,
+ "measured_track_s": 29.736,
+ "track": "/root/feature-demos/vo-k30/vo-k30.mp3"
+}

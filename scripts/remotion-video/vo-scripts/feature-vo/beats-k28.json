@@ -1,0 +1,7 @@
+{"id": "k28", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "Every client's page had one look, built before most visitors opened it one-thumbed on a phone."],
+  ["b2", "And there was no safe way to try a new design without rebuilding the page clients already used."],
+  ["b3", "So I built a second template in JavaScript that runs side by side with the original."],
+  ["b4", "The old page stayed live the whole time, kept just one flag away."],
+  ["b5", "Now every firm, old and new, gets it by default — the old page just a flag away."]
+]}

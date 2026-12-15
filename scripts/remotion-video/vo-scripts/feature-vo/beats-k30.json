@@ -1,0 +1,7 @@
+{"id": "k30", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "My firm screen made me scroll past five rows of buttons before I even saw the firm's data."],
+  ["b2", "On a phone it just got cramped — no separate touch design."],
+  ["b3", "Worse, a photo that failed a critical check could still slip through to a client letter."],
+  ["b4", "I rebuilt it in JavaScript: everything now lives in one fixed side panel, and a failed frame gets blocked automatically."],
+  ["b5", "Now I run the whole firm card from one 148-pixel panel that never scrolls away."]
+]}

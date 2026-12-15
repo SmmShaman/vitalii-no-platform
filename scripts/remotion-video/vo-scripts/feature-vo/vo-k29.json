@@ -1,0 +1,57 @@
+{
+ "id": "k29",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.225,
+  "b2": 5.03,
+  "b3": 5.836,
+  "b4": 5.505,
+  "b5": 5.872
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A stuck crawl or silent worker used to fail quietly \u2014 I'd only find out by accident, hours later.",
+   "start_s": 0.5,
+   "end_s": 6.725,
+   "start_f": 15,
+   "end_f": 202
+  },
+  {
+   "beat": "b2",
+   "text": "Talking to the system was one-way too \u2014 my words never started real work.",
+   "start_s": 7.025,
+   "end_s": 12.055,
+   "start_f": 211,
+   "end_f": 362
+  },
+  {
+   "beat": "b3",
+   "text": "So I built a JavaScript watchdog that flags exactly one incident, never a flood of alerts.",
+   "start_s": 12.355,
+   "end_s": 18.191,
+   "start_f": 371,
+   "end_f": 546
+  },
+  {
+   "beat": "b4",
+   "text": "An AI assistant explains it simply and can ask for one retry \u2014 never an open loop.",
+   "start_s": 18.491,
+   "end_s": 23.996,
+   "start_f": 555,
+   "end_f": 720
+  },
+  {
+   "beat": "b5",
+   "text": "Now, instead of finding out hours later by accident, I get the alert within 15 seconds.",
+   "start_s": 24.296,
+   "end_s": 30.168,
+   "start_f": 729,
+   "end_f": 905
+  }
+ ],
+ "total_s": 31.668,
+ "durationInFrames": 950,
+ "measured_track_s": 30.216,
+ "track": "/root/feature-demos/vo-k29/vo-k29.mp3"
+}
