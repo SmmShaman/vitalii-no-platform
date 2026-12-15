@@ -1,0 +1,56 @@
+{
+  "id": "k28",
+  "composition": "FeatureEveryFirmsPublicPageK28",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "One look for every visitor",
+        "line2": "built before phones took over",
+        "keywords": ["One look"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "statusFocus",
+      "backdrop": "hub",
+      "data": {
+        "title": "Before this fix",
+        "claims": [
+          { "text": "Try a new design safely", "verdict": "no" },
+          { "text": "Keep the live page untouched", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "One template — rebuild it to change it",
+        "right": "Two templates, running side by side",
+        "label": "NOW"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "page2",
+      "data": {
+        "from": "Switch everyone at once",
+        "to": "One rollback flag",
+        "fromLabel": "RISKY",
+        "toLabel": "SAFE",
+        "points": ["Old page stays live", "Flip back anytime", "No rebuild needed"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "Ledger total flips to 2 TEMPLATES + LogWindow lines built from the feature's own problem/solution/result text, no catalog effect, no page/hub shot per gate 2"
+    }
+  ]
+}

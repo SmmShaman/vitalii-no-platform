@@ -1,0 +1,55 @@
+{
+  "id": "k29",
+  "composition": "FeatureKlientsDirectorWatchesEveryK29",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "statusFocus",
+      "backdrop": "page",
+      "data": {
+        "title": "Before this fix",
+        "claims": [
+          { "text": "Stuck crawl raises an alert", "verdict": "no" },
+          { "text": "Silent worker raises an alert", "verdict": "no" },
+          { "text": "Owner finds out right away", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "quoteMarker",
+      "backdrop": "hub",
+      "data": {
+        "quote": "Talking to the system was one-way — my words never started real work",
+        "highlight": "never started real work",
+        "source": "Owner, Klient"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "copyCorrection",
+      "backdrop": null,
+      "data": {
+        "wrong": "A flood of alerts for one problem",
+        "right": "Exactly one incident, flagged once",
+        "label": "WATCHDOG"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "hubRouting",
+      "backdrop": "page2",
+      "data": {
+        "inputs": ["Stuck crawl", "Silent worker"],
+        "hub": "AI assistant",
+        "outputs": ["Plain-language explanation", "One retry request"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "Hero number morphs to 15 / SECONDS + LogWindow lines built from the feature's own problem/solution/result text, no catalog effect, no page/hub shot per gate 2"
+    }
+  ]
+}

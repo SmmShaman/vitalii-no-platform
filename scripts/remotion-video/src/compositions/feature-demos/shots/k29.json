@@ -1,0 +1,52 @@
+{
+  "id": "k29",
+  "viewport": { "width": 1440, "height": 900 },
+  "dsf": 2,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klients-director-now-watches-every-conveyor-step-and-never-leaves-the-owner-with-k29",
+      "frames": 187,
+      "scroll": [
+        [0, 0],
+        [90, 0],
+        [186, 400]
+      ],
+      "mouse": [
+        [0, 700, 80],
+        [100, 700, 320],
+        [186, 700, 520]
+      ]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 151,
+      "scroll": [
+        [0, 0],
+        [70, 250],
+        [150, 500]
+      ],
+      "mouse": [
+        [0, 380, 200],
+        [70, 740, 330],
+        [150, 740, 470]
+      ]
+    },
+    {
+      "name": "page2",
+      "url": "https://vitalii.no/features/klients-director-now-watches-every-conveyor-step-and-never-leaves-the-owner-with-k29",
+      "frames": 165,
+      "scroll": [
+        [0, 400],
+        [90, 850],
+        [164, 1250]
+      ],
+      "mouse": [
+        [0, 700, 500],
+        [80, 700, 400],
+        [164, 700, 340]
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
-// FeatureDadsRealGpsHoursB87 — feature b87 — archetype 1 timeline, mood sand —
+// FeatureDadsRealGpsHoursB87 — feature b87 — archetype 3 card deck, mood sand —
 // 1280x720, 957 frames @ 30fps, VOICE-SYNCED. Motion direction v2 (feature-motion skill).
+// REBUILT (2026-12-15): the previous draft's header said archetype 1 (timeline) but
+// drew a thin 92px-tall dot ribbon — neither the label nor the staging matched the
+// archetype drawn for this clip (3, card deck). Fixed: the persistent element is now
+// five day-cards that start piled into one stack (centre, large) and fan out into a
+// row as GPS reconciliation runs, each card growing to the size of its own tag text —
+// the pile shrinking / the fan sorting itself is now the thing the story is told by.
 //
 // GPS Work Report: hours were tracked by GPS geofence, but the only number
 // that ever mattered for pay was whatever ended up on the payslip — no way to
@@ -18,20 +24,28 @@
 // Beat → effect (data only from the feature row):
 // b1 15-231    "GPS tracked, payday only ever showed one number"
 //              titleTakeover over the feature's own page — names the tool.
+//              The deck is one piled stack, centred, label hidden ("one number").
 // b2 231-373   "no way to tell if that number matched the hours worked"
-//              keywordCaption over the hub.
+//              keywordCaption over the hub. Stack stays piled, unlit.
 // b3 373-546   "work report compares GPS time against the payslip, day by day"
 //              pipelineFlow over the page — the real recompute steps. One
 //              small tech gloss sits beside it ("hours worked beyond shift").
+//              The stack FANS OUT into five day-cards here, lighting up left→right.
 // b4 546-744   "training, extra, unpaid — every day gets tagged"
-//              cornerTags over the hub — the four real tag kinds.
+//              cornerTags over the hub — the four real tag kinds. Each fanned
+//              card now prints its own tag.
 // b5 744-957   "any gap between worked and paid now shows up in red"
 //              drawn: a LogWindow with the real reconciliation mechanism,
-//              ending on the kroner gap flagged red, holds bright to END.
+//              ending on the kroner gap flagged red, holds bright to END. The
+//              mismatched card (Fri) flashes red and punches forward in the fan.
 //
-// Persistent element: the day-by-day timeline (archetype 1), b1 through b5 —
-// five day nodes start unmarked, light up as GPS is imported (b3), take their
-// tag colour (b4), and the mismatched day flags red (b5).
+// Persistent element (archetype 3, card deck): five day-cards, b1 through b5 —
+// piled into one stack through b1-b2 (unlit, "?"), the stack fans into a row
+// across the frame at b3 as GPS is imported day by day, each card takes its
+// tag colour at b4, and the mismatched day's card flags red and pulses at b5.
+// The deck is the single largest, most central, longest-lived object on
+// screen throughout — delete it and the clip is just four captions with no
+// through-line.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -53,53 +67,53 @@ const END = 957;
 const ACCENT = "#F08A4B";
 const STAGE = "#1C1610";
 
-// Timeline geometry (1280×720, below the effects' safe bottom at y≈587).
-const LT = { x: 40, y: 606, w: 1200, h: 92 };
-const LINE_Y = LT.y + 46;
-const TRACK_X0 = 300;
-const TRACK_X1 = 1190;
+// Card-deck geometry (1280×720). The stack sits large and centred through b1-b2,
+// then fans into a full-width row of five day-cards from b3 on — the single
+// biggest, most central, longest-lived shape on screen for the whole clip.
+const CARD_W = 168;
+const CARD_H = 208;
+const STACK_CX = 640;
+const STACK_TOP = 468;
+const FAN_TOP = 492;
+const FAN_X0 = 124;
+const FAN_X1 = 1156;
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const TAGS = ["Training", "Normal", "Extra", "Normal", "Unpaid"];
 const MISMATCH_IDX = 4;
-const dayX = (i: number) => TRACK_X0 + (i * (TRACK_X1 - TRACK_X0)) / (DAYS.length - 1);
+const fanX = (i: number) => FAN_X0 + (i * (FAN_X1 - FAN_X0)) / (DAYS.length - 1);
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const LowerThird: React.FC = () => {
+/** archetype 3, card deck: five day-cards piled into one stack, then fanned
+ * out into a row as GPS reconciliation runs day by day. */
+const CardDeck: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   if (frame < B1) return null;
   const tagTone = (tag: string) => (tag === "Training" ? P.accent : tag === "Extra" ? P.success : tag === "Unpaid" ? P.danger : P.muted);
 
+  // Small label beside the deck's own footprint — never a centred headline competing with it.
+  const labelShow = tween(sec(frame, B1 + 4, fps), 0, 0.5, ease.power3Out);
+
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      <Arrive at={B1 + 4} kind="wipe" box={LT} dur={0.45}>
-        <div
-          style={{
-            position: "absolute",
-            left: LT.x,
-            top: LT.y,
-            width: LT.w,
-            height: LT.h,
-            background: P.card,
-            borderRadius: 4,
-            boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
-          }}
-        />
-        <div style={{ position: "absolute", left: LT.x + 22, top: LT.y + 16, width: 220 }}>
-          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>WORK REPORT</div>
-          <div style={{ fontSize: 15, fontWeight: 700, color: P.ink, marginTop: 4, lineHeight: 1.2 }}>
-            GPS hours
-            <br />
-            vs payslip
-          </div>
-        </div>
-        <div style={{ position: "absolute", left: TRACK_X0 - 10, top: LINE_Y - 1, width: TRACK_X1 - TRACK_X0 + 20, height: 2, background: P.border }} />
-      </Arrive>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: STACK_TOP - 44,
+          opacity: frame < B3 ? labelShow : 1,
+          fontSize: 13,
+          fontWeight: 800,
+          letterSpacing: 2.4,
+          color: P.accent,
+        }}
+      >
+        WORK REPORT — GPS hours vs payslip
+      </div>
 
       {DAYS.map((day, i) => {
-        const x = dayX(i);
         const litAt = B3 + i * 18;
         const taggedAt = B4 + i * 18;
         const lit = frame >= litAt;
@@ -110,39 +124,72 @@ const LowerThird: React.FC = () => {
         const flashing = isMismatch && frame >= flashAt;
         const pulse = 0.6 + 0.4 * Math.sin(frame / 5);
         const tone = tagged ? tagTone(tag) : lit ? P.accent : P.muted;
+
+        // Piled (deck) position: cards stacked near centre, each peeking a little.
+        const stackX = STACK_CX - CARD_W / 2 + i * 5;
+        const stackY = STACK_TOP - i * 4;
+        // Fanned position: five cards spread across the whole width.
+        const fanXPos = fanX(i) - CARD_W / 2;
+        const fanYPos = FAN_TOP;
+
+        const fanP = tween(sec(frame, litAt, fps), 0, 1.3, ease.power3InOut);
+        const x = stackX + (fanXPos - stackX) * fanP;
+        const y = stackY + (fanYPos - stackY) * fanP;
+        const z = DAYS.length - i;
+        const scale = 1 - 0.1 * (1 - fanP);
+
         return (
-          <Arrive key={day} at={B1 + 34 + i * 6} kind="rise" box={{ x: x - 40, y: LT.y + 10, w: 80, h: 70 }}>
-            <div style={{ position: "absolute", left: x - 40, top: LT.y + 10, width: 80, textAlign: "center" }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: P.ink, letterSpacing: 1 }}>{day}</div>
+          <div
+            key={day}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: CARD_W,
+              height: CARD_H,
+              zIndex: z,
+              transform: `scale(${scale})`,
+              transformOrigin: "center center",
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: P.card,
+                borderRadius: 10,
+                border: `2px solid ${flashing ? P.danger : P.border}`,
+                boxShadow: flashing ? `0 0 0 6px ${P.dangerBg}, 8px 8px 0 rgba(0,0,0,0.55)` : "8px 8px 0 rgba(0,0,0,0.55)",
+                opacity: flashing ? pulse : 1,
+              }}
+            />
+            <div style={{ position: "absolute", left: 0, top: 18, width: "100%", textAlign: "center", fontSize: 22, fontWeight: 800, color: P.ink, letterSpacing: 1 }}>
+              {day}
+            </div>
+            <div style={{ position: "absolute", left: 0, top: CARD_H / 2 - 17, width: "100%", textAlign: "center" }}>
+              <div style={{ margin: "0 auto", width: 34, height: 34, borderRadius: 17, background: tone }} />
+            </div>
+            <div style={{ position: "absolute", left: 0, bottom: 20, width: "100%", textAlign: "center", fontSize: 16, fontWeight: 700, color: tagged ? tone : P.muted }}>
+              {tagged ? tag : lit ? "checking…" : "?"}
+            </div>
+            {flashing && (
               <div
                 style={{
-                  margin: "6px auto 0",
-                  width: 18,
-                  height: 18,
-                  borderRadius: 9,
-                  background: tone,
-                  opacity: flashing ? pulse : 1,
-                  boxShadow: flashing ? `0 0 0 4px ${P.dangerBg}` : "none",
+                  position: "absolute",
+                  left: 0,
+                  bottom: -6,
+                  width: "100%",
+                  textAlign: "center",
+                  fontSize: 15,
+                  fontWeight: 800,
+                  color: P.danger,
+                  transform: `scale(${punchScale(sec(frame, flashAt, fps), 0)})`,
                 }}
-              />
-              <div style={{ fontSize: 11, fontWeight: 700, marginTop: 6, color: tagged ? tone : P.muted }}>
-                {tagged ? tag : lit ? "checking…" : "?"}
+              >
+                gap!
               </div>
-              {flashing && (
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: P.danger,
-                    marginTop: 2,
-                    transform: `scale(${punchScale(sec(frame, flashAt, fps), 0)})`,
-                  }}
-                >
-                  gap!
-                </div>
-              )}
-            </div>
-          </Arrive>
+            )}
+          </div>
         );
       })}
     </div>
@@ -265,7 +312,7 @@ const Inner: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      <LowerThird />
+      <CardDeck />
     </AbsoluteFill>
   );
 };

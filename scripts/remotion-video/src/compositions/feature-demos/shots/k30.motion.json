@@ -1,0 +1,63 @@
+{
+  "id": "k30",
+  "composition": "FeatureKlientsFirmCardShrinksK30",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Five rows of buttons",
+        "line2": "before I even saw the firm's own data",
+        "keywords": ["Five rows of buttons"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "hub",
+      "data": {
+        "statement": "Same layout, now cramped on a phone",
+        "tags": [
+          "No separate touch layout",
+          "Buttons squeeze together",
+          "Same five rows, smaller screen"
+        ]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "Before this fix",
+        "claims": [
+          { "text": "Critically failed frame blocks approval", "verdict": "no" },
+          { "text": "Critically failed frame reaches the letter", "verdict": "yes" }
+        ]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": "page2",
+      "data": {
+        "from": "Five rows of top controls",
+        "to": "One fixed side panel",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": [
+          "Rebuilt in JavaScript",
+          "Sections, conveyor groups, director chat in one place",
+          "Guard blocks a critically failed frame"
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "RunningPlate carries the 148px result + LogWindow lines built from the feature's own problem/solution text, no catalog effect, no page/hub shot per gate 2"
+    }
+  ]
+}
