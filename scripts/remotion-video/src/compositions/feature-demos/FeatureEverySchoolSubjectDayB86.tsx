@@ -299,7 +299,6 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           steps: ["Timetable loaded in its real order", "Every subject gets its slot", "Homework attached only where it exists"],
-          result: "A full day, not just homework",
           system: "School calendar",
         }}
       />

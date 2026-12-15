@@ -290,8 +290,8 @@ const Inner: React.FC = () => {
         data={{
           title: "Before this fix",
           claims: [
-            { text: "Try a new design safely", verdict: "no" },
-            { text: "Keep the live page untouched", verdict: "no" },
+            { text: "Can't try a new design safely", verdict: "no" },
+            { text: "Can't keep the live page untouched", verdict: "no" },
           ],
         }}
       />
