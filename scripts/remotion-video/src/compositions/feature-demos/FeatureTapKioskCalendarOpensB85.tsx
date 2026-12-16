@@ -7,9 +7,16 @@
 // archive on HOME-PC for any attachment named like a weekly plan, stores the PDF's own text
 // untouched (weekly_plans) and every page rendered to a JPEG (weekly_plan_pages); a Cloudflare
 // Worker gate serves those pages to a new WeeklyPlan.tsx screen opened full-screen from
-// KioskFrame.tsx. Only two URLs were verified tonight — the feature's own page and the
-// features hub — so only those two carry live recordings; b3 (the backend watcher) is drawn
-// only, no backdrop.
+// KioskFrame.tsx. Only one URL was verified tonight — the feature's own page — so only b1/b2
+// carry live recordings; b3 (the backend watcher) and b4 (the kiosk UI, no verified commit
+// or GitHub repo for this product) are drawn only, no backdrop.
+//
+// RE-FIX (Wave D1 blind-viewer pass, 2026-12-16): b4's LiveBackdrop was the features hub —
+// unrelated article headlines under "tap the calendar, pick a week" (problem #3) — replaced
+// with a drawn KioskSketch naming the real screen. b5's LogWindow dropped its "before"/"now"
+// column labels, read as a code diff (problem #2), for a plain numbered sequence; gained a
+// FourKids visual so "four boys" has a picture, not just the hero number's one flip (problems
+// #1/#5). b1/b2's dark plate raised 0.72 -> 0.85 against background clutter (problem #4).
 //
 // b1 15-202   "Every week, a teacher's homework plan landed as a PDF, buried in an email no
 //             kid could open." titleTakeover over a LiveBackdrop of the feature's own page —
@@ -23,10 +30,10 @@
 //             with the real tables (weekly_plan_pages) since no GitHub URL was verified
 //             tonight for a live diff. Hero stays banded, still "0"/danger.
 // b4 525-696  "Tap the calendar, pick a week, and the real plan appears — swipe through it
-//             like a book." handoffExplain over a LiveBackdrop of the features hub — the
-//             product change itself (BEFORE/NOW), named with the real screen (WeeklyPlan.tsx).
-//             Hero stays banded, still "0"/danger (the number only flips once the result is
-//             spoken, in b5).
+//             like a book." handoffExplain over a drawn KioskSketch (kiosk week-picker,
+//             KioskFrame.tsx) — the product change itself (BEFORE/NOW), named with the real
+//             screen (WeeklyPlan.tsx). Hero stays banded, still "0"/danger (the number only
+//             flips once the result is spoken, in b5).
 // b5 705-913  "Four boys, four calendars, each one opening its own week, no phone required."
 //             Hero flips BIG to "4"/success here — the one beat with no catalog effect
 //             competing for the upper frame. Drawn LogWindow with the real ingest facts, plus
@@ -167,7 +174,7 @@ const ProductPlate: React.FC = () => {
       <span style={{ fontWeight: 800, letterSpacing: 1 }}>BOYTASKS</span>
       <br />
       <span style={{ fontWeight: 500, opacity: 0.85 }}>
-        a screen-time and task system for my kids — kiosk calendar, run on Cloudflare Workers
+        a screen-time and task system for my three kids — kiosk calendar, run on Cloudflare Workers
       </span>
     </div>
   );
@@ -213,17 +220,137 @@ const MechanismFill: React.FC = () => {
   );
 };
 
+/**
+ * b4 (handoffExplain) previously sat over a LiveBackdrop of the features hub — a page of
+ * unrelated article headlines that undercuts the exact line it's playing under, "tap the
+ * calendar, pick a week" (Wave D1 blind-viewer problem #3). No GitHub repo URL for boytasks/
+ * flyt could be verified tonight (none exists anywhere in this codebase's conventions, no
+ * local clone, no link on the live feature page), so per the brief's own fallback this draws
+ * the kiosk screen instead, named with the real files (KioskFrame.tsx / WeeklyPlan.tsx) —
+ * restates handoffExplain's own "tap / pick a week / swipe" data, no new facts.
+ */
+const KioskSketch: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (cut(frame, B4, B5) !== 1) return null;
+  const topIn = tween(sec(frame, B4 + 4, fps), 0, 0.35, ease.power3Out);
+  const weeks = ["Wk 41", "Wk 42", "Wk 43", "Wk 44", "Wk 45"];
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: 40,
+        width: 1200,
+        opacity: topIn,
+        fontFamily,
+        background: "rgba(8,20,15,0.88)",
+        border: "1.5px solid #B2DECC",
+        borderRadius: 6,
+        padding: "14px 24px",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.4, color: "#B2DECC" }}>
+        KITCHEN KIOSK (the TV on the wall) — KioskFrame.tsx
+      </div>
+      <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+        {weeks.map((w, i) => (
+          <div
+            key={w}
+            style={{
+              flex: 1,
+              padding: "8px 0",
+              textAlign: "center",
+              borderRadius: 4,
+              fontSize: 17,
+              fontWeight: 800,
+              background: i === 2 ? "rgba(63,214,154,0.22)" : "rgba(245,245,242,0.06)",
+              border: i === 2 ? "2px solid #3FD69A" : "1px solid rgba(245,245,242,0.18)",
+              color: i === 2 ? "#3FD69A" : "#CDE9DB",
+            }}
+          >
+            {w}
+          </div>
+        ))}
+      </div>
+      <div style={{ fontSize: 20, fontWeight: 700, color: "#F5F5F2", marginTop: 10 }}>
+        Tap a week → WeeklyPlan.tsx opens full-screen, swipe arrows move week by week
+      </div>
+    </div>
+  );
+};
+
+/**
+ * b5's log restates the result as a plain numbered sequence of the feature's own given
+ * facts — the earlier version used "before"/"now" column labels in a monospace window,
+ * which blind viewer b85 read as "a code editor's before/now text diff" (problem #2).
+ * Same facts, no diff framing.
+ */
 const RESULT_LOG: Array<{ t: string; text: string; tone: "ink" | "muted" | "danger" | "success" | "accent" }> = [
-  { t: "before", text: "plan: PDF attachment, buried in email", tone: "danger" },
-  { t: "", text: "opened only on a parent's phone", tone: "danger" },
-  { t: "now", text: "flyt_plans.py watches the HOME-PC email", tone: "accent" },
-  { t: "", text: "weekly_plan_pages: one JPEG per page", tone: "accent" },
-  { t: "", text: "WeeklyPlan.tsx opens full-screen from the kiosk", tone: "accent" },
-  { t: "", text: "boys with their own week on TV: 0 → 4", tone: "success" },
+  { t: "1", text: "Problem: weekly plan was a PDF buried in an email", tone: "danger" },
+  { t: "2", text: "flyt_plans.py watches the HOME-PC email for that PDF", tone: "accent" },
+  { t: "3", text: "Every page rendered to a JPEG: weekly_plan_pages", tone: "accent" },
+  { t: "4", text: "Cloudflare Worker serves the pages straight to the kiosk", tone: "accent" },
+  { t: "5", text: "WeeklyPlan.tsx opens full-screen from KioskFrame.tsx", tone: "accent" },
+  { t: "6", text: "Result: boys with their own week on TV: 0 → 4", tone: "success" },
 ];
 
+/**
+ * b5's narration is "four boys, four calendars, each one opening its own week" — blind
+ * viewer problem #5 is that no beat ever showed a kid, a TV or a phone, and problem #1 is
+ * that the hero number jumps 0 -> 4 with no build. There is no real photo for this (the
+ * project has no such public asset), so this draws one chip per boy, revealing in
+ * sequence right where the hero flips — a visible count toward 4 standing in for the
+ * jump, without touching the archetype's own one-time flip.
+ */
+const FourKids: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (cut(frame, B5, END) !== 1) return null;
+  return (
+    <div style={{ position: "absolute", left: 660, top: 542, width: 560, display: "flex", gap: 16, fontFamily }}>
+      {[1, 2, 3, 4].map((n) => {
+        const at = B5 + 2 + (n - 1) * 10;
+        const t = tween(sec(frame, at, fps), 0, 0.3, ease.power3Out);
+        return (
+          <div
+            key={n}
+            style={{
+              flex: 1,
+              opacity: t,
+              transform: `translateY(${(1 - t) * 10}px)`,
+              background: "rgba(63,214,154,0.14)",
+              border: "1.5px solid #3FD69A",
+              borderRadius: 6,
+              padding: "10px 8px",
+              textAlign: "center",
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#CDE9DB", letterSpacing: 0.5 }}>BOY {n}</div>
+            <div
+              style={{
+                position: "relative",
+                marginTop: 6,
+                height: 30,
+                borderRadius: 4,
+                border: "1.5px solid #3FD69A",
+                background: "rgba(8,20,15,0.6)",
+              }}
+            >
+              <div style={{ position: "absolute", top: -3, left: 6, width: 4, height: 8, background: "#3FD69A", borderRadius: 1 }} />
+              <div style={{ position: "absolute", top: -3, right: 6, width: 4, height: 8, background: "#3FD69A", borderRadius: 1 }} />
+            </div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#3FD69A", marginTop: 4 }}>own week</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 /** b5 — the result, fully drawn: LogWindow with the real ingest facts + the
-    clip's one tech caption. Holds to END at full brightness, no fade. */
+    clip's one tech caption + FourKids. Holds to END at full brightness, no fade. */
 const ClosingBeat: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -235,12 +362,12 @@ const ClosingBeat: React.FC = () => {
     <>
       <LogWindow
         lines={RESULT_LOG}
-        title="flyt_plans.py"
+        title="boytasks — kiosk sync"
         from={B5 + 14}
         every={16}
         opacity={1}
         win={{ x: 660, y: 56, w: 560, h: 470 }}
-        fontSize={18}
+        fontSize={20}
       />
       <div
         style={{
@@ -266,7 +393,7 @@ const ClosingBeat: React.FC = () => {
           position: "absolute",
           left: 90,
           top: 540,
-          width: 1100,
+          width: 540,
           fontSize: 24,
           fontWeight: 700,
           color: "#F5F5F2",
@@ -276,6 +403,7 @@ const ClosingBeat: React.FC = () => {
       >
         Four boys, four calendars — each one opening its own week.
       </div>
+      <FourKids />
     </>
   );
 };
@@ -293,7 +421,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
-        plate={0.72}
+        plate={0.85}
         data={{ kicker: "Every week's homework, as a PDF", title: "Buried in an email" }}
       />
       <ProductPlate />
@@ -307,7 +435,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.72}
+        plate={0.85}
         data={{
           line1: "A parent had to dig it out",
           line2: "and show it on a phone",
@@ -331,10 +459,8 @@ const Inner: React.FC = () => {
       />
       <MechanismFill />
 
-      {/* b4 — tap, pick a week, swipe through it, over the features hub */}
-      {cut(frame, B4, B5) === 1 && (
-        <LiveBackdrop file={shotsFile} shot="hub" from={B4} hold={B5 - B4} push={0.05} />
-      )}
+      {/* b4 — tap, pick a week, swipe through it; drawn (no verified commit, no page) */}
+      <KioskSketch />
       <MotionInsert
         effect="handoffExplain"
         from={B4}
