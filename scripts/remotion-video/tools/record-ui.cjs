@@ -157,9 +157,49 @@ async function grabFrame(page, cdp, spec, file) {
       return;
     } catch (e) {
       if (attempt >= 3) throw new Error(`frame ${path.basename(file)}: ${e.message}`);
-      console.log(`frame ${path.basename(file)}: ${e.message} — retry ${attempt}`);
+      console.log(`frame ${path.basename(file)}: ${e.message} — freezing videos, retry ${attempt}`);
+      // Last resort: a still card beats a dead run. Not awaited without a bound,
+      // the renderer may be the thing that is stuck.
+      await Promise.race([
+        page
+          .evaluate(() => {
+            window.__recFreezeVideos = true;
+            document.querySelectorAll("video").forEach((v) => v.pause());
+          })
+          .catch(() => {}),
+        new Promise((res) => setTimeout(res, 10000)),
+      ]);
     }
   }
+}
+
+/**
+ * No clip is downloaded until its card is in view. By 2026-12-16 the hub had 333
+ * autoplay cards; every one of them queued a request the moment the page opened
+ * (~650 waiting on six connections), so "load" never came, the cards actually on
+ * screen starved, and captures around frames 27-72 stalled (15 red runs in five
+ * nights). Pausing from inside the page is too late — the requests are already
+ * queued — so they are refused at the network layer; throttleVideos() adds a URL
+ * to `allowed` when its card comes into view and reloads that one element.
+ */
+const VIDEO_URL = /\.(mp4|webm|mov)(\?|$)/i;
+async function holdVideos(ctx, allowed) {
+  await ctx.route(VIDEO_URL, (route) => (allowed.has(route.request().url()) ? route.continue() : route.abort()).catch(() => {}));
+}
+
+/** Wait until the videos in view show a picture, but never longer than ms. */
+async function waitVisibleVideos(page, ms) {
+  await page
+    .waitForFunction(
+      () =>
+        [...document.querySelectorAll("video")].every((v) => {
+          const r = v.getBoundingClientRect();
+          return r.bottom <= 0 || r.top >= window.innerHeight || v.readyState >= 2;
+        }),
+      null,
+      { timeout: ms, polling: 200 },
+    )
+    .catch(() => {});
 }
 
 /**
@@ -170,21 +210,42 @@ async function grabFrame(page, cdp, spec, file) {
  * the load/fonts fix. Off-screen videos are paused and stop buffering; the few
  * on screen keep playing, so the recording looks the same.
  */
-async function throttleVideos(page) {
-  await page
+async function throttleVideos(page, allowed) {
+  const wanted = await page
     .evaluate(() => {
+      if (window.__recFreezeVideos) return [];
       const h = window.innerHeight;
+      const urls = [];
       for (const v of document.querySelectorAll("video")) {
         const r = v.getBoundingClientRect();
         const visible = r.bottom > -h * 0.25 && r.top < h * 1.25;
         if (visible) {
-          if (v.paused) v.play().catch(() => {});
+          if (!v.dataset.recLive) {
+            const src = v.src || (v.querySelector("source") || {}).src;
+            if (src) urls.push(src);
+          } else if (v.paused) v.play().catch(() => {});
         } else if (!v.paused) {
           v.pause();
           v.preload = "none";
         }
       }
+      return urls;
     })
+    .catch(() => []);
+  if (!wanted.length) return;
+  wanted.forEach((u) => allowed.add(u));
+  await page
+    .evaluate((urls) => {
+      for (const v of document.querySelectorAll("video")) {
+        const src = v.src || (v.querySelector("source") || {}).src;
+        if (v.dataset.recLive || !urls.includes(src)) continue;
+        v.dataset.recLive = "1";
+        v.muted = true;
+        v.preload = "auto";
+        v.load(); // its first request was refused; ask again
+        v.play().catch(() => {});
+      }
+    }, wanted)
     .catch(() => {});
 }
 
@@ -197,6 +258,8 @@ async function recordShot(browser, spec, shot, id) {
     userAgent:
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36",
   });
+  const allowed = new Set();
+  await holdVideos(ctx, allowed);
   const page = await ctx.newPage();
   console.log(`[${shot.name}] goto ${shot.url}`);
   let resp = await openPage(page, shot);
@@ -208,16 +271,26 @@ async function recordShot(browser, spec, shot, id) {
     resp = (await openPage(page, shot)) || resp;
   }
   if (resp && resp.status() >= 400) throw new Error(`[${shot.name}] ${shot.url} answered HTTP ${resp.status()}`);
-  await throttleVideos(page);
+  await throttleVideos(page, allowed);
   await page.waitForTimeout(800);
   const hide = [...(spec.hide || []), ...(shot.hide || [])];
   await dismissBanners(page, hide);
   // Warm the whole scroll range once so lazy content is in place before frame 0.
+  // Videos have no size of their own until they load; reserve 16:9 so the
+  // page does not jump when a card comes into view.
+  await page.addStyleTag({ content: `video { aspect-ratio: auto 16 / 9; }` }).catch(() => {});
   const maxY = Math.max(...shot.scroll.map((k) => k[1]));
-  await page.evaluate((y) => window.scrollTo(0, y), maxY);
-  await page.waitForTimeout(1200);
+  const warmUntil = Date.now() + 45000;
+  for (let y = 0; ; y = Math.min(maxY, y + spec.viewport.height)) {
+    await page.evaluate((yy) => window.scrollTo(0, yy), y);
+    await throttleVideos(page, allowed);
+    await waitVisibleVideos(page, 5000);
+    if (y >= maxY || Date.now() > warmUntil) break;
+  }
+  await page.waitForTimeout(600);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await throttleVideos(page);
+  await throttleVideos(page, allowed);
+  await waitVisibleVideos(page, 5000);
   await page.waitForTimeout(600);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -232,7 +305,7 @@ async function recordShot(browser, spec, shot, id) {
     const [y] = track(shot.scroll, f);
     const [mx, my] = track(shot.mouse, f);
     await page.evaluate((yy) => window.scrollTo(0, yy), Math.round(y));
-    await throttleVideos(page);
+    await throttleVideos(page, allowed);
     await page.mouse.move(mx, my);
     if (clicks.has(f)) {
       // A real click: the page may navigate or open something; give it a beat.

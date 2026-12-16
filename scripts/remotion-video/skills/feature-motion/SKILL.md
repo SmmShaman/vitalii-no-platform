@@ -51,9 +51,9 @@ while this sentence is spoken?** Then write the plan, one entry per beat:
 | something replaces something, and what changes | `handoffExplain` |
 | how it works, stage by stage | `pipelineFlow` |
 | several sources/parties into one centre | `hubRouting` |
-| many inputs end in one outcome | `funnelAbsorption` |
+| 3–6 inputs end in one outcome (two inputs crash the render) | `funnelAbsorption` |
 | the cost of the problem listed and summed (minutes, clicks, kroner) | `costLedger` (or `cardCounter`) |
-| before vs after on one metric ("20 s → 2 s", "3× faster") | `ratioBars` |
+| before vs after on one metric ("20 s → 2 s", "3× faster"); both values above 0, "0 → 10" crashes the render | `ratioBars` |
 | before vs after on 2–3 metrics | `groupedBars` |
 | one percentage is the result | `percentRing` |
 | 2–6 values of one metric / 3–8 points over time | `sequentialBars` / `lineTrend` |

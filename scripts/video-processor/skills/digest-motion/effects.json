@@ -155,7 +155,7 @@
    "family": "comparison",
    "motion": true,
    "useWhen": "exactly two values compared and the RATIO is the point (3x cheaper, twice as fast)",
-   "avoidWhen": "different units",
+   "avoidWhen": "different units, or either value is 0 (no ratio exists, the effect refuses it)",
    "data": {
     "a": {
      "label": "string",
