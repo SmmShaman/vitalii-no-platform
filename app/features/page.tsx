@@ -4,6 +4,7 @@ import { getFeaturesList } from '@/integrations/supabase/client'
 import { allFeatures, categories, getCategoryInfo, getProjectInfo } from '@/data/features'
 import type { FeatureCategory, ProjectId } from '@/data/features'
 import { BASE_URL, generateRobots } from '@/utils/seo'
+import { FeatureCardClip } from '@/components/ui/FeatureCardClip'
 
 export const metadata: Metadata = {
   title: 'Features | Vitalii Berbeha',
@@ -177,17 +178,11 @@ export default async function FeaturesListingPage({ searchParams }: Props) {
                 >
                   <Link href={`/features/${slug}`} className="flex-1 group">
                     {feature.demo_media_url && (
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="none"
-                        aria-label={title}
-                        className="w-full h-auto rounded-md mb-3"
-                      >
-                        <source src={feature.demo_media_url} type={feature.demo_media_type || 'video/mp4'} />
-                      </video>
+                      <FeatureCardClip
+                        src={feature.demo_media_url}
+                        type={feature.demo_media_type}
+                        title={title}
+                      />
                     )}
                     <div className="flex flex-wrap items-center gap-2 mb-3">
                       <span className={`text-[11px] px-2 py-0.5 rounded-full ${catInfo.color.bg} ${catInfo.color.text}`}>
