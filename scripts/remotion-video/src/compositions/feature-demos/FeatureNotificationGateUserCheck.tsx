@@ -141,6 +141,59 @@ const Ledger: React.FC = () => {
   );
 };
 
+/**
+ * b4/b5 (handoffExplain, ratioBars) draw their content as a band vertically centered on
+ * the stage, leaving the top and bottom margins outside the Ledger column empty (Wave C
+ * contact sheet: b4 20/48, b5 23/48 touched cells). This restates each beat's own already-
+ * given facts into those margins — no new information, archetype/beats/palette untouched.
+ */
+const FillBand: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+
+  const band = (at: number, y: number, kicker: string, line: string) => (
+    <Arrive key={`${at}-${y}`} at={at} kind="wipe" box={{ x: 40, y, w: 778, h: 104 }} dur={0.4}>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: y,
+          width: 778,
+          height: 104,
+          background: P.card,
+          borderRadius: 6,
+          border: `1px solid ${P.border}`,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.4)",
+          padding: "16px 26px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.2, color: P.muted }}>{kicker}</div>
+        <div style={{ fontSize: 24, fontWeight: 700, color: P.ink, marginTop: 8 }}>{line}</div>
+      </div>
+    </Arrive>
+  );
+
+  if (cut(frame, B4, B5) === 1) {
+    return (
+      <>
+        {band(B4 + 4, 30, "OWNERSHIP CHECK", "application.user_id checked before any action is taken")}
+        {band(B4 + 4, 566, "ON MISMATCH", "Flags manual_review instead of acting")}
+      </>
+    );
+  }
+  if (cut(frame, B5, END) === 1) {
+    return (
+      <>
+        {band(B5 + 4, 30, "ALERT THRESHOLD", "Tunable per person, not fixed for everyone")}
+        {band(B5 + 4, 566, "DEFAULT VS POWER USER", "40 score by default, up to 75 for power users")}
+      </>
+    );
+  }
+  return null;
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -226,6 +279,7 @@ const Inner: React.FC = () => {
       />
 
       <Ledger />
+      <FillBand />
     </AbsoluteFill>
   );
 };

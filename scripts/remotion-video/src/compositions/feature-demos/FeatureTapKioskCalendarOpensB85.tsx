@@ -173,6 +173,46 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/**
+ * b3 (pipelineFlow) compacts its 3-step chain + 1 result into a narrow band roughly
+ * vertically centered on the stage, leaving the top and bottom thirds of the canvas
+ * empty (Wave C contact sheet: 10/48 touched cells, the clip's only failing beat).
+ * This restates the beat's own already-given steps/result/system into those margins —
+ * no new facts, no touch to the catalog effect, beats, duration or archetype.
+ */
+const MechanismFill: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (cut(frame, B3, B4) !== 1) return null;
+  const topIn = tween(sec(frame, B3 + 4, fps), 0, 0.35, ease.power3Out);
+  const botIn = tween(sec(frame, B3 + 10, fps), 0, 0.35, ease.power3Out);
+  const cardStyle: React.CSSProperties = {
+    position: "absolute",
+    left: 40,
+    width: 1200,
+    background: "rgba(8,20,15,0.85)",
+    border: "1.5px solid #B2DECC",
+    borderRadius: 6,
+    padding: "14px 24px",
+    boxSizing: "border-box",
+    fontFamily,
+  };
+  return (
+    <>
+      <div style={{ ...cardStyle, top: 40, height: 120, opacity: topIn }}>
+        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.4, color: "#B2DECC" }}>CLOUDFLARE WORKER</div>
+        <div style={{ fontSize: 22, fontWeight: 700, color: "#F5F5F2", marginTop: 8 }}>
+          Email watched for PDF → each page saved as JPEG → served via Cloudflare
+        </div>
+      </div>
+      <div style={{ ...cardStyle, top: 480, height: 96, opacity: botIn }}>
+        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.4, color: "#B2DECC" }}>RESULT</div>
+        <div style={{ fontSize: 22, fontWeight: 700, color: "#F5F5F2", marginTop: 8 }}>Stored in weekly_plan_pages</div>
+      </div>
+    </>
+  );
+};
+
 const RESULT_LOG: Array<{ t: string; text: string; tone: "ink" | "muted" | "danger" | "success" | "accent" }> = [
   { t: "before", text: "plan: PDF attachment, buried in email", tone: "danger" },
   { t: "", text: "opened only on a parent's phone", tone: "danger" },
@@ -289,6 +329,7 @@ const Inner: React.FC = () => {
           system: "Cloudflare Worker",
         }}
       />
+      <MechanismFill />
 
       {/* b4 — tap, pick a week, swipe through it, over the features hub */}
       {cut(frame, B4, B5) === 1 && (
