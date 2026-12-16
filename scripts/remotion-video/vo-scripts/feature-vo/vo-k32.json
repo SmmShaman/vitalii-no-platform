@@ -1,0 +1,57 @@
+{
+ "id": "k32",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 8.595,
+  "b2": 3.076,
+  "b3": 6.551,
+  "b4": 4.887,
+  "b5": 2.755
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every outreach letter went out by hand \u2014 I wrote it, sent it from my own inbox, then clicked 'sent' just to keep the records honest.",
+   "start_s": 0.5,
+   "end_s": 9.095,
+   "start_f": 15,
+   "end_f": 273
+  },
+  {
+   "beat": "b2",
+   "text": "The CRM tracked everything but sent nothing.",
+   "start_s": 9.395,
+   "end_s": 12.471,
+   "start_f": 282,
+   "end_f": 374
+  },
+  {
+   "beat": "b3",
+   "text": "Now it ships Letter 1 itself, through my own Gmail account \u2014 like a carrier walking it to the mailbox for me.",
+   "start_s": 12.771,
+   "end_s": 19.322,
+   "start_f": 383,
+   "end_f": 580
+  },
+  {
+   "beat": "b4",
+   "text": "A firm that bounces or opts out gets stopped automatically, before I'd ever notice.",
+   "start_s": 19.622,
+   "end_s": 24.509,
+   "start_f": 589,
+   "end_f": 735
+  },
+  {
+   "beat": "b5",
+   "text": "And it never sends more than ten letters a day.",
+   "start_s": 24.809,
+   "end_s": 27.564,
+   "start_f": 744,
+   "end_f": 827
+  }
+ ],
+ "total_s": 29.064,
+ "durationInFrames": 872,
+ "measured_track_s": 27.624,
+ "track": "/root/feature-demos/vo-k32/vo-k32.mp3"
+}

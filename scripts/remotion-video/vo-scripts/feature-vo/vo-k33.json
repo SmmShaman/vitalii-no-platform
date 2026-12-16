@@ -1,0 +1,57 @@
+{
+ "id": "k33",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.713,
+  "b2": 5.187,
+  "b3": 4.773,
+  "b4": 4.209,
+  "b5": 5.64
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Firms I had zero interest in still sat in my list, my map, right next to the ones I actually cared about.",
+   "start_s": 0.5,
+   "end_s": 7.213,
+   "start_f": 15,
+   "end_f": 216
+  },
+  {
+   "beat": "b2",
+   "text": "There was no way to set one aside \u2014 it kept nagging the pipeline for attention anyway.",
+   "start_s": 7.513,
+   "end_s": 12.7,
+   "start_f": 225,
+   "end_f": 381
+  },
+  {
+   "beat": "b3",
+   "text": "Now one click parks it, into a bin or a 'maybe later' pile.",
+   "start_s": 13.0,
+   "end_s": 17.773,
+   "start_f": 390,
+   "end_f": 533
+  },
+  {
+   "beat": "b4",
+   "text": "Like archiving an email instead of leaving it in your inbox forever.",
+   "start_s": 18.073,
+   "end_s": 22.282,
+   "start_f": 542,
+   "end_f": 668
+  },
+  {
+   "beat": "b5",
+   "text": "Anything queued for that firm stops immediately, and a misclick gives you twelve seconds to undo.",
+   "start_s": 22.582,
+   "end_s": 28.222,
+   "start_f": 677,
+   "end_f": 847
+  }
+ ],
+ "total_s": 29.722,
+ "durationInFrames": 892,
+ "measured_track_s": 28.272,
+ "track": "/root/feature-demos/vo-k33/vo-k33.mp3"
+}
