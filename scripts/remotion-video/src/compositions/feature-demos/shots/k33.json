@@ -1,0 +1,21 @@
+{
+  "id": "k33",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klient-lets-you-park-a-firm-in-one-click-bin-it-or-just-say-maybe-later-with-12--k33",
+      "frames": 210,
+      "scroll": [[0, 0], [209, 650]],
+      "mouse": [[0, 500, 220], [100, 560, 300], [209, 520, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 165,
+      "scroll": [[0, 0], [164, 900]],
+      "mouse": [[0, 300, 200], [80, 650, 260], [164, 450, 220]]
+    }
+  ]
+}

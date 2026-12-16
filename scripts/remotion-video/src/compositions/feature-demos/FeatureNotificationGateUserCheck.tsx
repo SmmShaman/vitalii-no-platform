@@ -1,42 +1,40 @@
 // FeatureNotificationGateUserCheck — feature j56 — 1280x720, 979 frames @ 30fps, VOICE-SYNCED.
-// archetype 7 (hero number), mood mint. Motion direction (feature-motion skill).
+// archetype 5 (ledger), mood dawn. Motion direction v2 (feature-motion skill, 2026-10-07).
+// RE-SHOOT (narration and shots/j56.json kept exactly as approved; only the picture changes —
+// the previous cut used archetype 7 hero-number / mood mint, which did not match the brief).
 //
-// One enormous figure owns a full-width band at the top of the frame for the whole
-// clip and morphs — 0 (no threshold, every match sounds the same) -> 2 (two people,
-// one shared inbox) -> 1 (one evening summary line) -> 0 (zero touches on someone
-// else's application) -> 40 (card_notify_min_score, the default threshold, tunable
-// per person). Every beat below it is the evidence: the feature's own page and hub
-// for b1-b3 (shots/j56.json), a drawn handoffExplain for b4 (no public commit is
-// verified for j56, so the mechanism is drawn with the real field names —
-// application.user_id, manual_review — instead of a diff), and a drawn ratio for
-// b5 that holds to the end. Data only from the j56 feature row.
+// Verified public pages: the feature's own page and the features hub (shots/j56.json, 3
+// recordings: page, hub, page2 — all reused unchanged). No commit messages were given for
+// this re-shoot, so b4 stays drawn (handoffExplain, real field names application.user_id /
+// manual_review, no diff shown) — consistent with the existing motion plan.
 //
-// Beat -> effect:
-// b1 15-178    "Weak job matches used to trigger a Telegram alert just as loud as
-//              a perfect fit."
-//              cornerTags over the feature's own page. Hero: 0.
-// b2 178-395   "And once two people shared the same system, nothing stopped an
-//              assistant from touching someone else's application by mistake."
-//              statusFocus over the hub. Hero: 2.
-// b3 395-589   "Now everyone sets their own alert threshold — weak matches land
-//              in one evening summary line instead."
-//              pipelineFlow over the page, scrolled lower. Hero: 1.
-// b4 589-774   "And before acting on any application, the system checks whose
-//              it is, and stops on a mismatch."
-//              handoffExplain, drawn: application.user_id checked before acting,
-//              flags manual_review on a mismatch (no public commit to show). Hero: 0.
-// b5 774-979   "That threshold defaults to forty, tunable per person instead of
-//              fixed for everyone."
-//              ratioBars, drawn, holds to the end. Hero: 40.
+// Persistent element (archetype 5, ledger): a receipt-style column on the right edge that
+// never stops growing — one new line item lands per beat and every earlier one stays lit,
+// so the card is a running tally by the time it reaches the final row, the number the
+// script ends on (40).
 //
-// Persistent element: the hero number band (archetype 7), b1 through b5.
+// Beat → effect (data only from shots/j56.motion.json, kept unchanged):
+// b1 15-178   "Weak job matches used to trigger a Telegram alert just as loud as a perfect fit."
+//             cornerTags over the feature's own page (backdrop "page"). Ledger row 1.
+// b2 178-395  "And once two people shared the same system, nothing stopped an assistant from
+//             touching someone else's application by mistake."
+//             statusFocus over the features hub (backdrop "hub"). Ledger row 2.
+// b3 395-589  "Now everyone sets their own alert threshold — weak matches land in one evening
+//             summary line instead."
+//             pipelineFlow over the feature's page, scrolled lower (backdrop "page2"). Ledger row 3.
+// b4 589-774  "And before acting on any application, the system checks whose it is, and stops
+//             on a mismatch."
+//             handoffExplain, drawn: application.user_id checked before acting, flags
+//             manual_review on a mismatch (no commit given). Ledger row 4.
+// b5 774-979  "That threshold defaults to forty, tunable per person instead of fixed for
+//             everyone."
+//             ratioBars, drawn, holds to the end. Ledger row 5 — the final number, 40.
 
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
-import { tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/j56.json";
 
 const B1 = 15;
@@ -46,121 +44,109 @@ const B4 = 589;
 const B5 = 774;
 const END = 979;
 
-const ACCENT = "#0B7A5A";
-const STAGE = "#0F2017";
+/** Lighter than the mood's base accent (#2563EB), readable on the dark effect plate. */
+const ACCENT = "#6FA8FF";
+/** Solid colour under the dark plate for beats with no backdrop (b4/b5). */
+const PANEL = "#101624";
 
-const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+const CARD_X = 858;
+const CARD_Y = 30;
+const CARD_W = 392;
+const CARD_H = 664;
 
-// handoffExplain (b4) and ratioBars (b5) both leave the band between the hero
-// number (top, y40-~300) and the tech caption (bottom-left, from b4) mostly
-// empty at the measured midpoint frame — a small labelled card per empty band,
-// restating only that beat's own given text, fills them without inventing facts.
-const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
-  from,
-  box,
-  text,
-  sub,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const palette = usePalette();
-  if (frame < from) return null;
-  const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: box.x,
-        top: box.y,
-        width: box.w,
-        height: box.h,
-        background: palette.card,
-        border: `2px solid ${ACCENT}`,
-        borderRadius: 6,
-        boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        opacity: t,
-        fontFamily,
-      }}
-    >
-      <div style={{ fontSize: 20, fontWeight: 800, color: palette.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
-      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#9CA8BD", marginTop: 4, letterSpacing: 1 }}>{sub}</div>}
-    </div>
-  );
-};
+type Row = { at: number; label: string; value: string; tone: "danger" | "success" | "accent" };
 
-const Hero: React.FC = () => {
+const ROWS: Row[] = [
+  { at: B1 + 6, label: "Match volume", value: "Same for all", tone: "danger" },
+  { at: B2 + 6, label: "Shared inbox", value: "Unsafe", tone: "danger" },
+  { at: B3 + 6, label: "Alert routing", value: "1 / evening", tone: "success" },
+  { at: B4 + 6, label: "Ownership check", value: "Enforced", tone: "success" },
+  { at: B5 + 6, label: "Alert threshold", value: "40", tone: "accent" },
+];
+
+/** The ledger card (archetype 5) — persistent from B1, rows accumulate, never removed. */
+const Ledger: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
   if (frame < B1) return null;
-
-  const { value, caption, color } =
-    frame < B2
-      ? { value: "0", caption: "no threshold — every match sounds the same", color: P.danger }
-      : frame < B3
-      ? { value: "2", caption: "two people, one shared inbox", color: P.danger }
-      : frame < B4
-      ? { value: "1", caption: "one evening summary line instead of pings", color: P.accent }
-      : frame < B5
-      ? { value: "0", caption: "zero touches on someone else's application", color: P.success }
-      : { value: "40", caption: "card_notify_min_score — tunable per person", color: P.success };
+  const rowH = (CARD_H - 96) / ROWS.length;
 
   return (
-    <div style={{ position: "absolute", left: 0, top: 40, width: 1280, textAlign: "center", fontFamily }}>
-      <div style={{ fontSize: 210, fontWeight: 800, lineHeight: 1, color }}>{value}</div>
-      <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, marginTop: 8 }}>{caption}</div>
+    <div style={{ position: "absolute", left: CARD_X, top: CARD_Y, width: CARD_W, height: CARD_H, fontFamily }}>
+      <Arrive at={B1 + 2} kind="wipe" box={{ x: CARD_X, y: CARD_Y, w: CARD_W, h: CARD_H }} dur={0.4}>
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: CARD_W,
+            height: CARD_H,
+            background: P.card,
+            borderRadius: 6,
+            border: `1px solid ${P.border}`,
+            boxShadow: "8px 8px 0 rgba(0,0,0,0.45)",
+          }}
+        />
+      </Arrive>
+
+      <Arrive at={B1 + 2} kind="wipe" box={{ x: CARD_X, y: CARD_Y, w: CARD_W, h: 70 }} dur={0.4}>
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: CARD_W,
+            height: 70,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 22px",
+            borderBottom: `2px solid ${P.border}`,
+          }}
+        >
+          <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 1.2, color: P.muted }}>ALERT LEDGER</div>
+        </div>
+      </Arrive>
+
+      {ROWS.map((row, i) => {
+        if (frame < row.at) return null;
+        const y = 86 + i * rowH;
+        const isFinal = row.tone === "accent";
+        const color = row.tone === "danger" ? P.danger : row.tone === "success" ? P.success : P.accent;
+        return (
+          <Arrive key={row.label} at={row.at} kind="rise" box={{ x: CARD_X, y: CARD_Y + y, w: CARD_W, h: rowH }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 22,
+                top: y,
+                width: CARD_W - 44,
+                height: rowH - 16,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                padding: isFinal ? "8px 16px" : "0",
+                background: isFinal ? P.accentBg : "transparent",
+                border: isFinal ? `2px solid ${P.accentEdge}` : "none",
+                borderRadius: isFinal ? 6 : 0,
+                boxSizing: "border-box",
+              }}
+            >
+              <div style={{ fontSize: 14, fontWeight: 600, color: P.muted }}>{row.label}</div>
+              <div style={{ fontSize: isFinal ? 30 : 20, fontWeight: 800, color, marginTop: 4 }}>{row.value}</div>
+            </div>
+          </Arrive>
+        );
+      })}
     </div>
-  );
-};
-
-const ProductPlate: React.FC = () => {
-  const frame = useCurrentFrame();
-  const P = usePalette();
-  if (frame < B1 || frame >= B3) return null;
-  return (
-    <Arrive at={B1 + 4} kind="wipe" box={{ x: 20, y: 4, w: 420, h: 32 }} dur={0.4}>
-      <div style={{ position: "absolute", left: 20, top: 4, fontSize: 14, fontWeight: 700, color: P.muted, fontFamily }}>
-        JobBot — applies to jobs in Norway on its own
-      </div>
-    </Arrive>
-  );
-};
-
-const TechCaption: React.FC = () => {
-  const frame = useCurrentFrame();
-  const P = usePalette();
-  if (frame < B4) return null;
-  return (
-    <Arrive at={B4 + 4} kind="rise" box={{ x: 24, y: 672, w: 330, h: 32 }} dur={0.4}>
-      <div
-        style={{
-          position: "absolute",
-          left: 24,
-          top: 672,
-          padding: "5px 10px",
-          borderRadius: 4,
-          background: P.accentBg,
-          border: `1px solid ${P.accentEdge}`,
-          fontSize: 12,
-          fontWeight: 700,
-          color: P.accent,
-          fontFamily,
-        }}
-      >
-        card_notify_min_score — the per-user alert threshold
-      </div>
-    </Arrive>
   );
 };
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
+  const P = usePalette();
   return (
-    <AbsoluteFill style={{ background: STAGE }}>
-      {/* b1 — the problem: every match sounds the same */}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${P.bgTop}, ${P.bgBottom})` }}>
+      {/* b1 — alerts land the same regardless of match quality, over the feature's own page */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
       <MotionInsert
         effect="cornerTags"
@@ -174,7 +160,7 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b2 — nothing stopped a mistaken touch on a shared system */}
+      {/* b2 — a shared inbox risks touching someone else's application, over the hub */}
       {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2} hold={B3 - B2} />}
       <MotionInsert
         effect="statusFocus"
@@ -191,7 +177,7 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b3 — the fix: weak matches land in one evening summary line */}
+      {/* b3 — weak matches now route to an evening summary, over the page scrolled lower */}
       {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B3} hold={B4 - B3} />}
       <MotionInsert
         effect="pipelineFlow"
@@ -205,13 +191,14 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b4 — the mechanism: application.user_id check before acting, stops on a mismatch (no public commit to show) */}
+      {/* b4 — ownership check before acting, drawn (no public commit for this sentence) */}
       <MotionInsert
         effect="handoffExplain"
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
         plate={0.7}
+        base={PANEL}
         data={{
           from: "Any assistant could act",
           to: "application.user_id checked first",
@@ -220,17 +207,15 @@ const Inner: React.FC = () => {
           points: ["Checks application.user_id against the operator", "Flags manual_review on a mismatch"],
         }}
       />
-      <FillBand from={B4 + 40} box={{ x: 150, y: 340, w: 980, h: 80 }} text="BEFORE → NOW" />
-      <FillBand from={B4 + 55} box={{ x: 150, y: 560, w: 620, h: 72 }} text="Flags manual_review on a mismatch" />
 
-      {/* b5 — the result: default threshold 40, tunable per person, holds to the end */}
+      {/* b5 — the default threshold, the number the script ends on, holds to the end */}
       <MotionInsert
         effect="ratioBars"
         from={B5}
         dur={END - B5}
         accent={ACCENT}
         plate={0.7}
-        base={STAGE}
+        base={PANEL}
         data={{
           title: "Alert threshold",
           a: { label: "Default", value: 40 },
@@ -239,18 +224,14 @@ const Inner: React.FC = () => {
           caption: "Tunable per person",
         }}
       />
-      <FillBand from={B5 + 40} box={{ x: 150, y: 340, w: 980, h: 80 }} text="Alert threshold" />
-      <FillBand from={B5 + 55} box={{ x: 150, y: 560, w: 980, h: 72 }} text="40 default, 75 power user — tunable per person" />
 
-      <ProductPlate />
-      <TechCaption />
-      <Hero />
+      <Ledger />
     </AbsoluteFill>
   );
 };
 
 export const FeatureNotificationGateUserCheck: React.FC = () => (
-  <PaletteProvider value={MOODS.mint}>
+  <PaletteProvider value={MOODS.dawn}>
     <Inner />
   </PaletteProvider>
 );

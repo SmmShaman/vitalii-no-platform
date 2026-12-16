@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureKlientLetsYouParkK33 } from "./compositions/feature-demos/FeatureKlientLetsYouParkK33";
+import { FeatureKlientCanActuallySendK32 } from "./compositions/feature-demos/FeatureKlientCanActuallySendK32";
 import { FeatureKlientLetsYouPreviewK24 } from "./compositions/feature-demos/FeatureKlientLetsYouPreviewK24";
 import { FeatureClickingSendOneFirmK27 } from "./compositions/feature-demos/FeatureClickingSendOneFirmK27";
 import { FeatureKlientsFirmCardShrinksK30 } from "./compositions/feature-demos/FeatureKlientsFirmCardShrinksK30";
@@ -402,6 +404,8 @@ import { FeatureHomeworkPointsStraightPageB88 } from "./compositions/feature-dem
 import { FeatureElvarikasInterfaceGetsRealE04 } from "./compositions/feature-demos/FeatureElvarikasInterfaceGetsRealE04";
 import { FeatureDadsRealGpsHoursB87 } from "./compositions/feature-demos/FeatureDadsRealGpsHoursB87";
 import { FeatureEverySchoolSubjectDayB86 } from "./compositions/feature-demos/FeatureEverySchoolSubjectDayB86";
+import { FeatureTapKioskCalendarOpensB85 } from "./compositions/feature-demos/FeatureTapKioskCalendarOpensB85";
+import { FeatureFourKidsOneBankidB79 } from "./compositions/feature-demos/FeatureFourKidsOneBankidB79";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -3984,6 +3988,42 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureEverySchoolSubjectDayB86"
         component={FeatureEverySchoolSubjectDayB86}
         durationInFrames={863}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureTapKioskCalendarOpensB85"
+        component={FeatureTapKioskCalendarOpensB85}
+        durationInFrames={913}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureFourKidsOneBankidB79"
+        component={FeatureFourKidsOneBankidB79}
+        durationInFrames={968}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientLetsYouParkK33"
+        component={FeatureKlientLetsYouParkK33}
+        durationInFrames={892}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientCanActuallySendK32"
+        component={FeatureKlientCanActuallySendK32}
+        durationInFrames={872}
         fps={30}
         width={1280}
         height={720}

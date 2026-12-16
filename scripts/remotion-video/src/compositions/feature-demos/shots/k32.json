@@ -1,0 +1,21 @@
+{
+  "id": "k32",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/klient-can-now-actually-send-letter-1-itself-through-the-owners-gmail-or-sendcor-k32",
+      "frames": 267,
+      "scroll": [[0, 0], [266, 700]],
+      "mouse": [[0, 500, 220], [130, 580, 300], [266, 520, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 101,
+      "scroll": [[0, 0], [100, 500]],
+      "mouse": [[0, 300, 200], [50, 650, 260], [100, 450, 220]]
+    }
+  ]
+}

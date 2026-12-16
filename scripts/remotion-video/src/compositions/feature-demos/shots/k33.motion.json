@@ -1,0 +1,47 @@
+{
+  "id": "k33",
+  "composition": "FeatureKlientLetsYouParkK33",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Dead leads clutter everything",
+        "tags": ["Same list", "Same map", "Same counts", "No way to hide them"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "No way to set one aside",
+        "line2": "it just kept nagging the pipeline",
+        "keywords": ["nagging", "pipeline"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "drawn",
+      "note": "LogWindow: the park action firing in the pipeline, built from solution_en/result_en (no public VPS log for this product)."
+    },
+    {
+      "beat": "b4",
+      "effect": "drawn",
+      "note": "Metaphor beat (archiving an email) — archetype ribbon only, no backdrop."
+    },
+    {
+      "beat": "b5",
+      "effect": "ratioBars",
+      "backdrop": null,
+      "data": {
+        "title": "Undo window, before vs now",
+        "a": { "label": "Before", "value": 0 },
+        "b": { "label": "Now", "value": 12 },
+        "unit": "s",
+        "caption": "12s to catch a misclick"
+      }
+    }
+  ]
+}
