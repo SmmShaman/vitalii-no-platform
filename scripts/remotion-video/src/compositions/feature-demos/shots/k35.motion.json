@@ -1,0 +1,23 @@
+{
+  "id": "k35",
+  "composition": "FeatureKlientsCampaignsSplitIntoK35",
+  "beats": [
+    {"beat": "b1", "effect": "keywordCaption", "backdrop": "page",
+     "data": {"line1": "A cabin stay or boat trip isn't a product",
+              "line2": "it got judged like one anyway",
+              "keywords": ["isn't a product", "judged like one"]}},
+    {"beat": "b2", "effect": "cornerTags", "backdrop": "hub",
+     "data": {"statement": "Right photo, still blocked",
+              "tags": ["No product object", "Wrong check applied", "Still blocked anyway", "Applied to everyone"]}},
+    {"beat": "b3", "effect": "handoffExplain", "backdrop": "page2",
+     "data": {"from": "One check, every campaign", "to": "Two kinds, own checks",
+              "fromLabel": "BEFORE", "toLabel": "NOW",
+              "points": ["Product or experience tag", "Right inside existing schema", "Each gets its own checks"]},
+     "evidence": "eb1dc51 — feat(campaign): two kinds of campaigns, product and experience"},
+    {"beat": "b4", "effect": "pipelineFlow", "backdrop": null,
+     "data": {"steps": ["Guest's own experience photos", "Skip product-object check", "Skip price-in-frame check", "Published as campaign"],
+              "result": "No product checks applied"}},
+    {"beat": "b5", "effect": "drawn",
+     "note": "archetype element resolves: both lanes (product/experience) get their own RUBRIC badge + LogWindow shows the tag and the skip actually applied"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "k36",
+  "composition": "FeatureKlientsDirectorCanReadK36",
+  "beats": [
+    {"beat": "b1", "effect": "keywordCaption", "backdrop": "page",
+     "data": {"line1": "A firm's site held one more page", "line2": "the director had no way to go get it",
+              "keywords": ["one more page", "no way"]}},
+    {"beat": "b2", "effect": "cornerTags", "backdrop": "hub",
+     "data": {"statement": "A card never said which rule made it",
+              "tags": ["No rule shown", "No version shown", "Outdated? unknown", "Found by digging logs"]}},
+    {"beat": "b3", "effect": "handoffExplain", "backdrop": "page2",
+     "data": {"from": "No way to fetch extra page", "to": "read-page order",
+              "fromLabel": "BEFORE", "toLabel": "NOW",
+              "points": ["One extra page, same firm's host", "Capped per incident", "Capped per day"]}},
+    {"beat": "b4", "effect": "statusFocus", "backdrop": null,
+     "data": {"title": "On every card now",
+              "claims": [{"text": "Which rule built this card", "verdict": "yes"},
+                         {"text": "How far behind it is", "verdict": "yes"},
+                         {"text": "Visible at a glance now", "verdict": "yes"}]}},
+    {"beat": "b5", "effect": "drawn",
+     "note": "archetype element branches into kept/flagged + LogWindow: photos under 120px flagged with a reason instead of vanishing"}
+  ]
+}

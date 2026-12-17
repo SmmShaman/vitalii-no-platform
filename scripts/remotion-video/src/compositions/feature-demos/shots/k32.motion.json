@@ -28,23 +28,24 @@
     },
     {
       "beat": "b4",
-      "effect": "funnelAbsorption",
+      "effect": "statusFocus",
       "backdrop": null,
       "data": {
-        "inputs": ["Bounces", "Opts out"],
-        "result": "Sending stopped automatically"
+        "title": "What happens on a bad signal",
+        "claims": [
+          { "text": "A bounce stops it automatically", "verdict": "yes" },
+          { "text": "An opt-out stops it automatically", "verdict": "yes" },
+          { "text": "You have to notice first", "verdict": "no" }
+        ]
       }
     },
     {
       "beat": "b5",
-      "effect": "ratioBars",
+      "effect": "titleTakeover",
       "backdrop": null,
       "data": {
-        "title": "Letters per day, before vs now",
-        "a": { "label": "Before", "value": 0 },
-        "b": { "label": "Now", "value": 10 },
-        "unit": "a day",
-        "caption": "Never more than 10 letters a day"
+        "title": "Never more than 10 letters a day",
+        "kicker": "A hard cap, enforced automatically"
       }
     }
   ]

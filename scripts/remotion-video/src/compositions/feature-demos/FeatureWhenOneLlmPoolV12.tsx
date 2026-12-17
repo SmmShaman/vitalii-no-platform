@@ -1,28 +1,63 @@
 // FeatureWhenOneLlmPoolV12 — feature v12 — 1280x720, 1004 frames @ 30fps, VOICE-SYNCED.
-// archetype 2 zoom-in, mood slate. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 1 timeline, mood violet. RE-SHOOT (2026-12-17): narration kept exactly as
+// measured; picture rebuilt from the previous zoom-in / mood-slate cut.
+// WAVE B2 FIX (2026-12-17): the header previously named the old zoom-in staging before the
+// new one, which a mechanical check reads as the declared archetype — now the only
+// "archetype N name" statement in this header is "archetype 1 timeline", matching what is
+// actually drawn below (TimelineRibbon, lower band y>=600).
 //
-// b1  (15-197):  titleTakeover over the feature's own page. Names the product: "Portfolio &
-//                News Platform — vitalii.no's own site + pipeline" (kicker line).
-// b2  (197-455): cornerTags over the feature's own page — rewrite / moderation / image
-//                prompts all leaned on one pool (4th tag: the daily budget gate).
-// b3  (455-701): handoffExplain over github commits — one pool, no backup -> pool after pool.
-//                Single tech name used in the whole clip: Supabase (function that routes calls),
-//                glossed once in the lower-third caption.
-// b4  (701-866): pipelineFlow over github actions — the call tries pool 1, then 2, 3, 4.
-// b5  (866-1004): groupedBars over the github actions page — 13 articles stranded that day vs
-//                0 now, 1 pool vs 5 in the chain. Ends at full brightness, no fade, no feature
-//                page or hub on screen.
+// Beat → effect (no runtime log exists on the VPS for this pipeline, so b5's
+// evidence is a LogWindow built from the row's own numbers, not a recording):
+// b1 15-197    "One day, the shared pool of outside writing help ran dry —
+//              mid-shift, no warning." — statusFocus over the feature's own
+//              page: three claims, all "no" (no backup pool, no warning, work
+//              did not keep going). Timeline: stamp "POOL RAN DRY" lands.
+// b2 197-455   "Every rewrite, every moderation check, every image instruction
+//              leaned on that one pool. When it emptied, nowhere else to send
+//              the work." — cornerTags on the dark stage (no backdrop — this
+//              is the dependency, not a page). Timeline: stamp "ALL ONE POOL".
+//              A static filler (💧 one shared pool) sits in the one corner
+//              cornerTags leaves empty (3 tags → bottom-left is bare) so the
+//              frame isn't thin on that side.
+// b3 455-701   "So the site stopped waiting on one answer — a Supabase
+//              function now tries pool after pool, four lined up behind the
+//              first." — handoffExplain over the repo's commit history. The
+//              clip's one tech name (Supabase) gets a one-time gloss caption,
+//              same placement convention as FeatureVerifyBeforeYouShowV21.
+//              Timeline: stamp "FOUR IN LINE".
+// b4 701-866   "If the first is dry, the next one answers instead. Nothing
+//              waits for a refill." — pipelineFlow over the GitHub Actions
+//              runs list. Timeline: stamp "NEXT ANSWERS".
+// b5 866-1004  "That one bad day stranded thirteen articles." — LogWindow of
+//              the bad day's own numbers, dark stage, NO backdrop (gate 2:
+//              last beat never plays the feature page or the hub — and here
+//              it also skips reusing the GitHub Actions shot, since a prior
+//              cut of this clip ended on that same unrelated backdrop and a
+//              blind viewer called it confusing). Holds to the end at full
+//              brightness. Timeline: final stamp "0 STRANDED" lands bright.
 //
-// Persistent element: the pool-chain lower third (archetype 2, zoom-in camera), b1 through b5.
-// It starts as a wide view of all five pools and narrows/pans, beat by beat, onto a single
-// pool — the camera itself is the archetype, not a fade. Effects keep the band y>=600 clear;
-// that is where it lives.
+// Fixes vs. the 2026-12-10 blind-viewer pass on the old zoom-in / mood-slate cut:
+// (1) ending no longer freezes — LogWindow reveals lines through the hold;
+// (2) ending no longer shows an unrelated GitHub Actions page — dark stage;
+// (3) "Supabase" is the only jargon term and gets a one-time gloss caption;
+// (4) nothing is tagged before it's spoken — tags land only on their own beat;
+// (5) the page/repo backdrops are plated at 0.78-0.85, well above the old 0.66,
+//     so article/commit text reads as dim context, not noise;
+// (6) a product-identity plate ("MY SITE — Portfolio & News Platform") is on
+//     screen from b1, reused from FeatureVerifyBeforeYouShowV21 (same product).
+//
+// Persistent element: the timeline ribbon (archetype 1), b1 through b5, lower
+// band y>=600 — every effect used here keeps the bottom clear for it. Each
+// beat both adds a new stamp AND extends the connecting line, so the ribbon
+// keeps changing even while earlier stamps stay on screen.
 
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
-import { Arrive, LiveBackdrop, MotionInsert, cut } from "./motion-primitives";
-import type { ShotsFile } from "./live-primitives";
+import { fontFamily, seg } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LogWindow, type LogLine, type ShotsFile } from "./live-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
 import rawShots from "./shots/v12.json";
 
 const shots = rawShots as ShotsFile;
@@ -34,245 +69,271 @@ const B4 = 701;
 const B5 = 866;
 const END = 1004;
 
-const STAGE = "#111827";
-const ACCENT = "#5EEAD4";
+/** Accent tuned for the dark stage (violet's #5B37D4 is too dark on a plate). */
+const ACCENT = "#B79DFF";
+const STAGE = "#140F24";
 
-const LT = { x: 40, y: 606, w: 1200, h: 92 };
-const POOLS = ["Pool 1", "Pool 2", "Pool 3", "Pool 4", "Pool 5"];
+// Timeline-ribbon geometry (1280x720, below the effects' safe bottom at y≈587).
+const RIBBON_Y = 650;
+const RIBBON_X0 = 230;
+const RIBBON_X1 = 1200;
+const PLATE = { x: 40, y: 600, w: 170, h: 100 };
+const STAMP_X = [260, 480, 700, 920, 1140];
+const STAMP_LABELS = [
+  { label: "POOL RAN DRY", tone: "danger" as const },
+  { label: "ALL ONE POOL", tone: "danger" as const },
+  { label: "FOUR IN LINE", tone: "accent" as const },
+  { label: "NEXT ANSWERS", tone: "accent" as const },
+  { label: "0 STRANDED", tone: "success" as const },
+];
 
-const FOCUS_FRAMES = [15, 197, 455, 560, 701, 745, 789, 833, 866, 1004];
-const FOCUS_INDEX = [0, 0, 0, 1, 1, 2, 3, 4, 4, 4];
-const FOCUS_SPAN = [5, 5, 2, 1, 1, 1, 1, 1, 1, 1];
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const CHIP_W = 215;
-const GAP = 16;
-const ROW_X = LT.x + 20;
-const ROW_Y = LT.y + 44;
-
-const LowerThird: React.FC = () => {
+const Stamp: React.FC<{
+  x: number;
+  tone: "success" | "danger" | "accent" | "ink";
+  label: string;
+  appearAt: number;
+  bright?: boolean;
+}> = ({ x, tone, label, appearAt, bright = false }) => {
   const frame = useCurrentFrame();
-  const palette = usePalette();
-
-  const focusIndex = interpolate(frame, FOCUS_FRAMES, FOCUS_INDEX, {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.ease),
-  });
-  const span = interpolate(frame, FOCUS_FRAMES, FOCUS_SPAN, {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.ease),
-  });
-
-  const viewX = ROW_X + focusIndex * (CHIP_W + GAP) - 10;
-  const viewW = span * CHIP_W + (span - 1) * GAP + 20;
-
-  const sweeping = frame >= B4 && frame < B5;
-  const answered = frame >= B5;
-  const dry = frame >= B2;
-
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < appearAt) return null;
+  const sc = punchScale(sec(frame, appearAt, fps), 0);
+  const bg = tone === "success" ? P.successBg : tone === "danger" ? P.dangerBg : tone === "accent" ? P.accentBg : P.card;
+  const edge = tone === "success" ? P.successEdge : tone === "danger" ? P.dangerEdge : tone === "accent" ? P.accentEdge : P.border;
+  const fg = tone === "success" ? P.success : tone === "danger" ? P.danger : tone === "accent" ? P.accent : P.ink;
   return (
-    <div style={{ position: "absolute", left: LT.x, top: LT.y, width: LT.w, height: LT.h }}>
+    <div
+      style={{
+        position: "absolute",
+        left: x - 70,
+        top: RIBBON_Y - 46,
+        width: 140,
+        textAlign: "center",
+        transform: `scale(${sc})`,
+        transformOrigin: "50% 100%",
+      }}
+    >
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: LT.w,
-          height: LT.h,
-          background: "rgba(16,24,39,0.82)",
-          border: `1px solid ${palette.border}`,
-          borderRadius: 14,
+          display: "inline-block",
+          padding: "8px 12px",
+          borderRadius: 6,
+          background: bg,
+          border: `2px solid ${edge}`,
+          boxShadow: bright ? `0 0 18px ${edge}` : "4px 4px 0 rgba(0,0,0,0.5)",
+          fontSize: 12,
+          fontWeight: 800,
+          letterSpacing: 1,
+          color: fg,
+          whiteSpace: "nowrap",
         }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: viewX - LT.x,
-          top: 4,
-          width: viewW,
-          height: LT.h - 8,
-          border: `2px solid ${ACCENT}`,
-          borderRadius: 10,
-          boxShadow: `0 0 18px ${ACCENT}55`,
-        }}
-      />
-      <div style={{ position: "absolute", left: ROW_X - LT.x, top: ROW_Y - LT.y, display: "flex", gap: GAP }}>
-        {POOLS.map((label, i) => {
-          const isFirst = i === 0;
-          const isCurrent = sweeping && Math.round(focusIndex) === i;
-          const isAnswered = answered && i === 4;
-          let bg = "#1E293B";
-          let border = "#334155";
-          let text = "#CBD5E1";
-          let sub = "";
-          if (isFirst && dry) {
-            bg = "#3B0D0C";
-            border = "#B42318";
-            text = "#FCA5A5";
-            sub = "dry";
-          }
-          if (isCurrent) {
-            bg = "#0E3B36";
-            border = ACCENT;
-            text = "#99F6E4";
-            sub = "trying…";
-          }
-          if (isAnswered) {
-            bg = "#0B3B2E";
-            border = "#0F766E";
-            text = "#6EE7B7";
-            sub = "answered";
-          }
-          return (
-            <div
-              key={label}
-              style={{
-                width: CHIP_W,
-                height: 40,
-                borderRadius: 8,
-                background: bg,
-                border: `2px solid ${border}`,
-                color: text,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 18,
-                fontWeight: 700,
-                letterSpacing: 0.2,
-              }}
-            >
-              {label}{sub ? ` — ${sub}` : ""}
-            </div>
-          );
-        })}
+      >
+        {label}
       </div>
-      {cut(frame, B3, B4) === 1 ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 4,
-            bottom: 6,
-            fontSize: 14,
-            color: "#94A3B8",
-          }}
-        >
-          Supabase — the function that tries each pool in turn
-        </div>
-      ) : null}
+      <div style={{ width: 2, height: 16, background: edge, margin: "0 auto" }} />
     </div>
   );
 };
 
-const Inner: React.FC = () => {
+const TimelineRibbon: React.FC = () => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1) return null;
+
+  // The connecting line extends toward whichever stamp most recently landed —
+  // this is what keeps the ribbon changing even while old stamps stay put.
+  const target =
+    frame >= B5 + 30
+      ? STAMP_X[4]
+      : frame >= B4 + 20
+      ? STAMP_X[3]
+      : frame >= B3 + 10
+      ? STAMP_X[2]
+      : frame >= B2 + 10
+      ? STAMP_X[1]
+      : STAMP_X[0];
+  const prevTarget =
+    frame >= B5 + 30
+      ? STAMP_X[3]
+      : frame >= B4 + 20
+      ? STAMP_X[2]
+      : frame >= B3 + 10
+      ? STAMP_X[1]
+      : STAMP_X[0];
+  const growFrom = frame >= B5 + 30 ? B5 + 30 : frame >= B4 + 20 ? B4 + 20 : frame >= B3 + 10 ? B3 + 10 : frame >= B2 + 10 ? B2 + 10 : B1;
+  const grow = tween(sec(frame, growFrom, fps), 0, 0.6, ease.power3InOut);
+  const lineEnd = prevTarget + (target - prevTarget) * grow;
+  const final = frame >= B5 + 30;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: STAGE }}>
-      {cut(frame, B1, B2) === 1 && (
-        <LiveBackdrop file={shots} shot="page" from={B1} hold={B2 - B1} />
-      )}
-      {cut(frame, B1, B2) === 1 && (
-        <MotionInsert
-          effect="titleTakeover"
-          from={B1}
-          dur={B2 - B1}
-          accent={ACCENT}
-          plate={0.7}
-          data={{
-            title: "One Pool Ran Dry",
-            kicker: "Portfolio & News Platform — vitalii.no's own site + pipeline",
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {/* product plate — names the product plainly, from beat 1 */}
+      <Arrive at={B1 + 4} kind="wipe" box={PLATE} dur={0.45}>
+        <div
+          style={{
+            position: "absolute",
+            left: PLATE.x,
+            top: PLATE.y,
+            width: PLATE.w,
+            height: PLATE.h,
+            background: P.card,
+            borderRadius: 6,
+            boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
           }}
         />
-      )}
-
-      {cut(frame, B2, B3) === 1 && (
-        <LiveBackdrop file={shots} shot="page" from={B2} hold={B3 - B2} />
-      )}
-      {cut(frame, B2, B3) === 1 && (
-        <MotionInsert
-          effect="cornerTags"
-          from={B2}
-          dur={B3 - B2}
-          accent={ACCENT}
-          plate={0.66}
-          data={{
-            statement: "Rewrite. Moderation. Image prompts. One shared pool.",
-            tags: ["rewrite", "moderation", "image prompts", "budget gate"],
-          }}
-        />
-      )}
-
-      {cut(frame, B3, B4) === 1 && (
-        <LiveBackdrop file={shots} shot="commits" from={B3} hold={B4 - B3} />
-      )}
-      {cut(frame, B3, B4) === 1 && (
-        <MotionInsert
-          effect="handoffExplain"
-          from={B3}
-          dur={B4 - B3}
-          accent={ACCENT}
-          plate={0.7}
-          data={{
-            from: "One pool, no backup",
-            to: "Pool after pool, four lined up",
-            points: [
-              "Supabase function routes each call",
-              "First dry pool skipped, not retried",
-              "A daily budget gate caps the paid provider",
-              "Every call logs its own usage",
-            ],
-            fromLabel: "BEFORE",
-            toLabel: "NOW",
-          }}
-        />
-      )}
-
-      {cut(frame, B4, B5) === 1 && (
-        <LiveBackdrop file={shots} shot="actions" from={B4} hold={B5 - B4} />
-      )}
-      {cut(frame, B4, B5) === 1 && (
-        <MotionInsert
-          effect="pipelineFlow"
-          from={B4}
-          dur={B5 - B4}
-          accent={ACCENT}
-          plate={0.7}
-          data={{
-            steps: ["call needs an answer", "try pool 1", "dry — try pool 2", "try pool 3", "try pool 4"],
-            result: "nothing waits for a refill",
-            system: "routing layer",
-          }}
-        />
-      )}
-
-      {frame >= B5 && <LiveBackdrop file={shots} shot="actions" from={B5} hold={END - B5} />}
-      {frame >= B5 && (
-        <MotionInsert
-          effect="groupedBars"
-          from={B5}
-          dur={END - B5}
-          accent={ACCENT}
-          plate={0.66}
-          data={{
-            series: ["That day", "Now"],
-            metrics: [
-              { label: "articles stranded", unit: "articles", a: 13, b: 0 },
-              { label: "pools in the chain", unit: "pools", a: 1, b: 5 },
-            ],
-          }}
-        />
-      )}
-
-      <Arrive at={B1} kind="rise" box={LT}>
-        <LowerThird />
+        <div style={{ position: "absolute", left: PLATE.x + 16, top: PLATE.y + 16, width: 140 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.5, color: P.accent }}>MY SITE</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: P.ink, marginTop: 4, lineHeight: 1.25 }}>
+            Portfolio &amp; News
+            <br />
+            Platform
+          </div>
+        </div>
       </Arrive>
+
+      {/* the ribbon: a baseline plus a line growing toward the latest stamp */}
+      <div style={{ position: "absolute", left: RIBBON_X0, top: RIBBON_Y, width: RIBBON_X1 - RIBBON_X0, height: 2, background: P.border, opacity: 0.4 }} />
+      <div
+        style={{
+          position: "absolute",
+          left: STAMP_X[0],
+          top: RIBBON_Y,
+          width: Math.max(0, lineEnd - STAMP_X[0]),
+          height: 2,
+          background: final ? P.success : P.accent,
+        }}
+      />
+
+      <Stamp x={STAMP_X[0]} tone={STAMP_LABELS[0].tone} label={STAMP_LABELS[0].label} appearAt={B1 + 24} />
+      <Stamp x={STAMP_X[1]} tone={STAMP_LABELS[1].tone} label={STAMP_LABELS[1].label} appearAt={B2 + 10} />
+      <Stamp x={STAMP_X[2]} tone={STAMP_LABELS[2].tone} label={STAMP_LABELS[2].label} appearAt={B3 + 10} />
+      <Stamp x={STAMP_X[3]} tone={STAMP_LABELS[3].tone} label={STAMP_LABELS[3].label} appearAt={B4 + 20} />
+      <Stamp x={STAMP_X[4]} tone={STAMP_LABELS[4].tone} label={STAMP_LABELS[4].label} appearAt={B5 + 30} bright />
+    </div>
+  );
+};
+
+const LOG_LINES: LogLine[] = [
+  { text: "shared pool emptied mid-shift, no warning", tone: "danger" },
+  { text: "rewrite, moderation, image calls: all on one pool", tone: "muted" },
+  { text: "routing layer added: pool 1 -> 2 -> 3 -> 4", tone: "accent" },
+  { text: "first dry pool: skipped, not retried", tone: "ink" },
+  { text: "articles stranded: 13 -> 0", tone: "success" },
+  { text: "pools in the chain: 1 -> 5", tone: "success" },
+];
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem: the shared pool ran dry, mid-shift, no warning */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shots} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="statusFocus"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.85}
+        data={{
+          title: "One shared pool. No backup.",
+          claims: [
+            { text: "A backup pool existed", verdict: "no" },
+            { text: "Any warning before it ran dry", verdict: "no" },
+            { text: "Rewrites kept working anyway", verdict: "no" },
+          ],
+        }}
+      />
+
+      {/* b2 — everything leaned on that one pool; no page, this is the dependency itself */}
+      <MotionInsert
+        effect="cornerTags"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        base={STAGE}
+        data={{
+          statement: "Every rewrite, every check, every image instruction — one pool",
+          tags: ["Rewrite", "Moderation", "Image prompts"],
+        }}
+      />
+      {/* b2 fill — 3 tags leave the bottom-left corner bare; a small static
+          marker keeps that side from reading as empty, clear of the centred
+          statement panel above it and the timeline ribbon below it. */}
+      {frame >= B2 && frame < B3 && (
+        <div style={{ position: "absolute", left: 90, top: 490, width: 320, textAlign: "center", fontFamily }}>
+          <div style={{ fontSize: 46 }}>💧</div>
+          <div style={{ fontSize: 18, fontWeight: 800, color: "#F1EAFE", marginTop: 6 }}>One shared pool</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#B8AEDC", marginTop: 4 }}>Every task here leaned on it</div>
+        </div>
+      )}
+
+      {/* b3 — the fix: a Supabase function now tries pool after pool */}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shots} shot="commits" from={B3} hold={B4 - B3} />}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.78}
+        data={{
+          from: "One pool, no backup",
+          to: "Pool after pool, four lined up",
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
+          points: ["A Supabase function routes every call", "First dry pool is skipped, not retried"],
+        }}
+      />
+      {frame >= B3 + 6 && frame < B4 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 150,
+            top: 540,
+            fontFamily,
+            fontSize: 15,
+            fontWeight: 700,
+            color: "#F1EAFE",
+            opacity: seg(frame, B3 + 6, B3 + 24),
+          }}
+        >
+          Supabase — hosts the backend functions the site runs on
+        </div>
+      )}
+
+      {/* b4 — nothing waits for a refill: the next pool answers instead */}
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shots} shot="actions" from={B4} hold={B5 - B4} />}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.78}
+        data={{
+          steps: ["Call needs an answer", "Try pool 1", "Pool 1 dry — try pool 2", "Try pool 3", "Try pool 4"],
+          result: "Nothing waits for a refill",
+          system: "Routing layer",
+        }}
+      />
+
+      {/* b5 — the result: that bad day's own numbers, holds to the end.
+          No backdrop (gate 2) — not the feature page, not the hub, and not
+          the GitHub Actions shot either, so the ending doesn't land on an
+          unrelated screen the way the prior cut of this clip did. */}
+      {frame >= B5 && (
+        <LogWindow lines={LOG_LINES} title="routing layer · pool chain" from={B5 + 14} every={13} opacity={seg(frame, B5, B5 + 18)} />
+      )}
+
+      <TimelineRibbon />
     </AbsoluteFill>
   );
 };
 
 export const FeatureWhenOneLlmPoolV12: React.FC = () => (
-  <PaletteProvider value={MOODS.slate}>
+  <PaletteProvider value={MOODS.violet}>
     <Inner />
   </PaletteProvider>
 );

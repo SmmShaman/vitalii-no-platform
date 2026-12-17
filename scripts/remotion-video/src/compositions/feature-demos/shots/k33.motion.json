@@ -33,14 +33,15 @@
     },
     {
       "beat": "b5",
-      "effect": "ratioBars",
+      "effect": "statusFocus",
       "backdrop": null,
       "data": {
-        "title": "Undo window, before vs now",
-        "a": { "label": "Before", "value": 0 },
-        "b": { "label": "Now", "value": 12 },
-        "unit": "s",
-        "caption": "12s to catch a misclick"
+        "title": "What happens after the click",
+        "claims": [
+          { "text": "Anything queued stops immediately", "verdict": "yes" },
+          { "text": "A misclick becomes permanent", "verdict": "no" },
+          { "text": "12 seconds to undo it", "verdict": "yes" }
+        ]
       }
     }
   ]

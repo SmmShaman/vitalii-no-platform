@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureKlientsDirectorCanReadK36 } from "./compositions/feature-demos/FeatureKlientsDirectorCanReadK36";
+import { FeatureKlientsCampaignsSplitIntoK35 } from "./compositions/feature-demos/FeatureKlientsCampaignsSplitIntoK35";
 import { FeatureKlientLetsYouParkK33 } from "./compositions/feature-demos/FeatureKlientLetsYouParkK33";
 import { FeatureKlientCanActuallySendK32 } from "./compositions/feature-demos/FeatureKlientCanActuallySendK32";
 import { FeatureKlientLetsYouPreviewK24 } from "./compositions/feature-demos/FeatureKlientLetsYouPreviewK24";
@@ -2497,6 +2499,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureFirst20SecondsUsedP75Motion"
         component={FeatureFirst20SecondsUsedP75Motion}
         durationInFrames={972}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsDirectorCanReadK36"
+        component={FeatureKlientsDirectorCanReadK36}
+        durationInFrames={910}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureKlientsCampaignsSplitIntoK35"
+        component={FeatureKlientsCampaignsSplitIntoK35}
+        durationInFrames={962}
         fps={30}
         width={1280}
         height={720}

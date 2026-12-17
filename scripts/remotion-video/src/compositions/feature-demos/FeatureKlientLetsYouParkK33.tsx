@@ -18,8 +18,12 @@
 // b4 542-677  "like archiving an email instead of leaving it in your inbox forever"
 //             drawn: metaphor box, inbox (stuck forever) -> archived. No backdrop.
 // b5 677-892  "anything queued stops immediately, and a misclick gives you 12s to undo"
-//             ratioBars: undo window before (0s) vs now (12s) — the number the script
-//             ends on. Holds to the final frame, no fade.
+//             statusFocus: three claims (queued work stops immediately — yes; a misclick
+//             is permanent — no; 12 seconds to undo it — yes). WAVE B2 FIX (2026-12-17):
+//             was ratioBars, but a before/now ratio needs two nonzero values of the same
+//             unit and "before" here is 0s — no ratio exists, so ratioBars rejects the
+//             data outright. statusFocus carries the same two facts (immediate stop,
+//             12s undo) without inventing a ratio. Holds to the final frame, no fade.
 //
 // Persistent element (archetype 1): a horizontal timeline ribbon in the lower band
 // (y >= 600, the effects keep it clear) — a small "KLIENT" plate bottom-left, then a
@@ -267,20 +271,21 @@ const Inner: React.FC = () => {
       {/* b4 — the analogy, drawn */}
       <ArchiveMetaphor />
 
-      {/* b5 — the result: undo window before vs now, holds to the end */}
+      {/* b5 — the result: holds to the end */}
       <MotionInsert
-        effect="ratioBars"
+        effect="statusFocus"
         from={B5}
         dur={END - B5}
         accent={ACCENT}
         plate={0.7}
         base={STAGE}
         data={{
-          title: "Undo window, before vs now",
-          a: { label: "Before", value: 0 },
-          b: { label: "Now", value: 12 },
-          unit: "s",
-          caption: "12s to catch a misclick",
+          title: "What happens after the click",
+          claims: [
+            { text: "Anything queued stops immediately", verdict: "yes" },
+            { text: "A misclick becomes permanent", verdict: "no" },
+            { text: "12 seconds to undo it", verdict: "yes" },
+          ],
         }}
       />
 

@@ -24,10 +24,18 @@
 //             drawn: LogWindow — the send firing, built from solution_en/result_en (no
 //             public VPS log for this product, no matching commit).
 // b4 589-744  "a firm that bounces or opts out gets stopped automatically, before I'd notice"
-//             funnelAbsorption: two inputs (bounce, opt-out) into one outcome. No backdrop.
+//             statusFocus: three claims (a bounce stops it — yes; an opt-out stops it — yes;
+//             you have to notice first — no). WAVE B2 FIX (2026-12-17): was funnelAbsorption,
+//             but that effect needs 3+ inputs and this clip only has two (bounce, opt-out) —
+//             it refused the data outright. statusFocus carries the same two triggers plus
+//             the "before I'd notice" fact as a third claim, without inventing a third input.
 // b5 744-872  "it never sends more than ten letters a day"
-//             ratioBars: daily cap before (0, no limit) vs now (10) — the number the script
-//             ends on. Holds to the final frame, no fade.
+//             titleTakeover: the cap itself as the headline the script ends on, kicker spells
+//             out it is enforced automatically. WAVE B2 FIX (2026-12-17): was ratioBars, but a
+//             before/now ratio needs two nonzero values of the same unit and "before" here is
+//             0 (no limit existed) — no ratio exists, so ratioBars rejected the data outright.
+//             titleTakeover needs only a title, so the number survives with nothing invented.
+//             Holds to the final frame, no fade.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -229,32 +237,33 @@ const Inner: React.FC = () => {
 
       {/* b4 — bounce or opt-out, stopped automatically */}
       <MotionInsert
-        effect="funnelAbsorption"
+        effect="statusFocus"
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
         plate={0.7}
         base={STAGE}
         data={{
-          inputs: ["Bounces", "Opts out"],
-          result: "Sending stopped automatically",
+          title: "What happens on a bad signal",
+          claims: [
+            { text: "A bounce stops it automatically", verdict: "yes" },
+            { text: "An opt-out stops it automatically", verdict: "yes" },
+            { text: "You have to notice first", verdict: "no" },
+          ],
         }}
       />
 
-      {/* b5 — the result: letters per day, before vs now, holds to the end */}
+      {/* b5 — the result: holds to the end */}
       <MotionInsert
-        effect="ratioBars"
+        effect="titleTakeover"
         from={B5}
         dur={END - B5}
         accent={ACCENT}
         plate={0.7}
         base={STAGE}
         data={{
-          title: "Letters per day, before vs now",
-          a: { label: "Before", value: 0 },
-          b: { label: "Now", value: 10 },
-          unit: "a day",
-          caption: "Never more than 10 letters a day",
+          title: "Never more than 10 letters a day",
+          kicker: "A hard cap, enforced automatically",
         }}
       />
 
