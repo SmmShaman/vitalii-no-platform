@@ -252,6 +252,36 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {/* WAVE C FIX (2026-12-17): statusFocus's own block already spans most of the stage but
+          paints only thin text — archetype 0 here reserves no horizontal band (just the corner
+          plates + divider + center marker), so the bottom strip stayed bare (27/48). Filled
+          with a wide bordered strip restating the payoff; SplitFrame renders after this, so the
+          divider line still draws on top of it unobstructed. */}
+      {cut(frame, B4, B5) === 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 150,
+            top: 580,
+            width: 980,
+            height: 100,
+            background: "rgba(79,217,168,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "0 32px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.4, color: "#4FD9A8" }}>RESULT</div>
+          <div style={{ fontSize: 21, fontWeight: 800, color: "#F1FFF8", marginTop: 6, lineHeight: 1.3 }}>
+            No one has to notice and step in
+          </div>
+        </div>
+      )}
 
       {/* b5 — the result: holds to the end */}
       <MotionInsert

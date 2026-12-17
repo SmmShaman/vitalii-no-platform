@@ -318,6 +318,35 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {/* WAVE C FIX (2026-12-17): statusFocus's own claims block already spans nearly the
+          whole stage but only paints thin text/icons — left the top band bare (29/48). The
+          LowerThird strip only occupies y 606-698, so the open band here is the top, not the
+          bottom; filled with a wide bordered strip restating the payoff. */}
+      {cut(frame, B4, B5) === 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 150,
+            top: 34,
+            width: 980,
+            height: 88,
+            background: "rgba(56,189,248,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "0 32px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.4, color: "#7DD3FC" }}>RESULT</div>
+          <div style={{ fontSize: 21, fontWeight: 800, color: "#F1F8FF", marginTop: 6, lineHeight: 1.3 }}>
+            No more digging through logs to find which rule ran
+          </div>
+        </div>
+      )}
 
       {/* b5 — the result: the director actually running the 120px check, holds to the end */}
       <LogWindow

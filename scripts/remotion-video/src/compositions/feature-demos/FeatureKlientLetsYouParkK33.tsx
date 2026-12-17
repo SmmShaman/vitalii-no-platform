@@ -162,69 +162,75 @@ const ArchiveMetaphor: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
   if (cut(frame, B4, B5) !== 1) return null;
-  const chips = ["Firm A", "Firm B", "Firm C"];
+  const chips = ["Firm A", "Firm B", "Firm C", "Firm D"];
   return (
-    <div style={{ position: "absolute", left: 150, top: 150, width: 980, height: 460 }}>
-      <Arrive at={B4 + 8} kind="wipe" box={{ x: 0, y: 40, w: 430, h: 300 }} dur={0.4}>
+    <div style={{ position: "absolute", left: 40, top: 70, width: 1200, height: 510 }}>
+      <Arrive at={B4 + 8} kind="wipe" box={{ x: 0, y: 0, w: 560, h: 440 }} dur={0.4}>
         <div
           style={{
             position: "absolute",
             left: 0,
-            top: 40,
-            width: 430,
-            height: 300,
+            top: 0,
+            width: 560,
+            height: 440,
             background: P.dangerBg,
             border: `2px solid ${P.dangerEdge}`,
             borderRadius: 6,
-            padding: 22,
+            padding: 28,
             boxSizing: "border-box",
           }}
         >
-          <div style={{ fontSize: 22, fontWeight: 800, color: P.danger }}>📥 INBOX, forever</div>
-          {chips.map((c, i) => (
+          <div style={{ fontSize: 28, fontWeight: 800, color: P.danger }}>📥 INBOX, forever</div>
+          <div style={{ marginTop: 10, fontSize: 16, fontWeight: 600, color: P.muted }}>
+            Every firm I ever looked at, still sitting here
+          </div>
+          {chips.map((c) => (
             <div
               key={c}
               style={{
-                marginTop: 16,
+                marginTop: 20,
                 display: "flex",
                 alignItems: "center",
-                gap: 10,
-                fontSize: 18,
+                gap: 12,
+                fontSize: 20,
                 fontWeight: 700,
                 color: P.ink,
               }}
             >
-              <span style={{ width: 10, height: 10, borderRadius: 5, background: P.danger, display: "inline-block" }} />
+              <span style={{ width: 12, height: 12, borderRadius: 6, background: P.danger, display: "inline-block" }} />
               {c} — stuck in view
             </div>
           ))}
         </div>
       </Arrive>
 
-      <Arrive at={B4 + 30} kind="punch" box={{ x: 450, y: 170, w: 80, h: 60 }}>
-        <div style={{ position: "absolute", left: 450, top: 170, fontSize: 48, color: P.muted }}>→</div>
+      <Arrive at={B4 + 30} kind="punch" box={{ x: 580, y: 190, w: 100, h: 60 }}>
+        <div style={{ position: "absolute", left: 580, top: 190, fontSize: 56, color: P.muted }}>→</div>
       </Arrive>
 
-      <Arrive at={B4 + 45} kind="wipe" box={{ x: 550, y: 40, w: 430, h: 300 }} dur={0.4}>
+      <Arrive at={B4 + 45} kind="wipe" box={{ x: 700, y: 0, w: 500, h: 440 }} dur={0.4}>
         <div
           style={{
             position: "absolute",
-            left: 550,
-            top: 40,
-            width: 430,
-            height: 300,
+            left: 700,
+            top: 0,
+            width: 500,
+            height: 440,
             background: P.successBg,
             border: `2px solid ${P.successEdge}`,
             borderRadius: 6,
-            padding: 22,
+            padding: 28,
             boxSizing: "border-box",
           }}
         >
-          <div style={{ fontSize: 22, fontWeight: 800, color: P.success }}>📤 ARCHIVED</div>
-          <div style={{ marginTop: 16, fontSize: 18, fontWeight: 700, color: P.ink, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 28, fontWeight: 800, color: P.success }}>📤 ARCHIVED</div>
+          <div style={{ marginTop: 20, fontSize: 20, fontWeight: 700, color: P.ink, lineHeight: 1.6 }}>
             Out of the list, the map,
             <br />
             the counts — one click.
+          </div>
+          <div style={{ marginTop: 24, fontSize: 16, fontWeight: 600, color: P.muted, lineHeight: 1.5 }}>
+            It still exists — it just stops nagging the pipeline.
           </div>
         </div>
       </Arrive>

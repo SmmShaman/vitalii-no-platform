@@ -260,14 +260,36 @@ const Inner: React.FC = () => {
           tags: ["Rewrite", "Moderation", "Image prompts"],
         }}
       />
-      {/* b2 fill — 3 tags leave the bottom-left corner bare; a small static
-          marker keeps that side from reading as empty, clear of the centred
-          statement panel above it and the timeline ribbon below it. */}
+      {/* b2 fill — WAVE C FIX (2026-12-17): 3 tags leave the bottom-left corner bare (22/48);
+          the old marker was a bare icon + two short lines, too small to register. Enlarged
+          into a bordered card, still clear of the centred statement panel above it and the
+          timeline ribbon (y>=600) below it. */}
       {frame >= B2 && frame < B3 && (
-        <div style={{ position: "absolute", left: 90, top: 490, width: 320, textAlign: "center", fontFamily }}>
-          <div style={{ fontSize: 46 }}>💧</div>
-          <div style={{ fontSize: 18, fontWeight: 800, color: "#F1EAFE", marginTop: 6 }}>One shared pool</div>
-          <div style={{ fontSize: 13, fontWeight: 600, color: "#B8AEDC", marginTop: 4 }}>Every task here leaned on it</div>
+        <div
+          style={{
+            position: "absolute",
+            left: 70,
+            top: 450,
+            width: 380,
+            height: 140,
+            background: "rgba(155,123,255,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            padding: "0 24px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 52 }}>💧</div>
+          <div>
+            <div style={{ fontSize: 19, fontWeight: 800, color: "#F1EAFE" }}>One shared pool</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "#B8AEDC", marginTop: 6, lineHeight: 1.4 }}>
+              Every task here — rewrite, moderation, image prompts — leaned on it
+            </div>
+          </div>
         </div>
       )}
 
@@ -287,20 +309,33 @@ const Inner: React.FC = () => {
           points: ["A Supabase function routes every call", "First dry pool is skipped, not retried"],
         }}
       />
+      {/* WAVE C FIX (2026-12-17): the gloss used to be a single bare text line (26/48) —
+          enlarged into a wide bordered card, still clear of the ribbon (y>=600). */}
       {frame >= B3 + 6 && frame < B4 && (
         <div
           style={{
             position: "absolute",
-            left: 150,
-            top: 540,
+            left: 110,
+            top: 514,
+            width: 1060,
+            height: 78,
+            background: "rgba(155,123,255,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 28px",
+            boxSizing: "border-box",
             fontFamily,
-            fontSize: 15,
-            fontWeight: 700,
-            color: "#F1EAFE",
             opacity: seg(frame, B3 + 6, B3 + 24),
           }}
         >
-          Supabase — hosts the backend functions the site runs on
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#D8CCFF" }}>GLOSSARY</div>
+            <div style={{ fontSize: 17, fontWeight: 700, color: "#F1EAFE", marginTop: 4 }}>
+              Supabase — hosts the backend functions the site runs on
+            </div>
+          </div>
         </div>
       )}
 
@@ -318,6 +353,36 @@ const Inner: React.FC = () => {
           system: "Routing layer",
         }}
       />
+      {/* WAVE C FIX (2026-12-17): pipelineFlow's compacted chain only occupies a thin
+          horizontal band (roughly the middle third of the frame height) — the top is bare
+          (26/48). Filled with a wide bordered card, clear of the ribbon below. */}
+      {cut(frame, B4, B5) === 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 170,
+            top: 40,
+            width: 940,
+            height: 150,
+            background: "rgba(155,123,255,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "0 36px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: "#D8CCFF" }}>WHY IT MATTERS</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: "#F1EAFE", marginTop: 10, lineHeight: 1.35 }}>
+            A call that hits a dry pool never waits
+            <br />
+            it just moves to the next one, instantly
+          </div>
+        </div>
+      )}
 
       {/* b5 — the result: that bad day's own numbers, holds to the end.
           No backdrop (gate 2) — not the feature page, not the hub, and not

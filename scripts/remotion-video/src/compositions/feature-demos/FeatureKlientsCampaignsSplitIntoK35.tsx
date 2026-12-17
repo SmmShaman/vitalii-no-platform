@@ -293,6 +293,34 @@ const Inner: React.FC = () => {
           points: ["Product or experience tag", "Right inside existing schema", "Each gets its own checks"],
         }}
       />
+      {/* WAVE C FIX (2026-12-17): handoffExplain's two paper boxes leave a bare band above
+          the card-deck strip (30/48). Filled with a wide bordered strip, clear of y>=606. */}
+      {cut(frame, B3, B4) === 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 90,
+            top: 500,
+            width: 1100,
+            height: 84,
+            background: "rgba(52,211,153,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 32px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#A7F3D0" }}>WHY IT MATTERS</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "#ECFDF5", marginTop: 4 }}>
+              The tag lives in the schema the deck already had — no new table, no migration
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* b4 — the mechanism, on a dark plate (no legitimate recording of this step) */}
       <MotionInsert
@@ -306,6 +334,59 @@ const Inner: React.FC = () => {
           result: "No product checks applied",
         }}
       />
+      {/* WAVE C FIX (2026-12-17): pipelineFlow's compacted chain only fills a thin middle
+          band — the worst case measured (15/48). Top and bottom bands filled with bordered
+          cards, the bottom one clear of the card-deck strip (y>=606). */}
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 140,
+              top: 34,
+              width: 1000,
+              height: 150,
+              background: "rgba(52,211,153,0.12)",
+              border: `2px solid ${ACCENT}`,
+              borderRadius: 6,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "0 36px",
+              boxSizing: "border-box",
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: "#A7F3D0" }}>EXPERIENCE LANE</div>
+            <div style={{ fontSize: 24, fontWeight: 800, color: "#ECFDF5", marginTop: 10, lineHeight: 1.35 }}>
+              Built entirely from the guest&apos;s own photos
+              <br />
+              there is no product object to check for
+            </div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 140,
+              top: 470,
+              width: 1000,
+              height: 100,
+              background: "rgba(52,211,153,0.12)",
+              border: `2px solid ${ACCENT}`,
+              borderRadius: 6,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 36px",
+              boxSizing: "border-box",
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 19, fontWeight: 800, color: "#ECFDF5", lineHeight: 1.3 }}>
+              Not skipped by accident — skipped because the rubric doesn&apos;t apply
+            </div>
+          </div>
+        </>
+      )}
 
       {/* b5 — the result: both lanes judged by their own rubric, holds to the end */}
       <LogWindow
