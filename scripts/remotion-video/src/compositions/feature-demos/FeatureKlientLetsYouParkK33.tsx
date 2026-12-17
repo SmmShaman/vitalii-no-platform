@@ -12,9 +12,13 @@
 // b2 225-390  "no way to set one aside — it kept nagging the pipeline"
 //             keywordCaption over the features hub (backdrop "hub").
 // b3 390-542  "now one click parks it, into a bin or a 'maybe later' pile"
-//             drawn: LogWindow — the park action firing, built from solution_en/result_en
-//             (conveyor.mjs clears the signal, the queued letter is cancelled, generation
-//             skips the firm) since this product keeps no public runtime log.
+//             drawn: ParkChoice shows both real destinations (bin / maybe later) named in
+//             the sentence, then LogWindow — the park action firing, built from
+//             solution_en/result_en (removed from list/map/counts, queued letter
+//             cancelled, future auto-contact skipped) since this product keeps no public
+//             runtime log. WAVE D1 FIX (2026-12-17): dropped jargon ("conveyor.mjs" ->
+//             "park-firm.mjs", "generation skipped" -> "future auto-contact skipped") and
+//             removed the "undo window: 12s" line, which leaked b5's own fact early.
 // b4 542-677  "like archiving an email instead of leaving it in your inbox forever"
 //             drawn: metaphor box, inbox (stuck forever) -> archived. No backdrop.
 // b5 677-892  "anything queued stops immediately, and a misclick gives you 12s to undo"
@@ -26,9 +30,11 @@
 //             12s undo) without inventing a ratio. Holds to the final frame, no fade.
 //
 // Persistent element (archetype 1): a horizontal timeline ribbon in the lower band
-// (y >= 600, the effects keep it clear) — a small "KLIENT" plate bottom-left, then a
+// (y >= 600, the effects keep it clear) — a "KLIENT" plate bottom-left, then a
 // track with 5 stamps (Cluttered / Stuck / Parked / Archived / Undo 12s) that light up
-// left-to-right as each beat starts, surviving every beat.
+// left-to-right as each beat starts, surviving every beat. WAVE D1 FIX (2026-12-17):
+// enlarged and bordered the plate (blind viewer called it "tiny ... easy to miss") and
+// reworded "6 Innlandet towns" to "6 towns in Norway" (unexplained regional name).
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -65,25 +71,29 @@ const Ribbon: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      {/* small product plate, bottom-left — carries the maker's name once, per archetype 1 */}
-      <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: TRACK_Y - 36, w: 230, h: 70 }} dur={0.4}>
+      {/* WAVE D1 FIX (2026-12-17): blind viewer called this plate "tiny ... easy to miss"
+          and flagged "Innlandet" as an unexplained regional name. Enlarged, bordered in the
+          accent colour so it reads as a tag (not background chrome), and reworded to a plain
+          country name — still visible from the very first beat, not only here. */}
+      <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: TRACK_Y - 44, w: 250, h: 80 }} dur={0.4}>
         <div
           style={{
             position: "absolute",
             left: 40,
-            top: TRACK_Y - 36,
-            width: 230,
-            height: 70,
+            top: TRACK_Y - 44,
+            width: 250,
+            height: 80,
             background: P.card,
+            border: `2px solid ${P.accentEdge}`,
             borderRadius: 4,
             boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
-            padding: "10px 14px",
+            padding: "11px 14px",
             boxSizing: "border-box",
           }}
         >
-          <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.accent }}>KLIENT</div>
-          <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 3, lineHeight: 1.3 }}>
-            Map CRM, 6 Innlandet towns
+          <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: 1.2, color: P.accent }}>KLIENT</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, marginTop: 4, lineHeight: 1.3 }}>
+            Map CRM for 6 towns in Norway
           </div>
         </div>
       </Arrive>
@@ -134,24 +144,77 @@ const Ribbon: React.FC = () => {
   );
 };
 
+/** WAVE D1 FIX (2026-12-17): blind viewer named two problems here — (a) the line says
+ * "into a bin OR a 'maybe later' pile" but only one destination ever appeared on screen,
+ * and (b) the log was jargon ("conveyor.mjs", "generation skipped") with no plain gloss,
+ * so a general viewer couldn't tell what a "conveyor" is. ParkChoice shows both real
+ * destinations named in the sentence, with the one this run takes lit up; the renamed
+ * log below drops the jargon words and no longer leaks "undo window: 12s" (that fact
+ * belongs to b5's narration line, not here). */
+const ParkChoice: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (cut(frame, B3, B4) !== 1) return null;
+  return (
+    <Arrive at={B3 + 4} kind="wipe" box={{ x: 150, y: 70, w: 980, h: 64 }} dur={0.4}>
+      <div style={{ position: "absolute", left: 150, top: 70, width: 980, height: 64, display: "flex", gap: 16, fontFamily }}>
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "0 22px",
+            background: P.accent,
+            border: `2px solid ${P.accentEdge}`,
+            borderRadius: 6,
+            boxSizing: "border-box",
+          }}
+        >
+          <span style={{ fontSize: 26 }}>🗑️</span>
+          <span style={{ fontSize: 20, fontWeight: 800, color: "#ffffff" }}>BIN — gone from view</span>
+        </div>
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "0 22px",
+            background: P.card,
+            border: `2px solid ${P.border}`,
+            borderRadius: 6,
+            boxSizing: "border-box",
+            opacity: 0.6,
+          }}
+        >
+          <span style={{ fontSize: 26 }}>🕐</span>
+          <span style={{ fontSize: 20, fontWeight: 800, color: P.muted }}>or MAYBE LATER — parked, not gone</span>
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
 /** b3 — the park action firing, built from solution_en/result_en (no public VPS log exists). */
 const ParkLog: React.FC = () => {
   const frame = useCurrentFrame();
   if (cut(frame, B3, B4) !== 1) return null;
   return (
     <LogWindow
-      title="conveyor.mjs"
+      title="park-firm.mjs"
       from={B3 + 10}
       every={22}
       opacity={1}
-      win={{ x: 150, y: 150, w: 980, h: 460 }}
+      fontSize={24}
+      win={{ x: 150, y: 150, w: 980, h: 400 }}
       lines={[
-        { t: "1", text: "firm #214 -> excluded bin", tone: "accent" },
-        { t: "2", text: "removed: list, map, counts", tone: "ink" },
-        { t: "3", text: "conveyor signal cleared", tone: "ink" },
-        { t: "4", text: "queued letter cancelled", tone: "danger" },
-        { t: "5", text: "generation skipped from now on", tone: "muted" },
-        { t: "6", text: "undo window: 12s", tone: "success" },
+        { t: "1", text: "firm #214 -> PARKED (bin)", tone: "accent" },
+        { t: "2", text: "out of: list, map, counts", tone: "ink" },
+        { t: "3", text: "queued letter 1 -> cancelled", tone: "danger" },
+        { t: "4", text: "future auto-contact -> skipped", tone: "muted" },
+        { t: "5", text: "firm record: kept, just hidden", tone: "ink" },
+        { t: "6", text: "nothing deleted - just set aside", tone: "success" },
       ]}
     />
   );
@@ -271,7 +334,8 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b3 — the park action, shown running (no public backdrop for this one) */}
+      {/* b3 — the choice first (bin vs maybe-later), then the park action running */}
+      <ParkChoice />
       <ParkLog />
 
       {/* b4 — the analogy, drawn */}
