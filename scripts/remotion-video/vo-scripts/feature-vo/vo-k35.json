@@ -1,0 +1,57 @@
+{
+ "id": "k35",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.94,
+  "b2": 5.362,
+  "b3": 6.004,
+  "b4": 6.347,
+  "b5": 5.212
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A cabin-rental or boat-trip firm sells an experience, not a product \u2014 but it got judged like one.",
+   "start_s": 0.5,
+   "end_s": 6.44,
+   "start_f": 15,
+   "end_f": 193
+  },
+  {
+   "beat": "b2",
+   "text": "Photos that didn't show one object kept getting held back, even when they were exactly right.",
+   "start_s": 6.74,
+   "end_s": 12.102,
+   "start_f": 202,
+   "end_f": 363
+  },
+  {
+   "beat": "b3",
+   "text": "Now the strategist tags each campaign as product or experience, right inside the existing schema.",
+   "start_s": 12.402,
+   "end_s": 18.406,
+   "start_f": 372,
+   "end_f": 552
+  },
+  {
+   "beat": "b4",
+   "text": "An experience campaign builds its photos from the guest's own experience, skipping the product checks entirely.",
+   "start_s": 18.706,
+   "end_s": 25.053,
+   "start_f": 561,
+   "end_f": 752
+  },
+  {
+   "beat": "b5",
+   "text": "Every campaign is now judged by its own rubric \u2014 one of two, not one for all.",
+   "start_s": 25.353,
+   "end_s": 30.565,
+   "start_f": 761,
+   "end_f": 917
+  }
+ ],
+ "total_s": 32.065,
+ "durationInFrames": 962,
+ "measured_track_s": 30.624,
+ "track": "/root/feature-demos/vo-k35/vo-k35.mp3"
+}

@@ -1,0 +1,7 @@
+{"id": "k36", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "The director could miss a page on a firm's site, with no way to go fetch it."],
+ ["b2", "And a card never said which rule judged it, or how outdated it was."],
+ ["b3", "Now a read-page order lets it pull one more real page, right when it's needed."],
+ ["b4", "Every card shows exactly which rule version made the call, and how far behind it is."],
+ ["b5", "Small photos used to vanish with no explanation. Now anything under one hundred twenty pixels gets flagged, not dropped."]
+]}

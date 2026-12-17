@@ -1,0 +1,57 @@
+{
+ "id": "k36",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.432,
+  "b2": 4.641,
+  "b3": 4.82,
+  "b4": 5.47,
+  "b5": 7.772
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The director could miss a page on a firm's site, with no way to go fetch it.",
+   "start_s": 0.5,
+   "end_s": 4.932,
+   "start_f": 15,
+   "end_f": 148
+  },
+  {
+   "beat": "b2",
+   "text": "And a card never said which rule judged it, or how outdated it was.",
+   "start_s": 5.232,
+   "end_s": 9.873,
+   "start_f": 157,
+   "end_f": 296
+  },
+  {
+   "beat": "b3",
+   "text": "Now a read-page order lets it pull one more real page, right when it's needed.",
+   "start_s": 10.173,
+   "end_s": 14.993,
+   "start_f": 305,
+   "end_f": 450
+  },
+  {
+   "beat": "b4",
+   "text": "Every card shows exactly which rule version made the call, and how far behind it is.",
+   "start_s": 15.293,
+   "end_s": 20.763,
+   "start_f": 459,
+   "end_f": 623
+  },
+  {
+   "beat": "b5",
+   "text": "Small photos used to vanish with no explanation. Now anything under one hundred twenty pixels gets flagged, not dropped.",
+   "start_s": 21.063,
+   "end_s": 28.835,
+   "start_f": 632,
+   "end_f": 865
+  }
+ ],
+ "total_s": 30.335,
+ "durationInFrames": 910,
+ "measured_track_s": 28.896,
+ "track": "/root/feature-demos/vo-k36/vo-k36.mp3"
+}
