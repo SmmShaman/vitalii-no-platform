@@ -22,6 +22,24 @@
 // is confined to the right-hand "big stage" pane (x >= 320) via RightStage, which uniformly
 // shrinks the full-bleed 1280-wide composition down to the pane width so nothing sits under the
 // column and nothing is clipped.
+//
+// WAVE D1 FIX (2026-12-18): a blind viewer scored clarity 6 / thesis 9 (bar is 7/7). Named
+// problems and what changed:
+// - b3's second WAVE C fill panel literally read "NO EFFECT FITS HERE: A pure analogy beat — no
+//   recording and no stat panel fits, so the frame holds on the words." — an internal production
+//   note that had leaked onto the rendered screen. Replaced with a real fact: commit babd07a's own
+//   message, the rule this feature enforces, quoted verbatim.
+// - the floating "...but no cover photo to put on it" chat-style box in b3 had no visible sender
+//   or connection to anything around it and only repeated what KeywordCaption's own line2 already
+//   says — removed as redundant clutter rather than patched.
+// - no fuller product statement existed anywhere (only the small sidebar label "KLIENT / PHOTO
+//   CHECK") — added ProductPlate, b1 only, naming Klient in one line above the stage pane.
+// - the cornerTags chip "Ran to full analysis" had a grammar slip — reworded to "Ran the full
+//   analysis".
+// - the blurred backdrop paragraphs behind b1/b4 were flagged as illegible clutter; this is the
+//   shared LiveBackdrop/recording style used across the whole series (unreadable by design, a
+//   dark plate over real evidence), so instead of changing the shared primitive, both MotionInsert
+//   calls now pass an explicit higher plate (0.8) to dim that backdrop text further.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -161,6 +179,39 @@ const Sidebar: React.FC = () => {
   );
 };
 
+/** b1 only — WAVE D1 fix: the product had no fuller statement anywhere on screen besides the
+ *  small sidebar label. One line, above the pane, naming Klient and what this check is. */
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B1 || frame >= B2) return null;
+  return (
+    <Arrive at={B1 + 4} kind="wipe" box={{ x: COL_W + 20, y: 14, w: 920, h: 42 }} dur={0.35}>
+      <div
+        style={{
+          position: "absolute",
+          left: COL_W + 20,
+          top: 14,
+          width: 920,
+          height: 42,
+          borderRadius: 6,
+          background: "rgba(8,8,8,0.72)",
+          border: `1px solid ${P.accent}`,
+          display: "flex",
+          alignItems: "center",
+          paddingLeft: 16,
+          fontFamily,
+          fontSize: 15,
+          fontWeight: 700,
+          color: "#F5F7FA",
+        }}
+      >
+        Klient — map CRM for local businesses in 6 Innlandet towns. This is its photo pre-check.
+      </div>
+    </Arrive>
+  );
+};
+
 /** b2 only — no catalog effect fits a single blunt number better than drawing it directly. */
 const B2Drawn: React.FC = () => {
   const frame = useCurrentFrame();
@@ -259,7 +310,6 @@ const FillPanel: React.FC<{ x: number; y: number; w: number; h: number; kicker: 
  *  (2026-12-18, was 27/48) — the original icon row + bottom chip left a ~390px empty gap. */
 const ShiftFillK38: React.FC = () => {
   const frame = useCurrentFrame();
-  const P = usePalette();
   if (frame < B3 || frame >= B4) return null;
   const t = tween(sec(frame, B3 + 6, 30), 0, 0.35, ease.power3Out);
   return (
@@ -285,33 +335,11 @@ const ShiftFillK38: React.FC = () => {
             y={430}
             w={900}
             h={120}
-            kicker="No effect fits here"
-            body="A pure analogy beat — no recording and no stat panel fits, so the frame holds on the words."
+            kicker="The rule"
+            body={'Commit babd07a: no texts get written for a product without its own photo.'}
           />
         </>
       )}
-      <div
-        style={{
-          position: "absolute",
-          left: 350,
-          top: 648,
-          width: 900,
-          height: 46,
-          borderRadius: 6,
-          background: P.card,
-          border: `2px solid ${P.accent}`,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          paddingLeft: 20,
-          fontSize: 15,
-          fontWeight: 700,
-          color: P.ink,
-        }}
-      >
-        <span>📷</span>
-        <span>...but no cover photo to put on it</span>
-      </div>
     </div>
   );
 };
@@ -359,12 +387,14 @@ const Inner: React.FC = () => {
           from={B1}
           dur={B2 - B1}
           accent={ACCENT}
+          plate={0.8}
           data={{
             statement: "Analysis finished blind",
-            tags: ["No product photo", "Ran to full analysis", "Nothing to show"],
+            tags: ["No product photo", "Ran the full analysis", "Nothing to show"],
           }}
         />
       </RightStage>
+      <ProductPlate />
 
       {/* b2 — hand-drawn: the token bill for nothing, dark stage */}
       <B2Drawn />
@@ -398,7 +428,7 @@ const Inner: React.FC = () => {
           from={B4}
           dur={B5 - B4}
           accent={ACCENT}
-          plate={0.7}
+          plate={0.8}
           data={{
             steps: ["Drop logos, stock photos", "One cheap model call", "~10,000 tokens", "Gate the deep analysis"],
             result: "Runs before the big spend",
