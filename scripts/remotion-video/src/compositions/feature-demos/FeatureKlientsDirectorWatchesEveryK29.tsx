@@ -10,18 +10,35 @@
 // Commits (3832848, 90d9aef, ccc66af) have no verified public repo URL tonight, so the
 // watchdog build is drawn as a mechanism (copyCorrection), not a live diff.
 //
+// WAVE D1 FIX (2026-12-18): a blind viewer scored clarity 6 / thesis 6 (bar is 7/7).
+// Named problems and what changed:
+// - "Klient's Director" read as a person's job title -> ProductPlate (b1) now spells out
+//   that Director is Klient's own background-job watchdog, not a role.
+// - the b2 "hub" backdrop (features hub page) showed a grid of OTHER features' thumbnails,
+//   unrelated to this clip's sentence and misread as "news thumbnails" -> removed; b2 is
+//   now backdrop-free, same treatment as b3, since the hub grid was filler for picture
+//   variety, not proof of anything this sentence claims.
+// - "stuck crawl" / "conveyor step" were never defined -> added GlossCaption (b1 only).
+// - the b4 AI-assistant diagram was two generic boxes -> hub/outputs now use the clip's own
+//   function-style names (assistant.explain / assistant.retry), the same vocabulary as the
+//   b5 LogWindow, instead of generic labels.
+// - no proof read as "the real product" -> the two real recordings that remain (b1, b4) get
+//   a LIVE tag and a lighter dark-plate (0.55, was 0.7) so the actual page is legible; the
+//   b5 LogWindow font raised to 20 (was 19) per the fix brief's floor.
+//
 // Beat -> effect (data only from the feature row, no invented numbers):
 // b1  15-202   "A stuck crawl or silent worker used to fail quietly — I'd only find out by
-//              accident, hours later." statusFocus over the feature's own page (backdrop).
+//              accident, hours later." statusFocus over the feature's own page (backdrop,
+//              tagged LIVE).
 // b2  211-362  "Talking to the system was one-way too — my words never started real work."
-//              quoteMarker over the features hub (backdrop) — a different verified URL so
-//              the picture doesn't repeat b1's page.
+//              quoteMarker, no backdrop — the only verified alternate URL (features hub)
+//              showed unrelated content, so this beat is invisible plumbing like b3.
 // b3  371-546  "So I built a JavaScript watchdog that flags exactly one incident, never a
 //              flood of alerts." copyCorrection, no backdrop — this is invisible plumbing.
 //              The one tech name in the whole clip, glossed in the same breath.
 // b4  555-720  "An AI assistant explains it simply and can ask for one retry — never an
 //              open loop." hubRouting over a second recording of the feature's own page
-//              (backdrop).
+//              (backdrop, tagged LIVE), diagram named with the clip's own function names.
 // b5  729-950  "Now, instead of finding out hours later by accident, I get the alert within
 //              15 seconds." No catalog effect and no page/hub shot — the sidebar's stat lands
 //              on the real number and a LogWindow (no runtime log kept on the VPS for this
@@ -178,7 +195,8 @@ const Sidebar: React.FC = () => {
 };
 
 /** b1 only: names the product as a plain small plate (blind-viewer rule). Sits inside the
- *  right pane (x 380-900) without needing RightStage's scale — already clear of the sidebar. */
+ *  right pane (x 380-900) without needing RightStage's scale — already clear of the sidebar.
+ *  WAVE D1: spells out that "Director" is the watchdog feature itself, not a person's title. */
 const ProductPlate: React.FC = () => {
   const frame = useCurrentFrame();
   if (frame < B1S || frame >= B2S) return null;
@@ -188,7 +206,7 @@ const ProductPlate: React.FC = () => {
         position: "absolute",
         left: 380,
         top: 10,
-        width: 520,
+        width: 760,
         height: 42,
         background: "rgba(0,0,0,0.82)",
         borderRadius: 6,
@@ -196,13 +214,73 @@ const ProductPlate: React.FC = () => {
         alignItems: "center",
         justifyContent: "center",
         color: "#fff",
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: 800,
         letterSpacing: 0.3,
         fontFamily,
       }}
     >
-      Klient — map-based CRM for local businesses in six Innlandet towns
+      Klient — map CRM for local businesses in 6 Innlandet towns. "Director" = its watchdog feature.
+    </div>
+  );
+};
+
+/** b1 only: glosses the two jargon terms the narration uses but never defines. */
+const GlossCaption: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame < B1S || frame >= B2S) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 380,
+        bottom: 16,
+        width: 540,
+        padding: "8px 14px",
+        background: "rgba(0,0,0,0.72)",
+        borderRadius: 6,
+        color: "#fff",
+        fontSize: 13,
+        fontWeight: 700,
+        letterSpacing: 0.2,
+        lineHeight: 1.4,
+        fontFamily,
+      }}
+    >
+      "Stuck crawl" = a data-scan job that freezes mid-run. "Conveyor step" = one stage of Klient's
+      background job pipeline.
+    </div>
+  );
+};
+
+/** Shown over the two beats that play a real recording of vitalii.no, so the picture reads as
+ *  evidence, not a mockup. */
+const LiveTag: React.FC = () => {
+  const frame = useCurrentFrame();
+  const inB1 = frame >= B1S && frame < B2S;
+  const inB4 = frame >= B4S && frame < B5S;
+  if (!inB1 && !inB4) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 24,
+        bottom: 16,
+        padding: "6px 14px",
+        background: "rgba(0,0,0,0.72)",
+        borderRadius: 6,
+        color: "#fff",
+        fontSize: 13,
+        fontWeight: 800,
+        letterSpacing: 1,
+        fontFamily,
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+      }}
+    >
+      <div style={{ width: 8, height: 8, borderRadius: 4, background: "#3DDC6A" }} />
+      LIVE — the real vitalii.no page, recorded
     </div>
   );
 };
@@ -299,7 +377,7 @@ const ResultPanel: React.FC = () => {
         every={16}
         opacity={1}
         win={{ x: 40, y: 40, w: 1200, h: 420 }}
-        fontSize={19}
+        fontSize={20}
       />
       <StatTrio />
     </>
@@ -322,7 +400,7 @@ const Inner: React.FC = () => {
           from={B1S}
           dur={B1E - B1S}
           accent={ACCENT}
-          plate={0.7}
+          plate={0.55}
           data={{
             title: "Before this fix",
             claims: [
@@ -334,13 +412,10 @@ const Inner: React.FC = () => {
         />
       </RightStage>
       <ProductPlate />
+      <GlossCaption />
 
-      {/* b2 — talking to the system was one-way, over the features hub */}
-      {cut(frame, B2S, B2E) === 1 && (
-        <RightStage>
-          <LiveBackdrop file={shotsFile} shot="hub" from={B2S} hold={B2E - B2S} />
-        </RightStage>
-      )}
+      {/* b2 — talking to the system was one-way; the only other verified URL (features hub)
+          showed unrelated content, so this beat stays backdrop-free, like b3 */}
       <RightStage>
         <MotionInsert
           effect="quoteMarker"
@@ -384,11 +459,11 @@ const Inner: React.FC = () => {
           from={B4S}
           dur={B4E - B4S}
           accent={ACCENT}
-          plate={0.7}
+          plate={0.55}
           data={{
             inputs: ["Stuck crawl", "Silent worker"],
-            hub: "AI assistant",
-            outputs: ["Plain-language explanation", "One retry request"],
+            hub: "assistant.explain",
+            outputs: ["Plain-language cause", "One retry, not a loop"],
           }}
         />
       </RightStage>
@@ -398,6 +473,7 @@ const Inner: React.FC = () => {
         <ResultPanel />
       </RightStage>
 
+      <LiveTag />
       <Sidebar />
     </AbsoluteFill>
   );
