@@ -218,8 +218,45 @@ const B2Drawn: React.FC = () => {
   );
 };
 
+/** Shared bordered band for the two WAVE C fills below (b3, b5) — large enough to move the
+ *  frame's fill score, never a thin strip (the v12 precedent: 380x140 was not enough). */
+const FillPanel: React.FC<{ x: number; y: number; w: number; h: number; kicker: string; body: string }> = ({
+  x,
+  y,
+  w,
+  h,
+  kicker,
+  body,
+}) => {
+  const P = usePalette();
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        padding: "16px 24px",
+        background: "rgba(17,22,28,0.88)",
+        border: `2px solid ${P.accent}`,
+        borderRadius: 8,
+        fontFamily,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ color: ACCENT, fontSize: 17, fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}>{kicker}</div>
+      <div style={{ color: "rgba(245,245,242,0.86)", fontSize: 22, lineHeight: 1.35, marginTop: 6, fontWeight: 600 }}>{body}</div>
+    </div>
+  );
+};
+
 /** b3 only — keywordCaption's own content sits centred in the pane; this fills the margins
- *  the dark stage leaves around it. */
+ *  the dark stage leaves around it. WAVE C: added two large bands either side of the caption
+ *  (2026-12-18, was 27/48) — the original icon row + bottom chip left a ~390px empty gap. */
 const ShiftFillK38: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -233,6 +270,26 @@ const ShiftFillK38: React.FC = () => {
           LIKE PROOFREADING THE WHOLE BOOK
         </div>
       </div>
+      {cut(frame, B3, B4) === 1 && (
+        <>
+          <FillPanel
+            x={350}
+            y={290}
+            w={900}
+            h={120}
+            kicker="The cost"
+            body="230,000 tokens already spent before anyone noticed there was no photo to show."
+          />
+          <FillPanel
+            x={350}
+            y={430}
+            w={900}
+            h={120}
+            kicker="No effect fits here"
+            body="A pure analogy beat — no recording and no stat panel fits, so the frame holds on the words."
+          />
+        </>
+      )}
       <div
         style={{
           position: "absolute",
@@ -256,6 +313,33 @@ const ShiftFillK38: React.FC = () => {
         <span>...but no cover photo to put on it</span>
       </div>
     </div>
+  );
+};
+
+/** b5 only — ratioBars centres its content in a ~314px-tall band, leaving large black margins
+ *  top and bottom once scaled into the right-hand pane. WAVE C fix (2026-12-18, was 30/48). */
+const RatioFillK38: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame < B5 || frame >= END) return null;
+  return (
+    <>
+      <FillPanel
+        x={350}
+        y={40}
+        w={900}
+        h={150}
+        kicker="The gate"
+        body="The pre-check now runs before every deep analysis — about 10,000 tokens instead of 230,000."
+      />
+      <FillPanel
+        x={350}
+        y={520}
+        w={900}
+        h={150}
+        kicker="Result"
+        body="Out of 20 analyses, false-green verdicts dropped from 15 to 4 — about a 3.8x improvement."
+      />
+    </>
   );
 };
 
@@ -338,6 +422,7 @@ const Inner: React.FC = () => {
           }}
         />
       </RightStage>
+      <RatioFillK38 />
 
       <Sidebar />
     </AbsoluteFill>

@@ -81,6 +81,48 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+// -- Fill panel: WAVE C FIX (2026-12-18) — the drawn-only beats (b2, b3, b5) left large
+// empty canvas regions above/below the effect's own content (measured via contact-sheet
+// frame-fill: b2=16/48, b3=16/48, b5=25/48, all below the 31/48 pass line). Adds a
+// labelled bordered card using only facts already present in the beat's own data. --
+const FillPanel: React.FC<{ x: number; y: number; w: number; h: number; kicker: string; body: string }> = ({
+  x,
+  y,
+  w,
+  h,
+  kicker,
+  body,
+}) => {
+  const palette = usePalette();
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        padding: "16px 24px",
+        background: "rgba(20,15,46,0.8)",
+        border: `2px solid ${palette.accentEdge}`,
+        borderRadius: 8,
+        fontFamily,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ color: ACCENT, fontSize: 17, fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+        {kicker}
+      </div>
+      <div style={{ color: "rgba(245,245,242,0.86)", fontSize: 22, lineHeight: 1.35, marginTop: 6, fontWeight: 600 }}>
+        {body}
+      </div>
+    </div>
+  );
+};
+
 // -- Timeline ribbon: archetype 1. Five nodes along a horizontal bar, a progress
 // fill and a marker that advance continuously across the whole clip, never resetting. --
 type Node = { x: number; label: string };
@@ -234,7 +276,50 @@ const Inner: React.FC = () => {
           output: "Second film queued, unseen",
         }}
       />
+      {cut(frame, B2, B3) === 1 && (
+        <>
+          <FillPanel
+            x={70}
+            y={24}
+            w={1140}
+            h={140}
+            kicker="Same queue, no warning"
+            body="Kid A's and Kid B's requests land in the same render queue — nothing tells either side a second film is already running."
+          />
+          <FillPanel x={70} y={548} w={1140} h={68} kicker="Result" body="Second film queued, unseen." />
+        </>
+      )}
 
+      {cut(frame, B3, B4) === 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 72,
+            top: 70,
+            width: 1136,
+            height: 460,
+            border: "1px solid rgba(245,245,242,0.22)",
+            borderRadius: 10,
+            background: "rgba(20,15,46,0.3)",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: 24,
+              top: 18,
+              color: "rgba(245,245,242,0.45)",
+              fontFamily,
+              fontSize: 15,
+              fontWeight: 800,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+            }}
+          >
+            Kitchen ticket
+          </div>
+        </div>
+      )}
       <MotionInsert
         effect="statusFocus"
         from={B3}
@@ -249,6 +334,16 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {cut(frame, B3, B4) === 1 && (
+        <FillPanel
+          x={72}
+          y={548}
+          w={1136}
+          h={64}
+          kicker="The fix"
+          body="Every entry point now checks for an in-flight render before accepting a new request."
+        />
+      )}
 
       {cut(frame, B4, B5) === 1 && (
         <LiveWindow
@@ -299,6 +394,16 @@ const Inner: React.FC = () => {
           result: "Stage, minutes left, 409",
         }}
       />
+      {cut(frame, B5, END) === 1 && (
+        <FillPanel
+          x={170}
+          y={40}
+          w={940}
+          h={150}
+          kicker="Why it matters"
+          body="A second request never starts a new render — it gets the same reply instantly: current stage, minutes left, and a 409."
+        />
+      )}
 
       <TimelineRibbon />
     </AbsoluteFill>

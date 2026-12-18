@@ -263,37 +263,63 @@ const Inner: React.FC = () => {
           tags: ["Rewrite", "Moderation", "Image prompts"],
         }}
       />
-      {/* b2 fill — WAVE C FIX (2026-12-17): 3 tags leave the bottom-left corner bare (22/48);
-          the old marker was a bare icon + two short lines, too small to register. Enlarged
-          into a bordered card, still clear of the centred statement panel above it and the
-          timeline ribbon (y>=600) below it. */}
+      {/* b2 fill — WAVE C FIX (2026-12-17), ENLARGED (2026-12-18): 3 tags leave the
+          bottom-left corner bare, and the 380x140 card from the first pass still measured
+          26/48 — too small. Widened into a full bottom-left quadrant card, plus a new top
+          banner for the bare band above the centred statement panel. Both stay clear of the
+          statement panel (vertically centred) and the timeline ribbon (y>=600). */}
       {frame >= B2 && frame < B3 && (
-        <div
-          style={{
-            position: "absolute",
-            left: 70,
-            top: 450,
-            width: 380,
-            height: 140,
-            background: "rgba(95,212,236,0.12)",
-            border: `2px solid ${ACCENT}`,
-            borderRadius: 6,
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            padding: "0 24px",
-            boxSizing: "border-box",
-            fontFamily,
-          }}
-        >
-          <div style={{ fontSize: 52 }}>💧</div>
-          <div>
-            <div style={{ fontSize: 19, fontWeight: 800, color: "#EAFBFF" }}>One shared pool</div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: "#A9CBD4", marginTop: 6, lineHeight: 1.4 }}>
-              Every task here — rewrite, moderation, image prompts — leaned on it
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 20,
+              width: 940,
+              height: 120,
+              background: "rgba(95,212,236,0.12)",
+              border: `2px solid ${ACCENT}`,
+              borderRadius: 6,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "0 32px",
+              boxSizing: "border-box",
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: "#BEEAF5" }}>ALL ONE POOL</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: "#EAFBFF", marginTop: 8, lineHeight: 1.3 }}>
+              One pool, no backup — when it emptied, there was nowhere else to send the work
             </div>
           </div>
-        </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 40,
+              top: 340,
+              width: 560,
+              height: 240,
+              background: "rgba(95,212,236,0.12)",
+              border: `2px solid ${ACCENT}`,
+              borderRadius: 6,
+              display: "flex",
+              alignItems: "center",
+              gap: 20,
+              padding: "0 32px",
+              boxSizing: "border-box",
+              fontFamily,
+            }}
+          >
+            <div style={{ fontSize: 64 }}>💧</div>
+            <div>
+              <div style={{ fontSize: 21, fontWeight: 800, color: "#EAFBFF" }}>One shared pool</div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: "#A9CBD4", marginTop: 8, lineHeight: 1.45 }}>
+                Every task here — rewrite, moderation, image prompts — leaned on it
+              </div>
+            </div>
+          </div>
+        </>
       )}
 
       {/* b3 — the fix: a Supabase function now tries pool after pool */}
@@ -312,22 +338,49 @@ const Inner: React.FC = () => {
           points: ["A Supabase function routes every call", "First dry pool is skipped, not retried"],
         }}
       />
-      {/* WAVE C FIX (2026-12-17): the gloss used to be a single bare text line (26/48) —
-          enlarged into a wide bordered card, still clear of the ribbon (y>=600). */}
+      {/* WAVE C FIX (2026-12-17), ENLARGED (2026-12-18): the 1060x78 gloss strip still
+          measured 28/48 — the top of the frame (above the vertically-centred old/new
+          cards) stayed bare. Gloss strip widened/thickened, plus a new top banner
+          restating the before/after in the bare band above. */}
       {frame >= B3 + 6 && frame < B4 && (
         <div
           style={{
             position: "absolute",
-            left: 110,
-            top: 514,
-            width: 1060,
-            height: 78,
+            left: 72,
+            top: 40,
+            width: 1136,
+            height: 120,
+            background: "rgba(95,212,236,0.12)",
+            border: `2px solid ${ACCENT}`,
+            borderRadius: 6,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "0 32px",
+            boxSizing: "border-box",
+            fontFamily,
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: "#BEEAF5" }}>THE FIX</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: "#EAFBFF", marginTop: 8, lineHeight: 1.3 }}>
+            One pool, no backup → pool after pool, four lined up
+          </div>
+        </div>
+      )}
+      {frame >= B3 + 6 && frame < B4 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 72,
+            top: 494,
+            width: 1136,
+            height: 98,
             background: "rgba(95,212,236,0.12)",
             border: `2px solid ${ACCENT}`,
             borderRadius: 6,
             display: "flex",
             alignItems: "center",
-            padding: "0 28px",
+            padding: "0 32px",
             boxSizing: "border-box",
             fontFamily,
             opacity: seg(frame, B3 + 6, B3 + 24),
@@ -335,7 +388,7 @@ const Inner: React.FC = () => {
         >
           <div>
             <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#BEEAF5" }}>GLOSSARY</div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: "#EAFBFF", marginTop: 4 }}>
+            <div style={{ fontSize: 19, fontWeight: 700, color: "#EAFBFF", marginTop: 6 }}>
               Supabase — hosts the backend functions the site runs on
             </div>
           </div>

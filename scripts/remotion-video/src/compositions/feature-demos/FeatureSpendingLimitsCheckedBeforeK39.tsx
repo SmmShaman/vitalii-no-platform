@@ -127,7 +127,9 @@ const Badge: React.FC = () => {
 };
 
 /** b3 only — keywordCaption's own content sits centred; this fills the empty top/bottom
- *  margins the dark stage leaves around it. */
+ *  margins the dark stage leaves around it. WAVE C FIX (2026-12-18): the icon row + chip
+ *  bar alone still measured 22/48 — the large gap above and below the centred caption
+ *  stayed empty. Added two more bands, clear of the centred text. */
 const ShiftFill: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -141,6 +143,52 @@ const ShiftFill: React.FC = () => {
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 2, color: P.accent }}>THE SHIFT</div>
           <div style={{ fontSize: 15, fontWeight: 600, color: P.muted, marginTop: 4, maxWidth: 820 }}>
             A pause used to erase everything already paid for — now nothing is lost
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 70,
+          top: 140,
+          width: 1140,
+          height: 76,
+          borderRadius: 6,
+          background: P.card,
+          border: `2px solid ${P.border}`,
+          display: "flex",
+          alignItems: "center",
+          padding: "0 28px",
+          boxSizing: "border-box",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.danger }}>THE PROBLEM</div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: P.ink, marginTop: 4 }}>
+            No cap on any single call or business — a bad week could spend without limit
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 70,
+          top: 462,
+          width: 1140,
+          height: 76,
+          borderRadius: 6,
+          background: P.card,
+          border: `2px solid ${P.accent}`,
+          display: "flex",
+          alignItems: "center",
+          padding: "0 28px",
+          boxSizing: "border-box",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.accent }}>THE FIX</div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: P.ink, marginTop: 4 }}>
+            Every call checks its budget first, and a paused run resumes from a snapshot
           </div>
         </div>
       </div>
@@ -165,6 +213,41 @@ const ShiftFill: React.FC = () => {
       >
         <span>✅</span>
         <span>Every call checks its budget before it runs</span>
+      </div>
+    </div>
+  );
+};
+
+/** b2 only — targetOverrun's number + progress bar leave the frame's lower-middle band
+ *  empty. WAVE C FIX (2026-12-18, 24/48). */
+const OverrunFill: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B2 || frame >= B3) return null;
+  const t = tween(sec(frame, B2 + 20, 30), 0, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 70,
+        top: 410,
+        width: 1140,
+        height: 170,
+        borderRadius: 6,
+        background: P.card,
+        border: `2px solid ${P.danger}`,
+        fontFamily,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "0 32px",
+        boxSizing: "border-box",
+        opacity: t,
+      }}
+    >
+      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: P.danger }}>WHY IT MATTERED</div>
+      <div style={{ fontSize: 24, fontWeight: 800, color: P.ink, marginTop: 10, lineHeight: 1.35 }}>
+        No cap existed — one bad week alone spent almost 12x the new 400,000-token weekly budget
       </div>
     </div>
   );
@@ -294,6 +377,7 @@ const Inner: React.FC = () => {
           note: "no cap existed then",
         }}
       />
+      <OverrunFill />
 
       {/* b3 — the analogy: no recording to show, dark stage */}
       <MotionInsert

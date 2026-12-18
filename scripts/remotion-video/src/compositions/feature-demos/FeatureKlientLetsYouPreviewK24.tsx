@@ -86,6 +86,47 @@ const ZoomStage: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   );
 };
 
+// -- Fill panel: WAVE C FIX (2026-12-18) — b3 (pipelineFlow, 14/48) and b5 (handoffExplain,
+// 12/48) both left most of the canvas dark around a small centred diagram. Adds labelled
+// bordered cards using only facts already present in the beat's own data. --
+const FillPanel: React.FC<{ x: number; y: number; w: number; h: number; kicker: string; body: string }> = ({
+  x,
+  y,
+  w,
+  h,
+  kicker,
+  body,
+}) => {
+  const palette = usePalette();
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        padding: "16px 28px",
+        background: "rgba(20,14,40,0.8)",
+        border: `2px solid ${palette.accentEdge}`,
+        borderRadius: 8,
+        fontFamily,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        boxSizing: "border-box",
+      }}
+    >
+      <div style={{ color: ACCENT, fontSize: 13, fontWeight: 800, letterSpacing: "0.09em", textTransform: "uppercase" }}>
+        {kicker}
+      </div>
+      <div style={{ color: "rgba(245,245,242,0.88)", fontSize: 23, lineHeight: 1.35, marginTop: 8, fontWeight: 700 }}>
+        {body}
+      </div>
+    </div>
+  );
+};
+
 const DraftComparePanel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -242,6 +283,19 @@ const Inner: React.FC = () => {
           system: "Generation queue (Node.js)",
         }}
       />
+      {cut(frame, B3, B4) === 1 && (
+        <>
+          <FillPanel
+            x={72}
+            y={30}
+            w={1136}
+            h={130}
+            kicker="Why it stops there"
+            body="Writing, review and translation all run through the queue — nothing renders an image or video until you ask."
+          />
+          <FillPanel x={72} y={560} w={1136} h={110} kicker="Result" body="Draft saved — no image, no video." />
+        </>
+      )}
 
       {/* b4 — archetype-only: the saved EN/UA drafts, drawn, full-frame, no live backdrop */}
       <DraftComparePanel />
@@ -262,6 +316,26 @@ const Inner: React.FC = () => {
           points: ["Free to read, pay only once you generate", "Generation itself is unchanged"],
         }}
       />
+      {cut(frame, B5, END) === 1 && (
+        <>
+          <FillPanel
+            x={72}
+            y={30}
+            w={1136}
+            h={120}
+            kicker="The change"
+            body="Previewing a prompt used to cost 1.75 credits — now it's free."
+          />
+          <FillPanel
+            x={72}
+            y={570}
+            w={1136}
+            h={100}
+            kicker="Unchanged"
+            body="Generation itself still costs the same as before."
+          />
+        </>
+      )}
     </AbsoluteFill>
   );
 };
