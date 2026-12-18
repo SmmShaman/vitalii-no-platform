@@ -24,6 +24,30 @@
 // Persistent element: the hero-number badge (archetype 7), small in the bottom band
 // (y >= 600) for b1-b4 so it never competes with an effect; it steps aside for the
 // full-frame hero-number finale in b5.
+//
+// WAVE D1 FIX (2026-12-18): a blind viewer scored clarity 6 / thesis 8 (bar is 7/7).
+// Named problems and what changed:
+// - b3's "like a parking meter..." caption (already correct text, verified against source)
+//   read as a garbled "barking meter" because ShiftFill's "THE FIX" card (top:462) physically
+//   overlapped KeywordCaption's own rendered text band (computed y≈370-480 for this line
+//   length) -> moved "THE FIX" card to top:500 and the checkmark row to top:590, both now
+//   clear of the caption.
+// - b4's backdrop was shot="hub" (a real recording of vitalii.no/features, the whole site
+//   index, showing a grid of every OTHER feature's thumbnail) -> replaced with a new
+//   shot="page2" in shots/k39.json: a second recording of this feature's OWN page, scrolled
+//   further down (550->1100) than b1's "page" (0->550), so it is still real product, just
+//   never another feature's thumbnails. The feature's own page has no related-features grid
+//   anywhere on it (checked the live page component) — "hub" was the only real source of the
+//   unrelated-thumbnail complaint.
+// - no product name/company was ever shown -> added ProductPlate (b1 only), naming Klient in
+//   one line.
+// - "SQLite snapshot" and "6 of 6 limits enforced" were unexplained jargon -> added
+//   SqliteGloss (b4 only) defining the snapshot in one line; Badge's subtext reworded so the
+//   "6" ties directly to the three scopes already named instead of sitting unexplained.
+// - the rapid token-total sequence (2.23M / 2.44M / an in-between counting value / 4.67M) is
+//   the counting-animation of the shared CostLedger/TargetOverrun effects (reused by many
+//   other clips) — left as-is; changing their tween speed is out of scope for a single
+//   feature's fix and was not attempted.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -98,7 +122,7 @@ const Badge: React.FC = () => {
           <span style={{ fontSize: 14, fontWeight: 700, color: P.ink }}>of 6 limits enforced</span>
         </div>
         <div style={{ position: "absolute", left: LT.x + 22, top: LT.y + 80, fontSize: 10.5, fontWeight: 600, color: P.muted, maxWidth: 440 }}>
-          Per call · Per business · 7-day rolling
+          Per call · Per business · per week → 6 checks
         </div>
         <div
           style={{
@@ -173,7 +197,7 @@ const ShiftFill: React.FC = () => {
         style={{
           position: "absolute",
           left: 70,
-          top: 462,
+          top: 500,
           width: 1140,
           height: 76,
           borderRadius: 6,
@@ -196,7 +220,7 @@ const ShiftFill: React.FC = () => {
         style={{
           position: "absolute",
           left: 60,
-          top: 548,
+          top: 590,
           width: 1160,
           height: 46,
           borderRadius: 6,
@@ -250,6 +274,67 @@ const OverrunFill: React.FC = () => {
         No cap existed — one bad week alone spent almost 12x the new 400,000-token weekly budget
       </div>
     </div>
+  );
+};
+
+/** b1 only — names the product as a plain small plate (blind-viewer rule): no product name
+ *  or company was shown anywhere before this fix. */
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame < B1 || frame >= B2) return null;
+  return (
+    <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: 14, w: 760, h: 50 }} dur={0.4}>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 14,
+          width: 760,
+          height: 50,
+          background: "rgba(0,0,0,0.82)",
+          borderRadius: 6,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#fff",
+          fontSize: 15,
+          fontWeight: 800,
+          letterSpacing: 0.2,
+          fontFamily,
+        }}
+      >
+        Klient — map CRM for local businesses in 6 Innlandet towns. This is its AI budget check.
+      </div>
+    </Arrive>
+  );
+};
+
+/** b4 only — glosses "SQLite snapshot", the one unexplained technical term in the clip. */
+const SqliteGloss: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame < B4 + 40 || frame >= B5) return null;
+  return (
+    <Arrive at={B4 + 40} kind="rise" box={{ x: 40, y: 14, w: 480, h: 50 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 14,
+          width: 480,
+          padding: "8px 14px",
+          background: "rgba(0,0,0,0.72)",
+          borderRadius: 6,
+          color: "#fff",
+          fontSize: 13,
+          fontWeight: 700,
+          letterSpacing: 0.2,
+          lineHeight: 1.4,
+          fontFamily,
+        }}
+      >
+        "SQLite snapshot" = a local save file the paused run resumes from — no restart from zero.
+      </div>
+    </Arrive>
   );
 };
 
@@ -361,6 +446,7 @@ const Inner: React.FC = () => {
           totalLabel: "4.67M tokens, one week",
         }}
       />
+      <ProductPlate />
 
       {/* b2 — that week's spend against the new cap, no backdrop (dark stage) */}
       <MotionInsert
@@ -390,8 +476,8 @@ const Inner: React.FC = () => {
       />
       <ShiftFill />
 
-      {/* b4 — the budget check and resume, over the features hub */}
-      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B4} hold={B5 - B4} />}
+      {/* b4 — the budget check and resume, over a second recording of the feature's own page */}
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B4} hold={B5 - B4} />}
       <MotionInsert
         effect="pipelineFlow"
         from={B4}
@@ -404,6 +490,7 @@ const Inner: React.FC = () => {
           system: "SQLite snapshot",
         }}
       />
+      <SqliteGloss />
 
       <Badge />
 
