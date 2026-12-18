@@ -1,0 +1,57 @@
+{
+ "id": "k39",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.167,
+  "b2": 6.751,
+  "b3": 4.546,
+  "b4": 7.708,
+  "b5": 6.048
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Pause a long analysis, and everything already paid for was gone \u2014 the next run started at zero.",
+   "start_s": 0.5,
+   "end_s": 6.667,
+   "start_f": 15,
+   "end_f": 200
+  },
+  {
+   "beat": "b2",
+   "text": "Nothing capped a single call or business \u2014 one bad week alone burned 4.67 million tokens.",
+   "start_s": 6.967,
+   "end_s": 13.718,
+   "start_f": 209,
+   "end_f": 412
+  },
+  {
+   "beat": "b3",
+   "text": "Like a parking meter with no cap \u2014 and no way to pick up where you left off.",
+   "start_s": 14.018,
+   "end_s": 18.564,
+   "start_f": 421,
+   "end_f": 557
+  },
+  {
+   "beat": "b4",
+   "text": "Now every call checks its budget first, and a paused run resumes from a saved SQLite snapshot, not from scratch.",
+   "start_s": 18.864,
+   "end_s": 26.572,
+   "start_f": 566,
+   "end_f": 797
+  },
+  {
+   "beat": "b5",
+   "text": "Trimming duplicate pages alone cut input 29%, and photo tokens 58%.",
+   "start_s": 26.872,
+   "end_s": 32.92,
+   "start_f": 806,
+   "end_f": 988
+  }
+ ],
+ "total_s": 34.42,
+ "durationInFrames": 1033,
+ "measured_track_s": 32.976,
+ "track": "/root/feature-demos/vo-k39/vo-k39.mp3"
+}

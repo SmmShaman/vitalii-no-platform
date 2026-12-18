@@ -1,0 +1,7 @@
+{
+  "id": "k38",
+  "file": "yt-feature-k38.mp4",
+  "title": "A 10K-Token Check That Saves a 230K-Token Analysis | vitalii.no",
+  "description": "A full campaign analysis costs around 230,000 tokens. One business, firm 141, burned through all of it only to discover at the very end that it had no photo of the product it wanted to sell — tokens spent for nothing.\n\nA new 'one look' step now runs first. It drops logos, stock-photo-bank images and anything under 200 pixels, then asks a single cheap model call — about 10,000 tokens — whether a real, owned product photo actually exists. A 12-firm trial used 9,400 tokens total for this step alone.\n\nThe first version of the check still let three firms through as 'green' with no usable photo — they went on to burn roughly 690,000 tokens between them and produced zero images. The check was tightened so green now requires a proven product photo, or at least two supporting photos. A free recount of 20 already-reviewed firms, with zero extra tokens spent, dropped the green count from 15 to 4.\n\n🔗 Full write-up: https://vitalii.no/features/a-10000-token-photo-check-that-stops-a-230000-token-analysis-before-it-starts-k38\n📚 All 250 features: https://vitalii.no/features\n👨‍💻 Built by Vitalii Berbeha — https://vitalii.no\n\n#automation #tokenbudget #aiagents #qualitycontrol #nodejs",
+  "tags": ["token budgeting", "ai pre-check", "cost control", "image verification", "node.js", "campaign analysis", "token efficiency", "llm cost optimization", "quality gate", "automation", "content pipeline", "vitalii berbeha"]
+}

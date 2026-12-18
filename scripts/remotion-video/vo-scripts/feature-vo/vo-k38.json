@@ -1,0 +1,57 @@
+{
+ "id": "k38",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.205,
+  "b2": 3.326,
+  "b3": 4.195,
+  "b4": 9.01,
+  "b5": 5.755
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "One business ran a full campaign analysis to the end \u2014 only to learn it had no photo of what it was selling.",
+   "start_s": 0.5,
+   "end_s": 6.705,
+   "start_f": 15,
+   "end_f": 201
+  },
+  {
+   "beat": "b2",
+   "text": "Two hundred thirty thousand tokens \u2014 spent for nothing.",
+   "start_s": 7.005,
+   "end_s": 10.331,
+   "start_f": 210,
+   "end_f": 310
+  },
+  {
+   "beat": "b3",
+   "text": "Like proofreading a whole book, then finding it has no cover photo.",
+   "start_s": 10.631,
+   "end_s": 14.826,
+   "start_f": 319,
+   "end_f": 445
+  },
+  {
+   "beat": "b4",
+   "text": "Now a Node.js check runs first \u2014 drop logos and stock photos, then one cheap model call: about ten thousand tokens.",
+   "start_s": 15.126,
+   "end_s": 24.136,
+   "start_f": 454,
+   "end_f": 724
+  },
+  {
+   "beat": "b5",
+   "text": "A tighter bar on that check dropped false green verdicts from fifteen down to four, out of twenty.",
+   "start_s": 24.436,
+   "end_s": 30.191,
+   "start_f": 733,
+   "end_f": 906
+  }
+ ],
+ "total_s": 31.691,
+ "durationInFrames": 951,
+ "measured_track_s": 30.24,
+ "track": "/root/feature-demos/vo-k38/vo-k38.mp3"
+}

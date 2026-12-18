@@ -1,0 +1,7 @@
+{"id": "k39", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Pause a long analysis, and everything already paid for was gone — the next run started at zero."],
+ ["b2", "Nothing capped a single call or business — one bad week alone burned 4.67 million tokens."],
+ ["b3", "Like a parking meter with no cap — and no way to pick up where you left off."],
+ ["b4", "Now every call checks its budget first, and a paused run resumes from a saved SQLite snapshot, not from scratch."],
+ ["b5", "Trimming duplicate pages alone cut input 29%, and photo tokens 58%."]
+]}
