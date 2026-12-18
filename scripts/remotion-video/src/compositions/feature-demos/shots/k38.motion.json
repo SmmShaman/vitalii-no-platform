@@ -1,0 +1,12 @@
+{"id": "k38", "beats": [
+  {"beat": "b1", "effect": "cornerTags", "backdrop": "page",
+   "data": {"statement": "Analysis finished blind", "tags": ["No product photo", "Ran to full analysis", "Nothing to show"]}},
+  {"beat": "b2", "effect": "drawn", "note": "right stage: 230,000 tokens, spent for nothing — no backdrop, dark stage"},
+  {"beat": "b3", "effect": "keywordCaption", "backdrop": null,
+   "data": {"line1": "Proofread the whole book,", "line2": "but it has no cover photo.", "keywords": ["book", "cover", "photo"]}},
+  {"beat": "b4", "effect": "pipelineFlow", "backdrop": "hub",
+   "data": {"steps": ["Drop logos, stock photos", "One cheap model call", "~10,000 tokens", "Gate the deep analysis"],
+            "result": "Runs before the big spend", "system": "Node.js pre-check"}},
+  {"beat": "b5", "effect": "ratioBars", "backdrop": null,
+   "data": {"a": {"label": "Before the fix", "value": 15}, "b": {"label": "After the fix", "value": 4}, "unit": " false greens"}}
+]}

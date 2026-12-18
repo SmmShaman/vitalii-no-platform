@@ -1,10 +1,10 @@
 // FeatureKlientsDirectorWatchesEveryK29 — feature k29 — 1280x720, 950 frames @ 30fps, VOICE-SYNCED.
-// archetype 7 hero-number, mood violet. Motion direction v2 (feature-motion skill, 2026-10-07).
-//
-// A persistent bottom-left hero-number panel (archetype 7) morphs one value + one short
-// label per beat, landing on the real number the feature promises: 15 seconds to alert.
-// One catalog effect per voice beat, chosen by what changes on screen; cuts not fades; the
-// last beat holds at full brightness, no fade.
+// archetype 6 sidebar narrative, mood violet. Motion direction v2 (feature-motion skill, 2026-10-07).
+// WAVE B2 FIX (2026-12-18): this clip was drawn as a bottom-left hero-number panel (archetype 7)
+// by mistake — rebuilt as a fixed 320px left sidebar (archetype 6) that holds the running claim,
+// with every live backdrop and catalog effect confined to the right-hand pane via RightStage, same
+// pattern as Feature10000TokenPhotoK38. Beat windows, durationInFrames, the palette (violet) and
+// the narration are unchanged.
 //
 // Only two verified public URLs tonight: the feature's own page and the features hub.
 // Commits (3832848, 90d9aef, ccc66af) have no verified public repo URL tonight, so the
@@ -23,19 +23,23 @@
 //              open loop." hubRouting over a second recording of the feature's own page
 //              (backdrop).
 // b5  729-950  "Now, instead of finding out hours later by accident, I get the alert within
-//              15 seconds." No catalog effect and no page/hub shot — the hero number lands
+//              15 seconds." No catalog effect and no page/hub shot — the sidebar's stat lands
 //              on the real number and a LogWindow (no runtime log kept on the VPS for this
 //              product, so the lines are built from the feature's own parts) carries the
 //              result; holds to END at full brightness.
 //
-// Persistent element: the hero-number panel (archetype 7), b1 through b5, bottom-left,
-// morphing 0 -> (one-way arrow) -> 1 -> 1 -> 15 with the sentence it backs.
+// Persistent element: a fixed 320px left column (the "sidebar narrative" archetype) that holds
+// the running claim, a big stat and a status chip, updating at each beat boundary, with progress
+// dots marking which beat is live. Everything else — the live recordings and the catalog effects —
+// is confined to the right-hand "big stage" pane (x >= 320) via RightStage, which uniformly
+// shrinks the full-bleed 1280-wide composition down to the pane width so nothing sits under the
+// column and nothing is clipped.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
-import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { punchScale } from "../../components/effects/motion/grammar";
 import { LogWindow, type LogLine } from "./live-primitives";
 import shotsFile from "./shots/k29.json";
@@ -54,59 +58,127 @@ const END = 950;
 const ACCENT = "#5B37D4";
 const STAGE = "#120B2E";
 
-const HERO = { x: 24, y: 488, w: 244, h: 208 };
+const COL_W = 320;
+const PANE_W = 1280 - COL_W;
+const STAGE_FIT = PANE_W / 1280; // 0.75 — shrinks the full-bleed 1280 composition to fit the pane
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-/** The hero number: archetype 7, persistent for the whole clip, always on top, bottom-left. */
-const HeroNumber: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < B1S) return null;
-  const bounds = [B1S, B2S, B3S, B4S, B5S];
-  const latest = bounds.filter((b) => frame >= b).pop() ?? B1S;
-  const sc = punchScale(sec(frame, latest, fps), 0);
-  const value = frame < B2S ? "0" : frame < B3S ? "→" : frame < B4S ? "1" : frame < B5S ? "1" : "15";
-  const label =
-    frame < B2S
-      ? "ALERTS IN HOURS"
-      : frame < B3S
-        ? "ONE-WAY ONLY"
-        : frame < B4S
-          ? "INCIDENT FLAGGED"
-          : frame < B5S
-            ? "RETRY, NOT A LOOP"
-            : "SECONDS TO ALERT";
+/** Confines any full-bleed effect/recording to the right-hand pane (x >= COL_W), uniformly
+ *  scaled down so every part of the original 1280-wide layout still fits — nothing clipped,
+ *  nothing left under the sidebar. */
+const RightStage: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const scaledH = 720 * STAGE_FIT;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: HERO.x,
-        top: HERO.y,
-        width: HERO.w,
-        height: HERO.h,
-        background: P.ink,
-        borderRadius: 10,
-        boxShadow: "8px 8px 0 rgba(0,0,0,0.5)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily,
-      }}
-    >
-      <div style={{ fontSize: 200, fontWeight: 900, color: "#FFFFFF", lineHeight: 1, transform: `scale(${sc})` }}>
-        {value}
-      </div>
-      <div style={{ fontSize: 15, fontWeight: 700, color: ACCENT, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 2 }}>
-        {label}
+    <div style={{ position: "absolute", left: COL_W, top: 0, width: PANE_W, height: 720, overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: (720 - scaledH) / 2,
+          width: 1280,
+          height: 720,
+          transform: `scale(${STAGE_FIT})`,
+          transformOrigin: "0 0",
+        }}
+      >
+        {children}
       </div>
     </div>
   );
 };
 
-/** b1 only: names the product as a plain small plate (blind-viewer rule). */
+type SideState = { claim: string; stat: string; statLabel: string; checked: boolean };
+
+const sideStateAt = (frame: number): SideState | null => {
+  if (frame < B1S || frame >= END) return null;
+  if (frame < B2S) return { claim: "Found out hours later, by accident", stat: "0", statLabel: "alerts raised", checked: false };
+  if (frame < B3S) return { claim: "My words never started real work", stat: "→", statLabel: "one-way only", checked: false };
+  if (frame < B4S) return { claim: "One watchdog, exactly one incident", stat: "1", statLabel: "incident flagged, not a flood", checked: true };
+  if (frame < B5S) return { claim: "Assistant asks for one retry, never a loop", stat: "1", statLabel: "retry, not an open loop", checked: true };
+  return { claim: "Alert lands within seconds now", stat: "15", statLabel: "seconds to alert (was hours)", checked: true };
+};
+
+/** The sidebar narrative archetype's one recurring element. */
+const Sidebar: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const state = sideStateAt(frame);
+  if (!state) return null;
+  const beatIdx = frame < B2S ? 0 : frame < B3S ? 1 : frame < B4S ? 2 : frame < B5S ? 3 : 4;
+
+  return (
+    <Arrive at={B1S + 2} kind="wipe" box={{ x: 0, y: 0, w: COL_W, h: 720 }} dur={0.4}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: COL_W,
+          height: 720,
+          background: P.card,
+          borderRight: `3px solid ${P.accent}`,
+          fontFamily,
+          boxShadow: "6px 0 18px rgba(0,0,0,0.25)",
+        }}
+      >
+        <div style={{ position: "absolute", left: 24, top: 36, fontSize: 10, fontWeight: 700, letterSpacing: 3, color: P.muted }}>
+          KLIENT
+        </div>
+        <div style={{ position: "absolute", left: 24, top: 56, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
+          DIRECTOR WATCHDOG
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            left: 24,
+            top: 86,
+            width: 272,
+            height: 36,
+            borderRadius: 4,
+            background: state.checked ? P.successBg : P.dangerBg,
+            border: `2px solid ${state.checked ? P.successEdge : P.dangerEdge}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 12.5,
+            fontWeight: 800,
+            letterSpacing: 1,
+            color: state.checked ? P.success : P.danger,
+          }}
+        >
+          {state.checked ? "WATCHDOG ACTIVE" : "NO WATCHDOG YET"}
+        </div>
+
+        <div style={{ position: "absolute", left: 24, top: 150, fontSize: 58, fontWeight: 900, color: P.ink, lineHeight: 1 }}>
+          {state.stat}
+        </div>
+        <div style={{ position: "absolute", left: 24, top: 216, width: 264, fontSize: 14, fontWeight: 700, color: P.muted }}>
+          {state.statLabel}
+        </div>
+
+        <div style={{ position: "absolute", left: 24, top: 272, width: 264, height: 1, background: P.border }} />
+
+        <div style={{ position: "absolute", left: 24, top: 300, width: 264, fontSize: 17, fontWeight: 700, color: P.ink, lineHeight: 1.35 }}>
+          {state.claim}
+        </div>
+
+        <div style={{ position: "absolute", left: 24, top: 664, display: "flex", gap: 10 }}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              style={{ width: 10, height: 10, borderRadius: 5, background: i === beatIdx ? P.accent : P.border }}
+            />
+          ))}
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
+/** b1 only: names the product as a plain small plate (blind-viewer rule). Sits inside the
+ *  right pane (x 380-900) without needing RightStage's scale — already clear of the sidebar. */
 const ProductPlate: React.FC = () => {
   const frame = useCurrentFrame();
   if (frame < B1S || frame >= B2S) return null;
@@ -226,7 +298,7 @@ const ResultPanel: React.FC = () => {
         from={B5S + 10}
         every={16}
         opacity={1}
-        win={{ x: 300, y: 40, w: 956, h: 420 }}
+        win={{ x: 40, y: 40, w: 1200, h: 420 }}
         fontSize={19}
       />
       <StatTrio />
@@ -239,72 +311,94 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — stuck crawl or silent worker fails quietly, over the feature's own page */}
-      {cut(frame, B1S, B1E) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1S} hold={B1E - B1S} />}
-      <MotionInsert
-        effect="statusFocus"
-        from={B1S}
-        dur={B1E - B1S}
-        accent={ACCENT}
-        plate={0.7}
-        data={{
-          title: "Before this fix",
-          claims: [
-            { text: "Stuck crawl raises an alert", verdict: "no" },
-            { text: "Silent worker raises an alert", verdict: "no" },
-            { text: "Owner finds out right away", verdict: "no" },
-          ],
-        }}
-      />
+      {cut(frame, B1S, B1E) === 1 && (
+        <RightStage>
+          <LiveBackdrop file={shotsFile} shot="page" from={B1S} hold={B1E - B1S} />
+        </RightStage>
+      )}
+      <RightStage>
+        <MotionInsert
+          effect="statusFocus"
+          from={B1S}
+          dur={B1E - B1S}
+          accent={ACCENT}
+          plate={0.7}
+          data={{
+            title: "Before this fix",
+            claims: [
+              { text: "Stuck crawl raises an alert", verdict: "no" },
+              { text: "Silent worker raises an alert", verdict: "no" },
+              { text: "Owner finds out right away", verdict: "no" },
+            ],
+          }}
+        />
+      </RightStage>
+      <ProductPlate />
 
       {/* b2 — talking to the system was one-way, over the features hub */}
-      {cut(frame, B2S, B2E) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2S} hold={B2E - B2S} />}
-      <MotionInsert
-        effect="quoteMarker"
-        from={B2S}
-        dur={B2E - B2S}
-        accent={ACCENT}
-        plate={0.7}
-        data={{
-          quote: "Talking to the system was one-way — my words never started real work",
-          highlight: "never started real work",
-          source: "Owner, Klient",
-        }}
-      />
+      {cut(frame, B2S, B2E) === 1 && (
+        <RightStage>
+          <LiveBackdrop file={shotsFile} shot="hub" from={B2S} hold={B2E - B2S} />
+        </RightStage>
+      )}
+      <RightStage>
+        <MotionInsert
+          effect="quoteMarker"
+          from={B2S}
+          dur={B2E - B2S}
+          accent={ACCENT}
+          plate={0.7}
+          data={{
+            quote: "Talking to the system was one-way — my words never started real work",
+            highlight: "never started real work",
+            source: "Owner, Klient",
+          }}
+        />
+      </RightStage>
 
       {/* b3 — the watchdog: exactly one incident, never a flood */}
-      <MotionInsert
-        effect="copyCorrection"
-        from={B3S}
-        dur={B3E - B3S}
-        accent={ACCENT}
-        data={{
-          wrong: "A flood of alerts for one problem",
-          right: "Exactly one incident, flagged once",
-          label: "WATCHDOG",
-        }}
-      />
+      <RightStage>
+        <MotionInsert
+          effect="copyCorrection"
+          from={B3S}
+          dur={B3E - B3S}
+          accent={ACCENT}
+          data={{
+            wrong: "A flood of alerts for one problem",
+            right: "Exactly one incident, flagged once",
+            label: "WATCHDOG",
+          }}
+        />
+      </RightStage>
       <TechCaption />
 
       {/* b4 — the AI assistant explains it and can ask for one retry, over a second page recording */}
-      {cut(frame, B4S, B4E) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B4S} hold={B4E - B4S} />}
-      <MotionInsert
-        effect="hubRouting"
-        from={B4S}
-        dur={B4E - B4S}
-        accent={ACCENT}
-        plate={0.7}
-        data={{
-          inputs: ["Stuck crawl", "Silent worker"],
-          hub: "AI assistant",
-          outputs: ["Plain-language explanation", "One retry request"],
-        }}
-      />
+      {cut(frame, B4S, B4E) === 1 && (
+        <RightStage>
+          <LiveBackdrop file={shotsFile} shot="page2" from={B4S} hold={B4E - B4S} />
+        </RightStage>
+      )}
+      <RightStage>
+        <MotionInsert
+          effect="hubRouting"
+          from={B4S}
+          dur={B4E - B4S}
+          accent={ACCENT}
+          plate={0.7}
+          data={{
+            inputs: ["Stuck crawl", "Silent worker"],
+            hub: "AI assistant",
+            outputs: ["Plain-language explanation", "One retry request"],
+          }}
+        />
+      </RightStage>
 
-      {/* b5 — the verified result, carried by the hero number + the log alone; holds to END, no fade */}
-      <ResultPanel />
+      {/* b5 — the verified result, carried by the sidebar's stat + the log alone; holds to END, no fade */}
+      <RightStage>
+        <ResultPanel />
+      </RightStage>
 
-      <ProductPlate />
-      <HeroNumber />
+      <Sidebar />
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,21 @@
+{
+  "id": "k39",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/spending-limits-checked-before-every-ai-call-with-a-continue-button-that-never-s-k39",
+      "frames": 194,
+      "scroll": [[0, 0], [193, 550]],
+      "mouse": [[0, 560, 200], [90, 600, 300], [193, 560, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 240,
+      "scroll": [[0, 0], [239, 700]],
+      "mouse": [[0, 300, 180], [120, 600, 260], [239, 520, 220]]
+    }
+  ]
+}

@@ -408,6 +408,8 @@ import { FeatureDadsRealGpsHoursB87 } from "./compositions/feature-demos/Feature
 import { FeatureEverySchoolSubjectDayB86 } from "./compositions/feature-demos/FeatureEverySchoolSubjectDayB86";
 import { FeatureTapKioskCalendarOpensB85 } from "./compositions/feature-demos/FeatureTapKioskCalendarOpensB85";
 import { FeatureFourKidsOneBankidB79 } from "./compositions/feature-demos/FeatureFourKidsOneBankidB79";
+import { FeatureSpendingLimitsCheckedBeforeK39 } from "./compositions/feature-demos/FeatureSpendingLimitsCheckedBeforeK39";
+import { Feature10000TokenPhotoK38 } from "./compositions/feature-demos/Feature10000TokenPhotoK38";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -4032,6 +4034,15 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureSpendingLimitsCheckedBeforeK39"
+        component={FeatureSpendingLimitsCheckedBeforeK39}
+        durationInFrames={1033}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientLetsYouParkK33"
         component={FeatureKlientLetsYouParkK33}
         durationInFrames={892}
@@ -4044,6 +4055,15 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureKlientCanActuallySendK32"
         component={FeatureKlientCanActuallySendK32}
         durationInFrames={872}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="Feature10000TokenPhotoK38"
+        component={Feature10000TokenPhotoK38}
+        durationInFrames={951}
         fps={30}
         width={1280}
         height={720}

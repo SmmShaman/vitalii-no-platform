@@ -50,14 +50,14 @@
     {
       "beat": "b5",
       "frames": [632, 825],
-      "effect": "ratioBars",
+      "effect": "handoffExplain",
       "backdrop": null,
       "data": {
-        "title": "Credits to preview one prompt",
-        "a": { "label": "Before", "value": 1.75 },
-        "b": { "label": "Now", "value": 0 },
-        "unit": "credits",
-        "caption": "Free to read, pay only once you generate"
+        "from": "1.75 credits to preview a prompt",
+        "to": "0 credits to preview a prompt",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Free to read, pay only once you generate", "Generation itself is unchanged"]
       }
     }
   ]

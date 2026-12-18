@@ -1,5 +1,9 @@
 // FeatureNoTwoFilmsAtB106 — feature b106 — 1280x720, 870 frames @ 30fps, VOICE-SYNCED.
 // archetype 1 timeline, mood violet. Motion direction v2 (feature-motion skill, 2026-10-07).
+// Fixed 2026-12-18 (directing-gate fix): b2's "funnelAbsorption" was given only 2 named
+// inputs (Kid A's / Kid B's request) but the effect requires >=3 and would have crashed
+// the render. Swapped for "hubRouting" (inputs: string[] 2-5, hub, output), which fits
+// the same two real requests funnelling into one real queue without inventing a third.
 //
 // A horizontal timeline ribbon survives every beat: five nodes (one per beat) across
 // the bottom third of the frame, a progress fill and a moving marker that advances
@@ -9,11 +13,11 @@
 // (b3) and the invisible queueing bug (b2) stay drawn, per STEP 0c.
 //
 // Beat -> effect -> backdrop:
-//   b1  (15-212)   titleTakeover    + LiveWindow "hub"  (vitalii.no/features, wide)
-//   b2  (212-342)  funnelAbsorption (no backdrop — invisible silent queueing)
-//   b3  (342-495)  statusFocus      (no backdrop — kitchen metaphor beat)
-//   b4  (495-667)  handoffExplain   + LiveWindow "page" (this feature's own page, zoomed in)
-//   b5  (667-870)  pipelineFlow     + LogWindow (guard log, real number: 409)
+//   b1  (15-212)   titleTakeover + LiveWindow "hub"  (vitalii.no/features, wide)
+//   b2  (212-342)  hubRouting    (no backdrop — invisible silent queueing)
+//   b3  (342-495)  statusFocus   (no backdrop — kitchen metaphor beat)
+//   b4  (495-667)  handoffExplain + LiveWindow "page" (this feature's own page, zoomed in)
+//   b5  (667-870)  pipelineFlow  + LogWindow (guard log, real number: 409)
 //                  (holds to 870, drawn result — no page, no hub)
 //
 // Persistent element: the timeline ribbon (archetype 1), b1 through the end.
@@ -219,14 +223,15 @@ const Inner: React.FC = () => {
       {cut(frame, B1, B2) === 1 && <ProductPlate />}
 
       <MotionInsert
-        effect="funnelAbsorption"
+        effect="hubRouting"
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
         plate={0.7}
         data={{
           inputs: ["Kid A's request", "Kid B's request"],
-          result: "Second film queued, unseen",
+          hub: "One render queue",
+          output: "Second film queued, unseen",
         }}
       />
 

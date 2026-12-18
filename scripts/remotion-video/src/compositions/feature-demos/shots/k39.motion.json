@@ -1,0 +1,17 @@
+{"id": "k39", "beats": [
+  {"beat": "b1", "effect": "costLedger", "backdrop": "page",
+   "data": {"title": "One week, all spend", "unit": " tokens",
+            "lines": [{"label": "12 runs that finished with images", "value": 2230000},
+                       {"label": "14 runs that paused with nothing", "value": 2440000}],
+            "totalLabel": "4.67M tokens, one week"}},
+  {"beat": "b2", "effect": "targetOverrun", "backdrop": null,
+   "data": {"label": "One bad week, 26 analyses", "value": 4670000, "target": 400000,
+            "unit": " tokens", "note": "no cap existed then"}},
+  {"beat": "b3", "effect": "keywordCaption", "backdrop": null,
+   "data": {"line1": "No cap. No pause.", "line2": "Like a parking meter that never stops.",
+            "keywords": ["cap", "pause", "meter"]}},
+  {"beat": "b4", "effect": "pipelineFlow", "backdrop": "hub",
+   "data": {"steps": ["Call starts", "Budget checked first", "Paused run saved", "Resume from snapshot"],
+            "result": "No wasted tokens", "system": "SQLite snapshot"}},
+  {"beat": "b5", "effect": "drawn", "note": "archetype hero-number finale: 58% photo-token cut owns the frame, 29% text-token cut and the no-re-crawl facts land as supporting chips. No backdrop, no page/hub (gate 2)."}
+]}

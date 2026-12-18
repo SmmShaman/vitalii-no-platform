@@ -1,10 +1,13 @@
 // FeatureWhenOneLlmPoolV12 — feature v12 — 1280x720, 1004 frames @ 30fps, VOICE-SYNCED.
-// archetype 1 timeline, mood violet. RE-SHOOT (2026-12-17): narration kept exactly as
+// archetype 1 timeline, mood slate. RE-SHOOT (2026-12-17): narration kept exactly as
 // measured; picture rebuilt from the previous zoom-in / mood-slate cut.
 // WAVE B2 FIX (2026-12-17): the header previously named the old zoom-in staging before the
 // new one, which a mechanical check reads as the declared archetype — now the only
 // "archetype N name" statement in this header is "archetype 1 timeline", matching what is
 // actually drawn below (TimelineRibbon, lower band y>=600).
+// WAVE B3 RETINT (2026-12-18): mood moved violet -> slate (reverting to the mood from
+// before the 2026-12-17 rebuild). Only the accent/stage/fill-card tints change below —
+// the TimelineRibbon staging, beats, and timing are untouched.
 //
 // Beat → effect (no runtime log exists on the VPS for this pipeline, so b5's
 // evidence is a LogWindow built from the row's own numbers, not a recording):
@@ -69,9 +72,9 @@ const B4 = 701;
 const B5 = 866;
 const END = 1004;
 
-/** Accent tuned for the dark stage (violet's #5B37D4 is too dark on a plate). */
-const ACCENT = "#B79DFF";
-const STAGE = "#140F24";
+/** Accent tuned for the dark stage (slate's #0E7490 is too dark on a plate). */
+const ACCENT = "#5FD4EC";
+const STAGE = "#0D1B22";
 
 // Timeline-ribbon geometry (1280x720, below the effects' safe bottom at y≈587).
 const RIBBON_Y = 650;
@@ -272,7 +275,7 @@ const Inner: React.FC = () => {
             top: 450,
             width: 380,
             height: 140,
-            background: "rgba(155,123,255,0.12)",
+            background: "rgba(95,212,236,0.12)",
             border: `2px solid ${ACCENT}`,
             borderRadius: 6,
             display: "flex",
@@ -285,8 +288,8 @@ const Inner: React.FC = () => {
         >
           <div style={{ fontSize: 52 }}>💧</div>
           <div>
-            <div style={{ fontSize: 19, fontWeight: 800, color: "#F1EAFE" }}>One shared pool</div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: "#B8AEDC", marginTop: 6, lineHeight: 1.4 }}>
+            <div style={{ fontSize: 19, fontWeight: 800, color: "#EAFBFF" }}>One shared pool</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "#A9CBD4", marginTop: 6, lineHeight: 1.4 }}>
               Every task here — rewrite, moderation, image prompts — leaned on it
             </div>
           </div>
@@ -319,7 +322,7 @@ const Inner: React.FC = () => {
             top: 514,
             width: 1060,
             height: 78,
-            background: "rgba(155,123,255,0.12)",
+            background: "rgba(95,212,236,0.12)",
             border: `2px solid ${ACCENT}`,
             borderRadius: 6,
             display: "flex",
@@ -331,8 +334,8 @@ const Inner: React.FC = () => {
           }}
         >
           <div>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#D8CCFF" }}>GLOSSARY</div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: "#F1EAFE", marginTop: 4 }}>
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2.2, color: "#BEEAF5" }}>GLOSSARY</div>
+            <div style={{ fontSize: 17, fontWeight: 700, color: "#EAFBFF", marginTop: 4 }}>
               Supabase — hosts the backend functions the site runs on
             </div>
           </div>
@@ -364,7 +367,7 @@ const Inner: React.FC = () => {
             top: 40,
             width: 940,
             height: 150,
-            background: "rgba(155,123,255,0.12)",
+            background: "rgba(95,212,236,0.12)",
             border: `2px solid ${ACCENT}`,
             borderRadius: 6,
             display: "flex",
@@ -375,8 +378,8 @@ const Inner: React.FC = () => {
             fontFamily,
           }}
         >
-          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: "#D8CCFF" }}>WHY IT MATTERS</div>
-          <div style={{ fontSize: 24, fontWeight: 800, color: "#F1EAFE", marginTop: 10, lineHeight: 1.35 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.4, color: "#BEEAF5" }}>WHY IT MATTERS</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: "#EAFBFF", marginTop: 10, lineHeight: 1.35 }}>
             A call that hits a dry pool never waits
             <br />
             it just moves to the next one, instantly
@@ -398,7 +401,7 @@ const Inner: React.FC = () => {
 };
 
 export const FeatureWhenOneLlmPoolV12: React.FC = () => (
-  <PaletteProvider value={MOODS.violet}>
+  <PaletteProvider value={MOODS.slate}>
     <Inner />
   </PaletteProvider>
 );

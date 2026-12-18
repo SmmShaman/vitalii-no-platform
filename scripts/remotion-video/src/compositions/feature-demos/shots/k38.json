@@ -1,0 +1,21 @@
+{
+  "id": "k38",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/a-10000-token-photo-check-that-stops-a-230000-token-analysis-before-it-starts-k38",
+      "frames": 195,
+      "scroll": [[0, 0], [194, 550]],
+      "mouse": [[0, 560, 200], [95, 600, 300], [194, 560, 260]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 279,
+      "scroll": [[0, 0], [278, 750]],
+      "mouse": [[0, 300, 180], [140, 600, 260], [278, 520, 220]]
+    }
+  ]
+}

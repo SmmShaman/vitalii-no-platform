@@ -10,11 +10,12 @@
   },
   {
     "beat": "b2",
-    "effect": "funnelAbsorption",
+    "effect": "hubRouting",
     "backdrop": null,
     "data": {
       "inputs": ["Kid A's request", "Kid B's request"],
-      "result": "Second film queued, unseen"
+      "hub": "One render queue",
+      "output": "Second film queued, unseen"
     }
   },
   {
