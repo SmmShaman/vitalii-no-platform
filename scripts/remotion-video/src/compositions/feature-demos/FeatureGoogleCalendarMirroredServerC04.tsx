@@ -25,7 +25,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
-import { LogWindow, type LogLine } from "./live-primitives";
+import { LogWindow, LiveWindow, type LogLine } from "./live-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import shotsFile from "./shots/c04.json";
 
@@ -42,14 +42,14 @@ const ProductPlate: React.FC = () => {
   const frame = useCurrentFrame();
   if (cut(frame, B1, B2) !== 1) return null;
   return (
-    <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: 80, w: 460, h: 86 }} dur={0.4}>
+    <Arrive at={B1 + 4} kind="wipe" box={{ x: 40, y: 80, w: 460, h: 112 }} dur={0.4}>
       <div
         style={{
           position: "absolute",
           left: 40,
           top: 80,
           width: 460,
-          height: 86,
+          height: 112,
           background: "#1b1430",
           borderRadius: 4,
           boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
@@ -58,9 +58,12 @@ const ProductPlate: React.FC = () => {
           fontFamily,
         }}
       >
-        <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: ACCENT }}>CALENDAR BOT</div>
+        <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: ACCENT }}>CALENDAR TELEGRAM BOT</div>
         <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginTop: 4, lineHeight: 1.25 }}>
-          Mirrors Google Calendar + Spond for 4 kids&apos; sports
+          Pulls Spond trainings + mirrors Google Calendar for 4 kids&apos; sports
+        </div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: "#9b93b8", marginTop: 6 }}>
+          Spond = the club&apos;s own training-schedule app
         </div>
       </div>
     </Arrive>
@@ -106,12 +109,12 @@ const SplitFrame: React.FC = () => {
 };
 
 const RESULT_LOG: LogLine[] = [
-  { t: "07:00", text: "Family calendar needed a browser login", tone: "danger" },
-  { t: "07:00", text: "Kitchen TV couldn't sign in", tone: "danger" },
-  { t: "07:15", text: "server.ts mirrors the calendar's iCal feed", tone: "accent" },
-  { t: "07:15", text: "Polled every 15 minutes", tone: "muted" },
-  { t: "07:15", text: "Each child's feed tagged (server.ts)", tone: "accent" },
-  { t: "07:15", text: "4 brothers' football sorted by name", tone: "success" },
+  { t: "BEFORE", text: "Family calendar needed a browser login", tone: "danger" },
+  { t: "BEFORE", text: "Kitchen TV couldn't sign in", tone: "danger" },
+  { t: "FIX", text: "server.ts mirrors the calendar's iCal feed (commit 2d54537)", tone: "accent" },
+  { t: "FIX", text: "Polled every 15 minutes, no login", tone: "muted" },
+  { t: "FIX", text: "Each child's feed tagged (commit 71e5b17)", tone: "accent" },
+  { t: "NOW", text: "4 brothers' football sorted by name", tone: "success" },
 ];
 
 const PipelineFootnote: React.FC = () => {
@@ -140,13 +143,36 @@ const PipelineFootnote: React.FC = () => {
         <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.accent, marginRight: 20, whiteSpace: "nowrap" }}>
           server.ts
         </div>
-        <div style={{ fontSize: 17, fontWeight: 700, color: "#fff" }}>
-          Commit 2d54537 — mirrors the iCal feed every 15 minutes, no browser login needed
+        <div style={{ fontSize: 16, fontWeight: 700, color: "#fff", lineHeight: 1.3 }}>
+          Commit 2d54537 — reads the calendar&apos;s iCal feed (its own private calendar link) every 15 minutes, mirrors it, no browser login needed
         </div>
       </div>
     </Arrive>
   );
 };
+
+/** One readable code window, zoomed onto the commit that proves the sentence — replaces a
+ * dimmed, unreadable full-page backdrop. Corner-placed so it never sits under the
+ * centered pipelineFlow/handoffExplain stage. */
+const CommitWindow: React.FC<{ shot: string; title: string; from: number; hold: number; corner: "left" | "right" }> = ({
+  shot,
+  title,
+  from,
+  hold,
+  corner,
+}) => (
+  <LiveWindow
+    file={shotsFile}
+    shot={shot}
+    title={title}
+    from={from}
+    hold={hold}
+    zoom={() => 2.2}
+    focus={{ x: 0.5, y: 0.18 }}
+    opacity={1}
+    win={{ x: corner === "left" ? 60 : 800, y: 64, w: 420, h: 128 }}
+  />
+);
 
 const ClosingBeat: React.FC = () => {
   const frame = useCurrentFrame();
@@ -214,7 +240,6 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the server mirrors the iCal feed itself, over commit 2d54537 */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="commit-mirror" from={B3} hold={B4 - B3} push={0.07} />}
       <MotionInsert
         effect="pipelineFlow"
         from={B3}
@@ -228,9 +253,9 @@ const Inner: React.FC = () => {
         }}
       />
       <PipelineFootnote />
+      {cut(frame, B3, B4) === 1 && <CommitWindow shot="commit-mirror" title="server.ts — commit 2d54537" from={B3} hold={B4 - B3} corner="right" />}
 
       {/* b4 — each child gets his own tagged feed, over commit 71e5b17 */}
-      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="commit-child" from={B4} hold={B5 - B4} push={0.09} />}
       <MotionInsert
         effect="handoffExplain"
         from={B4}
@@ -238,11 +263,14 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.72}
         data={{
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
           from: "One team name, 4 boys",
           to: "Each boy, own tagged feed",
-          points: ["Feed tagged per child", "Survives team renames", "server.ts"],
+          points: ["Feed tagged per child (server.ts)", "Survives team renames", "Commit 71e5b17"],
         }}
       />
+      {cut(frame, B4, B5) === 1 && <CommitWindow shot="commit-child" title="server.ts — commit 71e5b17" from={B4} hold={B5 - B4} corner="left" />}
 
       <SplitFrame />
       <ClosingBeat />
