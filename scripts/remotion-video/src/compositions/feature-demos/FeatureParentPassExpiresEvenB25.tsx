@@ -29,7 +29,7 @@
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { MOODS, PaletteProvider, usePalette, type Palette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { tween, ease, mix, punchScale } from "../../components/effects/motion/grammar";
@@ -307,6 +307,51 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/** b2-b5 filler: a top-left kicker+fact pulled only from that beat's own MotionInsert data —
+ * the drawn effects (quoteMarker/handoffExplain/pipelineFlow/ratioBars) center their content
+ * mid-frame, leaving the top rows empty above the deck. */
+const TopLabelCard: React.FC<{ P: Palette; kicker: string; text: string }> = ({ P, kicker, text }) => (
+  <div style={{ position: "absolute", left: 40, top: 40, width: 900, fontFamily }}>
+    <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.accent }}>{kicker}</div>
+    <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, marginTop: 8, lineHeight: 1.3 }}>{text}</div>
+  </div>
+);
+
+const TopLabel: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const box = { x: 40, y: 40, w: 900, h: 110 };
+  if (cut(frame, B2, B3) === 1) {
+    return (
+      <Arrive at={B2 + 10} kind="rise" box={box}>
+        <TopLabelCard P={P} kicker="OLD BEHAVIOR" text="No automatic end — a quick pass could quietly run 12 hours" />
+      </Arrive>
+    );
+  }
+  if (cut(frame, B3, B4) === 1) {
+    return (
+      <Arrive at={B3 + 10} kind="rise" box={box}>
+        <TopLabelCard P={P} kicker="NEW CAP" text="Hard-caps at 60 minutes — burns instantly if the kid returns on camera" />
+      </Arrive>
+    );
+  }
+  if (cut(frame, B4, B5) === 1) {
+    return (
+      <Arrive at={B4 + 10} kind="rise" box={box}>
+        <TopLabelCard P={P} kicker="RELOCK CHECK — workers/youtube-gate/index.js" text="Presence check + PC heartbeat — relock fires even if one signal misses it" />
+      </Arrive>
+    );
+  }
+  if (frame >= B5) {
+    return (
+      <Arrive at={B5 + 10} kind="rise" box={box}>
+        <TopLabelCard P={P} kicker="RESULT" text="Parent pass duration: 12 hours shrank to 60 minutes" />
+      </Arrive>
+    );
+  }
+  return null;
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -385,6 +430,7 @@ const Inner: React.FC = () => {
       />
 
       <CardDeck />
+      <TopLabel />
     </AbsoluteFill>
   );
 };

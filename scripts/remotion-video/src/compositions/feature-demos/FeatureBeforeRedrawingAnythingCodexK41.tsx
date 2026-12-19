@@ -52,6 +52,41 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/** b2: pipelineFlow leaves the lower frame bare — names the cost in a wide footer band. */
+const PipelineFootnote: React.FC = () => {
+  const P = usePalette();
+  const frame = useCurrentFrame();
+  if (cut(frame, B2, B3) !== 1) return null;
+  return (
+    <Arrive at={B2 + 30} kind="rise" box={{ x: 60, y: 596, w: 1160, h: 76 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 596,
+          width: 1160,
+          height: 76,
+          background: P.card,
+          borderRadius: 4,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 26px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.accent, marginRight: 20, whiteSpace: "nowrap" }}>
+          Old flow
+        </div>
+        <div style={{ fontSize: 17, fontWeight: 700, color: P.ink }}>
+          Every campaign drew a fresh set of pictures, paid for again, win or not
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
 const TILES = [
   { product: "Café menu board", season: "winter" },
   { product: "Hair salon chairs", season: "winter" },
@@ -258,6 +293,7 @@ const Inner: React.FC = () => {
           system: "Old flow",
         }}
       />
+      <PipelineFootnote />
 
       {/* b3 — Codex checks product, truth and season before anything gets redrawn */}
       <MotionInsert

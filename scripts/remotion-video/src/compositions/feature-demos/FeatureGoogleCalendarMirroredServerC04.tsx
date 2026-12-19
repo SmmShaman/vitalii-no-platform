@@ -114,6 +114,40 @@ const RESULT_LOG: LogLine[] = [
   { t: "07:15", text: "4 brothers' football sorted by name", tone: "success" },
 ];
 
+const PipelineFootnote: React.FC = () => {
+  const P = usePalette();
+  const frame = useCurrentFrame();
+  if (cut(frame, B3, B4) !== 1) return null;
+  return (
+    <Arrive at={B3 + 30} kind="rise" box={{ x: 60, y: 592, w: 1160, h: 76 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 592,
+          width: 1160,
+          height: 76,
+          background: "#1b1430",
+          borderRadius: 4,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 26px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.accent, marginRight: 20, whiteSpace: "nowrap" }}>
+          server.ts
+        </div>
+        <div style={{ fontSize: 17, fontWeight: 700, color: "#fff" }}>
+          Commit 2d54537 — mirrors the iCal feed every 15 minutes, no browser login needed
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
 const ClosingBeat: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -193,6 +227,7 @@ const Inner: React.FC = () => {
           system: "server.ts",
         }}
       />
+      <PipelineFootnote />
 
       {/* b4 — each child gets his own tagged feed, over commit 71e5b17 */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="commit-child" from={B4} hold={B5 - B4} push={0.09} />}

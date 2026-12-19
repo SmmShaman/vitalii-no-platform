@@ -215,6 +215,81 @@ const Ribbon: React.FC = () => {
   );
 };
 
+/** b4 filler: the three real states named by the beat, echoing the ribbon's own chip labels. */
+const StatusLegend: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (cut(frame, B4, B5) !== 1) return null;
+  const items: Array<{ label: string; tone: string }> = [
+    { label: "DONE", tone: P.success },
+    { label: "RUNNING", tone: P.accent },
+    { label: "WAITING ON YOU", tone: P.danger },
+    { label: "NOT STARTED", tone: P.muted },
+  ];
+  return (
+    <Arrive at={B4 + 20} kind="rise" box={{ x: 60, y: 470, w: 1160, h: 110 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 470,
+          width: 1160,
+          height: 110,
+          background: P.card,
+          borderRadius: 4,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 30px",
+          boxSizing: "border-box",
+          fontFamily,
+          gap: 28,
+        }}
+      >
+        {items.map((it) => (
+          <div key={it.label} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ width: 14, height: 14, borderRadius: 7, background: it.tone }} />
+            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink, letterSpacing: 0.6 }}>{it.label}</div>
+          </div>
+        ))}
+      </div>
+    </Arrive>
+  );
+};
+
+/** b5 filler: the restart confirm dialog the ribbon badge only refers to in short. */
+const RestartPreview: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B5) return null;
+  return (
+    <Arrive at={B5 + 20} kind="rise" box={{ x: 60, y: 470, w: 560, h: 120 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 470,
+          width: 560,
+          height: 120,
+          background: P.card,
+          borderRadius: 4,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+          padding: "16px 22px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 800, color: P.accent, letterSpacing: 1 }}>RESTART CAMPAIGN?</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: P.ink, marginTop: 8 }}>This will erase all progress on this card</div>
+        <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", background: P.muted, padding: "6px 14px", borderRadius: 3 }}>CANCEL</div>
+          <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", background: P.danger, padding: "6px 14px", borderRadius: 3 }}>CONFIRM</div>
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -289,6 +364,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{ wrong: "A fixed checklist", right: "A live shipping tracker", label: "Now" }}
       />
+      <StatusLegend />
 
       {/* b5 — restart asks first, one glance shows all five steps; holds to the end */}
       <MotionInsert
@@ -299,6 +375,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{ title: "Restart now asks first", kicker: "One glance, five real steps" }}
       />
+      <RestartPreview />
 
       <Ribbon />
     </AbsoluteFill>

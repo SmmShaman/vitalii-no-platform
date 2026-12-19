@@ -79,14 +79,53 @@ const RESULT_LOG: LogLine[] = [
   { t: "08:31", text: "4 kids sorted, 0 manual logins", tone: "success" },
 ];
 
+const PipelineFootnote: React.FC = () => {
+  const P = usePalette();
+  const frame = useCurrentFrame();
+  if (cut(frame, B3, B4) !== 1) return null;
+  return (
+    <Arrive at={B3 + 30} kind="rise" box={{ x: 60, y: 596, w: 1160, h: 76 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 596,
+          width: 1160,
+          height: 76,
+          background: P.card,
+          borderRadius: 4,
+          boxShadow: "6px 6px 0 rgba(0,0,0,0.5)",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 26px",
+          boxSizing: "border-box",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1.2, color: P.accent, marginRight: 20, whiteSpace: "nowrap" }}>
+          flyt_poll.py
+        </div>
+        <div style={{ fontSize: 17, fontWeight: 700, color: P.ink }}>
+          Every 30 minutes, all four kids' inboxes checked while the family sleeps
+        </div>
+      </div>
+    </Arrive>
+  );
+};
+
 const ClosingBeat: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
   if (frame < B5) return null;
   return (
     <AbsoluteFill style={{ background: STAGE, fontFamily }}>
-      <Arrive at={B5 + 20} kind="punch" box={{ x: 90, y: 150, w: 480, h: 300 }}>
-        <div style={{ position: "absolute", left: 90, top: 150, width: 480 }}>
+      <Arrive at={B5 + 6} kind="wipe" box={{ x: 90, y: 56, w: 480, h: 28 }} dur={0.3}>
+        <div style={{ position: "absolute", left: 90, top: 56, fontSize: 15, fontWeight: 800, letterSpacing: 2.4, color: P.accent }}>
+          RESULT
+        </div>
+      </Arrive>
+      <Arrive at={B5 + 20} kind="punch" box={{ x: 90, y: 100, w: 480, h: 300 }}>
+        <div style={{ position: "absolute", left: 90, top: 100, width: 480 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
             <div style={{ fontSize: 150, fontWeight: 800, color: P.danger, lineHeight: 1 }}>4</div>
             <div style={{ fontSize: 44, color: P.muted }}>&rarr;</div>
@@ -97,12 +136,12 @@ const ClosingBeat: React.FC = () => {
           </div>
         </div>
       </Arrive>
-      <Arrive at={B5 + 70} kind="rise" box={{ x: 90, y: 480, w: 520, h: 70 }}>
+      <Arrive at={B5 + 70} kind="rise" box={{ x: 90, y: 460, w: 520, h: 70 }}>
         <div
           style={{
             position: "absolute",
             left: 90,
-            top: 480,
+            top: 460,
             width: 520,
             fontSize: 22,
             fontWeight: 700,
@@ -124,7 +163,7 @@ const ClosingBeat: React.FC = () => {
         from={B5 + 14}
         every={16}
         opacity={1}
-        win={{ x: 660, y: 70, w: 560, h: 460 }}
+        win={{ x: 660, y: 40, w: 560, h: 640 }}
         fontSize={18}
       />
     </AbsoluteFill>
@@ -182,6 +221,7 @@ const Inner: React.FC = () => {
           system: "flyt_poll.py",
         }}
       />
+      <PipelineFootnote />
 
       {/* b4 — the AI reads it, panned furthest in */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B4} hold={B5 - B4} push={0.14} />}
