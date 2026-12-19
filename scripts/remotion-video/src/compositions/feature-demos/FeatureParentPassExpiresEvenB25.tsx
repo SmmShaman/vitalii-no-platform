@@ -1,5 +1,7 @@
 // FeatureParentPassExpiresEvenB25 — feature b25 — 1280x720, 963 frames @ 30fps, VOICE-SYNCED.
-// archetype 1 timeline, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 3 card-deck, mood slate. Motion direction v2 (feature-motion skill, 2026-10-07).
+// RE-SHOOT 2026-12-19: narration and beat windows unchanged; picture rebuilt from
+// archetype 1 (timeline ribbon) to archetype 3 (card deck).
 //
 // Beat -> effect (data only from the feature row; no github commit URL verified tonight):
 // b1 15-310   "a parent grants a quick TV pass, could run up to 12h, no guaranteed relock"
@@ -15,20 +17,22 @@
 // b5 811-963  "parent passes shrank from twelve hours to sixty minutes"
 //             ratioBars, dark stage; holds to the end, no fade.
 //
-// Persistent element (archetype 1, timeline): a lower-third "PARENT PASS" ribbon with a
-// single axis track and a moving marker. b1: marker parked at zero. b2: it drifts right with
-// no stop in sight (dashed tail, a "?" where a cap should be) — the unbounded 12h window.
-// b3: the axis gets a hard "60 MIN CAP" line; the marker climbs toward it, then camera
-// detection burns it back to zero mid-beat. b4: the marker climbs again cleanly while two
-// signal labels ("presence", "heartbeat") light up above the cap. b5: the marker sits locked
-// exactly on the cap line with a padlock — the timeline's own closing result.
+// Persistent element (archetype 3, card deck): a pile of hour-cards (3H/6H/9H/12H?) that
+// IS the story, not a footnote. b1: the four cards fly in and stack tight — the uncapped
+// pass growing. b2: the stack fans loose, a dashed trailing line and a literal "?" on the
+// last card show the parking-meter metaphor — no fixed stop. b3: the hard cap burns the
+// pile — 6H/9H/12H? fly off-frame and the surviving card flips to a bright "60 MIN" cap,
+// the pile shrinking in one cut. b4: two small signal chips ("presence", "heartbeat") dock
+// onto the capped card and a padlock lands — the two-signal check. b5: the deck fans into
+// its final grid — one struck-through "BEFORE · 12H" card beside a lit "NOW · 60 MIN" card,
+// the clip's own labelled before/after result, holding to the end.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
-import { tween, ease, mix } from "../../components/effects/motion/grammar";
+import { tween, ease, mix, punchScale } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/b25.json";
 
 const B1 = 15;
@@ -38,144 +42,234 @@ const B4 = 605;
 const B5 = 811;
 const END = 963;
 
-/** Bright, readable on the dark plate — sand's own accent (#B4531F) is too dark there. */
-const ACCENT = "#F6C177";
-const STAGE = "#1C140B";
+const ACCENT = "#2FA3C7";
+const STAGE = "#0F1B26";
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// Lower-third geometry (1280x720, below the effects' safe bottom at y~587).
-const LT = { x: 40, y: 606, w: 1200, h: 92 };
-const CAP_FRAC = 0.74;
+// Deck geometry — large enough to dominate the lower two-thirds of the frame,
+// not a decorative strip (1280x720, effect graphics keep clear above y~470).
+const DECK = { x: 40, y: 492, w: 1200, h: 208 };
+const CARD_W = 150;
+const CARD_H = 130;
+const CARD_Y = DECK.y + 54;
+const STACK_X0 = DECK.x + 40;
 
-const PassTimeline: React.FC = () => {
+const HOUR_LABELS = ["3H", "6H", "9H", "12H?"];
+
+const CardDeck: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   if (frame < B1) return null;
 
-  const trackX0 = LT.x + 24;
-  const trackX1 = LT.x + LT.w - 24;
-  const trackW = trackX1 - trackX0;
-  const baseY = LT.y + 56;
-
   const beat = frame < B2 ? 1 : frame < B3 ? 2 : frame < B4 ? 3 : frame < B5 ? 4 : 5;
 
-  let pos = 0;
-  let label = "PASS GRANTED";
-  let labelTone = P.muted;
-  let showCap = false;
-  let showSignals = false;
-  let locked = false;
-
-  if (beat === 1) {
-    pos = 0;
-  } else if (beat === 2) {
-    const t = sec(frame, B2, fps);
-    pos = tween(t, 0, (B3 - B2 - 10) / fps, ease.power2Out) * 0.92;
-    label = "NO AUTOMATIC CAP — up to 12h";
-    labelTone = P.danger;
-  } else if (beat === 3) {
-    showCap = true;
-    const t = sec(frame, B3, fps);
-    const burnAt = 1.5;
-    const climbAtBurn = tween(burnAt, 0, 0.9, ease.power2Out);
-    const burned = t >= burnAt;
-    pos = burned
-      ? mix(tween(t, burnAt, 0.15, ease.power3Out), CAP_FRAC * climbAtBurn, 0)
-      : CAP_FRAC * tween(t, 0, 0.9, ease.power2Out);
-    label = burned ? "BURNED — CHILD ON CAMERA" : "HARD-CAPS AT 60 MIN";
-    labelTone = P.danger;
-  } else if (beat === 4) {
-    showCap = true;
-    showSignals = true;
-    const t = sec(frame, B4, fps);
-    pos = CAP_FRAC * tween(t, 0, 1.6, ease.power2Out);
-    label = "TWO SIGNALS CHECK EXPIRY";
-    labelTone = P.success;
-  } else {
-    showCap = true;
-    showSignals = true;
-    locked = true;
-    pos = CAP_FRAC;
-    label = "60 MIN — ENFORCED";
-    labelTone = P.success;
-  }
-
-  const markerX = trackX0 + pos * trackW;
-  const capX = trackX0 + CAP_FRAC * trackW;
+  // b1: cards arrive one by one and stack tight.
+  const arriveAt = (i: number) => B1 + 20 + i * 45;
+  // b2: the stack fans loose — gap grows from a tight pile to a spread row.
+  const fanT = beat >= 2 ? tween(sec(frame, B2, fps), 0, 0.9, ease.power2Out) : 0;
+  const gap = mix(fanT, 12, 180);
+  // b3: the burn — everything but the survivor flies off-frame.
+  const burnT = beat >= 3 ? tween(sec(frame, B3, fps), 0, 0.35, ease.power3In) : 0;
+  // b5: the final fan into a two-card grid.
+  const gridT = beat >= 5 ? tween(sec(frame, B5, fps), 0, 0.5, ease.power3InOut) : 0;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      <Arrive at={B1 + 4} kind="wipe" box={LT} dur={0.45}>
+      <Arrive at={B1 + 4} kind="wipe" box={DECK} dur={0.45}>
         <div
           style={{
             position: "absolute",
-            left: LT.x,
-            top: LT.y,
-            width: LT.w,
-            height: LT.h,
+            left: DECK.x,
+            top: DECK.y,
+            width: DECK.w,
+            height: DECK.h,
             background: P.card,
-            borderRadius: 4,
-            boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
+            borderRadius: 6,
+            boxShadow: "7px 7px 0 rgba(0,0,0,0.5)",
           }}
         />
-        <div style={{ position: "absolute", left: LT.x + 16, top: LT.y + 8, fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>
-          PARENT PASS
+        <div style={{ position: "absolute", left: DECK.x + 24, top: DECK.y + 16, fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.muted }}>
+          PARENT PASS · BOYTASKS
         </div>
       </Arrive>
 
-      <div style={{ position: "absolute", left: trackX0, top: baseY, width: trackW, height: 4, background: P.border, borderRadius: 2 }} />
+      {/* b1-b4: the growing pile, then the burn down to one survivor */}
+      {beat <= 4 &&
+        HOUR_LABELS.map((label, i) => {
+          const at = arriveAt(i);
+          if (frame < at) return null;
+          const survivor = i === 0;
+          if (beat >= 3 && !survivor) {
+            // b3: the three excess cards fly off-frame and vanish.
+            const flee = mix(burnT, 0, 1);
+            const x = STACK_X0 + i * (CARD_W + gap) + flee * 900;
+            if (flee >= 0.98) return null;
+            return (
+              <div
+                key={label}
+                style={{
+                  position: "absolute",
+                  left: x,
+                  top: CARD_Y,
+                  width: CARD_W,
+                  height: CARD_H,
+                  background: P.chipBg,
+                  border: `2px solid ${P.border}`,
+                  borderRadius: 6,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 22,
+                  fontWeight: 800,
+                  color: P.muted,
+                  opacity: 1 - flee,
+                  transform: `scale(${1 - 0.5 * flee})`,
+                }}
+              >
+                {label}
+              </div>
+            );
+          }
+          const x = STACK_X0 + i * (CARD_W + gap);
+          const capped = beat >= 3 && survivor;
+          const sc = punchScale(sec(frame, capped ? B3 : at, fps), 0);
+          const dashed = beat === 2 && i === HOUR_LABELS.length - 1;
+          return (
+            <div
+              key={label}
+              style={{
+                position: "absolute",
+                left: x,
+                top: CARD_Y,
+                width: CARD_W,
+                height: CARD_H,
+                background: capped ? P.accentBg : P.card,
+                border: `3px ${dashed ? "dashed" : "solid"} ${capped ? P.accent : P.border}`,
+                borderRadius: 6,
+                boxShadow: "6px 6px 0 rgba(0,0,0,0.4)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                transform: `scale(${sc})`,
+              }}
+            >
+              <div style={{ fontSize: 30, fontWeight: 800, color: capped ? P.accent : P.ink }}>{capped ? "60 MIN" : label}</div>
+              {capped && <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1, color: P.muted, marginTop: 4 }}>HARD CAP</div>}
+            </div>
+          );
+        })}
 
-      {beat <= 2 && (
+      {/* b2: the unbounded trailing line — the parking meter with no stop in sight */}
+      {beat === 2 && (
+        <div
+          style={{
+            position: "absolute",
+            left: STACK_X0 + (HOUR_LABELS.length - 1) * (CARD_W + gap) + CARD_W + 10,
+            top: CARD_Y + CARD_H / 2 - 1,
+            width: 120,
+            height: 2,
+            borderTop: `2px dashed ${P.danger}`,
+            opacity: 0.7,
+          }}
+        />
+      )}
+
+      {/* b4: two signal chips dock onto the surviving capped card, then the lock lands */}
+      {beat === 4 && (
+        <>
+          {["presence", "heartbeat"].map((sig, i) => {
+            const at = B4 + 20 + i * 40;
+            if (frame < at) return null;
+            const sc = punchScale(sec(frame, at, fps), 0);
+            return (
+              <div
+                key={sig}
+                style={{
+                  position: "absolute",
+                  left: STACK_X0 + i * 96,
+                  top: DECK.y + 14,
+                  width: 84,
+                  height: 30,
+                  background: P.successBg,
+                  border: `2px solid ${P.successEdge}`,
+                  borderRadius: 14,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: P.success,
+                  transform: `scale(${sc})`,
+                }}
+              >
+                {sig}
+              </div>
+            );
+          })}
+          {frame >= B4 + 110 && (
+            <div style={{ position: "absolute", left: STACK_X0 + CARD_W - 18, top: CARD_Y - 16, fontSize: 22, transform: `scale(${punchScale(sec(frame, B4 + 110, fps), 0)})` }}>
+              🔒
+            </div>
+          )}
+        </>
+      )}
+
+      {/* b5: the deck's own result — before/after, the pile's final grid */}
+      {beat === 5 && (
         <>
           <div
             style={{
               position: "absolute",
-              left: markerX,
-              top: baseY - 1,
-              width: Math.max(0, trackX1 - markerX),
-              height: 4,
-              borderTop: `2px dashed ${P.danger}`,
-              opacity: 0.6,
+              left: DECK.x + 60,
+              top: CARD_Y - mix(gridT, 0, 6),
+              width: 280,
+              height: CARD_H + 16,
+              background: P.chipBg,
+              border: `3px solid ${P.border}`,
+              borderRadius: 8,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: mix(gridT, 0, 1),
+              transform: `translateX(${mix(gridT, -60, 0)}px)`,
             }}
-          />
-          <div style={{ position: "absolute", left: trackX1 - 14, top: baseY - 22, fontSize: 18, fontWeight: 800, color: P.danger }}>?</div>
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1, color: P.muted }}>BEFORE</div>
+            <div style={{ fontSize: 40, fontWeight: 800, color: P.muted, textDecoration: "line-through" }}>12H</div>
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: DECK.x + 420,
+              top: CARD_Y - mix(gridT, 0, 6),
+              width: 280,
+              height: CARD_H + 16,
+              background: P.accentBg,
+              border: `3px solid ${P.accent}`,
+              borderRadius: 8,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "7px 7px 0 rgba(0,0,0,0.4)",
+              opacity: mix(gridT, 0, 1),
+              transform: `translateX(${mix(gridT, 60, 0)}px)`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1, color: P.accent }}>NOW</div>
+            <div style={{ fontSize: 40, fontWeight: 800, color: P.accent }}>60 MIN</div>
+          </div>
+          {frame >= B5 + 60 && (
+            <div style={{ position: "absolute", left: DECK.x + 760, top: CARD_Y + 20, fontSize: 56, fontWeight: 800, color: P.ink, transform: `scale(${punchScale(sec(frame, B5 + 60, fps), 0)})` }}>
+              ×12
+            </div>
+          )}
         </>
       )}
-
-      {showCap && (
-        <>
-          <div style={{ position: "absolute", left: capX - 1, top: baseY - 18, width: 2, height: 40, background: P.success }} />
-          <div style={{ position: "absolute", left: capX - 30, top: baseY - 38, fontSize: 11, fontWeight: 800, color: P.success }}>60 MIN CAP</div>
-        </>
-      )}
-
-      {showSignals && (
-        <>
-          <div style={{ position: "absolute", left: capX - 96, top: baseY - 54, fontSize: 11, fontWeight: 700, color: P.muted }}>presence</div>
-          <div style={{ position: "absolute", left: capX - 24, top: baseY - 54, fontSize: 11, fontWeight: 700, color: P.muted }}>heartbeat</div>
-        </>
-      )}
-
-      <div
-        style={{
-          position: "absolute",
-          left: markerX - 7,
-          top: baseY - 7,
-          width: 14,
-          height: 14,
-          borderRadius: "50%",
-          background: beat >= 3 ? P.success : P.danger,
-          boxShadow: "2px 2px 0 rgba(0,0,0,0.4)",
-        }}
-      />
-
-      {locked && <div style={{ position: "absolute", left: capX - 10, top: baseY + 16, fontSize: 20 }}>🔒</div>}
-
-      <div style={{ position: "absolute", left: LT.x + 16, top: LT.y + LT.h - 26, fontSize: 12, fontWeight: 800, letterSpacing: 1, color: labelTone }}>
-        {label}
-      </div>
     </div>
   );
 };
@@ -213,188 +307,6 @@ const ProductPlate: React.FC = () => {
   );
 };
 
-/** b2 supplement: quoteMarker on its own is a compact centered quote block, leaving most
- * of the frame empty for a beat this length. A wide duration card reinforces the same
- * "no fixed stop" idea below it, clear of the lower-third ribbon (y>=606). */
-const MeterFootnote: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < B2 || frame >= B3) return null;
-  const t = sec(frame, B2, fps);
-  const p = tween(t, 0.2, 0.35, ease.power3Out);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 40,
-        top: 460,
-        width: 1200,
-        height: 110,
-        background: P.card,
-        border: `2px solid ${P.dangerEdge}`,
-        borderRadius: 8,
-        boxShadow: "7px 7px 0 rgba(0,0,0,0.4)",
-        display: "flex",
-        alignItems: "center",
-        gap: 28,
-        padding: "0 32px",
-        boxSizing: "border-box",
-        opacity: p,
-        transform: `translateY(${(1 - p) * 20}px)`,
-        fontFamily,
-      }}
-    >
-      <div style={{ fontSize: 44, fontWeight: 800, color: P.danger }}>12H+</div>
-      <div style={{ fontSize: 20, fontWeight: 700, color: P.ink }}>No fixed stop — could run the whole evening</div>
-    </div>
-  );
-};
-
-/** b3 supplement: handoffExplain's own "points" list lands only after this beat's
- * midpoint once pace() speeds it up for a beat this short. Row sits above the
- * lower-third ribbon (y>=606), full width. */
-const B3_POINTS: string[] = ["Burns instantly if the kid returns on camera", "No more unwatched runtime"];
-
-const HandoffPointsRow: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < B3 || frame >= B4) return null;
-  const t = sec(frame, B3, fps);
-  const chipW = (1200 - 20) / 2;
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      {B3_POINTS.map((text, i) => {
-        const p = tween(t, 0.3 + i * 0.2, 0.3, ease.power3Out);
-        return (
-          <div
-            key={text}
-            style={{
-              position: "absolute",
-              left: 40 + i * (chipW + 20),
-              top: 480,
-              width: chipW,
-              height: 106,
-              background: P.card,
-              border: `2px solid ${P.successEdge}`,
-              borderRadius: 6,
-              boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "0 22px",
-              textAlign: "center",
-              opacity: p,
-              transform: `translateY(${(1 - p) * 16}px)`,
-            }}
-          >
-            <div style={{ fontSize: 18, fontWeight: 700, color: P.ink }}>{text}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
-/** b4 supplement: pipelineFlow's own diagram sits small, top-left, leaving most of the
- * frame empty for a beat this length. Filled to the right of it (x>=420), clear of the
- * lower-third ribbon (y>=606). */
-const PIPELINE_STEPS: string[] = ["Presence check", "PC heartbeat", "Cloudflare Worker checks both", "TV relocks"];
-
-const PipelineFootnote: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < B4 || frame >= B5) return null;
-  const t = sec(frame, B4, fps);
-  const capP = tween(t, 0.15, 0.3, ease.power3Out);
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
-      <div
-        style={{
-          position: "absolute",
-          left: 420,
-          top: 40,
-          width: 780,
-          opacity: capP,
-          transform: `translateY(${(1 - capP) * -14}px)`,
-        }}
-      >
-        <div
-          style={{
-            background: "rgba(0,0,0,0.6)",
-            padding: "10px 24px",
-            borderRadius: 8,
-            color: "#fff",
-            fontSize: 19,
-            fontWeight: 800,
-          }}
-        >
-          Relock fires even if one signal misses it
-        </div>
-      </div>
-      {PIPELINE_STEPS.map((step, i) => {
-        const p = tween(t, 0.3 + i * 0.18, 0.3, ease.power3Out);
-        return (
-          <div
-            key={step}
-            style={{
-              position: "absolute",
-              left: 420,
-              top: 130 + i * 110,
-              width: 780,
-              height: 90,
-              background: P.card,
-              border: `2px solid ${P.successEdge}`,
-              borderRadius: 8,
-              boxShadow: "6px 6px 0 rgba(0,0,0,0.35)",
-              display: "flex",
-              alignItems: "center",
-              gap: 18,
-              padding: "0 28px",
-              opacity: p,
-              transform: `translateX(${(1 - p) * 24}px)`,
-            }}
-          >
-            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.muted, width: 28 }}>{`0${i + 1}`}</div>
-            <div style={{ fontSize: 20, fontWeight: 700, color: P.ink }}>{step}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
-/** b5 supplement: ratioBars' own "x12.0" callout tweens in late (visible only by the
- * tail), leaving the right side of the frame empty at this beat's midpoint. Shown
- * immediately instead, clear of the lower-third ribbon. */
-const RatioFootnote: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < B5 || frame >= END) return null;
-  const t = sec(frame, B5, fps);
-  const p = tween(t, 0.2, 0.3, ease.power3Out);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 980,
-        top: 220,
-        width: 260,
-        opacity: p,
-        transform: `translateY(${(1 - p) * 20}px)`,
-        fontFamily,
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontSize: 72, fontWeight: 800, color: P.accent }}>×12.0</div>
-      <div style={{ fontSize: 18, fontWeight: 700, color: P.ink, marginTop: 4 }}>shorter</div>
-    </div>
-  );
-};
-
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -428,7 +340,6 @@ const Inner: React.FC = () => {
           source: "The old behavior",
         }}
       />
-      <MeterFootnote />
 
       {/* b3 - the fix: a hard cap and an instant burn */}
       <MotionInsert
@@ -443,7 +354,6 @@ const Inner: React.FC = () => {
           points: ["Burns instantly if the kid returns on camera", "No more unwatched runtime"],
         }}
       />
-      <HandoffPointsRow />
 
       {/* b4 - how the relock actually fires; the one tech credit lives on this frame */}
       <MotionInsert
@@ -458,7 +368,6 @@ const Inner: React.FC = () => {
           system: "workers/youtube-gate/index.js",
         }}
       />
-      <PipelineFootnote />
 
       {/* b5 - the verdict, holds to the end */}
       <MotionInsert
@@ -474,15 +383,14 @@ const Inner: React.FC = () => {
           unit: "min",
         }}
       />
-      <RatioFootnote />
 
-      <PassTimeline />
+      <CardDeck />
     </AbsoluteFill>
   );
 };
 
 export const FeatureParentPassExpiresEvenB25: React.FC = () => (
-  <PaletteProvider value={MOODS.sand}>
+  <PaletteProvider value={MOODS.slate}>
     <Inner />
   </PaletteProvider>
 );

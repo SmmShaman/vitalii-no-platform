@@ -1,0 +1,68 @@
+{
+ "id": "k42",
+ "composition": "FeatureKlientsCardTabsShowK42",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "cornerTags",
+   "backdrop": "page",
+   "data": {
+    "statement": "Six fixed steps, every client card",
+    "tags": [
+     "Same six, every time",
+     "No real status",
+     "Manual card check",
+     "Wrong state shown"
+    ]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "keywordCaption",
+   "backdrop": "page2",
+   "data": {
+    "line1": "I opened every card myself",
+    "line2": "one click could restart finished work",
+    "keywords": [
+     "myself",
+     "restart"
+    ]
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "pipelineFlow",
+   "backdrop": null,
+   "data": {
+    "steps": [
+     "Sources",
+     "Brand",
+     "Campaign",
+     "Production",
+     "Sales"
+    ],
+    "result": "One function, steps.js",
+    "system": "steps.js"
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "copyCorrection",
+   "backdrop": null,
+   "data": {
+    "wrong": "A fixed checklist",
+    "right": "A live shipping tracker",
+    "label": "Now"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "titleTakeover",
+   "backdrop": null,
+   "data": {
+    "title": "Restart now asks first",
+    "kicker": "One glance, five real steps"
+   }
+  }
+ ]
+}

@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureKlientsCardTabsShowK42 } from "./compositions/feature-demos/FeatureKlientsCardTabsShowK42";
+import { FeatureBeforeRedrawingAnythingCodexK41 } from "./compositions/feature-demos/FeatureBeforeRedrawingAnythingCodexK41";
 import { FeatureKlientsDirectorCanReadK36 } from "./compositions/feature-demos/FeatureKlientsDirectorCanReadK36";
 import { FeatureKlientsCampaignsSplitIntoK35 } from "./compositions/feature-demos/FeatureKlientsCampaignsSplitIntoK35";
 import { FeatureKlientLetsYouParkK33 } from "./compositions/feature-demos/FeatureKlientLetsYouParkK33";
@@ -410,6 +412,7 @@ import { FeatureTapKioskCalendarOpensB85 } from "./compositions/feature-demos/Fe
 import { FeatureFourKidsOneBankidB79 } from "./compositions/feature-demos/FeatureFourKidsOneBankidB79";
 import { FeatureSpendingLimitsCheckedBeforeK39 } from "./compositions/feature-demos/FeatureSpendingLimitsCheckedBeforeK39";
 import { Feature10000TokenPhotoK38 } from "./compositions/feature-demos/Feature10000TokenPhotoK38";
+import { FeatureGoogleCalendarMirroredServerC04 } from "./compositions/feature-demos/FeatureGoogleCalendarMirroredServerC04";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -2507,6 +2510,24 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureKlientsCardTabsShowK42"
+        component={FeatureKlientsCardTabsShowK42}
+        durationInFrames={1004}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureBeforeRedrawingAnythingCodexK41"
+        component={FeatureBeforeRedrawingAnythingCodexK41}
+        durationInFrames={848}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientsDirectorCanReadK36"
         component={FeatureKlientsDirectorCanReadK36}
         durationInFrames={910}
@@ -4064,6 +4085,15 @@ export const RemotionRoot: React.FC = () => {
         id="Feature10000TokenPhotoK38"
         component={Feature10000TokenPhotoK38}
         durationInFrames={951}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureGoogleCalendarMirroredServerC04"
+        component={FeatureGoogleCalendarMirroredServerC04}
+        durationInFrames={933}
         fps={30}
         width={1280}
         height={720}

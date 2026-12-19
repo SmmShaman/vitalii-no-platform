@@ -1,8 +1,8 @@
 {
   "id": "b25",
   "composition": "FeatureParentPassExpiresEvenB25",
-  "archetype": "1 timeline",
-  "mood": "sand",
+  "archetype": "3 card-deck",
+  "mood": "slate",
   "beats": [
     {
       "beat": "b1",

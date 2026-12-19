@@ -1,0 +1,55 @@
+{
+ "id": "k41",
+ "composition": "FeatureBeforeRedrawingAnythingCodexK41",
+ "beats": [
+  {
+   "beat": "b1",
+   "effect": "keywordCaption",
+   "backdrop": "page",
+   "data": {
+    "line1": "Already paid for the pictures",
+    "line2": "could get billed again",
+    "keywords": ["paid", "again"]
+   }
+  },
+  {
+   "beat": "b2",
+   "effect": "pipelineFlow",
+   "backdrop": "page2",
+   "data": {
+    "steps": ["New campaign", "Draw fresh set", "Pay again"],
+    "result": "Even if old ones still fit",
+    "system": "Old flow"
+   }
+  },
+  {
+   "beat": "b3",
+   "effect": "handoffExplain",
+   "backdrop": null,
+   "data": {
+    "from": "Always redraw blind",
+    "to": "Codex checks first",
+    "points": ["Product match", "Truth match", "Season match", "No repeats"]
+   }
+  },
+  {
+   "beat": "b4",
+   "effect": "copyCorrection",
+   "backdrop": null,
+   "data": {
+    "wrong": "A redo",
+    "right": "A receipt check",
+    "label": "It's"
+   }
+  },
+  {
+   "beat": "b5",
+   "effect": "titleTakeover",
+   "backdrop": null,
+   "data": {
+    "title": "Codex checks before redraw",
+    "kicker": "Owner picks one of three"
+   }
+  }
+ ]
+}
