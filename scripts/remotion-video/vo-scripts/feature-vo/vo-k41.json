@@ -1,0 +1,57 @@
+{
+ "id": "k41",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.597,
+  "b2": 5.606,
+  "b3": 6.97,
+  "b4": 2.273,
+  "b5": 5.636
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A firm that already paid for campaign pictures could end up paying for them again.",
+   "start_s": 0.5,
+   "end_s": 5.097,
+   "start_f": 15,
+   "end_f": 153
+  },
+  {
+   "beat": "b2",
+   "text": "Every new campaign used to draw a fresh set regardless, even when the old ones still fit.",
+   "start_s": 5.397,
+   "end_s": 11.003,
+   "start_f": 162,
+   "end_f": 330
+  },
+  {
+   "beat": "b3",
+   "text": "Now Codex checks each old picture against the new campaign's product, truth and season before anything gets redrawn.",
+   "start_s": 11.303,
+   "end_s": 18.273,
+   "start_f": 339,
+   "end_f": 548
+  },
+  {
+   "beat": "b4",
+   "text": "It's a receipt check, not a redo.",
+   "start_s": 18.573,
+   "end_s": 20.846,
+   "start_f": 557,
+   "end_f": 625
+  },
+  {
+   "beat": "b5",
+   "text": "Now the Codex check runs first, and nothing is redrawn until the owner picks one of three.",
+   "start_s": 21.146,
+   "end_s": 26.782,
+   "start_f": 634,
+   "end_f": 803
+  }
+ ],
+ "total_s": 28.282,
+ "durationInFrames": 848,
+ "measured_track_s": 26.832,
+ "track": "/root/feature-demos/vo-k41/vo-k41.mp3"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "k42",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.426,
+  "b2": 5.094,
+  "b3": 8.976,
+  "b4": 5.617,
+  "b5": 5.14
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A client's card used to show six fixed steps, no matter where the firm really stood.",
+   "start_s": 0.5,
+   "end_s": 5.926,
+   "start_f": 15,
+   "end_f": 178
+  },
+  {
+   "beat": "b2",
+   "text": "I had to open it myself to find out, and one wrong click could restart finished work.",
+   "start_s": 6.226,
+   "end_s": 11.32,
+   "start_f": 187,
+   "end_f": 340
+  },
+  {
+   "beat": "b3",
+   "text": "Now one JavaScript function reads the firm's own progress into five tabs: Sources, Brand, Campaign, Production, Sales.",
+   "start_s": 11.62,
+   "end_s": 20.596,
+   "start_f": 349,
+   "end_f": 618
+  },
+  {
+   "beat": "b4",
+   "text": "Each tab says done, running, or waiting on you, a shipping tracker, not a checklist.",
+   "start_s": 20.896,
+   "end_s": 26.513,
+   "start_f": 627,
+   "end_f": 795
+  },
+  {
+   "beat": "b5",
+   "text": "Now a restart has to ask first, and one glance shows all five steps.",
+   "start_s": 26.813,
+   "end_s": 31.953,
+   "start_f": 804,
+   "end_f": 959
+  }
+ ],
+ "total_s": 33.453,
+ "durationInFrames": 1004,
+ "measured_track_s": 32.016,
+ "track": "/root/feature-demos/vo-k42/vo-k42.mp3"
+}
