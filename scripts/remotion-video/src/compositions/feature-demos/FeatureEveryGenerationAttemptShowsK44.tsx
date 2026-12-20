@@ -163,11 +163,11 @@ const CardDeck: React.FC = () => {
           style={{
             position: "absolute",
             left: SLOT[0].x - 4,
-            top: SLOT[0].y - 34,
+            top: SLOT[0].y - 46,
             fontSize: 12,
             fontWeight: 800,
             letterSpacing: 0.6,
-            color: P.muted,
+            color: P.ink,
             background: P.card,
             border: `1px solid ${P.border}`,
             borderRadius: 3,
@@ -175,7 +175,10 @@ const CardDeck: React.FC = () => {
             opacity: tween(sec(frame, B4 + 20, fps), 0, 0.4, ease.power3Out),
           }}
         >
-          attempt-prompts.mjs — reset
+          <div>attempt-prompts.mjs — reset</div>
+          <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: 0.3, color: P.muted, marginTop: 1 }}>
+            the script that resets the count
+          </div>
         </div>
       )}
     </div>
@@ -184,6 +187,7 @@ const CardDeck: React.FC = () => {
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const P = usePalette();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
@@ -194,6 +198,7 @@ const Inner: React.FC = () => {
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
+        plate={0.86}
         data={{
           title: "Attempt #3 — what is it?",
           claims: [
@@ -211,7 +216,7 @@ const Inner: React.FC = () => {
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.86}
         data={{
           activeIndex: 2,
           nodes: [
@@ -229,7 +234,7 @@ const Inner: React.FC = () => {
         from={B3}
         dur={B4 - B3}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.86}
         data={{
           xLabel: "How different is the edit?",
           yLabel: "Opens a new number?",
@@ -248,7 +253,7 @@ const Inner: React.FC = () => {
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
-        plate={0.7}
+        plate={0.86}
         data={{
           options: ["Correction", "New idea", "Fresh run"],
           rows: [
@@ -258,6 +263,25 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {frame >= B4 && frame < B5 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 150,
+            width: 1280,
+            textAlign: "center",
+            fontFamily,
+            fontSize: 13,
+            fontWeight: 700,
+            letterSpacing: 1,
+            color: P.muted,
+            opacity: tween(sec(frame, B4 + 4, fps), 0, 0.3, ease.power2Out),
+          }}
+        >
+          three rules, revealed one at a time — watch all three land
+        </div>
+      )}
 
       {/* b5 — locked in by automated tests, on the dark stage (gate 2: no feature page or hub here) */}
       <MotionInsert
@@ -334,14 +358,40 @@ const Inner: React.FC = () => {
             }}
           >
             <div style={{ fontSize: 34 }}>✅</div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>
-              test-attempt-prompts.mjs
+            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>
+                test-attempt-prompts.mjs
+              </div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: P.muted }}>
+                the automated test file, run on every build
+              </div>
             </div>
           </div>
         </>
       )}
 
       <CardDeck />
+
+      {frame >= B1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 14,
+            width: 1280,
+            textAlign: "center",
+            fontFamily,
+            fontSize: 13,
+            fontWeight: 800,
+            letterSpacing: 0.8,
+            color: P.ink,
+            textShadow: "0 1px 3px rgba(0,0,0,0.8)",
+            opacity: tween(sec(frame, B1, fps), 0.15, 0.4, ease.power2Out),
+          }}
+        >
+          KLIENT — tags every AI image/video attempt with its prompt
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
