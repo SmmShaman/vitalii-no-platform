@@ -1,0 +1,57 @@
+{
+ "id": "k43",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.086,
+  "b2": 4.481,
+  "b3": 6.405,
+  "b4": 4.046,
+  "b5": 5.42
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every outreach letter read the same after the first line \u2014 nothing felt written specifically for that firm.",
+   "start_s": 0.5,
+   "end_s": 6.586,
+   "start_f": 15,
+   "end_f": 198
+  },
+  {
+   "beat": "b2",
+   "text": "It felt like a mailing, not something a person had actually looked at and written.",
+   "start_s": 6.886,
+   "end_s": 11.367,
+   "start_f": 207,
+   "end_f": 341
+  },
+  {
+   "beat": "b3",
+   "text": "Now the owner just talks \u2014 speech recognition takes the dictation and writes the full letter, not the template.",
+   "start_s": 11.667,
+   "end_s": 18.072,
+   "start_f": 350,
+   "end_f": 542
+  },
+  {
+   "beat": "b4",
+   "text": "It checks advertising rules and retries once if something looks off.",
+   "start_s": 18.372,
+   "end_s": 22.418,
+   "start_f": 551,
+   "end_f": 673
+  },
+  {
+   "beat": "b5",
+   "text": "A button still restores the last letter, and two reviewers check it before the owner can send.",
+   "start_s": 22.718,
+   "end_s": 28.138,
+   "start_f": 682,
+   "end_f": 844
+  }
+ ],
+ "total_s": 29.638,
+ "durationInFrames": 889,
+ "measured_track_s": 28.2,
+ "track": "/root/feature-demos/vo-k43/vo-k43.mp3"
+}

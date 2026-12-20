@@ -1,0 +1,7 @@
+{"id": "k44", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "The owner couldn't tell if attempt three was a small fix or a brand new idea — every attempt just showed a bare number."],
+ ["b2", "Now each attempt is tagged with the exact prompt that drew it."],
+ ["b3", "A real edit opens a new prompt number; a tiny correction keeps the old one."],
+ ["b4", "Start a fresh production run, and a Node script resets the count back to prompt one."],
+ ["b5", "All three behaviors are locked in by automated tests."]
+]}

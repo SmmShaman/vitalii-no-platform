@@ -1,0 +1,57 @@
+{
+ "id": "k44",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.104,
+  "b2": 3.894,
+  "b3": 5.085,
+  "b4": 5.2,
+  "b5": 3.367
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "The owner couldn't tell if attempt three was a small fix or a brand new idea \u2014 every attempt just showed a bare number.",
+   "start_s": 0.5,
+   "end_s": 7.604,
+   "start_f": 15,
+   "end_f": 228
+  },
+  {
+   "beat": "b2",
+   "text": "Now each attempt is tagged with the exact prompt that drew it.",
+   "start_s": 7.904,
+   "end_s": 11.798,
+   "start_f": 237,
+   "end_f": 354
+  },
+  {
+   "beat": "b3",
+   "text": "A real edit opens a new prompt number; a tiny correction keeps the old one.",
+   "start_s": 12.098,
+   "end_s": 17.183,
+   "start_f": 363,
+   "end_f": 515
+  },
+  {
+   "beat": "b4",
+   "text": "Start a fresh production run, and a Node script resets the count back to prompt one.",
+   "start_s": 17.483,
+   "end_s": 22.683,
+   "start_f": 524,
+   "end_f": 680
+  },
+  {
+   "beat": "b5",
+   "text": "All three behaviors are locked in by automated tests.",
+   "start_s": 22.983,
+   "end_s": 26.35,
+   "start_f": 689,
+   "end_f": 790
+  }
+ ],
+ "total_s": 27.85,
+ "durationInFrames": 836,
+ "measured_track_s": 26.4,
+ "track": "/root/feature-demos/vo-k44/vo-k44.mp3"
+}
