@@ -106,6 +106,7 @@ const Ledger: React.FC = () => {
         <div style={{ marginTop: 18, ...popAt(B3) }}>
           <div style={{ fontSize: 18, fontWeight: 800, color: P.success }}>+ Camera tile (16:9)</div>
           <div style={{ marginTop: 10, fontSize: 18, fontWeight: 800, color: P.success }}>+ Calendar strip</div>
+          <div style={{ marginTop: 10, fontSize: 18, fontWeight: 800, color: P.success }}>+ Gate status</div>
         </div>
       )}
 
@@ -128,7 +129,8 @@ const RESULT_LINES: LogLine[] = [
   { text: "zone: screen (tasks / lock)", tone: "muted" },
   { text: "zone: camera tile, 16:9 kept", tone: "accent" },
   { text: "zone: calendar strip, app grid", tone: "accent" },
-  { text: "worker: youtube-gate serving all 4", tone: "muted" },
+  { text: "zone: gate status, live", tone: "accent" },
+  { text: "worker: gate feeds all 4 zones", tone: "muted" },
   { text: "0 odd crops left", tone: "success" },
 ];
 
@@ -191,6 +193,32 @@ const Inner: React.FC = () => {
           keywords: ["cropped", "leftover"],
         }}
       />
+      {frame >= B2 && frame < B3 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 760,
+            top: 160,
+            width: 180,
+            height: 340,
+            borderRadius: 10,
+            border: `3px dashed ${P.danger}`,
+            background: "rgba(255,255,255,0.04)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            fontFamily,
+            opacity: tween(sec(frame, B2 + 20, 30), 0.25, 0.55, ease.power2Out),
+          }}
+        >
+          <div style={{ fontSize: 40 }}>📷</div>
+          <div style={{ fontSize: 13, fontWeight: 800, color: P.danger, textAlign: "center", padding: "0 10px" }}>
+            squeezed into a tall sliver, not 16:9
+          </div>
+        </div>
+      )}
 
       {/* b3 — the fix: a Cloudflare Worker feeds calendar strip + camera tile alongside
           the same screen, scaled not redrawn. Matches commit 8c7d68c. No verified URL
@@ -201,9 +229,8 @@ const Inner: React.FC = () => {
         dur={B4 - B3}
         accent={ACCENT}
         data={{
-          inputs: ["Calendar strip", "Camera tile (16:9)", "Same screen (kept)"],
+          inputs: ["Calendar strip", "Camera tile (16:9)", "Gate status", "Same screen (kept)"],
           hub: "Cloudflare Worker",
-          output: "Scaled, not redrawn",
         }}
       />
       {frame >= B3 && frame < B4 && (
@@ -226,6 +253,20 @@ const Inner: React.FC = () => {
           <div
             style={{
               position: "absolute",
+              left: 60,
+              top: 74,
+              fontFamily,
+              fontSize: 13,
+              fontWeight: 600,
+              color: P.muted,
+              opacity: tween(sec(frame, B3 + 5, 30), 0.15, 0.4, ease.power2Out),
+            }}
+          >
+            (a small background program, always on)
+          </div>
+          <div
+            style={{
+              position: "absolute",
               left: 620,
               top: 44,
               width: 300,
@@ -242,6 +283,26 @@ const Inner: React.FC = () => {
             }}
           >
             ✓ same screen, kept
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 620,
+              top: 92,
+              width: 300,
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: P.successBg,
+              border: `2px solid ${P.successEdge}`,
+              fontFamily,
+              fontSize: 14,
+              fontWeight: 800,
+              color: P.success,
+              textAlign: "center",
+              opacity: tween(sec(frame, B3 + 25, 30), 0.2, 0.5, ease.power2Out),
+            }}
+          >
+            ✓ scaled, not redrawn
           </div>
           <div
             style={{
@@ -267,11 +328,12 @@ const Inner: React.FC = () => {
               { emoji: "🖥️", label: "Screen" },
               { emoji: "📷", label: "Camera 16:9" },
               { emoji: "📅", label: "Calendar" },
+              { emoji: "📡", label: "Gate status" },
             ].map((item, i) => (
               <div
                 key={item.label}
                 style={{
-                  width: 260,
+                  width: 210,
                   height: 80,
                   borderRadius: 12,
                   background: P.card,
@@ -308,9 +370,10 @@ const Inner: React.FC = () => {
       )}
       {frame >= B4 && (
         <>
-          <IconCard x={60} y={300} w={260} emoji="📺" title="Screen" sub="Tasks / lock, kept" tone="accent" />
-          <IconCard x={340} y={300} w={260} emoji="📷" title="Camera" sub="16:9 tile, live" tone="success" />
-          <IconCard x={620} y={300} w={260} emoji="📅" title="Calendar" sub="Mirrors app grid" tone="success" />
+          <IconCard x={60} y={300} w={210} emoji="📺" title="Screen" sub="Tasks / lock, kept" tone="accent" />
+          <IconCard x={290} y={300} w={210} emoji="📷" title="Camera" sub="16:9 tile, live" tone="success" />
+          <IconCard x={520} y={300} w={210} emoji="📅" title="Calendar" sub="Mirrors app grid" tone="success" />
+          <IconCard x={750} y={300} w={210} emoji="📡" title="Gate" sub="Unlocks YouTube" tone="success" />
         </>
       )}
       {frame >= B4 + 45 && (
