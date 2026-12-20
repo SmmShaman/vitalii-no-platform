@@ -207,20 +207,89 @@ const Inner: React.FC = () => {
         }}
       />
       {frame >= B3 && frame < B4 && (
-        <div
-          style={{
-            position: "absolute",
-            left: 60,
-            top: 660,
-            fontFamily: "monospace",
-            fontSize: 14,
-            fontWeight: 700,
-            color: P.muted,
-            opacity: tween(sec(frame, B3, 30), 0.3, 0.6, ease.power2Out),
-          }}
-        >
-          8c7d68c — calendar strip mirrors app grid, camera kept 16:9
-        </div>
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 48,
+              fontFamily,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: 2,
+              color: ACCENT,
+              opacity: tween(sec(frame, B3, 30), 0.1, 0.4, ease.power2Out),
+            }}
+          >
+            LIVE FIX — CLOUDFLARE WORKER
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 620,
+              top: 44,
+              width: 300,
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: P.successBg,
+              border: `2px solid ${P.successEdge}`,
+              fontFamily,
+              fontSize: 14,
+              fontWeight: 800,
+              color: P.success,
+              textAlign: "center",
+              opacity: tween(sec(frame, B3 + 15, 30), 0.2, 0.5, ease.power2Out),
+            }}
+          >
+            ✓ same screen, kept
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 560,
+              width: 860,
+              padding: "12px 20px",
+              borderRadius: 8,
+              background: P.card,
+              border: `2px solid ${P.border}`,
+              fontFamily: "monospace",
+              fontSize: 16,
+              fontWeight: 700,
+              color: P.muted,
+              opacity: tween(sec(frame, B3 + 10, 30), 0.3, 0.6, ease.power2Out),
+            }}
+          >
+            8c7d68c — calendar strip mirrors app grid, camera kept 16:9
+          </div>
+          <div style={{ position: "absolute", left: 60, top: 620, display: "flex", gap: 20 }}>
+            {[
+              { emoji: "🖥️", label: "Screen" },
+              { emoji: "📷", label: "Camera 16:9" },
+              { emoji: "📅", label: "Calendar" },
+            ].map((item, i) => (
+              <div
+                key={item.label}
+                style={{
+                  width: 260,
+                  height: 80,
+                  borderRadius: 12,
+                  background: P.card,
+                  border: `2px solid ${P.border}`,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  padding: "0 18px",
+                  fontFamily,
+                  opacity: tween(sec(frame, B3 + 20 + i * 8, 30), 0.25, 0.5, ease.power2Out),
+                }}
+              >
+                <div style={{ fontSize: 32 }}>{item.emoji}</div>
+                <div style={{ fontSize: 15, fontWeight: 800, color: P.ink }}>{item.label}</div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {/* b4 — drawn: one glance now shows four things at once. Never the feature page

@@ -184,6 +184,7 @@ const CardDeck: React.FC = () => {
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
+  const P = usePalette();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem: no way to tell correction from new idea, over the feature's own page */}
@@ -276,6 +277,69 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+
+      {frame >= B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 40,
+              fontFamily,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: 2,
+              color: ACCENT,
+              opacity: tween(sec(frame, B5, 30), 0.1, 0.4, ease.power2Out),
+            }}
+          >
+            AUTOMATED TESTS
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 900,
+              top: 36,
+              width: 300,
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: P.successBg,
+              border: `2px solid ${P.successEdge}`,
+              fontFamily,
+              fontSize: 14,
+              fontWeight: 800,
+              color: P.success,
+              textAlign: "center",
+              opacity: tween(sec(frame, B5 + 15, 30), 0.2, 0.5, ease.power2Out),
+            }}
+          >
+            ✓ 3 / 3 passing
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 612,
+              width: 620,
+              height: 90,
+              borderRadius: 12,
+              background: P.card,
+              border: `2px solid ${P.border}`,
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              padding: "0 24px",
+              fontFamily,
+              opacity: tween(sec(frame, B5 + 20, 30), 0.25, 0.5, ease.power2Out),
+            }}
+          >
+            <div style={{ fontSize: 34 }}>✅</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: P.ink }}>
+              test-attempt-prompts.mjs
+            </div>
+          </div>
+        </>
+      )}
 
       <CardDeck />
     </AbsoluteFill>

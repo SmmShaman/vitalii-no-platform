@@ -97,12 +97,12 @@ const FlowMap: React.FC = () => {
         top: FLOW_TOP,
         width: 1280,
         height: FLOW_H,
-        background: "rgba(255,255,255,0.03)",
-        borderTop: `3px solid ${P.border}44`,
+        background: "rgba(255,255,255,0.08)",
+        borderTop: `3px solid ${P.border}99`,
         fontFamily,
       }}
     >
-      <div style={{ position: "absolute", left: 48, top: 14, fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>
+      <div style={{ position: "absolute", left: 48, top: 14, fontSize: 15, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>
         BONUS QUIZ — QUESTION FLOW
       </div>
 
@@ -117,10 +117,10 @@ const FlowMap: React.FC = () => {
             key={n.label}
             style={{
               position: "absolute",
-              left: n.x - 90,
-              top: FLOW_CY - 28,
-              width: 180,
-              height: 56,
+              left: n.x - 100,
+              top: FLOW_CY - 32,
+              width: 200,
+              height: 64,
               borderRadius: 12,
               border: `2px solid ${live ? P.success : P.border}`,
               background: live ? P.successBg : P.card,
@@ -128,7 +128,7 @@ const FlowMap: React.FC = () => {
               alignItems: "center",
               justifyContent: "center",
               textAlign: "center",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 800,
               color: live ? P.success : P.muted,
               padding: "0 10px",
@@ -180,13 +180,13 @@ const FlowMap: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: tokenX - 10,
-          top: tokenY - 10,
-          width: 20,
-          height: 20,
+          left: tokenX - 13,
+          top: tokenY - 13,
+          width: 26,
+          height: 26,
           borderRadius: "50%",
           background: ACCENT,
-          boxShadow: `0 0 16px ${ACCENT}`,
+          boxShadow: `0 0 20px ${ACCENT}`,
         }}
       />
     </div>
@@ -273,6 +273,45 @@ const Inner: React.FC = () => {
           points: ["Supabase stores last 200 Qs per kid", "Reroll before repeating one", "Runs before every bonus set"],
         }}
       />
+      {frame >= B3 && frame < B4 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 48,
+              fontFamily,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: 2,
+              color: ACCENT,
+              opacity: tween(sec(frame, B3, 30), 0.1, 0.4, ease.power2Out),
+            }}
+          >
+            SUPABASE — LAST 200 Qs
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 940,
+              top: 44,
+              width: 280,
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: P.successBg,
+              border: `2px solid ${P.successEdge}`,
+              fontFamily,
+              fontSize: 14,
+              fontWeight: 800,
+              color: P.success,
+              textAlign: "center",
+              opacity: tween(sec(frame, B3 + 15, 30), 0.2, 0.5, ease.power2Out),
+            }}
+          >
+            ✓ reroll before repeat
+          </div>
+        </>
+      )}
 
       {/* b4 — a third of every bonus set now targets her weak topics */}
       <MotionInsert
@@ -286,6 +325,45 @@ const Inner: React.FC = () => {
           notes: ["Picked from her actual misses"],
         }}
       />
+      {frame >= B4 && frame < B5 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 60,
+              top: 48,
+              fontFamily,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: 2,
+              color: ACCENT,
+              opacity: tween(sec(frame, B4, 30), 0.1, 0.4, ease.power2Out),
+            }}
+          >
+            RESULT — WEAK-TOPIC PICK
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: 940,
+              top: 44,
+              width: 280,
+              padding: "8px 16px",
+              borderRadius: 8,
+              background: P.successBg,
+              border: `2px solid ${P.successEdge}`,
+              fontFamily,
+              fontSize: 14,
+              fontWeight: 800,
+              color: P.success,
+              textAlign: "center",
+              opacity: tween(sec(frame, B4 + 15, 30), 0.2, 0.5, ease.power2Out),
+            }}
+          >
+            from her actual misses
+          </div>
+        </>
+      )}
 
       {/* b5 — drawn: 36,600 checked, zero duplicates, zero repeats. Never the feature
           page or the hub (gate 2). Holds at full opacity, no fade. */}
