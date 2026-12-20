@@ -236,6 +236,7 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureEveryGenerationAttemptShowsK44 } from "./compositions/feature-demos/FeatureEveryGenerationAttemptShowsK44";
 import { FeatureKlientsCardTabsShowK42 } from "./compositions/feature-demos/FeatureKlientsCardTabsShowK42";
 import { FeatureBeforeRedrawingAnythingCodexK41 } from "./compositions/feature-demos/FeatureBeforeRedrawingAnythingCodexK41";
 import { FeatureKlientsDirectorCanReadK36 } from "./compositions/feature-demos/FeatureKlientsDirectorCanReadK36";
@@ -413,6 +414,8 @@ import { FeatureFourKidsOneBankidB79 } from "./compositions/feature-demos/Featur
 import { FeatureSpendingLimitsCheckedBeforeK39 } from "./compositions/feature-demos/FeatureSpendingLimitsCheckedBeforeK39";
 import { Feature10000TokenPhotoK38 } from "./compositions/feature-demos/Feature10000TokenPhotoK38";
 import { FeatureGoogleCalendarMirroredServerC04 } from "./compositions/feature-demos/FeatureGoogleCalendarMirroredServerC04";
+import { FeatureFourTvZonesOneB38 } from "./compositions/feature-demos/FeatureFourTvZonesOneB38";
+import { FeatureEnding6971LoopB37 } from "./compositions/feature-demos/FeatureEnding6971LoopB37";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -2510,6 +2513,15 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeatureEveryGenerationAttemptShowsK44"
+        component={FeatureEveryGenerationAttemptShowsK44}
+        durationInFrames={836}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureKlientsCardTabsShowK42"
         component={FeatureKlientsCardTabsShowK42}
         durationInFrames={1004}
@@ -4094,6 +4106,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureGoogleCalendarMirroredServerC04"
         component={FeatureGoogleCalendarMirroredServerC04}
         durationInFrames={933}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureFourTvZonesOneB38"
+        component={FeatureFourTvZonesOneB38}
+        durationInFrames={881}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureEnding6971LoopB37"
+        component={FeatureEnding6971LoopB37}
+        durationInFrames={1043}
         fps={30}
         width={1280}
         height={720}

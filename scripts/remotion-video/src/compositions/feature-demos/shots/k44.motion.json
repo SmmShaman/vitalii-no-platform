@@ -1,0 +1,36 @@
+{"id": "k44", "beats": [
+  {"beat": "b1", "effect": "statusFocus", "backdrop": "page",
+   "data": {"title": "Attempt #3 — what is it?",
+     "claims": [
+       {"text": "A small fix of attempt #2", "verdict": "unclear"},
+       {"text": "A brand-new idea", "verdict": "unclear"},
+       {"text": "Just a bare number", "verdict": "yes"}
+     ]}},
+  {"beat": "b2", "effect": "timelineNodes", "backdrop": "page2",
+   "data": {"activeIndex": 2,
+     "nodes": [
+       {"date": "Attempt 1", "label": "Prompt A"},
+       {"date": "Attempt 2", "label": "Prompt A (correction)"},
+       {"date": "Attempt 3", "label": "Prompt B (new idea)"}
+     ]}},
+  {"beat": "b3", "effect": "quadrantPositioning", "backdrop": "hub",
+   "data": {"xLabel": "How different is the edit?", "yLabel": "Opens a new number?",
+     "items": [
+       {"label": "Real edit", "x": 85, "y": 90},
+       {"label": "Tiny correction", "x": 12, "y": 8}
+     ], "focus": "Real edit"}},
+  {"beat": "b4", "effect": "featureMatrix", "backdrop": "hub2",
+   "data": {"options": ["Correction", "New idea", "Fresh run"],
+     "rows": [
+       {"label": "Keeps old #", "values": [true, false, false]},
+       {"label": "Opens new #", "values": [false, true, false]},
+       {"label": "Resets to #1", "values": [false, false, true]}
+     ]}},
+  {"beat": "b5", "effect": "cardCounter", "backdrop": null,
+   "data": {"countLabel": "behaviors", "unit": "test", "summary": "test-attempt-prompts.mjs — 3 / 3 passing",
+     "cards": [
+       {"label": "Correction keeps number", "value": 1},
+       {"label": "New edit opens number", "value": 1},
+       {"label": "Fresh run resets to 1", "value": 1}
+     ]}}
+]}
