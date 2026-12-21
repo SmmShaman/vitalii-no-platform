@@ -1,0 +1,57 @@
+{
+ "id": "k40",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 7.558,
+  "b2": 5.165,
+  "b3": 7.492,
+  "b4": 3.406,
+  "b5": 4.915
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A ski-repair shop's product photos were written like a jeweller's workbench \u2014 a graver's grip, a glint from someone else's trade.",
+   "start_s": 0.5,
+   "end_s": 8.058,
+   "start_f": 15,
+   "end_f": 242
+  },
+  {
+   "beat": "b2",
+   "text": "Every business was inheriting the same one example, no matter what it actually sold.",
+   "start_s": 8.358,
+   "end_s": 13.523,
+   "start_f": 251,
+   "end_f": 406
+  },
+  {
+   "beat": "b3",
+   "text": "Now each product first gets its own trade card \u2014 materials, tools, surroundings \u2014 before a single prompt is written.",
+   "start_s": 13.823,
+   "end_s": 21.315,
+   "start_f": 415,
+   "end_f": 639
+  },
+  {
+   "beat": "b4",
+   "text": "It's like handing an actor the right script before every scene.",
+   "start_s": 21.615,
+   "end_s": 25.021,
+   "start_f": 648,
+   "end_f": 751
+  },
+  {
+   "beat": "b5",
+   "text": "Every AI photo prompt now grows from two required paragraphs to three.",
+   "start_s": 25.321,
+   "end_s": 30.236,
+   "start_f": 760,
+   "end_f": 907
+  }
+ ],
+ "total_s": 31.736,
+ "durationInFrames": 952,
+ "measured_track_s": 30.288,
+ "track": "/root/feature-demos/vo-k40/vo-k40.mp3"
+}
