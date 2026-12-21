@@ -1,170 +1,243 @@
-/**
- * FeatureLoginWallCheck — feature j68 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: on 2026-08-06, Storebrand's Recman and Europris's Talentech forms
- * both ran the complete recon-and-fill sequence only to fail at the final
- * submit — the email was already registered. skills/form-filling/SKILL.md
- * gets phase 0b: before any recon spend, check whether the form needs login
- * at all, and if so whether the profile email is already registered. A wall
- * with IMAP access triggers a password-reset flow read over IMAP; a wall
- * without it routes straight to manual_review with a real reason logged.
- */
+// FeatureLoginWallCheck — feature j68 — 1280x720, 1021 frames @ 30fps, VOICE-SYNCED.
+// archetype 0 split-duel, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
+// Persistent element: a vertical divider splits the full canvas into chaos (left, the two
+// burned recon runs) and order (right, the login-wall check) at every frame; each half carries
+// its own short label, no centered headline. The divider slides left across the clip as the
+// fix takes over, reaching its final position in b5.
+// b1 (15-206)   titleTakeover over LiveBackdrop "page" — submit, then: account exists.
+// b2 (206-387)  cardCounter over LiveBackdrop "commits" — two real applications, wasted.
+// b3 (387-568)  handoffExplain over LiveBackdrop "actions" — blind refill -> check first.
+// b4 (568-743)  statusFocus, no backdrop — guest checkout? already registered?
+// b5 (743-1021) drawn result caption, no backdrop — caught before step one, cost was two.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { tween, ease, mix } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/j68.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const BURNED = { x: 90, y: 66, w: 280, h: 110 };
-const FAILED = { x: 500, y: 66, w: 280, h: 110 };
-const BURNED_R: Pt = { x: BURNED.x + BURNED.w, y: BURNED.y + BURNED.h / 2 };
-const FAILED_L: Pt = { x: FAILED.x, y: FAILED.y + FAILED.h / 2 };
+const B1 = 15;
+const B2 = 206;
+const B3 = 387;
+const B4 = 568;
+const B5 = 743;
+const END = 1021;
 
-const PHASE = { x: 465, y: 250, w: 350, h: 120 };
-const PHASE_TOP: Pt = { x: PHASE.x + PHASE.w / 2, y: PHASE.y };
-const PHASE_R: Pt = { x: PHASE.x + PHASE.w, y: PHASE.y + PHASE.h / 2 };
+const ACCENT = "#2FD9A1"; // mint's native #0B7A5A reads too dark on the plate; brightened for it
+const STAGE = "#0E1C18";
 
-const REGISTERED = { x: 870, y: 266, w: 260, h: 96 };
-const REGISTERED_L: Pt = { x: REGISTERED.x, y: REGISTERED.y + REGISTERED.h / 2 };
+type DuelStage = { from: number; x: number; left: string; right: string; rightDim?: boolean };
 
-const IMAP = { x: 465, y: 430, w: 350, h: 96 };
-const IMAP_TOP: Pt = { x: IMAP.x + IMAP.w / 2, y: IMAP.y };
-const PHASE_BOTTOM: Pt = { x: PHASE.x + PHASE.w / 2, y: PHASE.y + PHASE.h };
+const STAGES: DuelStage[] = [
+  { from: B1, x: 900, left: "SUBMIT, THEN FAIL", right: "—", rightDim: true },
+  { from: B2, x: 800, left: "2 RUNS, WASTED", right: "—", rightDim: true },
+  { from: B3, x: 560, left: "BLIND REFILL", right: "CHECK FIRST" },
+  { from: B4, x: 420, left: "GUEST CHECKOUT?", right: "ALREADY REGISTERED?" },
+  { from: B5, x: 220, left: "CAUGHT AT THE END", right: "CAUGHT AT STEP ONE" },
+];
 
-const FAILED_TO_PHASE: Pt[] = [FAILED_L, { x: FAILED_L.x - 40, y: FAILED_L.y }, PHASE_TOP];
-const PHASE_TO_REGISTERED: Pt[] = [PHASE_R, REGISTERED_L];
-const PHASE_TO_IMAP: Pt[] = [PHASE_BOTTOM, IMAP_TOP];
+function stageAt(frame: number): { cur: DuelStage; prevX: number } {
+  let idx = -1;
+  for (let i = 0; i < STAGES.length; i++) {
+    if (frame >= STAGES[i].from) idx = i;
+  }
+  const cur = idx >= 0 ? STAGES[idx] : STAGES[0];
+  const prevX = idx > 0 ? STAGES[idx - 1].x : 1040;
+  return { cur, prevX };
+}
 
-export const FeatureLoginWallCheck: React.FC = () => {
+function duelX(frame: number, fps: number): number {
+  const { cur, prevX } = stageAt(frame);
+  const t = (frame - cur.from) / fps;
+  const p = tween(t, 0, 0.9, ease.power2Out);
+  return mix(p, prevX, cur.x);
+}
+
+/** Full-canvas chaos/order wash, split at the divider — renders first, under every beat. */
+const DuelWash: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  const x = duelX(frame, fps);
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 0, top: 0, width: x, height: 720, background: P.dangerBg }} />
+      <div
+        style={{ position: "absolute", left: x, top: 0, width: 1280 - x, height: 720, background: P.successBg }}
+      />
+    </AbsoluteFill>
+  );
+};
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+/** The split-duel's own object: the moving divider line + a short label inside each half. */
+const DuelDivider: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  const { cur } = stageAt(frame);
+  const x = duelX(frame, fps);
 
-  // Beat 1: two full recon runs, wasted at the final submit
-  const burnedOp = appear(6) * lf;
-  const failedOp = appear(20) * lf;
-  const failedLit = interpolate(frame, [20, 44, 108, 128], [0, 0.6, 0.6, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1In = seg(frame, 44, 66, Easing.out(Easing.cubic));
-  const pill1Op = pill1In * interpolate(frame, [104, 126], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1Dx = (1 - pill1In) * 40;
-  const cap1In = seg(frame, 50, 72, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [108, 128], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // Beat 2: phase 0b checks the login wall before spending anything
-  const phaseOp = appear(140, 18) * lf;
-  const registeredOp = appear(158, 18) * lf;
-  const phaseLit = interpolate(frame, [140, 165, 330, 350], [0, 0.8, 0.8, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t2 = seg(frame, 150, 178);
-  const t2Vis = frame >= 150 && frame < 214 ? 1 : 0;
-  const t2b = seg(frame, 186, 212);
-  const t2bVis = frame >= 186 && frame < 232 ? 1 : 0;
-  const registeredLit = interpolate(frame, [186, 208, 330, 350], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2In = seg(frame, 194, 216, Easing.out(Easing.cubic));
-  const pill2Op = pill2In * interpolate(frame, [296, 318], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2Dx = (1 - pill2In) * 40;
-  const cap2In = seg(frame, 162, 184, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [218, 238], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // Beat 3: IMAP password-reset flow, or manual_review with a reason
-  const imapOp = appear(244, 18) * lf;
-  const imapLit = interpolate(frame, [252, 274, 330, 350], [0, 0.6, 0.6, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t3 = seg(frame, 254, 280);
-  const t3Vis = frame >= 254 && frame < 320 ? 1 : 0;
-  const imapCheck = pop(284) * lf;
-  const pill3In = seg(frame, 262, 284, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [316, 338], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill3Dx = (1 - pill3In) * 40;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // Beat 4: result
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricIn = seg(frame, 358, 380, Easing.out(Easing.cubic));
-  const metricOp = metricIn * lf;
+  const pillBase: React.CSSProperties = {
+    position: "absolute",
+    top: 40,
+    padding: "10px 18px",
+    borderRadius: 999,
+    fontSize: 20,
+    fontWeight: 800,
+    letterSpacing: 1,
+    fontFamily,
+    color: "#FFFFFF",
+    whiteSpace: "nowrap",
+  };
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={FAILED_TO_PHASE} color={T.accent} width={2.5} progress={t2} opacity={0.8 * t2Vis * lf} />
-      <Connector pts={PHASE_TO_REGISTERED} color={T.accent} width={2.5} progress={t2b} opacity={0.8 * t2bVis * lf} />
-      <Connector pts={PHASE_TO_IMAP} color={T.success} width={2.5} progress={t3} opacity={0.8 * t3Vis * lf} />
-
-      <SchemaNode {...BURNED} state="danger" lit={0.2 * lf} opacity={burnedOp} label="Storebrand + Europris" fontSize={20}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>full recon-and-fill, 2026-08-06</div>
-      </SchemaNode>
-      <SchemaNode {...FAILED} state="danger" lit={failedLit} opacity={failedOp} label="Fails at final submit" fontSize={21}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>email already registered</div>
-      </SchemaNode>
-      <Pill x={FAILED.x + 6} y={FAILED.y - 46} dx={pill1Dx} text="every token spent, generic error" color={T.danger} opacity={pill1Op} fontSize={18} />
-
-      <SchemaNode {...PHASE} state="accent" lit={phaseLit} opacity={phaseOp} label="SKILL.md phase 0b" fontSize={22}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>guest submit, or a login wall?</div>
-      </SchemaNode>
-      <SchemaNode {...REGISTERED} state="accent" lit={registeredLit} opacity={registeredOp} label="Email registered?" fontSize={18}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>before any recon spend</div>
-      </SchemaNode>
-      <Token pts={FAILED_TO_PHASE} t={t2} opacity={t2Vis * lf} />
-      <Token pts={PHASE_TO_REGISTERED} t={t2b} opacity={t2bVis * lf} />
-      <Pill x={PHASE.x + 16} y={PHASE.y + PHASE.h + 14} dx={pill2Dx} text="one cheap check, run first" color={T.accent} opacity={pill2Op} fontSize={18} />
-
-      <SchemaNode {...IMAP} state="success" lit={imapLit} opacity={imapOp} label="IMAP password-reset" fontSize={20}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>no IMAP → manual_review + reason</div>
-      </SchemaNode>
-      <Token pts={PHASE_TO_IMAP} t={t3} color={T.success} opacity={t3Vis * lf} />
-      <Badge x={IMAP.x + IMAP.w - 20} y={IMAP.y - 12} kind="check" scale={imapCheck} opacity={imapCheck} />
-      <Pill x={IMAP.x + 20} y={IMAP.y + IMAP.h + 12} dx={pill3Dx} text="reads the reset email, continues" color={T.success} opacity={pill3Op} fontSize={17} />
-
-      <Caption x={90} y={648} w={1100} text="Two full recon runs failed only at the final submit click" color={T.danger} opacity={cap1} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="A cheap login-wall check now runs before any spend" color={T.text} opacity={cap2} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="A registered wall triggers reset-by-IMAP, or a logged reason" color={T.success} opacity={cap3} fontSize={24} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>every wall now logs a real reason, not a generic failure</div>
-      </div>
+    <AbsoluteFill>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          left: x - 3,
+          top: 0,
+          width: 6,
+          height: 720,
+          background: P.accent,
+          boxShadow: `0 0 28px ${P.accent}`,
+        }}
+      />
+      <div
+        style={{
+          ...pillBase,
+          left: Math.max(24, x - 280),
+          background: `${P.danger}CC`,
         }}
       >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
-        </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>caught in phase 0b, not at the last step</div>
+        {cur.left}
+      </div>
+      <div
+        style={{
+          ...pillBase,
+          left: Math.min(1280 - 300, x + 24),
+          background: `${P.success}CC`,
+          opacity: cur.rightDim ? 0.4 : 1,
+        }}
+      >
+        {cur.right}
       </div>
     </AbsoluteFill>
   );
 };
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+
+  return (
+    <AbsoluteFill style={{ background: P.bgTop, fontFamily }}>
+      <DuelWash />
+
+      {cut(frame, B1, B2) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} push={0.06} />
+      )}
+      <MotionInsert
+        effect="titleTakeover"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.66}
+        data={{
+          title: "Submit, then: account exists",
+          kicker: "One login wall away from losing a finished application",
+        }}
+      />
+
+      {cut(frame, B2, B3) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="commits" from={B2} hold={B3 - B2} push={0.06} />
+      )}
+      <MotionInsert
+        effect="cardCounter"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          cards: [
+            { label: "Storebrand", value: 1 },
+            { label: "Europris", value: 1 },
+          ],
+          unit: "recon run",
+          totalLabel: "Wasted",
+          countLabel: "applications",
+          summary: "2 applications, all work lost at the last click",
+        }}
+      />
+
+      {cut(frame, B3, B4) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="actions" from={B3} hold={B4 - B3} push={0.06} />
+      )}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          from: "Full recon, then fill, blind",
+          to: "Check for a login wall first",
+          points: [
+            "Skyvern reads the form before anything else",
+            "A login wall means stop and check",
+            "No wall means continue automatically",
+          ],
+        }}
+      />
+
+      {frame >= B4 && frame < B5 && (
+        <MotionInsert
+          effect="statusFocus"
+          from={B4}
+          dur={B5 - B4}
+          accent={ACCENT}
+          plate={0.7}
+          base={STAGE}
+          data={{
+            claims: [
+              { text: "Can submit as a guest?", verdict: "no" },
+              { text: "Account already registered?", verdict: "yes" },
+            ],
+          }}
+        />
+      )}
+
+      {frame >= B5 && (
+        <Sequence from={B5} durationInFrames={END - B5} layout="none">
+          <AbsoluteFill style={{ background: STAGE }} />
+          <Arrive at={B5 + 4} kind="wipe" box={{ x: 300, y: 310, w: 680, h: 140 }}>
+            <div
+              style={{
+                position: "absolute",
+                left: 300,
+                top: 310,
+                width: 680,
+                padding: "26px 34px",
+                borderRadius: 14,
+                background: "rgba(8,8,8,0.72)",
+              }}
+            >
+              <span style={{ fontSize: 30, fontWeight: 700, color: "#FFFFFF" }}>
+                Applications burned before this fix: 2
+              </span>
+            </div>
+          </Arrive>
+        </Sequence>
+      )}
+
+      <DuelDivider />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureLoginWallCheck: React.FC = () => (
+  <PaletteProvider value={MOODS.mint}>
+    <Inner />
+  </PaletteProvider>
+);

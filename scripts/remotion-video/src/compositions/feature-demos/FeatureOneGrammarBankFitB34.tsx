@@ -181,14 +181,16 @@ const Inner: React.FC = () => {
         <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.3 }} />
       )}
       <MotionInsert
-        effect="groupedBars"
+        effect="ratioBars"
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
         plate={0.7}
         data={{
-          series: ["3rd grader", "7th grader"],
-          metrics: [{ label: "Grade level served", unit: "gr", a: 7, b: 3 }],
+          title: "Grade level served",
+          unit: "gr",
+          a: { label: "3rd grader got", value: 7 },
+          b: { label: "7th grader got", value: 3 },
         }}
       />
 

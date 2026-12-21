@@ -416,6 +416,9 @@ import { Feature10000TokenPhotoK38 } from "./compositions/feature-demos/Feature1
 import { FeatureGoogleCalendarMirroredServerC04 } from "./compositions/feature-demos/FeatureGoogleCalendarMirroredServerC04";
 import { FeatureFourTvZonesOneB38 } from "./compositions/feature-demos/FeatureFourTvZonesOneB38";
 import { FeatureEnding6971LoopB37 } from "./compositions/feature-demos/FeatureEnding6971LoopB37";
+import { FeatureOneGrammarBankFitB34 } from "./compositions/feature-demos/FeatureOneGrammarBankFitB34";
+import { FeatureDictateLetterYourOwnK43 } from "./compositions/feature-demos/FeatureDictateLetterYourOwnK43";
+import { FeatureTradeCardBeforeEveryK40 } from "./compositions/feature-demos/FeatureTradeCardBeforeEveryK40";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1514,7 +1517,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureLoginWallCheck"
         component={FeatureLoginWallCheck}
-        durationInFrames={450}
+        durationInFrames={1021}
         fps={30}
         width={1280}
         height={720}
@@ -4124,6 +4127,33 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureEnding6971LoopB37"
         component={FeatureEnding6971LoopB37}
         durationInFrames={1043}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureOneGrammarBankFitB34"
+        component={FeatureOneGrammarBankFitB34}
+        durationInFrames={900}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureDictateLetterYourOwnK43"
+        component={FeatureDictateLetterYourOwnK43}
+        durationInFrames={889}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureTradeCardBeforeEveryK40"
+        component={FeatureTradeCardBeforeEveryK40}
+        durationInFrames={952}
         fps={30}
         width={1280}
         height={720}

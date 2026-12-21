@@ -1,0 +1,17 @@
+{"id": "k40", "beats": [
+  {"beat": "b1", "effect": "keywordCaption", "backdrop": "page",
+   "data": {"line1": "Written like a goldsmith's workbench", "line2": "graver's grip, bench glint — someone else's trade",
+     "keywords": ["goldsmith's workbench", "someone else's trade"]}},
+  {"beat": "b2", "effect": "funnelAbsorption", "backdrop": "hub",
+   "data": {"inputs": ["Ski-repair shop", "Bakery", "Electrician", "Taxi firm"],
+     "result": "One jeweller's example, every time"}},
+  {"beat": "b3", "effect": "hubRouting", "backdrop": "page2",
+   "data": {"inputs": ["Materials", "Tools", "Surroundings"], "hub": "Trade card",
+     "output": "Photo prompt"}},
+  {"beat": "b4", "effect": "drawn", "backdrop": "page3",
+   "note": "metaphor line (actor/script) — drawn caption only, no catalog data to fabricate"},
+  {"beat": "b5", "effect": "handoffExplain", "backdrop": null,
+   "data": {"from": "Two required paragraphs", "to": "Three required paragraphs",
+     "fromLabel": "BEFORE", "toLabel": "NOW",
+     "points": ["Material — paragraph one", "Surroundings — paragraph two", "Light — the new third paragraph"]}}
+]}

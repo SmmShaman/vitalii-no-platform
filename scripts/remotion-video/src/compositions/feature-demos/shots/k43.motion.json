@@ -5,7 +5,7 @@
   {"beat": "b2", "effect": "drawn", "backdrop": "page",
    "note": "camera zooms into the feature's own page; a plain caption carries 'felt like a mailing' — no catalog data to fabricate"},
   {"beat": "b3", "effect": "hubRouting", "backdrop": "page2",
-   "data": {"inputs": ["Owner's voice", "Speech recognition"], "hub": "gen/chat.mjs",
+   "data": {"inputs": ["Owner's voice", "Speech recognition"], "hub": "AI rewrite worker",
      "output": "Full letter, not the template"}},
   {"beat": "b4", "effect": "statusFocus", "backdrop": "page3",
    "data": {"title": "Before it ever reaches the owner",
@@ -13,11 +13,6 @@
        {"text": "Follows Norway's ad-email rules", "verdict": "yes"},
        {"text": "Retries once if something's off", "verdict": "yes"}
      ]}},
-  {"beat": "b5", "effect": "cardCounter", "backdrop": null,
-   "data": {"countLabel": "safeguards", "unit": "check", "totalLabel": "before send",
-     "summary": "Two people must approve before it goes out.",
-     "cards": [
-       {"label": "Restore last letter", "value": 1},
-       {"label": "Reviewers must approve", "value": 2}
-     ]}}
+  {"beat": "b5", "effect": "drawn", "backdrop": null,
+   "note": "no live backdrop (gate 2) and no catalog MotionInsert — a LogWindow alone carries the beat so its 8 real lines stay readable; holds at full brightness to the end, no fade"}
 ]}

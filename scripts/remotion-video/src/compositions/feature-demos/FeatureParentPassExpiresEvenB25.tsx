@@ -1,9 +1,12 @@
 // FeatureParentPassExpiresEvenB25 — feature b25 — 1280x720, 963 frames @ 30fps, VOICE-SYNCED.
-// archetype 1 timeline ribbon, mood slate. Motion direction v2 (feature-motion skill, 2026-10-07).
-// RE-SHOOT 2026-12-20: narration and beat windows unchanged; picture rebuilt from
-// archetype 3 (card deck) to archetype 1 (timeline ribbon).
+// archetype 1 timeline ribbon, mood sand. Motion direction v2 (feature-motion skill, 2026-10-07).
+// RE-SHOOT 2026-12-21: narration and beat windows unchanged from the 2026-12-20 reshoot;
+// mood moved slate -> sand and the ribbon's internal staging was redrawn (hourglass token,
+// a flame burn instant, converging signal chips, vertical result pillars) rather than recolored.
 //
-// Beat -> effect (data only from the feature row; no github commit URL verified tonight):
+// Beat -> effect (data only from the feature row; three real commits were given tonight, but
+// none of their messages proves one specific beat's sentence on its own, so the mechanism stays
+// drawn — the file name workers/youtube-gate/index.js is credited as text, no diff is shown):
 // b1 15-310   "a parent grants a quick TV pass, could run up to 12h, no guaranteed relock"
 //             copyCorrection over the feature's own page (backdrop "page"); carries the
 //             one-line Boytasks product plate the viewer test requires.
@@ -17,17 +20,16 @@
 // b5 811-963  "parent passes shrank from twelve hours to sixty minutes"
 //             ratioBars, dark stage; holds to the end, no fade.
 //
-// Persistent element (archetype 1, timeline ribbon): a single horizontal time band that
-// survives every beat — only what rides on it changes. b1: the band draws an open scale
-// 0-12H with tick stamps at 3H/6H/9H/12H, and a token rides off the solid scale into a
-// fading, boundary-less tail — the uncapped pass. b2: the token parks at the far edge of
-// that tail, pulsing — the parking-meter metaphor, no stop in sight. b3: a hard CUT —
-// the old scale and tail fly up and out, replaced by a short band ending in a locked
-// "60 MIN" stamp. b4: two signal stamps ("presence", "heartbeat") ride the short band and
-// land together on the lock — the two-signal relock check, with the tech credit beneath.
-// b5: the band becomes two stacked bars anchored at the same left edge — a long struck-
-// through "BEFORE · 12H" bar above a bright, much shorter "NOW · 60 MIN" bar below, with
-// "×12" marking the shrink — the clip's own labelled before/after result, holding to the end.
+// Persistent element (archetype 1, timeline ribbon): a cream band low in the frame that survives
+// every beat — only what rides on it changes. b1: an open 0-12H scale with 4H/8H/12H ticks, an
+// hourglass riding off the solid scale into a fading, boundary-less tail next to an "∞" mark —
+// the uncapped pass. b2: the hourglass stalls at the tail's far edge, pulsing — the parking-meter
+// metaphor, no stop in sight. b3: a hard CUT — a flame sweeps the old scale away and a short band
+// ending in a locked "60 MIN" stamp flies in. b4: two signal chips ("presence", "heartbeat") slide
+// in side by side and converge on the lock with a joining line — the two-signal relock check, tech
+// credit beneath. b5: the band gives way to two vertical pillars sharing one baseline — a tall,
+// struck-through "12H" pillar beside a short, bright "60 MIN" pillar, with "÷12" marking the
+// shrink — the clip's own labelled before/after result, holding to the end.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -44,26 +46,24 @@ const B4 = 605;
 const B5 = 811;
 const END = 963;
 
-const ACCENT = "#2FA3C7";
-const STAGE = "#0F1B26";
+const ACCENT = "#E2984A"; // warm sand-amber, bright enough on the dark stage beats
+const STAGE = "#1B140D"; // warm near-black, keeps the sand mood even where the frame goes dark
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// Ribbon geometry — a wide band low in the frame, large enough to dominate the lower
-// third (archetype's drawn object must be the biggest, longest-lived thing on screen).
-const RIBBON = { x: 40, y: 470, w: 1200, h: 220 };
-const TRACK_X0 = RIBBON.x + 80; // 120
-const TRACK_X1 = RIBBON.x + RIBBON.w - 20; // 1220
+// Ribbon geometry — a wide cream band low in the frame, dominating the lower third.
+const RIBBON = { x: 40, y: 486, w: 1200, h: 196 };
+const TRACK_X0 = RIBBON.x + 70; // 110
+const TRACK_X1 = RIBBON.x + RIBBON.w - 30; // 1210
 const TRACK_LEN = TRACK_X1 - TRACK_X0; // 1100
-const SOLID_LEN = Math.round(TRACK_LEN * 0.74); // ~814, represents 0-12h
-const TRACK_Y = RIBBON.y + 150;
-const GUIDE_TOP = 320; // guide lines rise from the track up toward the open stage
-const SHORT_LEN = 260; // the post-burn 60-minute scale
+const SOLID_LEN = Math.round(TRACK_LEN * 0.7); // ~770, represents 0-12h
+const TRACK_Y = RIBBON.y + 128;
+const GUIDE_TOP = 340;
+const SHORT_LEN = 230; // the post-burn 60-minute scale
 
 const HOUR_TICKS = [
-  { h: 3, label: "3H" },
-  { h: 6, label: "6H" },
-  { h: 9, label: "9H" },
+  { h: 4, label: "4H" },
+  { h: 8, label: "8H" },
   { h: 12, label: "12H" },
 ];
 
@@ -83,12 +83,12 @@ const TimelineRibbon: React.FC = () => {
 
   const beat = frame < B2 ? 1 : frame < B3 ? 2 : frame < B4 ? 3 : frame < B5 ? 4 : 5;
 
-  // b1: the token rides off the solid scale into the open tail.
+  // b1: the hourglass rides off the solid scale into the open tail.
   const rideT = beat === 1 ? tween(sec(frame, B1 + 16, fps), 0, (B2 - B1 - 30) / fps, ease.linear) : 1;
   const tokenX = TRACK_X0 + Math.min(1.08, rideT) * TRACK_LEN;
-  // b3: the burn — old scale flies off, short band and lock stamp fly in.
+  // b3: the burn — old scale sweeps off, short band and lock stamp fly in.
   const burnT = beat >= 3 ? tween(sec(frame, B3, fps), 0, 0.32, ease.power3In) : 0;
-  // b5: the band resolves into two stacked bars.
+  // b5: the band resolves into two vertical pillars.
   const gridT = beat >= 5 ? tween(sec(frame, B5, fps), 0, 0.5, ease.power3InOut) : 0;
 
   const h = HEADLINES[beat];
@@ -105,22 +105,35 @@ const TimelineRibbon: React.FC = () => {
             width: RIBBON.w,
             height: RIBBON.h,
             background: P.card,
-            borderRadius: 6,
+            borderRadius: 10,
             boxShadow: "7px 7px 0 rgba(0,0,0,0.5)",
           }}
         />
       </Arrive>
 
-      {/* headline — bottom-left of the frame, small, not centered (archetype 1 rule) */}
-      <div style={{ position: "absolute", left: RIBBON.x + 24, top: RIBBON.y + 14, maxWidth: 460 }}>
-        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 2, color: P.accent }}>{h.kicker}</div>
-        <div style={{ fontSize: 20, fontWeight: 700, color: P.ink, marginTop: 5, lineHeight: 1.25 }}>{h.text}</div>
+      {/* headline — a floating pill chip above the band, not centered (archetype 1 rule) */}
+      <div
+        style={{
+          position: "absolute",
+          left: RIBBON.x + 24,
+          top: RIBBON.y - 58,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "8px 16px",
+          background: P.accentBg,
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 999,
+        }}
+      >
+        <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.accent }}>{h.kicker}</span>
+        <span style={{ fontSize: 17, fontWeight: 700, color: P.ink }}>{h.text}</span>
       </div>
 
       {/* beats 1-4: one evolving time track */}
       {beat <= 4 && (
         <>
-          {/* b1-b2: the long open scale, fading out as it burns away in b3 */}
+          {/* b1-b2: the long open scale, swept away as it burns in b3 */}
           {beat <= 2 && (
             <div style={{ opacity: 1 - burnT, transform: `translateY(${-22 * burnT}px)` }}>
               <div style={{ position: "absolute", left: TRACK_X0, top: TRACK_Y, width: SOLID_LEN, height: 8, background: P.border, borderRadius: 4 }} />
@@ -144,35 +157,47 @@ const TimelineRibbon: React.FC = () => {
                   </React.Fragment>
                 );
               })}
-              <div style={{ position: "absolute", left: TRACK_X1 - 12, top: TRACK_Y - 56, fontSize: 26, fontWeight: 800, color: P.danger, opacity: beat === 2 ? 0.6 + 0.4 * Math.sin(frame / 6) : 0.75 }}>?</div>
-              {/* the token riding the scale, past 12H into the open tail */}
               <div
                 style={{
                   position: "absolute",
-                  left: Math.min(tokenX, TRACK_X1 - 6) - 10,
-                  top: TRACK_Y - 10,
-                  width: 28,
-                  height: 28,
-                  borderRadius: 14,
-                  background: P.danger,
-                  boxShadow: "3px 3px 0 rgba(0,0,0,0.4)",
-                  opacity: beat === 2 ? 0.75 + 0.25 * Math.sin(frame / 5) : 1,
+                  left: TRACK_X1 - 4,
+                  top: TRACK_Y - 56,
+                  fontSize: 30,
+                  fontWeight: 800,
+                  color: P.danger,
+                  opacity: beat === 2 ? 0.6 + 0.4 * Math.sin(frame / 6) : 0.75,
                 }}
-              />
-              {beat === 2 && (
-                <div
-                  style={{
-                    position: "absolute",
-                    left: Math.min(tokenX, TRACK_X1 - 6) - 24,
-                    top: TRACK_Y - 24,
-                    width: 56,
-                    height: 56,
-                    borderRadius: 28,
-                    border: `2px solid ${P.danger}`,
-                    opacity: 0.35 + 0.25 * Math.sin(frame / 5),
-                  }}
-                />
-              )}
+              >
+                ∞
+              </div>
+              {/* the hourglass riding the scale, past 12H into the open tail */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: Math.min(tokenX, TRACK_X1 - 6) - 15,
+                  top: TRACK_Y - 26,
+                  fontSize: 30,
+                  opacity: beat === 2 ? 0.75 + 0.25 * Math.sin(frame / 5) : 1,
+                  transform: beat === 2 ? `scale(${1 + 0.06 * Math.sin(frame / 5)})` : "none",
+                }}
+              >
+                ⏳
+              </div>
+            </div>
+          )}
+
+          {/* b3: a flame sweeps through at the burn instant */}
+          {beat === 3 && burnT > 0.05 && burnT < 0.9 && (
+            <div
+              style={{
+                position: "absolute",
+                left: TRACK_X0 + burnT * TRACK_LEN - 16,
+                top: TRACK_Y - 30,
+                fontSize: 32,
+                opacity: Math.min(1, burnT * 3) * Math.min(1, (0.9 - burnT) * 3),
+              }}
+            >
+              🔥
             </div>
           )}
 
@@ -195,35 +220,49 @@ const TimelineRibbon: React.FC = () => {
               </div>
               <div style={{ position: "absolute", left: TRACK_X0 + SHORT_LEN - 56, top: TRACK_Y + 24, width: 140, fontSize: 16, fontWeight: 800, color: P.accent }}>60 MIN CAP</div>
 
-              {/* b4: two signal stamps ride the short track and land on the lock, stacked */}
+              {/* b4: two signal chips slide in side by side and converge on the lock */}
               {beat === 4 &&
                 ["presence", "heartbeat"].map((sig, i) => {
                   const at = B4 + 20 + i * 70;
                   if (frame < at) return null;
                   const p = Math.min(1, tween(sec(frame, at, fps), 0, 1.0, ease.power2Out));
-                  const x = TRACK_X0 + p * SHORT_LEN;
+                  const x = TRACK_X0 + SHORT_LEN * 0.32 + i * 92 - p * (i === 0 ? 0 : 60);
+                  const y = TRACK_Y - 64;
                   return (
-                    <div
-                      key={sig}
-                      style={{
-                        position: "absolute",
-                        left: x - 46,
-                        top: TRACK_Y - 56 - i * 38,
-                        width: 92,
-                        height: 30,
-                        background: P.successBg,
-                        border: `2px solid ${P.successEdge}`,
-                        borderRadius: 15,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: 13,
-                        fontWeight: 700,
-                        color: P.success,
-                      }}
-                    >
-                      {sig}
-                    </div>
+                    <React.Fragment key={sig}>
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: mix(p, x - 120, x) - 46,
+                          top: y,
+                          width: 92,
+                          height: 30,
+                          background: P.successBg,
+                          border: `2px solid ${P.successEdge}`,
+                          borderRadius: 15,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: 13,
+                          fontWeight: 700,
+                          color: P.success,
+                          opacity: Math.min(1, p * 2),
+                        }}
+                      >
+                        {sig}
+                      </div>
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: mix(p, x - 120, x),
+                          top: y + 30,
+                          width: 2,
+                          height: TRACK_Y - (y + 30) - 8,
+                          background: P.success,
+                          opacity: 0.35 * Math.min(1, p * 2),
+                        }}
+                      />
+                    </React.Fragment>
                   );
                 })}
               {beat === 4 && (
@@ -236,68 +275,82 @@ const TimelineRibbon: React.FC = () => {
         </>
       )}
 
-      {/* b5: the ribbon resolves into two stacked, length-proportional bars */}
+      {/* b5: the ribbon resolves into two vertical, height-proportional pillars */}
       {beat === 5 && (
         <>
-          {[0.25, 0.5, 0.75, 1].map((f) => (
-            <div
-              key={f}
-              style={{
-                position: "absolute",
-                left: TRACK_X0 + f * SOLID_LEN - 1,
-                top: GUIDE_TOP,
-                width: 2,
-                height: RIBBON.y + 46 - GUIDE_TOP,
-                background: P.border,
-                opacity: 0.16 * mix(gridT, 0, 1),
-              }}
-            />
-          ))}
-          <div
-            style={{
-              position: "absolute",
-              left: TRACK_X0,
-              top: RIBBON.y + 30,
-              width: mix(gridT, 0, SOLID_LEN),
-              height: 46,
-              background: P.chipBg,
-              border: `2px solid ${P.border}`,
-              borderRadius: 6,
-              opacity: mix(gridT, 0, 1),
-            }}
-          />
-          <div style={{ position: "absolute", left: TRACK_X0, top: RIBBON.y + 6, fontSize: 15, fontWeight: 800, color: P.muted, opacity: mix(gridT, 0, 1), textDecoration: "line-through" }}>
-            BEFORE · 12H
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              left: TRACK_X0,
-              top: RIBBON.y + 100,
-              width: mix(gridT, 0, Math.round(SOLID_LEN / 12)),
-              height: 46,
-              background: P.accent,
-              borderRadius: 6,
-              boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
-              opacity: mix(gridT, 0, 1),
-            }}
-          />
-          <div style={{ position: "absolute", left: TRACK_X0, top: RIBBON.y + 76, fontSize: 15, fontWeight: 800, color: P.accent, opacity: mix(gridT, 0, 1) }}>NOW · 60 MIN</div>
-          {frame >= B5 + 55 && (
-            <div
-              style={{
-                position: "absolute",
-                left: TRACK_X0 + SOLID_LEN + 40,
-                top: RIBBON.y + 46,
-                fontSize: 56,
-                fontWeight: 800,
-                color: P.ink,
-                transform: `scale(${punchScale(sec(frame, B5 + 55, fps), 0)})`,
-              }}
-            >
-              ×12
-            </div>
-          )}
+          {(() => {
+            const BASE_Y = RIBBON.y + 166;
+            const MAX_H = 150;
+            const beforeH = mix(gridT, 0, MAX_H);
+            const nowH = mix(gridT, 0, Math.max(16, Math.round(MAX_H / 12)));
+            const beforeX = TRACK_X0 + 70;
+            const nowX = beforeX + 190;
+            return (
+              <>
+                {[0.25, 0.5, 0.75, 1].map((f) => (
+                  <div
+                    key={f}
+                    style={{
+                      position: "absolute",
+                      left: TRACK_X0,
+                      top: BASE_Y - f * MAX_H,
+                      width: TRACK_LEN * 0.5,
+                      height: 1,
+                      background: P.border,
+                      opacity: 0.18 * mix(gridT, 0, 1),
+                    }}
+                  />
+                ))}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: beforeX,
+                    top: BASE_Y - beforeH,
+                    width: 86,
+                    height: beforeH,
+                    background: P.chipBg,
+                    border: `2px solid ${P.border}`,
+                    borderRadius: 6,
+                    opacity: mix(gridT, 0, 1),
+                  }}
+                />
+                <div style={{ position: "absolute", left: beforeX - 6, top: BASE_Y - beforeH - 30, width: 98, fontSize: 15, fontWeight: 800, color: P.muted, opacity: mix(gridT, 0, 1), textDecoration: "line-through", textAlign: "center" }}>
+                  12H
+                </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: nowX,
+                    top: BASE_Y - nowH,
+                    width: 86,
+                    height: nowH,
+                    background: P.accent,
+                    borderRadius: 6,
+                    boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
+                    opacity: mix(gridT, 0, 1),
+                  }}
+                />
+                <div style={{ position: "absolute", left: nowX - 10, top: BASE_Y - nowH - 30, width: 106, fontSize: 15, fontWeight: 800, color: P.accent, opacity: mix(gridT, 0, 1), textAlign: "center" }}>
+                  60 MIN
+                </div>
+                {frame >= B5 + 55 && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: nowX + 120,
+                      top: BASE_Y - MAX_H + 30,
+                      fontSize: 50,
+                      fontWeight: 800,
+                      color: P.ink,
+                      transform: `scale(${punchScale(sec(frame, B5 + 55, fps), 0)})`,
+                    }}
+                  >
+                    ÷12
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </>
       )}
     </div>
@@ -322,15 +375,15 @@ const ProductPlate: React.FC = () => {
           display: "flex",
           alignItems: "center",
           gap: 10,
-          padding: "0 14px",
+          padding: "0 16px",
           background: P.card,
-          border: `2px solid ${P.border}`,
-          borderRadius: 4,
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 999,
           boxShadow: "4px 4px 0 rgba(0,0,0,0.5)",
           fontFamily,
         }}
       >
-        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1, color: P.ink }}>BOYTASKS</div>
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 1, color: P.accent }}>BOYTASKS</div>
         <div style={{ fontSize: 12, fontWeight: 600, color: P.muted }}>kids finish tasks to unlock YouTube</div>
       </div>
     </Arrive>
@@ -420,7 +473,7 @@ const Inner: React.FC = () => {
 };
 
 export const FeatureParentPassExpiresEvenB25: React.FC = () => (
-  <PaletteProvider value={MOODS.slate}>
+  <PaletteProvider value={MOODS.sand}>
     <Inner />
   </PaletteProvider>
 );
