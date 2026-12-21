@@ -8,12 +8,12 @@
 // Persistent element: a lower-third "ZOOM" readout that climbs 1.0x -> 2.4x and renames its
 // target caption each beat, present across the whole y>=600 band from B1 to END.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 import { LogWindow, type LogLine } from "./live-primitives";
-import { mix } from "../../components/effects/motion/grammar";
+import { mix, tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/k43.json";
 
 const B1 = 15;
@@ -35,6 +35,125 @@ const ZOOM_STAGES = [
   { from: B4, mag: "2.0", label: "ZOOMING INTO", caption: "the compliance check" },
   { from: B5, mag: "2.4", label: "FOCUSED ON", caption: "the review queue" },
 ];
+
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
+
+/** b1 supplement: the clip never names the product. A one-line plate in the top
+ * safe strip (above funnelAbsorption's funnel, which starts at y=80). */
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1 || frame >= B2) return null;
+  const t = sec(frame, B1, fps);
+  const p = tween(t, 0.1, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 360,
+        top: 10,
+        width: 560,
+        padding: "6px 22px",
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        borderRadius: 8,
+        boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+        textAlign: "center",
+        fontFamily,
+        opacity: p,
+        transform: `translateY(${(1 - p) * -14}px)`,
+      }}
+    >
+      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 1.5, color: P.accent }}>KLIENT</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 2 }}>
+        map-based CRM for reaching local businesses across Innlandet
+      </div>
+    </div>
+  );
+};
+
+/** b3 supplement: the background screenshot carries real file names
+ * (dictation.mjs, letter-dictation.md) too small and low-contrast to read. A slim
+ * plate in hubRouting's own top safe strip (hub box starts at y=180) names the
+ * real commit and files, plus a gloss for what it did. */
+const DictationProofPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const p = tween(t, 0.1, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 14,
+        width: 1160,
+        padding: "10px 28px",
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        borderRadius: 8,
+        boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+        opacity: p,
+        transform: `translateY(${(1 - p) * -14}px)`,
+      }}
+    >
+      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: P.muted }}>COMMIT cf786b0</div>
+      <div
+        style={{
+          fontFamily: '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace',
+          fontSize: 20,
+          fontWeight: 700,
+          color: P.accent,
+          marginTop: 3,
+        }}
+      >
+        dictation.mjs → gen/chat.mjs → gen/prompts/letter-dictation.md
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 3 }}>
+        letter 1 and its subject, written from the owner's dictation
+      </div>
+    </div>
+  );
+};
+
+/** b4 supplement: the compliance checklist assumes the viewer already knows why a
+ * Norwegian ad-email rule applies here. One line above statusFocus's own title
+ * (which starts at y=80) names the rule it is actually checking. */
+const ComplianceGloss: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const p = tween(t, 0.1, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 360,
+        top: 10,
+        width: 560,
+        padding: "6px 22px",
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        borderRadius: 8,
+        boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+        textAlign: "center",
+        fontFamily,
+        opacity: p,
+        transform: `translateY(${(1 - p) * -14}px)`,
+      }}
+    >
+      <div style={{ fontSize: 13, fontWeight: 800, color: P.accent }}>WHY IT CHECKS THIS</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 2 }}>
+        Norwegian law requires ad emails to say so in the subject line
+      </div>
+    </div>
+  );
+};
 
 const Zoom: React.FC = () => {
   const frame = useCurrentFrame();
@@ -105,8 +224,8 @@ const CAPTION_LINES: LogLine[] = [
   { text: "AI rewrite worker: full letter, not the fixed template", tone: "accent" },
   { text: "check: subject contains \"reklame\" — required by Norwegian ad law", tone: "success" },
   { text: "check: no Ukrainian characters or foreign address leaked in", tone: "success" },
-  { text: "retry #1 triggered — one field was incomplete", tone: "muted" },
-  { text: "retry passed — letter complete", tone: "success" },
+  { text: "retry #1 triggered — passed, letter complete", tone: "muted" },
+  { text: "restore button still available — reverts to the previous letter", tone: "ink" },
   { text: "reviewer 1 of 2 approved — reviewer 2 of 2 approved — ready to send", tone: "success" },
 ];
 
@@ -130,6 +249,7 @@ const Inner: React.FC = () => {
           result: "Same letter, every time",
         }}
       />
+      <ProductPlate />
 
       {cut(frame, B2, B3) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} push={0.08} />
@@ -169,6 +289,7 @@ const Inner: React.FC = () => {
           output: "Full letter, not the template",
         }}
       />
+      <DictationProofPlate />
 
       {cut(frame, B4, B5) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page3" from={B4} hold={B5 - B4} push={0.14} />
@@ -187,6 +308,7 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <ComplianceGloss />
 
       {frame >= B5 && (
         <>
