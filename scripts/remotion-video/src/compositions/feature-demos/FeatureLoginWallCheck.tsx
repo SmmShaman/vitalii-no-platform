@@ -10,7 +10,7 @@
 // b4 (568-743)  statusFocus, no backdrop — guest checkout? already registered?
 // b5 (743-1021) drawn result caption, no backdrop — caught before step one, cost was two.
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
@@ -127,6 +127,61 @@ const DuelDivider: React.FC = () => {
   );
 };
 
+/** b4 supplement: statusFocus's own claim cards stay compact and land late for this
+ * beat's window. Restated immediately as two verdict chips straddling the divider
+ * (which rests near x=420 through this beat), clear of DuelDivider's top-40 pills. */
+const B4_CLAIMS: { text: string; verdict: "yes" | "no" }[] = [
+  { text: "Can submit as a guest?", verdict: "no" },
+  { text: "Account already registered?", verdict: "yes" },
+];
+
+const StatusFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = (frame - B4) / fps;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {B4_CLAIMS.map((claim, i) => {
+        const p = tween(t, 0.25 + i * 0.22, 0.32, ease.power3Out);
+        const isNo = claim.verdict === "no";
+        return (
+          <div
+            key={claim.text}
+            style={{
+              position: "absolute",
+              left: i === 0 ? 100 : 460,
+              top: 300,
+              width: 300,
+              padding: "20px 26px",
+              borderRadius: 10,
+              background: P.card,
+              border: `2px solid ${isNo ? P.dangerEdge : P.successEdge}`,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.4)",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+            }}
+          >
+            <div style={{ fontSize: 17, fontWeight: 700, color: P.ink }}>{claim.text}</div>
+            <div
+              style={{
+                marginTop: 10,
+                fontSize: 24,
+                fontWeight: 800,
+                color: isNo ? P.danger : P.success,
+                letterSpacing: 1,
+              }}
+            >
+              {isNo ? "NO" : "YES"}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -207,9 +262,10 @@ const Inner: React.FC = () => {
           }}
         />
       )}
+      <StatusFootnote />
 
       {frame >= B5 && (
-        <Sequence from={B5} durationInFrames={END - B5} layout="none">
+        <>
           <AbsoluteFill style={{ background: STAGE }} />
           <Arrive at={B5 + 4} kind="wipe" box={{ x: 300, y: 310, w: 680, h: 140 }}>
             <div
@@ -228,7 +284,7 @@ const Inner: React.FC = () => {
               </span>
             </div>
           </Arrive>
-        </Sequence>
+        </>
       )}
 
       <DuelDivider />

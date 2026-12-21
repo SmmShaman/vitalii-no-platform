@@ -160,6 +160,131 @@ const TimelineRibbon: React.FC = () => {
   );
 };
 
+/** b3 supplement: handoffExplain's camera move leaves a near-empty gap between the
+ * "to" card arriving and its points list starting (pace() compresses both into this
+ * beat's short window). Restated immediately, above the TimelineRibbon (LT.y=606). */
+const B3_POINTS: string[] = [
+  "Easy: youngest grades, basics",
+  "Mid: tense and agreement",
+  "Hard: subordinate clauses, passive voice",
+];
+
+const HandoffPointsRow: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const gap = 18;
+  const chipW = (1200 - 2 * gap) / 3;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {B3_POINTS.map((text, i) => {
+        const p = tween(t, 0.3 + i * 0.18, 0.3, ease.power3Out);
+        return (
+          <div
+            key={text}
+            style={{
+              position: "absolute",
+              left: 40 + i * (chipW + gap),
+              top: 290,
+              width: chipW,
+              height: 120,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 6,
+              boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 16px",
+              textAlign: "center",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 16}px)`,
+            }}
+          >
+            <div style={{ fontSize: 17, fontWeight: 700, color: P.ink }}>{text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** b4 supplement: pipelineFlow's own diagram lands small and late for this beat's
+ * window. The same 3 steps + result restated as a compact row, above the ribbon. */
+const PIPELINE_STEPS: string[] = ["Read the child's grade", "Match grade to tier", "Serve those 18 sentences"];
+
+const PipelineFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  const gap = 18;
+  const chipW = (1200 - 2 * gap) / 3;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 60,
+          width: 1200,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.6)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 19,
+            fontWeight: 800,
+            display: "inline-block",
+          }}
+        >
+          Right difficulty, automatically
+        </div>
+      </div>
+      {PIPELINE_STEPS.map((step, i) => {
+        const p = tween(t, 0.32 + i * 0.18, 0.3, ease.power3Out);
+        return (
+          <div
+            key={step}
+            style={{
+              position: "absolute",
+              left: 40 + i * (chipW + gap),
+              top: 170,
+              width: chipW,
+              height: 220,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.35)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: "0 16px",
+              textAlign: "center",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.muted }}>{`0${i + 1}`}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: P.ink }}>{step}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -213,6 +338,7 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <HandoffPointsRow />
 
       {cut(frame, B4, B5) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page4" from={B4} hold={B5 - B4} focus={{ x: 0.5, y: 0.3 }} />
@@ -228,6 +354,7 @@ const Inner: React.FC = () => {
           result: "Right difficulty, automatically",
         }}
       />
+      <PipelineFootnote />
 
       {frame >= B5 && <LogWindow lines={LOG_LINES} title="boytasks — grammar_bank.ts" from={B5} opacity={1} />}
 

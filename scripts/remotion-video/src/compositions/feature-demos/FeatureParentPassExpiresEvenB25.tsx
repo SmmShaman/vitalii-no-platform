@@ -390,6 +390,192 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/** b2 supplement: quoteMarker on its own is a compact centered quote block, leaving most
+ * of the frame empty for a beat this length. A wide duration card reinforces the same
+ * "no fixed stop" idea above the ribbon (ribbon top y=486, headline pill from y=428). */
+const MeterFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B2 || frame >= B3) return null;
+  const t = sec(frame, B2, fps);
+  const p = tween(t, 0.2, 0.35, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: 300,
+        width: 1200,
+        height: 100,
+        background: P.card,
+        border: `2px solid ${P.dangerEdge}`,
+        borderRadius: 8,
+        boxShadow: "7px 7px 0 rgba(0,0,0,0.4)",
+        display: "flex",
+        alignItems: "center",
+        gap: 28,
+        padding: "0 32px",
+        boxSizing: "border-box",
+        opacity: p,
+        transform: `translateY(${(1 - p) * 20}px)`,
+        fontFamily,
+      }}
+    >
+      <div style={{ fontSize: 44, fontWeight: 800, color: P.danger }}>12H+</div>
+      <div style={{ fontSize: 20, fontWeight: 700, color: P.ink }}>No fixed stop — could run the whole evening</div>
+    </div>
+  );
+};
+
+/** b3 supplement: handoffExplain's own "points" list lands only after this beat's
+ * midpoint once pace() speeds it up for a beat this short. Restated immediately, above
+ * the ribbon (y<=410), full width. */
+const B3_POINTS: string[] = ["Burns instantly if the kid returns on camera", "No more unwatched runtime"];
+
+const HandoffPointsRow: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const chipW = (1200 - 20) / 2;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {B3_POINTS.map((text, i) => {
+        const p = tween(t, 0.3 + i * 0.2, 0.3, ease.power3Out);
+        return (
+          <div
+            key={text}
+            style={{
+              position: "absolute",
+              left: 40 + i * (chipW + 20),
+              top: 300,
+              width: chipW,
+              height: 100,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 6,
+              boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 22px",
+              textAlign: "center",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 16}px)`,
+            }}
+          >
+            <div style={{ fontSize: 18, fontWeight: 700, color: P.ink }}>{text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** b4 supplement: pipelineFlow's own diagram sits small and lands late for a beat this
+ * length. The same 4 steps + result restated as a compact horizontal row, kept above the
+ * ribbon (y<=410) — the tech credit already lives on the ribbon itself for this beat. */
+const PIPELINE_STEPS: string[] = ["Presence check", "PC heartbeat", "Cloudflare Worker checks both", "TV relocks"];
+
+const PipelineFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B4 || frame >= B5) return null;
+  const t = sec(frame, B4, fps);
+  const capP = tween(t, 0.15, 0.3, ease.power3Out);
+  const chipW = (1200 - 3 * 18) / 4;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 40,
+          width: 1200,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(0,0,0,0.6)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#fff",
+            fontSize: 19,
+            fontWeight: 800,
+            display: "inline-block",
+          }}
+        >
+          Relock fires even if one signal misses it
+        </div>
+      </div>
+      {PIPELINE_STEPS.map((step, i) => {
+        const p = tween(t, 0.3 + i * 0.16, 0.3, ease.power3Out);
+        return (
+          <div
+            key={step}
+            style={{
+              position: "absolute",
+              left: 40 + i * (chipW + 18),
+              top: 150,
+              width: chipW,
+              height: 220,
+              background: P.card,
+              border: `2px solid ${P.successEdge}`,
+              borderRadius: 8,
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.35)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: "0 16px",
+              textAlign: "center",
+              opacity: p,
+              transform: `translateY(${(1 - p) * 20}px)`,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: P.muted }}>{`0${i + 1}`}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: P.ink }}>{step}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** b5 supplement: ratioBars' own "x12.0" callout tweens in late, leaving the upper frame
+ * empty at this beat's midpoint. Shown immediately, above the ribbon's pillars. */
+const RatioFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B5 || frame >= END) return null;
+  const t = sec(frame, B5, fps);
+  const p = tween(t, 0.2, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 980,
+        top: 140,
+        width: 260,
+        opacity: p,
+        transform: `translateY(${(1 - p) * 20}px)`,
+        fontFamily,
+        textAlign: "center",
+      }}
+    >
+      <div style={{ fontSize: 72, fontWeight: 800, color: P.accent }}>×12.0</div>
+      <div style={{ fontSize: 18, fontWeight: 700, color: P.ink, marginTop: 4 }}>shorter</div>
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -423,6 +609,7 @@ const Inner: React.FC = () => {
           source: "The old behavior",
         }}
       />
+      <MeterFootnote />
 
       {/* b3 - the fix: a hard cap and an instant burn */}
       <MotionInsert
@@ -437,6 +624,7 @@ const Inner: React.FC = () => {
           points: ["Burns instantly if the kid returns on camera", "No more unwatched runtime"],
         }}
       />
+      <HandoffPointsRow />
 
       {/* b4 - how the relock actually fires; the one tech credit lives on this frame */}
       <MotionInsert
@@ -451,6 +639,7 @@ const Inner: React.FC = () => {
           system: "workers/youtube-gate/index.js",
         }}
       />
+      <PipelineFootnote />
 
       {/* b5 - the verdict, holds to the end */}
       <MotionInsert
@@ -466,6 +655,7 @@ const Inner: React.FC = () => {
           unit: "min",
         }}
       />
+      <RatioFootnote />
 
       <TimelineRibbon />
     </AbsoluteFill>

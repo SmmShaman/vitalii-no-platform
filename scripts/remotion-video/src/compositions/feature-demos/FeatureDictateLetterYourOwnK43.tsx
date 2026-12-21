@@ -8,7 +8,7 @@
 // Persistent element: a lower-third "ZOOM" readout that climbs 1.0x -> 2.4x and renames its
 // target caption each beat, present across the whole y>=600 band from B1 to END.
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
@@ -134,7 +134,7 @@ const Inner: React.FC = () => {
       {cut(frame, B2, B3) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} push={0.08} />
       )}
-      <Sequence from={B2} durationInFrames={B3 - B2} layout="none">
+      {frame >= B2 && frame < B3 && (
         <Arrive at={B2 + 4} kind="wipe" box={{ x: 140, y: 420, w: 1000, h: 120 }}>
           <div
             style={{
@@ -152,7 +152,7 @@ const Inner: React.FC = () => {
             </span>
           </div>
         </Arrive>
-      </Sequence>
+      )}
 
       {cut(frame, B3, B4) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page2" from={B3} hold={B4 - B3} push={0.11} />
@@ -189,7 +189,7 @@ const Inner: React.FC = () => {
       />
 
       {frame >= B5 && (
-        <Sequence from={B5} durationInFrames={END - B5} layout="none">
+        <>
           <AbsoluteFill style={{ background: STAGE }} />
           <LogWindow
             lines={CAPTION_LINES}
@@ -199,7 +199,7 @@ const Inner: React.FC = () => {
             opacity={1}
             win={{ x: 150, y: 150, w: 980, h: 380 }}
           />
-        </Sequence>
+        </>
       )}
 
       <Zoom />

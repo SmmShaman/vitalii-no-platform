@@ -9,10 +9,11 @@
 // through b1-b4, hard-cuts to "3" exactly as b5's handoffExplain makes the same point, with a
 // one-line reason underneath that changes every beat.
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { tween, ease } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/k40.json";
 
 const B1 = 15;
@@ -87,6 +88,72 @@ const HeroNumber: React.FC = () => {
   );
 };
 
+/** b5 supplement: handoffExplain on a flat stage has nothing else to anchor the frame —
+ * its own points land late for this beat's window. Restated immediately on the right,
+ * clear of HeroNumber's box (x:40-500, y:56-416). */
+const B5_POINTS: string[] = [
+  "Material — paragraph one",
+  "Surroundings — paragraph two",
+  "Light — the new third paragraph",
+];
+
+const HandoffFootnote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < B5 || frame >= END) return null;
+  const t = (frame - B5) / fps;
+  const capP = tween(t, 0.2, 0.3, ease.power3Out);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 540,
+          top: 440,
+          width: 700,
+          opacity: capP,
+          transform: `translateY(${(1 - capP) * -14}px)`,
+        }}
+      >
+        <div
+          style={{
+            background: "rgba(8,8,8,0.72)",
+            padding: "10px 24px",
+            borderRadius: 8,
+            color: "#FFFFFF",
+            fontSize: 20,
+            fontWeight: 800,
+            display: "inline-block",
+          }}
+        >
+          2 paragraphs → 3 paragraphs
+        </div>
+      </div>
+      {B5_POINTS.map((text, i) => {
+        const p = tween(t, 0.4 + i * 0.2, 0.3, ease.power3Out);
+        return (
+          <div
+            key={text}
+            style={{
+              position: "absolute",
+              left: 540,
+              top: 500 + i * 60,
+              width: 700,
+              padding: "10px 20px",
+              borderRadius: 8,
+              background: "rgba(8,8,8,0.6)",
+              opacity: p,
+              transform: `translateX(${(1 - p) * 24}px)`,
+            }}
+          >
+            <span style={{ fontSize: 18, fontWeight: 700, color: "#DCEFE6" }}>{text}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
@@ -143,7 +210,7 @@ const Inner: React.FC = () => {
       {cut(frame, B4, B5) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page3" from={B4} hold={B5 - B4} push={0.06} />
       )}
-      <Sequence from={B4} durationInFrames={B5 - B4} layout="none">
+      {frame >= B4 && frame < B5 && (
         <Arrive at={B4 + 4} kind="wipe" box={{ x: 560, y: 470, w: 660, h: 150 }}>
           <div
             style={{
@@ -161,7 +228,7 @@ const Inner: React.FC = () => {
             </span>
           </div>
         </Arrive>
-      </Sequence>
+      )}
 
       {frame >= B5 && (
         <MotionInsert
@@ -184,6 +251,7 @@ const Inner: React.FC = () => {
           }}
         />
       )}
+      <HandoffFootnote />
 
       <HeroNumber />
     </AbsoluteFill>
