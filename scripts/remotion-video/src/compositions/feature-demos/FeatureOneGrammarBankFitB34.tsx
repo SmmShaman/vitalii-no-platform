@@ -60,6 +60,41 @@ const LOG_LINES: LogLine[] = [
   { text: "bands built wide: next grade bump = 0 code changes", tone: "success" },
 ];
 
+/** b1 supplement: the clip never names the product. A one-line plate in the top
+ * safe strip (above cornerTags' central box and its top corner tags at y=104). */
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B1 || frame >= B2) return null;
+  const t = sec(frame, B1, fps);
+  const p = tween(t, 0.1, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 360,
+        top: 18,
+        width: 560,
+        padding: "10px 24px",
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        borderRadius: 8,
+        boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+        textAlign: "center",
+        fontFamily,
+        opacity: p,
+        transform: `translateY(${(1 - p) * -14}px)`,
+      }}
+    >
+      <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 1.5, color: P.accent }}>BOYTASKS</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: P.muted, marginTop: 2 }}>
+        screen time, earned by finishing school &amp; chore tasks
+      </div>
+    </div>
+  );
+};
+
 const TimelineRibbon: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -211,6 +246,52 @@ const HandoffPointsRow: React.FC = () => {
   );
 };
 
+/** b3 supplement: "in React" is only ever spoken, never shown. A slim plate in the
+ * top safe strip (above handoffExplain's cards, which start at y=120) names the
+ * real file/constants the backdrop already carries, dimmed, in the background
+ * (TasksPage.tsx / EXTRA_GRAMMAR_EASY), plus a gloss line for the one tech term. */
+const ReactProofPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B3 || frame >= B4) return null;
+  const t = sec(frame, B3, fps);
+  const p = tween(t, 0.1, 0.3, ease.power3Out);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 14,
+        width: 1160,
+        padding: "10px 28px",
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        borderRadius: 8,
+        boxShadow: "5px 5px 0 rgba(0,0,0,0.4)",
+        opacity: p,
+        transform: `translateY(${(1 - p) * -14}px)`,
+      }}
+    >
+      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: P.muted }}>REACT COMPONENT</div>
+      <div
+        style={{
+          fontFamily: '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace',
+          fontSize: 21,
+          fontWeight: 700,
+          color: P.accent,
+          marginTop: 3,
+        }}
+      >
+        TasksPage.tsx → EXTRA_GRAMMAR_EASY / MID / HARD
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 3 }}>
+        React — the UI library this screen is built with
+      </div>
+    </div>
+  );
+};
+
 /** b4 supplement: pipelineFlow's own diagram lands small and late for this beat's
  * window. The same 3 steps + result restated as a compact row, above the ribbon. */
 const PIPELINE_STEPS: string[] = ["Read the child's grade", "Match grade to tier", "Serve those 18 sentences"];
@@ -301,6 +382,7 @@ const Inner: React.FC = () => {
           tags: ["One bank", "Every grade", "18 sentences", "No matching"],
         }}
       />
+      <ProductPlate />
 
       {cut(frame, B2, B3) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.3 }} />
@@ -312,10 +394,11 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.7}
         data={{
-          title: "Grade level served",
-          unit: "gr",
-          a: { label: "3rd grader got", value: 7 },
-          b: { label: "7th grader got", value: 3 },
+          title: "Grade didn't change what came up",
+          unit: "of 18",
+          a: { label: "3rd grader could get Q#", value: 7 },
+          b: { label: "7th grader could get Q#", value: 3 },
+          caption: "same random pool",
         }}
       />
 
@@ -339,6 +422,7 @@ const Inner: React.FC = () => {
         }}
       />
       <HandoffPointsRow />
+      <ReactProofPlate />
 
       {cut(frame, B4, B5) === 1 && (
         <LiveBackdrop file={shotsFile} shot="page4" from={B4} hold={B5 - B4} focus={{ x: 0.5, y: 0.3 }} />
