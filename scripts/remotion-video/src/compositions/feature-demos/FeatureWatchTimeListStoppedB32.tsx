@@ -61,11 +61,14 @@ const HeroNumber: React.FC<{
   label: string;
   tone: "danger" | "success" | "amber";
   start: number;
-}> = ({ value, unit, label, tone, start }) => {
+  /** shrinks the box toward its bottom-left corner — only for a beat whose
+   * evidence layer has content running up into the hero box's top edge. */
+  boxScale?: number;
+}> = ({ value, unit, label, tone, start, boxScale = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
-  const scale = frame < start ? 0.67 : punchScale((frame - start) / fps, 0);
+  const scale = (frame < start ? 0.67 : punchScale((frame - start) / fps, 0)) * boxScale;
   const color = tone === "danger" ? P.danger : tone === "success" ? P.success : P.amber;
   return (
     <div
@@ -153,17 +156,43 @@ const ListPanel: React.FC<{
   );
 };
 
-// Real underlying logic, not invented: is_active gates a child off the list
-// entirely; the remaining children are checked against their own task count
-// before the countdown is allowed to render. Child keys are the same three
-// real kids used elsewhere in this product (feature b31, same codebase).
+/** One-line product plate — names the actual product once, top-left, clear of
+ * statusFocus (centered) and the hero box (starts y:360). b1 only, so the
+ * viewer knows what app this is before any claim lands. */
+const ProductPlate: React.FC<{ start: number }> = ({ start }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < start) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: 24,
+        fontFamily,
+        fontSize: 16,
+        fontWeight: 700,
+        color: P.muted,
+        letterSpacing: 0.4,
+      }}
+    >
+      Boytasks — screen-time &amp; task gate for 3 kids, on Cloudflare Workers
+    </div>
+  );
+};
+
+// No runtime log on the VPS for this product — these lines are plain-English
+// paraphrases of the feature row's own problem/solution/result text, never
+// an invented console trace.
 const LOG_LINES: LogLine[] = [
-  { text: "child=artemii is_active=false → drop from list", tone: "muted" },
-  { text: "child=tymur   is_active=false → drop from list", tone: "muted" },
-  { text: "child=egor    is_active=true,  tasks=2/4", tone: "accent" },
-  { text: "egor: tasks incomplete → render 'tasks first (2/4)'", tone: "accent" },
-  { text: "egor: tasks=4/4 → countdown unlocked", tone: "success" },
-  { text: "watch_time_list: 1 shown, 0 misleading rows", tone: "success" },
+  { text: "before: every kid got a countdown", tone: "danger" },
+  { text: "even ones away all day", tone: "danger" },
+  { text: "'120 min' shown, kid can't press play", tone: "danger" },
+  { text: "fix: filter the list by active flag", tone: "accent" },
+  { text: "away child: dropped from the list", tone: "success" },
+  { text: "unfinished: 'tasks first' + live count", tone: "accent" },
+  { text: "countdown list: real, running clocks only", tone: "success" },
+  { text: "tasks first — right up until task four", tone: "success" },
 ];
 
 const Inner: React.FC = () => {
@@ -173,6 +202,7 @@ const Inner: React.FC = () => {
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem: every child gets a countdown, even an away one */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      {cut(frame, B1, B2) === 1 && <ProductPlate start={B1 + 6} />}
       <MotionInsert
         effect="statusFocus"
         from={B1}
@@ -223,7 +253,13 @@ const Inner: React.FC = () => {
         }}
       />
       {cut(frame, B3, B4) === 1 && (
-        <HeroNumber value="0" label="away kids left on the list" tone="success" start={B3 + 10} />
+        <HeroNumber
+          value="0"
+          label="away kids left on the list"
+          tone="success"
+          start={B3 + 10}
+          boxScale={0.76}
+        />
       )}
 
       {/* b4 — the remaining names, checked against real task progress in React */}
@@ -236,7 +272,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           steps: ["Active flag check", "Task progress check", "Countdown render"],
-          result: "Clock appears only when earned",
+          result: "Clock earned, not assumed",
           system: "React (admin panel)",
         }}
       />
@@ -245,12 +281,13 @@ const Inner: React.FC = () => {
       )}
       {cut(frame, B4, B5) === 1 && (
         <ListPanel
-          heading="PER-CHILD CHECK"
+          heading="CHECKED AGAINST TASK PROGRESS"
           rows={[
             { name: "artemii", note: "away — dropped from list", tone: "muted" },
-            { name: "tymur", note: "away — dropped from list", tone: "muted" },
-            { name: "egor", note: "active — 2/4 tasks so far", tone: "amber" },
+            { name: "tymur", note: "active — 4/4, clock running", tone: "success" },
+            { name: "egor", note: "active — 2/4, tasks first", tone: "amber" },
           ]}
+          footer="React checks each name before any clock"
           start={B4 + 16}
         />
       )}
@@ -259,7 +296,7 @@ const Inner: React.FC = () => {
       {frame >= B5 && (
         <LogWindow
           lines={LOG_LINES}
-          title="watch-time check · live"
+          title="boytasks — watch-time list"
           from={B5 + 20}
           every={26}
           opacity={1}
@@ -273,8 +310,11 @@ const Inner: React.FC = () => {
       {frame >= B5 && (
         <ListPanel
           heading="WATCH-TIME LIST — NOW"
-          rows={[{ name: "egor", note: "4/4 tasks — clock unlocked", tone: "success" }]}
-          footer="1 shown, 0 misleading rows"
+          rows={[
+            { name: "tymur", note: "4/4 tasks — clock running", tone: "success" },
+            { name: "egor", note: "4/4 tasks — clock unlocked", tone: "success" },
+          ]}
+          footer="Away child: no longer appears at all"
           start={B5 + 20}
         />
       )}
