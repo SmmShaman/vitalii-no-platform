@@ -22,11 +22,14 @@
 //             keywordCaption, over the hub. A chip bridging the two halves reads
 //             "SAME ALLOW-LIST".
 // b5 613-826  "I can change the channel from my phone — channels unlocked beyond
-//             the gate: zero" — a LogWindow plays the session (adb commands
-//             filtered through the allow-list, built from the feature's own
-//             facts) under cardCounter's three zeroed categories. Drawn only —
-//             the last beat is never the feature page or the hub. Both halves of
-//             the band glow success-green and hold at full brightness to the end.
+//             the gate: zero" — split into two sequential phases (never
+//             simultaneous, so neither hides the other): 613-739 a LogWindow
+//             plays the session in plain English, built from the feature row's
+//             own problem/fix/result facts (no runtime log exists for this
+//             product); 739-826 cardCounter holds on the three zeroed
+//             categories. Drawn only — the last beat is never the feature page
+//             or the hub. Both halves of the band glow success-green and hold
+//             at full brightness to the end.
 //
 // Persistent element: the split-duel lower third (archetype 0), b1 through b5 —
 // left "KIDS' GATE" vs right "PARENT REMOTE", converging on one shared allow-list.
@@ -46,6 +49,9 @@ const B3 = 296;
 const B4 = 450;
 const B5 = 613;
 const END = 826;
+/** b5 splits into a LOG phase then a STAT phase — never simultaneous, so the
+ * log session and the zeroed-category cards each get the full frame to themselves. */
+const B5_SPLIT = B5 + 126;
 
 /** Accent tuned for the dark stage (slate's #0E7490 reads muddy on a black plate). */
 const ACCENT = "#5FD3E0";
@@ -268,40 +274,52 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b5 — the result: a live session filtered through the allow-list, zero new channels.
-          Drawn only (gate: last beat is never the feature page/hub), holds to the end. */}
-      <LogWindow
-        title="bridge.py (TV session)"
-        from={B5 + 4}
-        every={16}
-        opacity={1}
-        win={{ x: 150, y: 150, w: 980, h: 420 }}
-        fontSize={20}
-        lines={[
-          { t: "19:02", text: "session start -> bridge.py (TV)", tone: "accent" },
-          { t: "19:02", text: "cmd: KEYCODE_VOLUME_UP -> sent", tone: "ink" },
-          { t: "19:03", text: "cmd: open nrk.no/direkte -> allowed", tone: "success" },
-          { t: "19:03", text: "cmd: open youtube.com/watch?v=x7 -> blocked, not on allow-list", tone: "danger" },
-          { t: "19:04", text: "cmd: KEYCODE_DPAD_RIGHT -> sent", tone: "ink" },
-          { t: "19:05", text: "session end -> 0 channels unlocked beyond gate", tone: "success" },
-        ]}
-      />
-      <MotionInsert
-        effect="cardCounter"
-        from={B5}
-        dur={END - B5}
-        accent={ACCENT}
-        plate={0.4}
-        data={{
-          cards: [
-            { label: "NRK channels", value: 0 },
-            { label: "YouTube / other apps", value: 0 },
-            { label: "Admin backdoors", value: 0 },
-          ],
-          unit: "",
-          totalLabel: "New channels unlocked",
-        }}
-      />
+      {/* b5a — the session, in plain English (no runtime log on the VPS for this
+          product, so every line paraphrases the feature row's own problem/fix/
+          result facts, never an invented trace). Gated to its own phase only —
+          never shown at the same time as the cards below. */}
+      {frame >= B5 && frame < B5_SPLIT && (
+        <LogWindow
+          title="bridge.py — parent's phone to TV"
+          from={B5 + 4}
+          every={14}
+          opacity={1}
+          win={{ x: 150, y: 150, w: 980, h: 420 }}
+          fontSize={20}
+          lines={[
+            { text: "problem: crossing the room for every TV change", tone: "danger" },
+            { text: "gate app could block channels, not control the TV", tone: "danger" },
+            { text: "fix: /remote page, parents only, same login as the gate", tone: "accent" },
+            { text: "commands relayed from the phone to the TV over adb", tone: "accent" },
+            { text: "covers channels, app launches, d-pad, volume", tone: "accent" },
+            { text: "every command filtered through the same allow-list", tone: "accent" },
+            { text: "result: channel changed from the phone, not the couch", tone: "success" },
+            { text: "channels unlocked beyond the gate: zero", tone: "success" },
+          ]}
+        />
+      )}
+      {/* b5b — the proof, as a count: same three categories the gate already
+          enforces, all held at zero. */}
+      {frame >= B5_SPLIT && (
+        <MotionInsert
+          effect="cardCounter"
+          from={B5_SPLIT}
+          dur={END - B5_SPLIT}
+          accent={ACCENT}
+          plate={0.4}
+          data={{
+            cards: [
+              { label: "NRK channels", value: 0 },
+              { label: "YouTube / other apps", value: 0 },
+              { label: "Admin backdoors", value: 0 },
+            ],
+            unit: "",
+            totalLabel: "Unlocked beyond gate",
+            countLabel: "categories",
+            summary: "3 categories checked — 0 new channels unlocked",
+          }}
+        />
+      )}
 
       <SplitDuel />
     </AbsoluteFill>
