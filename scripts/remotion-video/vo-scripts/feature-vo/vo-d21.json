@@ -1,0 +1,57 @@
+{
+ "id": "d21",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.971,
+  "b2": 4.965,
+  "b3": 4.872,
+  "b4": 4.736,
+  "b5": 4.735
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Years of Artem's nighttime sugar readings were stuck in one raw spreadsheet file.",
+   "start_s": 0.5,
+   "end_s": 5.471,
+   "start_f": 15,
+   "end_f": 164
+  },
+  {
+   "beat": "b2",
+   "text": "Scrolling through numbers couldn't tell me if a bad night was random, or a real pattern.",
+   "start_s": 5.771,
+   "end_s": 10.736,
+   "start_f": 173,
+   "end_f": 322
+  },
+  {
+   "beat": "b3",
+   "text": "So a Python script turns every night into a chart instead of a row of numbers.",
+   "start_s": 11.036,
+   "end_s": 15.908,
+   "start_f": 331,
+   "end_f": 477
+  },
+  {
+   "beat": "b4",
+   "text": "It's like trading a spreadsheet for a weather report you can actually read at a glance.",
+   "start_s": 16.208,
+   "end_s": 20.944,
+   "start_f": 486,
+   "end_f": 628
+  },
+  {
+   "beat": "b5",
+   "text": "Now one printable report covers the whole night's history in three charts.",
+   "start_s": 21.244,
+   "end_s": 25.979,
+   "start_f": 637,
+   "end_f": 779
+  }
+ ],
+ "total_s": 27.479,
+ "durationInFrames": 824,
+ "measured_track_s": 26.04,
+ "track": "/root/feature-demos/vo-d21/vo-d21.mp3"
+}

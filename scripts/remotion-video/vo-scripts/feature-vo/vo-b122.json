@@ -1,0 +1,57 @@
+{
+ "id": "b122",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 4.247,
+  "b2": 4.51,
+  "b3": 4.835,
+  "b4": 5.151,
+  "b5": 5.597
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "I kept crossing the room just to switch the TV or fix the volume.",
+   "start_s": 0.5,
+   "end_s": 4.747,
+   "start_f": 15,
+   "end_f": 142
+  },
+  {
+   "beat": "b2",
+   "text": "The kids' gate app couldn't let me touch the TV without opening a backdoor.",
+   "start_s": 5.047,
+   "end_s": 9.557,
+   "start_f": 151,
+   "end_f": 287
+  },
+  {
+   "beat": "b3",
+   "text": "So I built a parents-only remote page that talks to the TV over adb.",
+   "start_s": 9.857,
+   "end_s": 14.692,
+   "start_f": 296,
+   "end_f": 441
+  },
+  {
+   "beat": "b4",
+   "text": "It's like a universal remote that only works through the same lock the gate already has.",
+   "start_s": 14.992,
+   "end_s": 20.143,
+   "start_f": 450,
+   "end_f": 604
+  },
+  {
+   "beat": "b5",
+   "text": "Now I can change the channel from my phone \u2014 and the channels it unlocks beyond the gate are zero.",
+   "start_s": 20.443,
+   "end_s": 26.04,
+   "start_f": 613,
+   "end_f": 781
+  }
+ ],
+ "total_s": 27.54,
+ "durationInFrames": 826,
+ "measured_track_s": 26.112,
+ "track": "/root/feature-demos/vo-b122/vo-b122.mp3"
+}

@@ -1,0 +1,7 @@
+{"id": "b122", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "I kept crossing the room just to switch the TV or fix the volume."],
+ ["b2", "The kids' gate app couldn't let me touch the TV without opening a backdoor."],
+ ["b3", "So I built a parents-only remote page that talks to the TV over adb."],
+ ["b4", "It's like a universal remote that only works through the same lock the gate already has."],
+ ["b5", "Now I can change the channel from my phone — and the channels it unlocks beyond the gate are zero."]
+]}
