@@ -1,5 +1,5 @@
 // FeatureLiveTabWatchingEveryB33 — feature b33 — 1280x720, 861 frames @ 30fps, VOICE-SYNCED.
-// archetype 2 zoom-in, mood dawn. Motion direction v2 (feature-motion skill, 2026-10-07).
+// archetype 0 split-duel, mood dawn. Motion direction v2 (feature-motion skill, 2026-10-07).
 //
 // Beat → effect (data only from the feature row, vo-b33.json):
 // b1 15-229   "The only way to check on a kid mid-task used to be the end-of-day
@@ -19,10 +19,12 @@
 //             drawn: a LogWindow built from the feature's own numbers, holding
 //             to the end at full brightness — never the feature page again.
 //
-// Persistent element: a continuous camera zoom-in (archetype 2) — the live
-// backdrop scales up frame by frame across the whole clip, chasing the detail
-// that matters, with a small "LIVE VIEW" zoom readout in the corner ticking
-// up beat by beat and surviving b1 through b5.
+// Persistent element: a full-canvas split duel (archetype 0) — the left half
+// is the opaque "END-OF-DAY LOG" chaos panel, the right half is the live tab
+// (the real recording through b1-b4, a drawn success panel from b5 on). A
+// single divider slides left across the whole clip, shrinking the chaos panel
+// and widening the live-tab side as the narration resolves — never a camera
+// zoom, never a corner HUD.
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -44,24 +46,24 @@ const END = 861;
 const ACCENT = "#2563EB";
 const STAGE = "#0E1526";
 
-const ZOOM_AT_BEAT = [1.0, 1.3, 1.6, 1.95, 2.3, 2.5];
+// Divider x-position at each beat start — slides left as the live tab wins.
+const DIVX_AT_BEAT = [920, 920, 900, 580, 420, 380];
 const BEATS = [B1, B2, B3, B4, B5, END];
-const FOCUS_ORIGIN = "60% 40%";
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const zoomAt = (frame: number, fps: number): number => {
-  if (frame <= B1) return ZOOM_AT_BEAT[0];
-  if (frame >= END) return ZOOM_AT_BEAT[ZOOM_AT_BEAT.length - 1];
+const divXAt = (frame: number, fps: number): number => {
+  if (frame <= B1) return DIVX_AT_BEAT[0];
+  if (frame >= END) return DIVX_AT_BEAT[DIVX_AT_BEAT.length - 1];
   for (let i = 0; i < BEATS.length - 1; i++) {
     const start = BEATS[i];
     const next = BEATS[i + 1];
     if (frame >= start && frame < next) {
       const t = tween(sec(frame, start, fps), 0, (next - start) / fps, ease.power2Out);
-      return mix(t, ZOOM_AT_BEAT[i], ZOOM_AT_BEAT[i + 1]);
+      return mix(t, DIVX_AT_BEAT[i], DIVX_AT_BEAT[i + 1]);
     }
   }
-  return ZOOM_AT_BEAT[ZOOM_AT_BEAT.length - 1];
+  return DIVX_AT_BEAT[DIVX_AT_BEAT.length - 1];
 };
 
 const LOG_LINES: LogLine[] = [
@@ -73,42 +75,73 @@ const LOG_LINES: LogLine[] = [
   { text: "refresh interval: 5s, always on while working", tone: "success" },
 ];
 
-const ZoomHud: React.FC = () => {
+/** The archetype itself: a full 1280×720 divider duel, b1 through END. */
+const SplitDuel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
   if (frame < B1) return null;
-  const zoom = zoomAt(frame, fps);
-  return (
-    <div
-      style={{
-        position: "absolute",
-        right: 40,
-        top: 40,
-        width: 190,
-        height: 78,
-        background: P.card,
-        border: `2px solid ${P.border}`,
-        borderRadius: 8,
-        boxSizing: "border-box",
-        padding: "10px 16px",
-        fontFamily,
-      }}
-    >
-      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.4, color: P.muted }}>LIVE VIEW</div>
-      <div style={{ fontSize: 32, fontWeight: 800, color: P.ink, lineHeight: 1.1 }}>{zoom.toFixed(1)}×</div>
-    </div>
-  );
-};
+  const divX = divXAt(frame, fps);
+  const resolved = frame >= B5 + 40;
 
-const ZoomedBackdrop: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (frame < B1) return null;
-  const zoom = zoomAt(frame, fps);
   return (
-    <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: FOCUS_ORIGIN }}>
-      {children}
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      {/* chaos half — the old end-of-day log, opaque, shrinking as the divider slides left */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: divX,
+          height: 720,
+          boxSizing: "border-box",
+          background: resolved ? "rgba(28,32,44,0.6)" : P.dangerBg,
+          borderRight: `3px solid ${resolved ? P.border : P.dangerEdge}`,
+        }}
+      >
+        <div style={{ position: "absolute", left: 48, top: 56, width: 300 }}>
+          <div style={{ fontSize: 30, fontWeight: 800, color: resolved ? P.muted : P.danger, lineHeight: 1.15 }}>
+            END-OF-DAY LOG
+          </div>
+          <div style={{ fontSize: 15, fontWeight: 600, color: P.muted, marginTop: 10 }}>
+            {frame < B3 ? "The moment is already over by then" : "Three kids, one log, hours late"}
+          </div>
+        </div>
+      </div>
+
+      {/* order half — the live tab: the real recording shows through b1-b4;
+          drawn (never the feature page again) from b5 on, per gate 2 */}
+      {resolved && (
+        <div
+          style={{
+            position: "absolute",
+            left: divX,
+            top: 0,
+            width: 1280 - divX,
+            height: 720,
+            background: P.successBg,
+          }}
+        />
+      )}
+
+      <div
+        style={{
+          position: "absolute",
+          left: divX + 14,
+          top: 56,
+          padding: "8px 16px",
+          background: P.card,
+          border: `2px solid ${resolved ? P.successEdge : P.accentEdge}`,
+          borderRadius: 6,
+        }}
+      >
+        <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.4, color: resolved ? P.success : P.accent }}>
+          LIVE TAB
+        </div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 2 }}>
+          {frame < B3 ? "" : resolved ? "refresh: every 5s" : "backed by Supabase"}
+        </div>
+      </div>
     </div>
   );
 };
@@ -117,18 +150,18 @@ const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
-      <ZoomedBackdrop>
-        {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-        {cut(frame, B2, B3) === 1 && (
-          <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.3 }} />
-        )}
-        {cut(frame, B3, B4) === 1 && (
-          <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} focus={{ x: 0.5, y: 0.3 }} />
-        )}
-        {cut(frame, B4, B5) === 1 && (
-          <LiveBackdrop file={shotsFile} shot="page4" from={B4} hold={B5 - B4} focus={{ x: 0.5, y: 0.3 }} />
-        )}
-      </ZoomedBackdrop>
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      {cut(frame, B2, B3) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.3 }} />
+      )}
+      {cut(frame, B3, B4) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} focus={{ x: 0.5, y: 0.3 }} />
+      )}
+      {cut(frame, B4, B5) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page4" from={B4} hold={B5 - B4} focus={{ x: 0.5, y: 0.3 }} />
+      )}
+
+      <SplitDuel />
 
       <MotionInsert
         effect="cornerTags"
@@ -183,8 +216,6 @@ const Inner: React.FC = () => {
       />
 
       {frame >= B5 && <LogWindow lines={LOG_LINES} title="boytasks — live_tab.ts" from={B5} opacity={1} />}
-
-      <ZoomHud />
     </AbsoluteFill>
   );
 };

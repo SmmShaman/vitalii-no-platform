@@ -1,0 +1,12 @@
+{"id": "b122", "beats": [
+ {"beat": "b1", "effect": "titleTakeover", "backdrop": "page",
+  "data": {"title": "Crossing the room, every time", "kicker": "Just to flip the input or fix the volume"}},
+ {"beat": "b2", "effect": "cornerTags", "backdrop": "page",
+  "data": {"statement": "The gate had no safe switch", "tags": ["Blocks YouTube", "Blocks NRK too", "No TV control", "All-or-nothing"]}},
+ {"beat": "b3", "effect": "pipelineFlow", "backdrop": "hub",
+  "data": {"steps": ["Parent opens /remote", "Session starts bridge.py", "Commands sent over adb"], "result": "One phone, one TV", "system": "bridge.py (adb bridge)"}},
+ {"beat": "b4", "effect": "keywordCaption", "backdrop": "hub",
+  "data": {"line1": "A universal remote", "line2": "that only unlocks what the gate already allows", "keywords": ["universal remote", "gate already allows"]}},
+ {"beat": "b5", "effect": "cardCounter", "backdrop": null,
+  "data": {"cards": [{"label": "NRK channels", "value": 0}, {"label": "YouTube / other apps", "value": 0}, {"label": "Admin backdoors", "value": 0}], "unit": "", "totalLabel": "New channels unlocked"}}
+]}

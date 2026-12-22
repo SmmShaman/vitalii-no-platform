@@ -1,0 +1,21 @@
+{
+  "id": "b122",
+  "viewport": { "width": 1280, "height": 800 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/a-remote-control-page-for-parents-that-still-cant-unlock-what-the-gate-blocks-b122",
+      "frames": 150,
+      "scroll": [[0, 0], [149, 900]],
+      "mouse": [[0, 560, 220], [149, 560, 300]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 150,
+      "scroll": [[0, 0], [149, 700]],
+      "mouse": [[0, 400, 260], [149, 700, 400]]
+    }
+  ]
+}

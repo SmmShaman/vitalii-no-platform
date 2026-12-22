@@ -1,0 +1,12 @@
+{"id": "d21", "beats": [
+ {"beat": "b1", "effect": "titleTakeover", "backdrop": "page",
+  "data": {"title": "Years of raw numbers", "kicker": "Artem's nighttime sugar, one CSV nobody could read"}},
+ {"beat": "b2", "effect": "cornerTags", "backdrop": "page",
+  "data": {"statement": "Scrolling raw numbers told me nothing", "tags": ["Sensor change?", "Weekday?", "Bad night?", "No pattern"]}},
+ {"beat": "b3", "effect": "pipelineFlow", "backdrop": "hub",
+  "data": {"steps": ["Read readings.csv", "Bucket into nights", "Draw per-night chart"], "result": "One chart, every night", "system": "night-report.py (Python)"}},
+ {"beat": "b4", "effect": "keywordCaption", "backdrop": "hub",
+  "data": {"line1": "Trade the spreadsheet", "line2": "for a weather report", "keywords": ["spreadsheet", "weather report"]}},
+ {"beat": "b5", "effect": "cardCounter", "backdrop": null,
+  "data": {"cards": [{"label": "Full chart", "value": 1}, {"label": "Sensor-change chart", "value": 1}, {"label": "Hourly chart", "value": 1}], "unit": "", "totalLabel": "Charts"}}
+]}

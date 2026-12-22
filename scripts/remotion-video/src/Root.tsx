@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeaturePrintableA4ReportTurnsD21 } from "./compositions/feature-demos/FeaturePrintableA4ReportTurnsD21";
+import { FeatureRemoteControlPageParentsB122 } from "./compositions/feature-demos/FeatureRemoteControlPageParentsB122";
 import { FeatureEveryGenerationAttemptShowsK44 } from "./compositions/feature-demos/FeatureEveryGenerationAttemptShowsK44";
 import { FeatureKlientsCardTabsShowK42 } from "./compositions/feature-demos/FeatureKlientsCardTabsShowK42";
 import { FeatureBeforeRedrawingAnythingCodexK41 } from "./compositions/feature-demos/FeatureBeforeRedrawingAnythingCodexK41";
@@ -419,6 +421,8 @@ import { FeatureEnding6971LoopB37 } from "./compositions/feature-demos/FeatureEn
 import { FeatureOneGrammarBankFitB34 } from "./compositions/feature-demos/FeatureOneGrammarBankFitB34";
 import { FeatureDictateLetterYourOwnK43 } from "./compositions/feature-demos/FeatureDictateLetterYourOwnK43";
 import { FeatureTradeCardBeforeEveryK40 } from "./compositions/feature-demos/FeatureTradeCardBeforeEveryK40";
+import { FeatureLiveTabWatchingEveryB33 } from "./compositions/feature-demos/FeatureLiveTabWatchingEveryB33";
+import { FeatureWatchTimeListStoppedB32 } from "./compositions/feature-demos/FeatureWatchTimeListStoppedB32";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -2516,6 +2520,24 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Composition
+        id="FeaturePrintableA4ReportTurnsD21"
+        component={FeaturePrintableA4ReportTurnsD21}
+        durationInFrames={824}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureRemoteControlPageParentsB122"
+        component={FeatureRemoteControlPageParentsB122}
+        durationInFrames={826}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
         id="FeatureEveryGenerationAttemptShowsK44"
         component={FeatureEveryGenerationAttemptShowsK44}
         durationInFrames={836}
@@ -4154,6 +4176,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureTradeCardBeforeEveryK40"
         component={FeatureTradeCardBeforeEveryK40}
         durationInFrames={952}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureLiveTabWatchingEveryB33"
+        component={FeatureLiveTabWatchingEveryB33}
+        durationInFrames={861}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureWatchTimeListStoppedB32"
+        component={FeatureWatchTimeListStoppedB32}
+        durationInFrames={954}
         fps={30}
         width={1280}
         height={720}

@@ -1,168 +1,239 @@
-/**
- * FeatureOneButtonConfirm — feature j57 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: every job card needed two taps — trigger the draft, then a separate
- * manual approve — before the agent queue picked it up. telegram-bot/index.ts
- * consolidates every card's handlers into one "✅ Підтвердити" (confirm_job_)
- * action; generate_application/index.ts now sets submission_method='agent' +
- * status='pending_manual' at row creation, so it enters the queue immediately.
- * The old draft/approve/queue_agent_ path stays as a dormant fallback, and the
- * queue is processed one application at a time, oldest first ("Заявка N з M").
- */
+// FeatureOneButtonConfirm — feature j57 — 1280x720, 973 frames @ 30fps, VOICE-SYNCED.
+// RE-SHOOT (2026-12-22): narration kept exactly, picture rewritten for the
+// motion-direction system. archetype 6 sidebar, mood violet.
+//
+// A fixed 260px left column carries the running claim for the whole clip —
+// brand plate on top, one headline that CUTS (never fades) to the next beat's
+// claim, a five-dot progress tracker at the foot. The stage to its right is
+// the only thing that changes, staged as real evidence wherever a commit
+// proves the sentence.
+//
+// Beat → effect (data only from the feature row and commit dee9ac2):
+// b1 15-206   "I kept crossing... tap to draft it, then tap again to approve"
+//             cornerTags over the feature's own page (backdrop) — the claim
+//             "Same tap, twice" plus the four facts of the old flow.
+// b2 206-427  "Neither tap was a real decision... already written"
+//             keywordCaption, same page recording held longer — nothing new
+//             shipped yet, so the evidence does not change either.
+// b3 427-606  "Now there's one button: Confirm... single tap"
+//             handoffExplain over a ZOOMED window on commit dee9ac2 (feat:
+//             single-button job card, agent-marked queue from creation) —
+//             the only beat a commit is shown, because this is the one it proves.
+// b4 606-809  "Nothing was cut... Playwright still screenshots and checks"
+//             pipelineFlow, drawn only — no commit says "unchanged", so the
+//             mechanism is drawn instead of faked evidence.
+// b5 809-973  "...one tap instead of two" — a LogWindow plays the confirm
+//             session (built from the feature's own facts) under ratioBars'
+//             2-vs-1 taps payoff. Drawn only — gate 2: never the feature page
+//             or hub as the last beat. Holds at full brightness to the end.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LiveWindow, LogWindow } from "./live-primitives";
+import shotsFile from "./shots/j57.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const DRAFT = { x: 90, y: 66, w: 280, h: 110 };
-const APPROVE = { x: 500, y: 66, w: 280, h: 110 };
-const DRAFT_R: Pt = { x: DRAFT.x + DRAFT.w, y: DRAFT.y + DRAFT.h / 2 };
-const APPROVE_L: Pt = { x: APPROVE.x, y: APPROVE.y + APPROVE.h / 2 };
+const B1 = 15;
+const B2 = 206;
+const B3 = 427;
+const B4 = 606;
+const B5 = 809;
+const END = 973;
 
-const BOT = { x: 465, y: 250, w: 350, h: 120 };
-const BOT_TOP: Pt = { x: BOT.x + BOT.w / 2, y: BOT.y };
-const BOT_R: Pt = { x: BOT.x + BOT.w, y: BOT.y + BOT.h / 2 };
+/** Brightened violet (mood default #5B37D4 reads muddy on the dark plate). */
+const ACCENT = "#9B82FF";
+const STAGE = "#140F2B";
 
-const QUEUE = { x: 870, y: 266, w: 260, h: 96 };
-const QUEUE_L: Pt = { x: QUEUE.x, y: QUEUE.y + QUEUE.h / 2 };
+// Sidebar geometry (archetype 6) — full-height left column, stage to its right.
+const SB = { x: 0, y: 0, w: 260, h: 720 };
 
-const FALLBACK = { x: 465, y: 430, w: 350, h: 96 };
-const FALLBACK_TOP: Pt = { x: FALLBACK.x + FALLBACK.w / 2, y: FALLBACK.y };
-const BOT_BOTTOM: Pt = { x: BOT.x + BOT.w / 2, y: BOT.y + BOT.h };
-
-const APPROVE_TO_BOT: Pt[] = [APPROVE_L, { x: APPROVE_L.x - 40, y: APPROVE_L.y }, BOT_TOP];
-const BOT_TO_QUEUE: Pt[] = [BOT_R, QUEUE_L];
-const BOT_TO_FALLBACK: Pt[] = [BOT_BOTTOM, FALLBACK_TOP];
-
-export const FeatureOneButtonConfirm: React.FC = () => {
+const Sidebar: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
+  const P = usePalette();
+  if (frame < B1) return null;
 
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // Beat 1: old two-step flow
-  const draftOp = appear(6) * lf;
-  const approveOp = appear(20) * lf;
-  const approveLit = interpolate(frame, [20, 44, 108, 128], [0, 0.6, 0.6, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1In = seg(frame, 44, 66, Easing.out(Easing.cubic));
-  const pill1Op = pill1In * interpolate(frame, [104, 126], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill1Dx = (1 - pill1In) * 40;
-  const cap1In = seg(frame, 50, 72, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [108, 128], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // Beat 2: single confirm button consolidates everything
-  const botOp = appear(140, 18) * lf;
-  const queueOp = appear(158, 18) * lf;
-  const botLit = interpolate(frame, [140, 165, 330, 350], [0, 0.8, 0.8, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t2 = seg(frame, 150, 178);
-  const t2Vis = frame >= 150 && frame < 214 ? 1 : 0;
-  const t2b = seg(frame, 186, 212);
-  const t2bVis = frame >= 186 && frame < 232 ? 1 : 0;
-  const queueLit = interpolate(frame, [186, 208, 330, 350], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2In = seg(frame, 194, 216, Easing.out(Easing.cubic));
-  const pill2Op = pill2In * interpolate(frame, [296, 318], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2Dx = (1 - pill2In) * 40;
-  const cap2In = seg(frame, 162, 184, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [218, 238], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // Beat 3: dormant fallback path + one-at-a-time queue rule
-  const fallbackOp = appear(244, 18) * lf;
-  const fallbackLit = interpolate(frame, [252, 274, 330, 350], [0, 0.4, 0.4, 0.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t3 = seg(frame, 254, 280);
-  const t3Vis = frame >= 254 && frame < 320 ? 1 : 0;
-  const pill3In = seg(frame, 262, 284, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [316, 338], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill3Dx = (1 - pill3In) * 40;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [326, 346], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // Beat 4: result
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricIn = seg(frame, 358, 380, Easing.out(Easing.cubic));
-  const metricOp = metricIn * lf;
+  const dots = [B1, B2, B3, B4, B5];
 
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={APPROVE_TO_BOT} color={T.accent} width={2.5} progress={t2} opacity={0.8 * t2Vis * lf} />
-      <Connector pts={BOT_TO_QUEUE} color={T.accent} width={2.5} progress={t2b} opacity={0.8 * t2bVis * lf} />
-      <Connector pts={BOT_TO_FALLBACK} color={T.amber} width={2} dashed opacity={0.6 * t3Vis * lf} />
-
-      <SchemaNode {...DRAFT} state="danger" lit={0.2 * lf} opacity={draftOp} label="Draft trigger" fontSize={22}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>job list · detail · batch · scan card</div>
-      </SchemaNode>
-      <SchemaNode {...APPROVE} state="danger" lit={approveLit} opacity={approveOp} label="Manual approve" fontSize={22}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>second separate tap</div>
-      </SchemaNode>
-      <Pill x={APPROVE.x + 10} y={APPROVE.y - 46} dx={pill1Dx} text="2 actions, every card" color={T.danger} opacity={pill1Op} fontSize={19} />
-
-      <SchemaNode {...BOT} state="accent" lit={botLit} opacity={botOp} label='✅ "Підтвердити"' fontSize={24}>
-        <div style={{ fontSize: 14, color: T.muted, fontWeight: 500, marginTop: 2 }}>telegram-bot/index.ts · confirm_job_</div>
-      </SchemaNode>
-      <SchemaNode {...QUEUE} state="accent" lit={queueLit} opacity={queueOp} label="applications" fontSize={20}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>pending_manual · submission_method=agent</div>
-      </SchemaNode>
-      <Token pts={APPROVE_TO_BOT} t={t2} opacity={t2Vis * lf} />
-      <Token pts={BOT_TO_QUEUE} t={t2b} opacity={t2bVis * lf} />
-      <Pill x={BOT.x + 20} y={BOT.y + BOT.h + 14} dx={pill2Dx} text="one tap enters the queue" color={T.accent} opacity={pill2Op} fontSize={18} />
-
-      <SchemaNode {...FALLBACK} state="amber" lit={fallbackLit} opacity={fallbackOp} label="draft/approve/queue_agent_" fontSize={18}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>dormant manual-recovery fallback</div>
-      </SchemaNode>
-      <Token pts={BOT_TO_FALLBACK} t={t3} color={T.amber} opacity={t3Vis * lf} />
-      <Pill x={FALLBACK.x + 6} y={FALLBACK.y + FALLBACK.h + 12} dx={pill3Dx} text='one at a time · "Заявка N з M"' color={T.amber} opacity={pill3Op} fontSize={18} />
-
-      <Caption x={90} y={648} w={1100} text="Every job card needed a draft tap, then a separate approve tap" color={T.danger} opacity={cap1} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="One confirm button now writes the row straight into the queue" color={T.text} opacity={cap2} fontSize={24} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Old approval path stays dormant; queue runs oldest first" color={T.amber} opacity={cap3} fontSize={24} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Playwright confirmation screenshot still runs, unchanged</div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
-        }}
-      >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
+    <div style={{ position: "absolute", left: 0, top: 0, width: 260, height: 720, fontFamily }}>
+      <Arrive at={B1 + 4} kind="wipe" box={SB} dur={0.45}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: SB.w, height: SB.h, background: P.card, borderRight: `2px solid ${P.border}` }} />
+        <div style={{ position: "absolute", left: 26, top: 40, width: 210, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
+          JOBBOT NORWAY
         </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>one tap instead of two</div>
+        <div style={{ position: "absolute", left: 26, top: 64, width: 210, fontSize: 12, fontWeight: 500, color: P.muted, lineHeight: 1.3 }}>
+          Applies to jobs in Norway on its own
+        </div>
+        <div style={{ position: "absolute", left: 26, top: 104, width: 208, height: 2, background: P.border }} />
+      </Arrive>
+
+      {cut(frame, B1, B2) === 1 && (
+        <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
+          <div style={{ fontSize: 28, fontWeight: 800, color: P.danger, lineHeight: 1.15 }}>Same tap, twice</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 10 }}>Draft, then approve — every match</div>
+        </div>
+      )}
+      {cut(frame, B2, B3) === 1 && (
+        <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: P.ink, lineHeight: 1.2 }}>Neither tap decided anything</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 10 }}>The write was already done</div>
+        </div>
+      )}
+      {cut(frame, B3, B4) === 1 && (
+        <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
+          <div style={{ fontSize: 28, fontWeight: 800, color: P.accent, lineHeight: 1.15 }}>One button: Confirm</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 10 }}>Drafts AND queues at once</div>
+        </div>
+      )}
+      {cut(frame, B4, B5) === 1 && (
+        <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
+          <div style={{ fontSize: 28, fontWeight: 800, color: P.ink, lineHeight: 1.15 }}>Checks still run</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 10 }}>Playwright screenshot, every time</div>
+        </div>
+      )}
+      {cut(frame, B5, END) === 1 && (
+        <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
+          <div style={{ fontSize: 32, fontWeight: 800, color: P.success, lineHeight: 1.15 }}>1 tap, not 2</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 10 }}>Down from two taps</div>
+        </div>
+      )}
+
+      <div style={{ position: "absolute", left: 26, top: 656, width: 210, display: "flex", gap: 12 }}>
+        {dots.map((at, i) => (
+          <div
+            key={i}
+            style={{
+              width: 11,
+              height: 11,
+              borderRadius: "50%",
+              background: frame >= at ? P.accent : "transparent",
+              border: `2px solid ${frame >= at ? P.accent : P.border}`,
+            }}
+          />
+        ))}
       </div>
+    </div>
+  );
+};
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the old two-tap flow, over the feature's own page */}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert
+        effect="cornerTags"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          statement: "Same tap, twice",
+          tags: ["Tap to draft", "Tap to approve", "Every job match", "Two separate taps"],
+        }}
+      />
+
+      {/* b2 — neither tap was a decision; same evidence, nothing shipped yet */}
+      {cut(frame, B2, B3) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.55 }} />
+      )}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          line1: "Neither tap was a real decision",
+          line2: "The application was already written",
+          keywords: ["real decision", "already written"],
+        }}
+      />
+
+      {/* b3 — the fix, proven by commit dee9ac2: one button drafts AND queues */}
+      {cut(frame, B3, B4) === 1 && (
+        <LiveWindow
+          file={shotsFile}
+          shot="commit"
+          title="dee9ac2 — single-button job card"
+          from={B3}
+          hold={B4 - B3}
+          zoom={() => 2.2}
+          focus={{ x: 0.5, y: 0.3 }}
+          opacity={1}
+          win={{ x: 300, y: 140, w: 900, h: 430 }}
+        />
+      )}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          from: "Draft, then approve",
+          to: "One button: Confirm",
+          points: ["Drafts the application", "Queues it immediately"],
+        }}
+      />
+
+      {/* b4 — nothing was cut: the mechanism, drawn (no commit says "unchanged") */}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.6}
+        base={STAGE}
+        data={{
+          steps: ["Confirm tapped", "Playwright screenshot", "Checks pass"],
+          result: "Queued for sending",
+          system: "generate_application (checks unchanged)",
+        }}
+      />
+
+      {/* b5 — the result: the confirm session, then 2 taps -> 1. Drawn only,
+          gate 2: never the feature page or hub as the last beat. Holds to END. */}
+      <LogWindow
+        title="generate_application (confirm)"
+        from={B5 + 4}
+        every={16}
+        opacity={1}
+        win={{ x: 300, y: 150, w: 900, h: 300 }}
+        fontSize={19}
+        lines={[
+          { t: "11:02", text: "job #482 confirm tapped (1 tap)", tone: "accent" },
+          { t: "11:02", text: "draft written -> submission_method=agent", tone: "ink" },
+          { t: "11:02", text: "playwright screenshot -> pass", tone: "success" },
+          { t: "11:02", text: "checks -> pass", tone: "success" },
+          { t: "11:03", text: "status=pending_manual, queued", tone: "ink" },
+          { t: "11:03", text: "result: 1 tap, not 2", tone: "success" },
+        ]}
+      />
+      <MotionInsert
+        effect="ratioBars"
+        from={B5}
+        dur={END - B5}
+        accent={ACCENT}
+        plate={0.55}
+        base={STAGE}
+        data={{
+          a: { label: "Before", value: 2 },
+          b: { label: "Now", value: 1 },
+          unit: "taps",
+        }}
+      />
+
+      <Sidebar />
     </AbsoluteFill>
   );
 };
+
+export const FeatureOneButtonConfirm: React.FC = () => (
+  <PaletteProvider value={MOODS.violet}>
+    <Inner />
+  </PaletteProvider>
+);

@@ -34,11 +34,12 @@
 // b3 and b5 are drawn — no recording, no feature page or hub in the last beat.
 
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
 import { LogWindow, type LogLine } from "./live-primitives";
+import { punchScale } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/b32.json";
 
 const B1 = 15;
@@ -64,8 +65,7 @@ const HeroNumber: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
-  const pop = frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping: 11, mass: 0.6 } });
-  const scale = 0.86 + 0.14 * Math.min(1, pop);
+  const scale = frame < start ? 0.67 : punchScale((frame - start) / fps, 0);
   const color = tone === "danger" ? P.danger : tone === "success" ? P.success : P.amber;
   return (
     <div

@@ -1,0 +1,21 @@
+{
+  "id": "j57",
+  "viewport": { "width": 1280, "height": 800 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/one-button-to-confirm-a-job-application-not-two-j57",
+      "frames": 221,
+      "scroll": [[0, 0], [220, 850]],
+      "mouse": [[0, 560, 220], [220, 560, 300]]
+    },
+    {
+      "name": "commit",
+      "url": "https://github.com/SmmShaman/jobbot-norway/commit/dee9ac22",
+      "frames": 179,
+      "scroll": [[0, 0], [178, 420]],
+      "mouse": [[0, 300, 85], [178, 300, 85]]
+    }
+  ]
+}
