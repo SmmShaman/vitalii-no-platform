@@ -291,8 +291,7 @@ const Inner: React.FC = () => {
         from={B5}
         dur={END - B5}
         accent={ACCENT}
-        plate={0.55}
-        base={STAGE}
+        plate={0.4}
         data={{
           cards: [
             { label: "NRK channels", value: 0 },

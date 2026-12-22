@@ -189,8 +189,8 @@ const Inner: React.FC = () => {
         plate={0.6}
         base={STAGE}
         data={{
-          steps: ["Confirm tapped", "Playwright screenshot", "Checks pass"],
-          result: "Queued for sending",
+          steps: ["Confirm tapped", "Draft written", "Playwright screenshot", "Checks pass"],
+          results: ["Queued for sending", "Status: pending_manual"],
           system: "generate_application (checks unchanged)",
         }}
       />
@@ -218,8 +218,7 @@ const Inner: React.FC = () => {
         from={B5}
         dur={END - B5}
         accent={ACCENT}
-        plate={0.55}
-        base={STAGE}
+        plate={0.4}
         data={{
           a: { label: "Before", value: 2 },
           b: { label: "Now", value: 1 },

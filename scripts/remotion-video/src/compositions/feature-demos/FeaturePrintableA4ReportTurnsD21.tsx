@@ -215,6 +215,69 @@ const TimelineRibbon: React.FC = () => {
   );
 };
 
+const REPORT = { x: 390, y: 60, w: 500, h: 210 };
+
+/** b5 — the printable A4 report itself, named in the clip's own title and
+ * narration but never shown on screen until now: one page, the three charts. */
+const ReportPreview: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const P = usePalette();
+  if (frame < B5 + 20) return null;
+  const in1 = punchScale(sec(frame, B5 + 20, fps), 0);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: REPORT.x,
+        top: REPORT.y,
+        width: REPORT.w,
+        height: REPORT.h,
+        borderRadius: 6,
+        background: P.card,
+        border: `2px solid ${P.border}`,
+        boxShadow: "6px 6px 0 rgba(0,0,0,0.55)",
+        fontFamily,
+        boxSizing: "border-box",
+        padding: "20px 26px",
+        transform: `scale(${in1})`,
+        transformOrigin: "top center",
+      }}
+    >
+      <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 2, color: P.accent }}>PRINTABLE REPORT</div>
+      <div style={{ fontSize: 14, fontWeight: 600, color: P.muted, marginTop: 4 }}>A4 · 1 page · 3 charts</div>
+      <div style={{ display: "flex", gap: 18, marginTop: 22 }}>
+        {["Full chart", "Sensor-change chart", "Hourly chart"].map((label, i) => {
+          const at = B5 + 40 + i * 16;
+          const s = frame >= at ? punchScale(sec(frame, at, fps), 0) : 0;
+          return (
+            <div key={label} style={{ flex: 1, transform: `scale(${s})`, transformOrigin: "bottom center" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "flex-end",
+                  gap: 3,
+                  height: 36,
+                  background: P.successBg,
+                  border: `2px solid ${P.successEdge}`,
+                  borderRadius: 4,
+                  justifyContent: "center",
+                  padding: "0 6px",
+                }}
+              >
+                <div style={{ width: 5, height: 14, background: P.success }} />
+                <div style={{ width: 5, height: 26, background: P.success }} />
+                <div style={{ width: 5, height: 20, background: P.success }} />
+              </div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: P.ink, marginTop: 6, lineHeight: 1.2 }}>{label}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -296,6 +359,7 @@ const Inner: React.FC = () => {
         }}
       />
 
+      <ReportPreview />
       <TimelineRibbon />
     </AbsoluteFill>
   );

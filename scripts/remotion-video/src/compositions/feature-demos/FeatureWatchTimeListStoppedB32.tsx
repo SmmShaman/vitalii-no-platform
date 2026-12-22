@@ -104,6 +104,55 @@ const HeroNumber: React.FC<{
   );
 };
 
+const PANEL = { x: 60, y: 70, w: 520 };
+
+/** Composition-local — the actual "watch-time list" named in the feature's own
+ * title, never drawn as a list anywhere else in the clip; reuses facts already
+ * established in LOG_LINES / the per-child data for this same feature. Fixed
+ * top-left slot, clear of the hero box (starts y:360) and the b5 LogWindow
+ * (starts x:620). */
+const ListPanel: React.FC<{
+  heading: string;
+  rows: { name: string; note: string; tone: "muted" | "amber" | "success" }[];
+  footer?: string;
+  start: number;
+}> = ({ heading, rows, footer, start }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < start) return null;
+  const toneColor = (tone: "muted" | "amber" | "success") =>
+    tone === "muted" ? P.muted : tone === "amber" ? P.amber : P.success;
+  return (
+    <div style={{ position: "absolute", left: PANEL.x, top: PANEL.y, width: PANEL.w, fontFamily }}>
+      <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: 1.8, color: P.muted }}>{heading}</div>
+      {rows.map((r, i) => {
+        const at = start + 10 + i * 12;
+        return (
+          <div
+            key={r.name}
+            style={{ marginTop: 10, opacity: frame >= at ? 1 : 0, fontSize: 17, fontWeight: 700, color: P.ink }}
+          >
+            <span style={{ color: toneColor(r.tone) }}>{r.name}</span> — {r.note}
+          </div>
+        );
+      })}
+      {footer && (
+        <div
+          style={{
+            marginTop: 16,
+            opacity: frame >= start + 10 + rows.length * 12 + 6 ? 1 : 0,
+            fontSize: 15,
+            fontWeight: 700,
+            color: P.success,
+          }}
+        >
+          {footer}
+        </div>
+      )}
+    </div>
+  );
+};
+
 // Real underlying logic, not invented: is_active gates a child off the list
 // entirely; the remaining children are checked against their own task count
 // before the countdown is allowed to render. Child keys are the same three
@@ -194,6 +243,17 @@ const Inner: React.FC = () => {
       {cut(frame, B4, B5) === 1 && (
         <HeroNumber value="2/4" unit="tasks" label="checked before any clock renders" tone="amber" start={B4 + 10} />
       )}
+      {cut(frame, B4, B5) === 1 && (
+        <ListPanel
+          heading="PER-CHILD CHECK"
+          rows={[
+            { name: "artemii", note: "away — dropped from list", tone: "muted" },
+            { name: "tymur", note: "away — dropped from list", tone: "muted" },
+            { name: "egor", note: "active — 2/4 tasks so far", tone: "amber" },
+          ]}
+          start={B4 + 16}
+        />
+      )}
 
       {/* b5 — the result: an honest "tasks first" label, holds to the end */}
       {frame >= B5 && (
@@ -209,6 +269,14 @@ const Inner: React.FC = () => {
       )}
       {frame >= B5 && (
         <HeroNumber value="4/4" unit="tasks" label="tasks first -> clock unlocks" tone="success" start={B5 + 20} />
+      )}
+      {frame >= B5 && (
+        <ListPanel
+          heading="WATCH-TIME LIST — NOW"
+          rows={[{ name: "egor", note: "4/4 tasks — clock unlocked", tone: "success" }]}
+          footer="1 shown, 0 misleading rows"
+          start={B5 + 20}
+        />
       )}
     </AbsoluteFill>
   );

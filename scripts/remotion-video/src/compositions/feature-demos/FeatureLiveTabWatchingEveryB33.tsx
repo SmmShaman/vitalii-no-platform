@@ -107,6 +107,36 @@ const SplitDuel: React.FC = () => {
             {frame < B3 ? "The moment is already over by then" : "Three kids, one log, hours late"}
           </div>
         </div>
+
+        {/* the log itself — flat entries, all timestamped hours after the fact,
+            so the empty chaos half reads as the actual artifact it names */}
+        {!resolved && frame >= B1 + 24 && (
+          <div style={{ position: "absolute", left: 48, top: 170, width: Math.max(0, Math.min(290, divX - 70)) }}>
+            {[
+              "08:14 — Kid 1 started",
+              "08:52 — Kid 1 done",
+              "12:30 — Kid 2 started",
+              "13:10 — Kid 2 done",
+              "19:05 — Kid 3 started",
+              "19:48 — Kid 3 done",
+              "23:59 — log compiled",
+            ].map((row, i) => (
+              <div
+                key={row}
+                style={{
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: P.muted,
+                  opacity: frame >= B1 + 24 + i * 6 ? 0.85 : 0,
+                  marginTop: i === 0 ? 0 : 10,
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                {row}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* order half — the live tab: the real recording shows through b1-b4;
