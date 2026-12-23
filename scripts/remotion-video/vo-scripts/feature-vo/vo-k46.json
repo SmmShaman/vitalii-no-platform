@@ -1,0 +1,57 @@
+{
+ "id": "k46",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.474,
+  "b2": 6.874,
+  "b3": 4.647,
+  "b4": 6.34,
+  "b5": 4.653
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Three firms got full sets of product photos \u2014 and got billed, though nobody had actually described what to draw.",
+   "start_s": 0.5,
+   "end_s": 6.974,
+   "start_f": 15,
+   "end_f": 209
+  },
+  {
+   "beat": "b2",
+   "text": "The writer meant to describe each image had quietly failed. The system fell back to a generic template and kept going.",
+   "start_s": 7.274,
+   "end_s": 14.148,
+   "start_f": 218,
+   "end_f": 424
+  },
+  {
+   "beat": "b3",
+   "text": "Like a printer running blank pages through, and charging for the ink anyway.",
+   "start_s": 14.448,
+   "end_s": 19.095,
+   "start_f": 433,
+   "end_f": 573
+  },
+  {
+   "beat": "b4",
+   "text": "Now the pipeline checks first \u2014 if every prompt is a fallback, it finds out why, and stops.",
+   "start_s": 19.395,
+   "end_s": 25.735,
+   "start_f": 582,
+   "end_f": 772
+  },
+  {
+   "beat": "b5",
+   "text": "That silent 43.75-credit mistake can't happen again.",
+   "start_s": 26.035,
+   "end_s": 30.688,
+   "start_f": 781,
+   "end_f": 921
+  }
+ ],
+ "total_s": 32.188,
+ "durationInFrames": 966,
+ "measured_track_s": 30.744,
+ "track": "/root/feature-demos/vo-k46/vo-k46.mp3"
+}

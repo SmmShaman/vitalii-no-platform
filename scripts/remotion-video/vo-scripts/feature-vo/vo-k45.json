@@ -1,0 +1,57 @@
+{
+ "id": "k45",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.998,
+  "b2": 6.923,
+  "b3": 4.555,
+  "b4": 5.81,
+  "b5": 6.537
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "One firm's website repeated the same navigation menu and author bio on every single page.",
+   "start_s": 0.5,
+   "end_s": 6.498,
+   "start_f": 15,
+   "end_f": 195
+  },
+  {
+   "beat": "b2",
+   "text": "A system reading the site for strategy took in all of it \u2014 150,000 characters of repeated wrapper text.",
+   "start_s": 6.798,
+   "end_s": 13.721,
+   "start_f": 204,
+   "end_f": 412
+  },
+  {
+   "beat": "b3",
+   "text": "Like cataloguing a building's exit signs instead of the books on its shelves.",
+   "start_s": 14.021,
+   "end_s": 18.576,
+   "start_f": 421,
+   "end_f": 557
+  },
+  {
+   "beat": "b4",
+   "text": "Now that reading gets filtered first: known wrapper types dropped, the real listing kept.",
+   "start_s": 18.876,
+   "end_s": 24.686,
+   "start_f": 566,
+   "end_f": 741
+  },
+  {
+   "beat": "b5",
+   "text": "The strategist spends its attention on what a firm sells \u2014 not the five boilerplate types every site ships.",
+   "start_s": 24.986,
+   "end_s": 31.523,
+   "start_f": 750,
+   "end_f": 946
+  }
+ ],
+ "total_s": 33.023,
+ "durationInFrames": 991,
+ "measured_track_s": 31.584,
+ "track": "/root/feature-demos/vo-k45/vo-k45.mp3"
+}
