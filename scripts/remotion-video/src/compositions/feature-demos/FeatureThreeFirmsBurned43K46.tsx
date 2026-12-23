@@ -222,6 +222,13 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {cut(frame, B2, B3) === 1 && (
+        <>
+          <ChipBox box={{ x: 60, y: 30, w: 340, h: 70 }} label="Firm A" sub="Fallback used" tone="danger" at={B2 + 10} />
+          <ChipBox box={{ x: 460, y: 30, w: 340, h: 70 }} label="Firm B" sub="Fallback used" tone="danger" at={B2 + 20} />
+          <ChipBox box={{ x: 860, y: 30, w: 340, h: 70 }} label="Firm C" sub="Fallback used" tone="danger" at={B2 + 30} />
+        </>
+      )}
 
       <MotionInsert
         effect="keywordCaption"
@@ -248,6 +255,24 @@ const Inner: React.FC = () => {
           system: "pipeline check",
         }}
       />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <ChipBox
+            box={{ x: 60, y: 40, w: 820, h: 130 }}
+            label="Check"
+            sub="All 3 roles -> fallback detected"
+            tone="danger"
+            at={B4 + 10}
+          />
+          <ChipBox
+            box={{ x: 200, y: 500, w: 880, h: 90 }}
+            label="Action"
+            sub="Halt before spend — 0 credits"
+            tone="success"
+            at={B4 + 40}
+          />
+        </>
+      )}
       {frame >= B4 && <CommitCaption />}
 
       {frame >= B5 && <ResultHeader />}

@@ -5,7 +5,7 @@
  * One firm's site repeated the same navigation menu and author bio on every
  * page; a crawler reading the site for strategy took in all of it unfiltered —
  * 150,000 characters, almost none of it about what the firm sells. A new
- * filtering step now drops any of 15 known boilerplate node types before the
+ * filtering step now drops any of 5 known boilerplate node types before the
  * strategist ever sees them, keeping only the real listing's own fields.
  *
  * A flow-map runs along the foot of the frame through every beat: pages ->
@@ -131,7 +131,7 @@ const FlowMap: React.FC = () => {
         <FlowNode
           box={{ x: 620, w: 240 }}
           label="Filter"
-          sub="15 types dropped"
+          sub="5 types dropped"
           tone={n2Active ? "success" : "amber"}
           at={B4}
         />
@@ -141,6 +141,82 @@ const FlowMap: React.FC = () => {
         <FlowNode box={{ x: 900, w: 240 }} label="Result" sub="Real listing only" tone="success" at={B5} />
       )}
     </>
+  );
+};
+
+const DroppedChip: React.FC<{ x: number; label: string; sub: string; at: number }> = ({ x, label, sub, at }) => {
+  const p = usePalette();
+  const box = { x, y: 20, w: 260, h: 90 };
+  return (
+    <Arrive at={at} kind="punch" box={box}>
+      <div
+        style={{
+          position: "absolute",
+          left: box.x,
+          top: box.y,
+          width: box.w,
+          height: box.h,
+          borderRadius: 14,
+          background: p.dangerBg,
+          border: `2px solid ${p.dangerEdge}`,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "0 16px",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 12, fontWeight: 700, color: p.danger, letterSpacing: 0.5, textTransform: "uppercase" }}>
+          Dropped
+        </div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: p.ink, marginTop: 2 }}>{label}</div>
+        <div style={{ fontSize: 12, color: p.muted, marginTop: 2 }}>{sub}</div>
+      </div>
+    </Arrive>
+  );
+};
+
+const AnalogyChip: React.FC<{
+  x: number;
+  icon: string;
+  label: string;
+  sub: string;
+  tone: "danger" | "success";
+  at: number;
+}> = ({ x, icon, label, sub, tone, at }) => {
+  const p = usePalette();
+  const bg = tone === "danger" ? p.dangerBg : p.successBg;
+  const bd = tone === "danger" ? p.dangerEdge : p.successEdge;
+  const fg = tone === "danger" ? p.danger : p.success;
+  const box = { x, y: 70, w: 420, h: 110 };
+  return (
+    <Arrive at={at} kind="punch" box={box}>
+      <div
+        style={{
+          position: "absolute",
+          left: box.x,
+          top: box.y,
+          width: box.w,
+          height: box.h,
+          borderRadius: 16,
+          background: bg,
+          border: `2px solid ${bd}`,
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          padding: "0 20px",
+          fontFamily,
+        }}
+      >
+        <div style={{ fontSize: 40, lineHeight: 1 }}>{icon}</div>
+        <div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: fg, letterSpacing: 0.5, textTransform: "uppercase" }}>
+            {label}
+          </div>
+          <div style={{ fontSize: 16, fontWeight: 600, color: p.ink, marginTop: 2 }}>{sub}</div>
+        </div>
+      </div>
+    </Arrive>
   );
 };
 
@@ -187,7 +263,7 @@ const MechanismCaption: React.FC = () => {
         color: p.muted,
       }}
     >
-      boilerplate filter · 15 known types
+      boilerplate filter · 5 known types
     </div>
   );
 };
@@ -251,6 +327,12 @@ const Inner: React.FC = () => {
           keywords: ["exit signs", "books"],
         }}
       />
+      {cut(frame, B3, B4) === 1 && (
+        <>
+          <AnalogyChip x={100} icon="🚪" label="Exit signs" sub="Nav + bio, repeated boilerplate" tone="danger" at={B3 + 15} />
+          <AnalogyChip x={760} icon="📚" label="Books" sub="The listing's own real content" tone="success" at={B3 + 45} />
+        </>
+      )}
 
       <MotionInsert
         effect="handoffExplain"
@@ -260,7 +342,7 @@ const Inner: React.FC = () => {
         base={STAGE}
         data={{
           from: "Reads everything raw",
-          to: "Filtered: 15 types dropped",
+          to: "Filtered: 5 types dropped",
           points: [
             "Nav menus, bios, wrappers removed",
             "Remaining fields capped per node",
@@ -268,11 +350,19 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <DroppedChip x={60} label="Nav menu" sub="repeated, every page" at={B4 + 10} />
+          <DroppedChip x={340} label="Author bio" sub="repeated, every page" at={B4 + 25} />
+          <DroppedChip x={620} label="Page wrapper" sub="markup only" at={B4 + 40} />
+        </>
+      )}
       {frame >= B4 && <MechanismCaption />}
 
       {frame >= B5 && <ResultHeader />}
       {frame >= B5 && (
         <LogWindow
+          title="boilerplate filter — what the strategist actually reads"
           win={{ x: 40, y: 120, w: 1200, h: 460 }}
           from={B5}
           every={20}
@@ -280,7 +370,7 @@ const Inner: React.FC = () => {
           lines={[
             { t: "page", text: "nav menu + author bio on every page", tone: "muted" },
             { t: "crawl", text: "150,000 characters read, unfiltered", tone: "danger" },
-            { t: "filter", text: "15 known boilerplate types checked", tone: "accent" },
+            { t: "filter", text: "5 known boilerplate types checked", tone: "accent" },
             { t: "drop", text: "nav, bio, page-wrapper nodes removed", tone: "danger" },
             { t: "cap", text: "remaining fields capped per node", tone: "muted" },
             { t: "now", text: "strategist reads the real listing only", tone: "success" },

@@ -28,7 +28,7 @@
 //             or hub as the last beat. Holds at full brightness to the end.
 
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily } from "./bright-primitives";
 import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
@@ -196,27 +196,31 @@ const Inner: React.FC = () => {
       />
 
       {/* b5 — the result: the confirm session, then 2 taps -> 1. Drawn only,
-          gate 2: never the feature page or hub as the last beat. Holds to END. */}
-      <LogWindow
-        title="generate_application (confirm)"
-        from={B5 + 4}
-        every={16}
-        opacity={1}
-        win={{ x: 300, y: 150, w: 900, h: 300 }}
-        fontSize={19}
-        lines={[
-          { t: "11:02", text: "job #482 confirm tapped (1 tap)", tone: "accent" },
-          { t: "11:02", text: "draft written -> submission_method=agent", tone: "ink" },
-          { t: "11:02", text: "playwright screenshot -> pass", tone: "success" },
-          { t: "11:02", text: "checks -> pass", tone: "success" },
-          { t: "11:03", text: "status=pending_manual, queued", tone: "ink" },
-          { t: "11:03", text: "result: 1 tap, not 2", tone: "success" },
-        ]}
-      />
+          gate 2: never the feature page or hub as the last beat. Holds to END.
+          LogWindow plays first (all 6 lines land by B5+84), then fades out so
+          ratioBars can take the same screen region without colliding with it. */}
+      {frame >= B5 && (
+        <LogWindow
+          title="generate_application (confirm)"
+          from={B5 + 4}
+          every={16}
+          opacity={interpolate(frame, [B5 + 76, B5 + 90], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+          win={{ x: 300, y: 150, w: 900, h: 300 }}
+          fontSize={19}
+          lines={[
+            { t: "11:02", text: "job #482 confirm tapped (1 tap)", tone: "accent" },
+            { t: "11:02", text: "draft written -> submission_method=agent", tone: "ink" },
+            { t: "11:02", text: "playwright screenshot -> pass", tone: "success" },
+            { t: "11:02", text: "checks -> pass", tone: "success" },
+            { t: "11:03", text: "status=pending_manual, queued", tone: "ink" },
+            { t: "11:03", text: "result: 1 tap, not 2", tone: "success" },
+          ]}
+        />
+      )}
       <MotionInsert
         effect="ratioBars"
-        from={B5}
-        dur={END - B5}
+        from={B5 + 90}
+        dur={END - (B5 + 90)}
         accent={ACCENT}
         plate={0.4}
         data={{
