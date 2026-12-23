@@ -1,0 +1,50 @@
+{
+  "id": "k45",
+  "composition": "FeatureOneFirmSent150K45",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Same menu, same bio, every page",
+        "tags": ["Nav menu repeated", "Author bio repeated", "Every single page", "One firm's whole site"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "funnelAbsorption",
+      "backdrop": "page",
+      "data": {
+        "inputs": ["Nav menu text", "Author bio text", "Page wrapper markup"],
+        "result": "150,000 characters read, unfiltered"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "Cataloguing the building's exit signs",
+        "line2": "instead of the books on its shelves",
+        "keywords": ["exit signs", "books"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Reads everything raw",
+        "to": "Filtered: 15 types dropped",
+        "points": ["Nav menus, bios, wrappers removed", "Remaining fields capped per node", "Real listing's own fields kept"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "LogWindow + flow-map Listing node hold the real result to the end"
+    }
+  ]
+}

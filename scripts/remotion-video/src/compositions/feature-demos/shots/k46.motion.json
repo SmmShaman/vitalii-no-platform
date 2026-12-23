@@ -1,0 +1,53 @@
+{
+  "id": "k46",
+  "composition": "FeatureThreeFirmsBurned43K46",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "Three firms billed for photos nobody described",
+        "tags": ["3 firms", "Full photo sets", "No real prompt written", "Nobody checked until the bill"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "Real prompt per image role",
+        "to": "Generic fallback template",
+        "fromLabel": "SHOULD WRITE",
+        "toLabel": "ACTUALLY RUNS",
+        "points": ["Writer model never returns a prompt", "Every image role affected", "Pipeline keeps generating anyway"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "keywordCaption",
+      "backdrop": null,
+      "data": {
+        "line1": "Blank pages run through the printer",
+        "line2": "and the ink gets charged anyway",
+        "keywords": ["blank pages", "charged anyway"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Write prompts", "Check: all fallback?", "Read failure reason", "Stop before spend"],
+        "result": "Run halted, nothing billed",
+        "system": "pipeline check"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "note": "LogWindow with real numbers (43.75 credits, 3 firms) holds the result to the end"
+    }
+  ]
+}

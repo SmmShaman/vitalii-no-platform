@@ -423,6 +423,9 @@ import { FeatureDictateLetterYourOwnK43 } from "./compositions/feature-demos/Fea
 import { FeatureTradeCardBeforeEveryK40 } from "./compositions/feature-demos/FeatureTradeCardBeforeEveryK40";
 import { FeatureLiveTabWatchingEveryB33 } from "./compositions/feature-demos/FeatureLiveTabWatchingEveryB33";
 import { FeatureWatchTimeListStoppedB32 } from "./compositions/feature-demos/FeatureWatchTimeListStoppedB32";
+import { FeatureOneTapTvUnlockB31 } from "./compositions/feature-demos/FeatureOneTapTvUnlockB31";
+import { FeatureThreeFirmsBurned43K46 } from "./compositions/feature-demos/FeatureThreeFirmsBurned43K46";
+import { FeatureOneFirmSent150K45 } from "./compositions/feature-demos/FeatureOneFirmSent150K45";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -1503,7 +1506,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureDailyChain"
         component={FeatureDailyChain}
-        durationInFrames={450}
+        durationInFrames={913}
         fps={30}
         width={1280}
         height={720}
@@ -4194,6 +4197,33 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureWatchTimeListStoppedB32"
         component={FeatureWatchTimeListStoppedB32}
         durationInFrames={954}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureOneTapTvUnlockB31"
+        component={FeatureOneTapTvUnlockB31}
+        durationInFrames={854}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureThreeFirmsBurned43K46"
+        component={FeatureThreeFirmsBurned43K46}
+        durationInFrames={966}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureOneFirmSent150K45"
+        component={FeatureOneFirmSent150K45}
+        durationInFrames={991}
         fps={30}
         width={1280}
         height={720}
