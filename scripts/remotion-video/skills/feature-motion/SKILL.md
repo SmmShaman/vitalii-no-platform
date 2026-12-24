@@ -116,6 +116,9 @@ const STAGE_AREA = { x: 260, y: 0, w: 1020, h: 720 };
 <MotionInsert area={STAGE_AREA} … />
 ```
 
+`cardCounter` and `funnelAbsorption` are wider than that rectangle: add `zoom={0.8}` / `zoom={0.85}`.
+`Arrive kind="wipe"` clips in FRAME coordinates: inside a positioned column it hides its child, use `rise` there.
+A big number card that stays all clip (archetype 7) is a panel too: name it `SIDEBAR`.
 `LiveWindow` / `LogWindow` take a `win` inside the same rectangle. The host checks this
 before the render (`tools/check-motion.cjs`).
 
