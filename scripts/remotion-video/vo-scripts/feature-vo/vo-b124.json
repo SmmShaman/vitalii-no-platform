@@ -1,0 +1,57 @@
+{
+ "id": "b124",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 8.266,
+  "b2": 5.453,
+  "b3": 5.481,
+  "b4": 3.627,
+  "b5": 6.06
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Math story cards gave the hero a fixed Norwegian name, Emil, Jonas, Ola, Filip, even for a kid named Tymur.",
+   "start_s": 0.5,
+   "end_s": 8.766,
+   "start_f": 15,
+   "end_f": 263
+  },
+  {
+   "beat": "b2",
+   "text": "A Cloudflare Workers function already knew whose card it was. It just never said so.",
+   "start_s": 9.066,
+   "end_s": 14.519,
+   "start_f": 272,
+   "end_f": 436
+  },
+  {
+   "beat": "b3",
+   "text": "Now the story text pulls the child's own name, and spells it the way the classroom does.",
+   "start_s": 14.819,
+   "end_s": 20.3,
+   "start_f": 445,
+   "end_f": 609
+  },
+  {
+   "beat": "b4",
+   "text": "The numbers underneath never move. Only the name does.",
+   "start_s": 20.6,
+   "end_s": 24.227,
+   "start_f": 618,
+   "end_f": 727
+  },
+  {
+   "beat": "b5",
+   "text": "200 test runs confirm it, the right kid's name every time, with zero change to the maths.",
+   "start_s": 24.527,
+   "end_s": 30.587,
+   "start_f": 736,
+   "end_f": 918
+  }
+ ],
+ "total_s": 32.087,
+ "durationInFrames": 963,
+ "measured_track_s": 30.648,
+ "track": "/root/feature-demos/vo-b124/vo-b124.mp3"
+}

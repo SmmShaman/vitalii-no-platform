@@ -1,0 +1,57 @@
+{
+ "id": "b125",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.278,
+  "b2": 7.593,
+  "b3": 2.812,
+  "b4": 5.132,
+  "b5": 3.14
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "A kid's maths turn on the blocked TV showed one question, then waited days for that rule to come back.",
+   "start_s": 0.5,
+   "end_s": 6.778,
+   "start_f": 15,
+   "end_f": 203
+  },
+  {
+   "beat": "b2",
+   "text": "Even with eight weak spots queued for one sitting, it cycled one card at a time, like one flashcard, then walking away.",
+   "start_s": 7.078,
+   "end_s": 14.671,
+   "start_f": 212,
+   "end_f": 440
+  },
+  {
+   "beat": "b3",
+   "text": "Now a React card walks through the whole set.",
+   "start_s": 14.971,
+   "end_s": 17.783,
+   "start_f": 449,
+   "end_f": 533
+  },
+  {
+   "beat": "b4",
+   "text": "Each example builds on the last, with a countdown ring revealing the rule and why.",
+   "start_s": 18.083,
+   "end_s": 23.215,
+   "start_f": 542,
+   "end_f": 696
+  },
+  {
+   "beat": "b5",
+   "text": "Ten examples, back to back, in one sitting.",
+   "start_s": 23.515,
+   "end_s": 26.655,
+   "start_f": 705,
+   "end_f": 800
+  }
+ ],
+ "total_s": 28.155,
+ "durationInFrames": 845,
+ "measured_track_s": 26.712,
+ "track": "/root/feature-demos/vo-b125/vo-b125.mp3"
+}

@@ -1,0 +1,7 @@
+{"id": "b124", "voice": "en-US-AndrewNeural", "beats": [
+  ["b1", "Math story cards gave the hero a fixed Norwegian name, Emil, Jonas, Ola, Filip, even for a kid named Tymur."],
+  ["b2", "A Cloudflare Workers function already knew whose card it was. It just never said so."],
+  ["b3", "Now the story text pulls the child's own name, and spells it the way the classroom does."],
+  ["b4", "The numbers underneath never move. Only the name does."],
+  ["b5", "200 test runs confirm it, the right kid's name every time, with zero change to the maths."]
+]}
