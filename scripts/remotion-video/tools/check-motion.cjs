@@ -8,6 +8,13 @@
  * literals in the source, in a second, so the factory can send the clip back for
  * a fix first. Needs the project's node_modules (typescript, react, remotion).
  *
+ * Second check (2026-12-24): does a persistent side panel cover the content?
+ * Effects centre themselves on the frame they are given, so in a sidebar clip
+ * (archetype 6) without `area` the panel cut the words of every beat: j57, b57
+ * and b112 were published like that, because frame fill and the viewer's score
+ * both passed. A sidebar clip must declare `const SIDEBAR = { x, y, w, h }`, and
+ * every MotionInsert, LiveBackdrop, LiveWindow and LogWindow must stay clear of it.
+ *
  * Usage:  node tools/check-motion.cjs <Composition.tsx>
  * Output: one problem per line on stdout. Exit 0 = fine, 1 = problems,
  *         2 = the check itself could not run (says nothing about the clip).
@@ -54,7 +61,42 @@ function main() {
   }
 
   const problems = [];
+  const source = sf.getFullText();
+  const sidebarClip = (/archetype\s*#?\s*(\d)/i.exec(source.slice(0, 3000)) || [])[1] === "6" || scope.SIDEBAR !== undefined;
+  const isBox = (b) => b && ["x", "y", "w", "h"].every((k) => Number.isFinite(b[k]));
+  const panel = isBox(scope.SIDEBAR) ? scope.SIDEBAR : null;
+  const covers = (b) =>
+    panel.x < b.x + b.w && b.x < panel.x + panel.w && panel.y < b.y + b.h && b.y < panel.y + panel.h;
+  if (sidebarClip && !panel) {
+    problems.push(
+      "archetype 6 sidebar: declare the panel as a module constant `const SIDEBAR = { x, y, w, h }` (plain numbers) and " +
+        "draw the sidebar from it, so the host can check that it covers nothing",
+    );
+  }
+  const BOX_PROP = { MotionInsert: "area", LiveBackdrop: "area", LiveWindow: "win", LogWindow: "win" };
+  const checkPanel = (node, tag) => {
+    const prop = BOX_PROP[tag];
+    const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+    const free = panel.x <= 0 ? `{ x: ${panel.x + panel.w}, y: 0, w: ${1280 - panel.x - panel.w}, h: 720 }` : "the free part of the frame";
+    const attr = node.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === prop);
+    if (!attr || !attr.initializer) {
+      problems.push(`line ${line}: <${tag}> has no \`${prop}\`, so it is laid out under the sidebar and its words are cut — pass ${prop}={${free}}`);
+      return;
+    }
+    let box;
+    try {
+      box = evaluate(ts.isJsxExpression(attr.initializer) ? attr.initializer.expression : attr.initializer);
+    } catch {
+      return; // computed at render time
+    }
+    if (isBox(box) && covers(box)) {
+      problems.push(`line ${line}: <${tag}> ${prop}=${JSON.stringify(box)} runs under the sidebar ${JSON.stringify(panel)} — keep it inside ${free}`);
+    }
+  };
   const visit = (node) => {
+    if (panel && (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && BOX_PROP[node.tagName.getText(sf)]) {
+      checkPanel(node, node.tagName.getText(sf));
+    }
     if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(sf) === "MotionInsert") {
       const value = (name) => {
         const a = node.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === name);

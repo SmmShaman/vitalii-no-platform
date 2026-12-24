@@ -13,6 +13,10 @@
  *   (absolute-second beats, reading hold at the end) fits the beat window.
  *   It sits on a dark plate over whatever is behind it — usually the real
  *   product (<LiveBackdrop>), the way the digest puts effects over the photo.
+ *   `area` (2026-12-24): when a panel owns part of the frame for the whole clip
+ *   (archetype 6 sidebar), pass the free rectangle. The effect then lays itself
+ *   out inside it instead of centring on the full frame UNDER the panel, which
+ *   cut the words of j57, b57 and b112. tools/check-motion.cjs enforces it.
  * - <LiveBackdrop> is a recording from shots/<id>.json, full-bleed, as the
  *   evidence layer under an effect.
  * - <Arrive> moves the clip's own bright pieces by the grammar: punch+settle,
@@ -42,6 +46,9 @@ const STAGE_H = 1080;
 /** Owner rule from the digest: white text never sits bare on a picture. */
 export const PLATE = 0.66;
 
+/** The part of the 1280×720 frame an effect or a backdrop may use. */
+export type Area = { x: number; y: number; w: number; h: number };
+
 /** Beat visibility: 1 inside [start, next), else 0 — the cut to the next beat is the exit. */
 export const cut = (frame: number, start: number, next: number) => (frame >= start && frame < next ? 1 : 0);
 
@@ -58,35 +65,42 @@ export const MotionInsert: React.FC<{
   /** solid colour under the plate when nothing is behind the insert */
   base?: string;
   images?: string[];
-}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images }) => {
-  const { width } = useVideoConfig();
+  /** free rectangle beside a persistent panel; default = the whole frame */
+  area?: Area;
+}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images, area }) => {
+  const { width, height } = useVideoConfig();
   const entry = MOTION_EFFECTS[effect];
   // A feature clip is written by hand: missing data is a bug, not a quiet skip.
   if (!entry.hasData(data)) throw new Error(`MotionInsert: "${effect}" got no usable data`);
   // Feature clips are English; the digest's own host keeps "nb-NO".
   setMotionLocale("en-US");
   const s = width / STAGE_W;
+  // Same scale as full frame (text keeps its size), smaller stage: every effect
+  // lays itself out from the stage size it is told.
+  const box = area ?? { x: 0, y: 0, w: width, h: height };
+  const stageW = area ? Math.round(box.w / s) : STAGE_W;
+  const stageH = area ? Math.round(box.h / s) : STAGE_H;
   const Component = entry.Component;
   return (
     <Sequence from={from} durationInFrames={dur} layout="none">
-      <AbsoluteFill style={{ background: base }}>
+      <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h, overflow: "hidden", background: base }}>
         <AbsoluteFill style={{ background: `rgba(8,8,8,${plate})` }} />
         <div
           style={{
             position: "absolute",
             left: 0,
             top: 0,
-            width: STAGE_W,
-            height: STAGE_H,
+            width: stageW,
+            height: stageH,
             transform: `scale(${s})`,
             transformOrigin: "0 0",
           }}
         >
-          <MotionStageContext.Provider value={{ width: STAGE_W, height: STAGE_H, durationInFrames: dur }}>
+          <MotionStageContext.Provider value={{ width: stageW, height: stageH, durationInFrames: dur }}>
             <Component data={data} accentColor={accent} images={images} />
           </MotionStageContext.Provider>
         </div>
-      </AbsoluteFill>
+      </div>
     </Sequence>
   );
 };
@@ -103,12 +117,15 @@ export const LiveBackdrop: React.FC<{
   /** extra push-in over the recording, 0..0.15 */
   push?: number;
   focus?: { x: number; y: number };
-}> = ({ file, shot, from, hold, push = 0.06, focus = { x: 0.5, y: 0.35 } }) => {
+  /** free rectangle beside a persistent panel; default = the whole frame */
+  area?: Area;
+}> = ({ file, shot, from, hold, push = 0.06, focus = { x: 0.5, y: 0.35 }, area }) => {
   const { width, height } = useVideoConfig();
   const recW = Math.floor((file.viewport.width * file.dsf) / 2) * 2;
   const recH = Math.floor((file.viewport.height * file.dsf) / 2) * 2;
   // LiveShot scales the recording to the window width; cover the height too.
-  const cover = Math.max(1, height / recH / (width / recW));
+  const box = area ?? { x: 0, y: 0, w: width, h: height };
+  const cover = Math.max(1, box.h / recH / (box.w / recW));
   return (
     <LiveShot
       file={file}
@@ -118,7 +135,7 @@ export const LiveBackdrop: React.FC<{
       zoom={(t) => cover * (1 + push * t)}
       focus={focus}
       opacity={1}
-      win={{ x: 0, y: -42, w: width, h: height + 42 }}
+      win={{ x: box.x, y: box.y - 42, w: box.w, h: box.h + 42 }}
     />
   );
 };

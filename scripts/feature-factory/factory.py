@@ -699,6 +699,7 @@ def composition_ok(fid, comp, archetype, slug):
                          "with its real lines, the product's own screen, or a drawn result "
                          "with several labelled objects")
     probs += motion_ok(fid, src)
+    probs += motion_data_ok(fid, path)
     return probs
 
 
@@ -791,15 +792,25 @@ def motion_catalog():
 
 
 def motion_plan(fid):
+    """Always a dict {"beats": [dict, ...]} or None. On 2026-12-09 an agent wrote
+    b108's plan as a bare list; plan_effects() then raised AttributeError and
+    the whole night died (FATAL) with zero clips — one bad file must not do that."""
     try:
-        return json.load(open(f"{SHOTS_DIR}/{fid}.motion.json"))
+        plan = json.load(open(f"{SHOTS_DIR}/{fid}.motion.json"))
     except (OSError, ValueError):
         return None
+    if isinstance(plan, list):
+        plan = {"beats": plan}
+    if not isinstance(plan, dict):
+        return None
+    beats = plan.get("beats")
+    plan["beats"] = [b for b in beats if isinstance(b, dict)] if isinstance(beats, list) else []
+    return plan
 
 
 def plan_effects(plan):
     return [b.get("effect") for b in (plan or {}).get("beats") or []
-            if b.get("effect") and b.get("effect") != "drawn"]
+            if b.get("effect") and str(b.get("effect")).lower() not in ("drawn", "none")]
 
 
 def motion_ok(fid, src):
@@ -838,6 +849,25 @@ def motion_ok(fid, src):
                      "(<Arrive kind=\"punch|wipe|rise\">, punchScale), feature-motion §3; "
                      f"remove every spring( call, also inside helpers (lines {', '.join(spring_lines[:8])})")
     return probs
+
+
+def motion_data_ok(fid, path):
+    """Gate 5b (2026-12-16): <MotionInsert> throws on frame 0 when an effect
+    rejects its data (ratioBars with a 0, funnelAbsorption with 2 inputs), and
+    two renders plus a quarantine were spent to learn it (k24, b106, k32, k33).
+    tools/check-motion.cjs runs the effects' own hasData() on the source. If
+    the checker itself cannot run, that is logged and the clip is not blamed."""
+    try:
+        r = subprocess.run(["sudo", "-u", "stuar", "node", "tools/check-motion.cjs", path],
+                           cwd=RVID, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        log(f"{fid}: check-motion did not run: {exc!r}")
+        return []
+    if r.returncode == 1 and r.stdout.strip():
+        return r.stdout.strip().splitlines()
+    if r.returncode != 0:
+        log(f"{fid}: check-motion did not run: {r.stderr.strip()[:200]}")
+    return []
 
 
 def recent_motion(n=MOTION_RECENT):
@@ -1525,7 +1555,10 @@ def main():
         # round per clip, then the clip is discarded for the night.
         kept = []
         for p in picks:
-            probs = composition_ok(p["id"], p["composition"], p["archetype"], p["slug"])
+            try:
+                probs = composition_ok(p["id"], p["composition"], p["archetype"], p["slug"])
+            except Exception as exc:  # one broken feature must not kill the night
+                probs = [f"gate crashed: {exc!r}"]
             if probs:
                 log(f"{p['id']}: directing gate — " + "; ".join(probs))
                 mark = f"{MARKER_DIR}/waveB2-{stamp}-{p['id']}.done"
@@ -1535,8 +1568,11 @@ def main():
                                            problems="\n".join(f"- {x}" for x in probs),
                                            marker=to_container(mark), rvid=CONTAINER_RVID), "wb2")
                 if wait_for(mark, WAVE_B_FEATURE_TIMEOUT, f"wave B2 {p['id']}"):
-                    probs = composition_ok(p["id"], p["composition"], p["archetype"], p["slug"]) \
-                        + shots_ok(p["id"])
+                    try:
+                        probs = composition_ok(p["id"], p["composition"], p["archetype"], p["slug"]) \
+                            + shots_ok(p["id"])
+                    except Exception as exc:
+                        probs = [f"gate crashed: {exc!r}"]
             if probs:
                 log(f"{p['id']}: directing gate failed twice — dropped: " + "; ".join(probs))
                 telegram(f"🏭 {p['id']}: кліп не пройшов режисерську перевірку двічі "
@@ -1912,7 +1948,7 @@ with its plan `shots/p75.motion.json`. For each feature:
    a time, a still reading hold ≥ 1.2 s at the end of each beat, no `spring()`.
 The host checks gate 5: plan present, names in the catalog, each planned effect staged.
 
-**FOUR GATES THE HOST CHECKS MECHANICALLY before anything is rendered (added
+**FIVE GATES THE HOST CHECKS MECHANICALLY before anything is rendered (added
 2026-09-21 after the owner reviewed j77 and v27 — both had passed every sync
 check and still failed on sight). A clip that fails gets one fix round and is
 then dropped for the night:**
@@ -1935,6 +1971,11 @@ then dropped for the night:**
    Three small panels floating in cream space (j77 beats 1-3) is what fails.
 4. ZWJ emoji are reduced to their first codepoint by the host — pick a single-
    codepoint emoji yourself so the picture is what you intended.
+5. A panel that stays on screen covers nothing. In an archetype 6 clip declare
+   `const SIDEBAR = {{ x, y, w, h }}` and pass `area={{STAGE_AREA}}` (the free
+   rectangle) to every `<MotionInsert>` and `<LiveBackdrop>`, and a `win` inside
+   it to every `<LiveWindow>` / `<LogWindow>`: feature-motion §5. Without it the
+   effects centre under the sidebar and it cuts their words (j57, 2026-12-24).
 
 **THE VIEWER TEST (wave D, 2026-09-21).** After the self-review a separate agent
 that knows NOTHING about this project watches the frames with the transcript and
@@ -2074,6 +2115,7 @@ def compact_catalog():
         return ""
     lines = [f"- `{e['name']}` ({e.get('family', '')}): {e.get('useWhen', '')} — data "
              + json.dumps(e.get("data", {}), ensure_ascii=False)
+             + f"; REQUIRES {', '.join(e.get('requires', []))}; not when: {e.get('avoidWhen', '-')}"
              for e in d.get("effects", []) if e.get("motion")]
     return "\nMotion catalog (`motion: true` effects only):\n" + "\n".join(lines) + "\n"
 
@@ -2123,7 +2165,9 @@ Judge each sheet honestly against these, in this order:
    what it names, and check the picture pays each one.
 4. **Is every visible card, chip and panel labelled?** An unlabelled rectangle
    is a shape, not information.
-5. **Is any text cut by the frame edge?** Panels may run off; words may not.
+5. **Is any text cut by the frame edge, or covered by another panel, card or
+   number?** Panels may run off; words may not. Read every word on every frame:
+   a missing first letter means something lies on top of it.
 6. **Does the last cell hold at full brightness?** A dimming tail means a
    `loopFade` survived and must go.
 7. **Is anything from the previous beat still on screen?** That is a `seg()`

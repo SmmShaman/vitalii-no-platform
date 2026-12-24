@@ -47,7 +47,9 @@ const ACCENT = "#9B82FF";
 const STAGE = "#140F2B";
 
 // Sidebar geometry (archetype 6) — full-height left column, stage to its right.
-const SB = { x: 0, y: 0, w: 260, h: 720 };
+const SIDEBAR = { x: 0, y: 0, w: 260, h: 720 };
+/** Everything that is not the sidebar. Effects and backdrops live here, never under it. */
+const STAGE_AREA = { x: 260, y: 0, w: 1020, h: 720 };
 
 const Sidebar: React.FC = () => {
   const frame = useCurrentFrame();
@@ -62,8 +64,8 @@ const Sidebar: React.FC = () => {
           frame (useVideoConfig), so it must be a direct child of the
           full-frame stage — nesting it inside the 260px-wide column div
           clips it to nothing. */}
-      <Arrive at={B1 + 4} kind="wipe" box={SB} dur={0.45}>
-        <div style={{ position: "absolute", left: 0, top: 0, width: SB.w, height: SB.h, background: P.card, borderRight: `2px solid ${P.border}` }} />
+      <Arrive at={B1 + 4} kind="wipe" box={SIDEBAR} dur={0.45}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: SIDEBAR.w, height: SIDEBAR.h, background: P.card, borderRight: `2px solid ${P.border}` }} />
         <div style={{ position: "absolute", left: 26, top: 40, width: 210, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
           JOBBOT NORWAY
         </div>
@@ -159,8 +161,9 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the old two-tap flow, over the feature's own page */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
       <MotionInsert
+        area={STAGE_AREA}
         effect="keywordCaption"
         from={B1}
         dur={B2 - B1}
@@ -175,9 +178,10 @@ const Inner: React.FC = () => {
 
       {/* b2 — neither tap was a decision; same evidence, nothing shipped yet */}
       {cut(frame, B2, B3) === 1 && (
-        <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.55 }} />
+        <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.55 }} />
       )}
       <MotionInsert
+        area={STAGE_AREA}
         effect="copyCorrection"
         from={B2}
         dur={B3 - B2}
@@ -205,6 +209,7 @@ const Inner: React.FC = () => {
         />
       )}
       <MotionInsert
+        area={STAGE_AREA}
         effect="handoffExplain"
         from={B3}
         dur={B4 - B3}
@@ -218,12 +223,12 @@ const Inner: React.FC = () => {
       />
 
       {/* b4 — nothing was cut: the mechanism, drawn (no commit says "unchanged").
-          PipelineFlow's own chain centers on the full virtual canvas (ignoring
-          the sidebar) and only reveals its results/title well into the beat;
+          PipelineFlow only reveals its results/title well into the beat;
           two early verbatim chips (its own results[]/system fields) fill the
           top-right and bottom bands that are otherwise bare for most of the
           beat (Wave C fill fix). */}
       <MotionInsert
+        area={STAGE_AREA}
         effect="pipelineFlow"
         from={B4}
         dur={B5 - B4}
@@ -267,6 +272,7 @@ const Inner: React.FC = () => {
         />
       )}
       <MotionInsert
+        area={STAGE_AREA}
         effect="ratioBars"
         from={B5 + 90}
         dur={END - (B5 + 90)}

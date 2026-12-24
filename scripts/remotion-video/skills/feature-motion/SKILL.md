@@ -105,6 +105,20 @@ import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
 `dur` = next beat start − this beat start (the effect holds through the 9-frame gap). Without a
 backdrop pass `base` (a dark mood colour). The accent must read on the dark plate (p75: `#F08A4B`).
 
+**A panel that stays on screen (archetype 6 sidebar).** Effects centre themselves on the
+frame they are given; without `area` they centre UNDER the panel and it cuts their words
+(j57, b57, b112). Declare the panel once and give everything else the free rectangle:
+
+```tsx
+const SIDEBAR = { x: 0, y: 0, w: 260, h: 720 };
+const STAGE_AREA = { x: 260, y: 0, w: 1020, h: 720 };
+<LiveBackdrop area={STAGE_AREA} … />
+<MotionInsert area={STAGE_AREA} … />
+```
+
+`LiveWindow` / `LogWindow` take a `win` inside the same rectangle. The host checks this
+before the render (`tools/check-motion.cjs`).
+
 ## 6. Variety across clips
 
 The factory hands you `Recent effects` — what the last 3 clips used. Prefer effects they did
