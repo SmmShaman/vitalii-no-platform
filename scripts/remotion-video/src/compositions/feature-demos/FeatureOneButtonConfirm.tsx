@@ -216,6 +216,8 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.7}
         data={{
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
           from: "Draft, then approve",
           to: "One button: Confirm",
           points: ["Drafts the application", "Queues it immediately"],
@@ -236,7 +238,7 @@ const Inner: React.FC = () => {
         plate={0.6}
         base={STAGE}
         data={{
-          steps: ["Confirm tapped", "Draft written", "Playwright screenshot", "Checks pass"],
+          steps: ["Confirm tapped", "Draft written", "Playwright capture", "Checks pass"],
           results: ["Queued for sending", "Status: pending_manual"],
           system: "generate_application (checks unchanged)",
         }}
