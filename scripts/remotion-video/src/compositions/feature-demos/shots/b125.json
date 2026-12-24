@@ -1,0 +1,21 @@
+{
+  "id": "b125",
+  "viewport": { "width": 1280, "height": 800 },
+  "dsf": 1,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/the-blocked-tv-stopped-asking-one-maths-question-at-a-time-and-started-teaching--b125",
+      "frames": 160,
+      "scroll": [[0, 0], [159, 820]],
+      "mouse": [[0, 540, 220], [159, 560, 320]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 90,
+      "scroll": [[0, 0], [89, 560]],
+      "mouse": [[0, 400, 240], [89, 680, 380]]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "b124",
+  "composition": "FeatureMathStoryProblemsStoppedB124",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "copyCorrection",
+      "backdrop": "page",
+      "data": {
+        "wrong": "A fixed hero: Emil, Jonas, Ola, Filip",
+        "right": "Tymur — the real kid reading it",
+        "label": "Story hero"
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "quoteMarker",
+      "backdrop": "page",
+      "data": {
+        "quote": "A Cloudflare Workers function already knew whose card it was.",
+        "highlight": "already knew",
+        "source": "React · workers/shared/mathRepair.js"
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": "hub",
+      "data": {
+        "steps": ["Read child's first name", "Look up classroom spelling", "Insert into story text"],
+        "result": "Right name, every card",
+        "system": "heroFor()"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "keywordCaption",
+      "backdrop": "hub",
+      "data": {
+        "line1": "Numbers stay fixed.",
+        "line2": "Only the name moves.",
+        "keywords": ["fixed", "name"]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "cardCounter",
+      "backdrop": null,
+      "data": {
+        "cards": [
+          { "label": "Test runs", "value": 200 },
+          { "label": "Placeholder leaks", "value": 0 },
+          { "label": "Maths changed", "value": 0 }
+        ],
+        "unit": "",
+        "totalLabel": "Confirmed",
+        "countLabel": "checks",
+        "summary": "200 runs. Right name every time. Zero changed maths."
+      }
+    }
+  ]
+}

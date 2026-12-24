@@ -1,8 +1,8 @@
 {"id": "j57", "composition": "FeatureOneButtonConfirm", "archetype": "6 sidebar", "mood": "violet", "beats": [
- {"beat": "b1", "effect": "cornerTags", "backdrop": "page",
-  "data": {"statement": "Same tap, twice", "tags": ["Tap to draft", "Tap to approve", "Every job match", "Two separate taps"]}},
- {"beat": "b2", "effect": "keywordCaption", "backdrop": "page",
-  "data": {"line1": "Neither tap was a real decision", "line2": "The application was already written", "keywords": ["real decision", "already written"]}},
+ {"beat": "b1", "effect": "keywordCaption", "backdrop": "page",
+  "data": {"line1": "Every job match asked for the same thing twice", "line2": "Tap to draft it, then tap again to approve", "keywords": ["same thing", "twice"]}},
+ {"beat": "b2", "effect": "copyCorrection", "backdrop": "page",
+  "data": {"wrong": "Each tap was a real decision", "right": "The application was already written", "label": "Neither tap decided anything"}},
  {"beat": "b3", "effect": "handoffExplain", "backdrop": "commit",
   "data": {"from": "Draft, then approve", "to": "One button: Confirm", "points": ["Drafts the application", "Queues it immediately"]}},
  {"beat": "b4", "effect": "pipelineFlow", "backdrop": null,

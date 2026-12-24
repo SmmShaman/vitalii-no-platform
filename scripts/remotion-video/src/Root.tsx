@@ -426,6 +426,8 @@ import { FeatureWatchTimeListStoppedB32 } from "./compositions/feature-demos/Fea
 import { FeatureOneTapTvUnlockB31 } from "./compositions/feature-demos/FeatureOneTapTvUnlockB31";
 import { FeatureThreeFirmsBurned43K46 } from "./compositions/feature-demos/FeatureThreeFirmsBurned43K46";
 import { FeatureOneFirmSent150K45 } from "./compositions/feature-demos/FeatureOneFirmSent150K45";
+import { FeatureBlockedTvStoppedAskingB125 } from "./compositions/feature-demos/FeatureBlockedTvStoppedAskingB125";
+import { FeatureMathStoryProblemsStoppedB124 } from "./compositions/feature-demos/FeatureMathStoryProblemsStoppedB124";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -4224,6 +4226,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureOneFirmSent150K45"
         component={FeatureOneFirmSent150K45}
         durationInFrames={991}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureBlockedTvStoppedAskingB125"
+        component={FeatureBlockedTvStoppedAskingB125}
+        durationInFrames={845}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureMathStoryProblemsStoppedB124"
+        component={FeatureMathStoryProblemsStoppedB124}
+        durationInFrames={963}
         fps={30}
         width={1280}
         height={720}

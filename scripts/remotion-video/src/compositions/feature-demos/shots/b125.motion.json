@@ -1,0 +1,45 @@
+{
+  "id": "b125",
+  "composition": "FeatureBlockedTvStoppedAskingB125",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "One question. Then days of waiting.",
+        "keywords": ["one", "days"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "One card. One sitting. Repeat.",
+        "tags": ["8 weak spots", "1 card at a time", "days between turns", "walk away"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "quoteMarker",
+      "backdrop": "hub",
+      "data": {
+        "quote": "A React card now walks through the whole set.",
+        "highlight": "whole set"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {}
+    },
+    {
+      "beat": "b5",
+      "effect": "drawn",
+      "backdrop": null,
+      "data": {}
+    }
+  ]
+}

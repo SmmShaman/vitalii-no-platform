@@ -9,11 +9,11 @@
 // proves the sentence.
 //
 // Beat → effect (data only from the feature row and commit dee9ac2):
-// b1 15-206   "I kept crossing... tap to draft it, then tap again to approve"
-//             cornerTags over the feature's own page (backdrop) — the claim
-//             "Same tap, twice" plus the four facts of the old flow.
+// b1 15-206   "Every job match asked for the same thing twice... tap to draft
+//             it, then tap again to approve" — keywordCaption over the
+//             feature's own page (backdrop) — "same thing" / "twice" carry it.
 // b2 206-427  "Neither tap was a real decision... already written"
-//             keywordCaption, same page recording held longer — nothing new
+//             copyCorrection, same page recording held longer — nothing new
 //             shipped yet, so the evidence does not change either.
 // b3 427-606  "Now there's one button: Confirm... single tap"
 //             handoffExplain over a ZOOMED window on commit dee9ac2 (feat:
@@ -125,14 +125,15 @@ const Inner: React.FC = () => {
       {/* b1 — the old two-tap flow, over the feature's own page */}
       {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
       <MotionInsert
-        effect="cornerTags"
+        effect="keywordCaption"
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
         plate={0.7}
         data={{
-          statement: "Same tap, twice",
-          tags: ["Tap to draft", "Tap to approve", "Every job match", "Two separate taps"],
+          line1: "Every job match asked for the same thing twice",
+          line2: "Tap to draft it, then tap again to approve",
+          keywords: ["same thing", "twice"],
         }}
       />
 
@@ -141,15 +142,15 @@ const Inner: React.FC = () => {
         <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} focus={{ x: 0.5, y: 0.55 }} />
       )}
       <MotionInsert
-        effect="keywordCaption"
+        effect="copyCorrection"
         from={B2}
         dur={B3 - B2}
         accent={ACCENT}
         plate={0.7}
         data={{
-          line1: "Neither tap was a real decision",
-          line2: "The application was already written",
-          keywords: ["real decision", "already written"],
+          wrong: "Each tap was a real decision",
+          right: "The application was already written",
+          label: "Neither tap decided anything",
         }}
       />
 
