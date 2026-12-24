@@ -46,6 +46,10 @@ const END = 964;
 
 const ACCENT = "#C9712E";
 const STAGE = "#17120B";
+/** The hero-number card is a persistent panel too: it used to lie on top of every headline. */
+const SIDEBAR = { x: 920, y: 110, w: 320, h: 500 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 0, y: 0, w: 900, h: 720 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -69,10 +73,7 @@ const HeroNumber: React.FC = () => {
   const tone = stage === 0 ? P.danger : stage === 4 ? P.success : P.accent;
   const punch = punchScale(sec(frame, atStart, fps), 0);
 
-  const W = 580;
-  const H = 330;
-  const X = 650;
-  const Y = 350;
+  const { x: X, y: Y, w: W, h: H } = SIDEBAR;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
@@ -109,10 +110,12 @@ const HeroNumber: React.FC = () => {
         <div
           style={{
             marginTop: 22,
-            fontSize: 24,
+            padding: "0 20px",
+            fontSize: 22,
+            lineHeight: 1.35,
             fontWeight: 700,
-            letterSpacing: 2.4,
-            color: P.muted,
+            letterSpacing: 2,
+            color: "#D9C9AE",
             textAlign: "center",
           }}
         >
@@ -125,20 +128,19 @@ const HeroNumber: React.FC = () => {
 
 /**
  * pipelineFlow (b3), funnelAbsorption (b4) and the result log (b5) all leave the
- * canvas mostly empty once the HeroNumber card (x:650-1230, y:350-680) is accounted
- * for — a small labelled card per empty band, restating only that beat's own given
+ * canvas mostly empty beside the HeroNumber card — a small labelled card per empty band, restating only that beat's own given
  * text, fills them without inventing facts. Kept clear of the hero card's box.
  */
-const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+const FillBand: React.FC<{ from: number; until?: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
   from,
+  until = Infinity,
   box,
   text,
   sub,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const P = usePalette();
-  if (frame < from) return null;
+  if (frame < from || frame >= until) return null;
   const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
   return (
     <div
@@ -160,8 +162,8 @@ const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number;
         fontFamily,
       }}
     >
-      <div style={{ fontSize: 20, fontWeight: 800, color: P.ink, letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
-      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: P.muted, marginTop: 4, letterSpacing: 1, textAlign: "center" }}>{sub}</div>}
+      <div style={{ fontSize: 20, fontWeight: 800, color: "#F5EFE4", letterSpacing: 0.4, textAlign: "center" }}>{text}</div>
+      {sub && <div style={{ fontSize: 12, fontWeight: 700, color: "#D9C9AE", marginTop: 4, letterSpacing: 1, textAlign: "center" }}>{sub}</div>}
     </div>
   );
 };
@@ -181,8 +183,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem, over the feature's own page (the only verified URL tonight) */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B1}
         dur={B2 - B1}
@@ -195,7 +197,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b2 — the fix: an admin card swaps the voice, no deploy */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="copyCorrection"
         from={B2}
         dur={B3 - B2}
@@ -208,7 +210,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the fallback chain: primary engine -> call fails -> fallback engine */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B3}
         dur={B4 - B3}
@@ -219,12 +221,13 @@ const Inner: React.FC = () => {
           system: "TTS fallback chain",
         }}
       />
-      <FillBand from={B3 + 40} box={{ x: 40, y: 30, w: 1200, h: 70 }} text="TTS fallback chain" />
-      <FillBand from={B3 + 55} box={{ x: 40, y: 560, w: 580, h: 90 }} text="Line still spoken" />
+      <FillBand from={B3 + 40} until={B4} box={{ x: 40, y: 40, w: 840, h: 70 }} text="TTS fallback chain" />
+      <FillBand from={B3 + 55} until={B4} box={{ x: 40, y: 560, w: 840, h: 90 }} text="Line still spoken" />
 
       {/* b4 — three cost inputs funnel into one tracked number */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="funnelAbsorption"
+        zoom={0.85}
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
@@ -233,8 +236,7 @@ const Inner: React.FC = () => {
           result: "One cost number, per video",
         }}
       />
-      <FillBand from={B4 + 40} box={{ x: 40, y: 30, w: 1200, h: 70 }} text="AI time → Voice generation → Render minutes" />
-      <FillBand from={B4 + 55} box={{ x: 40, y: 560, w: 580, h: 90 }} text="One cost number, per video" />
+      <FillBand from={B4 + 55} until={B5} box={{ x: 40, y: 580, w: 840, h: 90 }} text="AI time + Voice generation + Render minutes" />
 
       {/* b5 — the verified result, carried by the log alone; holds to the end, no fade */}
       {frame >= B5 && (
@@ -244,7 +246,7 @@ const Inner: React.FC = () => {
           from={B5 + 10}
           every={28}
           opacity={1}
-          win={{ x: 70, y: 150, w: 560, h: 420 }}
+          win={{ x: 40, y: 150, w: 840, h: 420 }}
           fontSize={22}
         />
       )}
@@ -252,13 +254,13 @@ const Inner: React.FC = () => {
         <>
           <FillBand
             from={B5 + 20}
-            box={{ x: 40, y: 30, w: 1200, h: 90 }}
+            box={{ x: 40, y: 30, w: 840, h: 90 }}
             text="AI time + Voice generation + Render minutes"
             sub="cost_total: computed per video"
           />
           <FillBand
             from={B5 + 35}
-            box={{ x: 70, y: 600, w: 560, h: 90 }}
+            box={{ x: 40, y: 600, w: 840, h: 90 }}
             text="Admin card shows combined total"
             sub="one card, per video"
           />

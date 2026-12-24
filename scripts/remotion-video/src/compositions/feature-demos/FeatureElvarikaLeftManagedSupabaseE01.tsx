@@ -49,7 +49,10 @@ const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 /** Bright mint tuned to read on the dark MotionInsert plate. */
 const ACCENT = "#3FD98C";
 const STAGE = "#0D1711";
-const SIDEBAR_W = 320;
+const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+const SIDEBAR_W = SIDEBAR.w;
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 320, y: 0, w: 960, h: 720 };
 
 const CLAIMS = [
   { kicker: "THE PROBLEM", line: "No control of the server" },
@@ -111,7 +114,7 @@ const FillCaption: React.FC<{
   return (
     <div style={{ position: "absolute", left: SIDEBAR_W + 40, top: y, width: 1280 - SIDEBAR_W - 80, opacity }}>
       {label && (
-        <div style={{ fontFamily, fontSize: 24, fontWeight: 800, color: P.ink, marginBottom: 14 }}>{label}</div>
+        <div style={{ fontFamily, fontSize: 24, fontWeight: 800, color: "#EAFBF1", marginBottom: 14 }}>{label}</div>
       )}
       <div style={{ display: "flex", justifyContent: chips.length > 1 ? "space-between" : "flex-start", gap: 12 }}>
         {chips.map((c) => (
@@ -138,34 +141,13 @@ const FillCaption: React.FC<{
   );
 };
 
-/** Sidebar-occlusion fix: shrinks + shifts a MotionInsert into the area right of the sidebar
- * so the effect's centered content never renders underneath it (b2, b5 — the hero text in
- * each sat partly behind the opaque sidebar at full width). */
-const RIGHT_STAGE_SCALE = (1280 - SIDEBAR_W) / 1280;
-const RightStage: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SIDEBAR_W,
-      top: (720 - 720 * RIGHT_STAGE_SCALE) / 2,
-      width: 1280 - SIDEBAR_W,
-      height: 720 * RIGHT_STAGE_SCALE,
-      overflow: "hidden",
-    }}
-  >
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(${RIGHT_STAGE_SCALE})`, transformOrigin: "0 0" }}>
-      {children}
-    </div>
-  </div>
-);
-
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem, over the feature's own page */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B1}
         dur={B2 - B1}
@@ -178,8 +160,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b2 — the move. The clip's one tech caption lives here. */}
-      <RightStage>
-        <MotionInsert
+        <MotionInsert area={STAGE_AREA}
           effect="copyCorrection"
           from={B2}
           dur={B3 - B2}
@@ -191,7 +172,6 @@ const Inner: React.FC = () => {
             label: "Supabase, self-hosted",
           }}
         />
-      </RightStage>
       <FillCaption
         from={B2}
         dur={B3 - B2}
@@ -203,7 +183,7 @@ const Inner: React.FC = () => {
       <FillCaption from={B2} dur={B3 - B2} y={560} chips={["api.elvarika.com", "behind tunnel b5c0ecc5"]} tone="success" />
 
       {/* b3 — same login, same keys: drawn, nothing visibly changed for the user */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="keywordCaption"
         from={B3}
         dur={B4 - B3}
@@ -226,8 +206,7 @@ const Inner: React.FC = () => {
       <FillCaption from={B3} dur={B4 - B3} y={140} chips={["Old: omlmcjulkwphhlgzojgw (paused)", "New: api.elvarika.com"]} tone="accent" />
 
       {/* b4 — the security hole: drawn, invisible plumbing (the exploit path) */}
-      <RightStage>
-        <MotionInsert
+        <MotionInsert area={STAGE_AREA}
           effect="pipelineFlow"
           from={B4}
           dur={B5 - B4}
@@ -239,13 +218,11 @@ const Inner: React.FC = () => {
             system: "Signup endpoint",
           }}
         />
-      </RightStage>
       <FillCaption from={B4} dur={B5 - B4} y={40} label="Signup endpoint, unchecked" chips={["New user signs up", "Client sends a role field", "Server trusted it blindly"]} tone="accent" />
       <FillCaption from={B4} dur={B5 - B4} y={500} chips={["Self-granted admin access"]} tone="danger" />
 
       {/* b5 — the verdict: closed, one old piece dropped, the real number. Holds to the end. */}
-      <RightStage>
-        <MotionInsert
+        <MotionInsert area={STAGE_AREA}
           effect="titleTakeover"
           from={B5}
           dur={END - B5}
@@ -256,7 +233,6 @@ const Inner: React.FC = () => {
             kicker: "Closed the hole, dropped one old piece of the stack",
           }}
         />
-      </RightStage>
       <FillCaption
         from={B5}
         dur={END - B5}

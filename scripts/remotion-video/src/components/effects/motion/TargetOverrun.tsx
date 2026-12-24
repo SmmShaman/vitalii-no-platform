@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, motionLocale } from "./grammar";
 
 export function hasTargetOverrunData(data: Record<string, unknown>): boolean {
   if (!data) return false;
@@ -72,7 +72,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
   const verdictText = `${over ? "+" : "−"}${fmtNum(Math.abs(pct))} %`;
   const gapStart = value * ppu;
   const vCenter = over ? (goalX + value * ppu) / 2 : (gapStart + goalX) / 2;
-  const goalText = `Mål: ${fmtNum(target)}${unit ? " " + unit : ""}`;
+  const goalText = `${motionLocale() === "en-US" ? "Target" : "Mål"}: ${fmtNum(target)}${unit ? " " + unit : ""}`;
 
   return (
     <AbsoluteFill

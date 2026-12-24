@@ -47,7 +47,10 @@ const STAGE = "#1A120A";
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
 // Sidebar geometry (1280x720): a fixed 320px left column, full height.
-const COL_W = 320;
+const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+const COL_W = SIDEBAR.w;
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 320, y: 0, w: 960, h: 720 };
 
 const BEATS = [
   { at: B1, value: 8, label: "EIGHT WORDS,\nEIGHT CARDS" },
@@ -143,9 +146,10 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem: eight separate cards, over the feature's own page */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cardCounter"
+        zoom={0.8}
         from={B1}
         dur={B2 - B1}
         accent={ACCENT}
@@ -155,13 +159,14 @@ const Inner: React.FC = () => {
             { label: "Math facts", value: 8 },
           ],
           unit: "cards",
-          totalLabel: "Separate decks",
+          totalLabel: "Separate cards",
+          countLabel: "decks",
         }}
       />
 
       {/* b2 — the old pick/answer/walk-back cycle */}
-      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
-      <MotionInsert
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B2}
         dur={B3 - B2}
@@ -176,23 +181,21 @@ const Inner: React.FC = () => {
 
       {/* b3 — one card now holds the whole set (was ratioBars — its bracket/ratio reveal
           hadn't started yet at the beat's measured midpoint, leaving the frame sparse) */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
       {frame >= B3 && frame < B4 && (
-        <Panel x={140} y={90} w={1000} h={420} tone="note" radius={28} opacity={1}>
+        <Panel x={360} y={130} w={880} h={440} tone="note" radius={28} opacity={1}>
           <div style={{ padding: "30px 40px 0" }}>
             <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 2.4, color: ACCENT }}>ONE CARD, WHOLE SET</div>
             <div style={{ fontSize: 30, fontWeight: 800, color: "#101418", marginTop: 4 }}>Eight cards become one</div>
           </div>
-          <div style={{ display: "flex", height: 230, alignItems: "center", justifyContent: "space-around", padding: "0 40px" }}>
-            <IconCard x={0} y={0} w={260} emoji="🗂️" title="8 compound words" sub="Used to be 8 cards" tone="accent" />
-            <IconCard x={0} y={0} w={260} emoji="🧮" title="8 math facts" sub="Also 8 separate cards" tone="accent" />
-            <IconCard x={0} y={0} w={260} emoji="🃏" title="Now: 1 card" sub="Holds the whole set" tone="success" />
-          </div>
+          <IconCard x={20} y={160} w={260} emoji="🗂️" title="8 compound words" sub="Used to be 8 cards" tone="accent" />
+          <IconCard x={310} y={160} w={260} emoji="🧮" title="8 math facts" sub="Also 8 separate cards" tone="accent" />
+          <IconCard x={600} y={160} w={260} emoji="🃏" title="Now: 1 card" sub="Holds the whole set" tone="success" />
         </Panel>
       )}
 
       {/* b4 — drawn: each word tracked on its own, due one shows first */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="quadrantPositioning"
         from={B4}
         dur={B5 - B4}
@@ -212,24 +215,16 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b5 — drawn: ten words per card, ending on the real result (supplemented with two
-          flanking cards — targetOverrun's own content is a thin centered track that left
-          the corners empty at the beat's measured midpoint) */}
-      <MotionInsert
+      {/* b5 — drawn: ten words per card, ending on the real result */}
+      <MotionInsert area={STAGE_AREA}
         effect="targetOverrun"
         from={B5}
         dur={Math.round((END - B5) * 0.55)}
         accent={ACCENT}
         data={{ label: "Words per vocabulary card", value: 10, target: 1, unit: "words" }}
       />
-      {frame >= B5 && frame < B5 + Math.round((END - B5) * 0.55) && (
-        <>
-          <IconCard x={950} y={70} w={260} emoji="🔄" title="Fresh words" sub="Picked every visit" tone="accent" />
-          <IconCard x={950} y={470} w={260} emoji="⏳" title="Drilling time" sub="Back where it belongs" tone="success" />
-        </>
-      )}
-      {frame >= B5 + Math.round((END - B5) * 0.5) && (
-        <LogWindow lines={RESULT_LINES} title="deck log" from={B5 + Math.round((END - B5) * 0.55)} every={16} opacity={1} fontSize={22} />
+      {frame >= B5 + Math.round((END - B5) * 0.55) && (
+        <LogWindow lines={RESULT_LINES} title="deck log" win={{ x: 360, y: 120, w: 880, h: 480 }} from={B5 + Math.round((END - B5) * 0.55)} every={16} opacity={1} fontSize={22} />
       )}
 
       <Sidebar />

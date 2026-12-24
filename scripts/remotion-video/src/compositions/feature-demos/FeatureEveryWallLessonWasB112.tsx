@@ -54,17 +54,20 @@ const END = 926;
 
 const ACCENT = "#B4531F";
 const STAGE = "#17120B";
+const SIDEBAR = { x: 0, y: 0, w: 280, h: 720 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 280, y: 0, w: 1000, h: 720 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-// b3 (statusFocus) and b4 (pipelineFlow) both leave a band empty to the right of the
+// b1 (cornerTags) and b4 (pipelineFlow) leave a band empty to the right of the
 // 280px sidebar — a small labelled card per empty band, restating that beat's own
 // given text, fills them without inventing facts.
-const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, box, text }) => {
+const FillBand: React.FC<{ from: number; until: number; box: { x: number; y: number; w: number; h: number }; text: string }> = ({ from, until, box, text }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const P = usePalette();
-  if (frame < from) return null;
+  if (frame < from || frame >= until) return null;
   const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
   return (
     <div
@@ -166,7 +169,7 @@ const Sidebar: React.FC = () => {
         position: "absolute",
         left: 0,
         top: 0,
-        width: 280,
+        width: SIDEBAR.w,
         height: 720,
         background: "rgba(23,18,11,0.94)",
         borderRight: `3px solid ${P.accentEdge}`,
@@ -230,8 +233,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — forced to five, over the feature's own page */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B1}
         dur={B2 - B1}
@@ -244,12 +247,13 @@ const Inner: React.FC = () => {
       />
       <FillBand
         from={B1 + 90}
+        until={B2}
         box={{ x: 300, y: 604, w: 920, h: 86 }}
         text="Boytasks — YouTube unlocks once school & chore tasks are done"
       />
 
       {/* b2 — the cost: padded, repeated questions */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="keywordCaption"
         from={B2}
         dur={B3 - B2}
@@ -263,7 +267,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the fix: Claude's editor decides whether a step can be skipped */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="statusFocus"
         from={B3}
         dur={B4 - B3}
@@ -278,11 +282,9 @@ const Inner: React.FC = () => {
           ],
         }}
       />
-      <FillBand from={B3 + 40} box={{ x: 620, y: 32, w: 600, h: 68 }} text="CLAUDE — THE LESSON EDITOR" />
-      <FillBand from={B3 + 55} box={{ x: 620, y: 490, w: 600, h: 70 }} text="Skip past step 4-5 approved" />
 
       {/* b4 — a lazy shortcut gets rejected, a real step written instead */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B4}
         dur={B5 - B4}
@@ -290,12 +292,12 @@ const Inner: React.FC = () => {
         base={STAGE}
         data={{
           steps: ["Builder proposes a skip", "Editor checks the material", "Rejected: thin shortcut", "Real step written instead"],
-          result: "Lazy skip rejected, real step written",
+          result: "Real step written",
           system: "Boytasks",
         }}
       />
-      <FillBand from={B4 + 40} box={{ x: 300, y: 32, w: 760, h: 72 }} text="Lazy skip rejected, real step written" />
-      <FillBand from={B4 + 55} box={{ x: 300, y: 520, w: 760, h: 160 }} text="Real step written instead" />
+      <FillBand from={B4 + 40} until={B5} box={{ x: 320, y: 40, w: 920, h: 72 }} text="Lazy skip rejected, real step written" />
+      <FillBand from={B4 + 55} until={B5} box={{ x: 320, y: 550, w: 920, h: 110 }} text="Real step written instead" />
 
       {/* b5 — lessons now run three to five cards, as the topic earns (no feature page, no hub) */}
       {frame >= B5 && (

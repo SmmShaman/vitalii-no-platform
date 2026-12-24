@@ -61,7 +61,9 @@ const END = 931;
 const ACCENT = "#B4531F";
 const STAGE = "#241C12";
 
-const SB = { x: 20, y: 40, w: 300, h: 640 };
+const SIDEBAR = { x: 20, y: 40, w: 300, h: 640 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 340, y: 0, w: 940, h: 720 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -69,8 +71,9 @@ const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 // area (right of the 300px ledger column) mostly empty at the measured midpoint
 // frame — a small labelled card per empty band, restating only that beat's own
 // given text, fills them without inventing facts. Kept clear of the ledger (x<340).
-const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
+const FillBand: React.FC<{ from: number; until?: number; box: { x: number; y: number; w: number; h: number }; text: string; sub?: string }> = ({
   from,
+  until = Infinity,
   box,
   text,
   sub,
@@ -78,7 +81,7 @@ const FillBand: React.FC<{ from: number; box: { x: number; y: number; w: number;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const palette = usePalette();
-  if (frame < from) return null;
+  if (frame < from || frame >= until) return null;
   const t = tween(sec(frame, from, fps), 0, 0.35, ease.power3Out);
   return (
     <div
@@ -121,12 +124,13 @@ const Ledger: React.FC = () => {
   const scaleAt = (at: number) => tween(sec(frame, at, fps), 0.9, 1, ease.power3Out);
 
   return (
-    <div style={{ position: "absolute", left: SB.x, top: SB.y, width: SB.w, height: SB.h, fontFamily }}>
-      <div style={{ position: "absolute", inset: 0, background: P.card, border: `2px solid ${P.border}`, borderRadius: 8 }} />
+    <div style={{ position: "absolute", inset: 0, fontFamily }}>
+      {/* children (and Arrive's wipe) are in frame coordinates, so the wrapper is the whole frame */}
+      <div style={{ position: "absolute", left: SIDEBAR.x, top: SIDEBAR.y, width: SIDEBAR.w, height: SIDEBAR.h, boxSizing: "border-box", background: P.card, border: `2px solid ${P.border}`, borderRadius: 8 }} />
 
       {/* product plate — who/what this is, plus the "full run" gloss where it's first used */}
-      <Arrive at={B1 + 6} kind="wipe" box={{ x: SB.x + 20, y: SB.y + 18, w: SB.w - 40, h: 76 }} dur={0.5}>
-        <div style={{ position: "absolute", left: SB.x + 20, top: SB.y + 18, width: SB.w - 40 }}>
+      <Arrive at={B1 + 6} kind="wipe" box={{ x: SIDEBAR.x + 20, y: SIDEBAR.y + 18, w: SIDEBAR.w - 40, h: 76 }} dur={0.5}>
+        <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: SIDEBAR.y + 18, width: SIDEBAR.w - 40 }}>
           <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: 1.1, color: P.ink }}>Klient</div>
           <div style={{ fontSize: 13, color: P.muted, marginTop: 2 }}>map CRM — 6 Innlandet towns</div>
           <div style={{ fontSize: 11, color: P.muted, marginTop: 2 }}>full run = one receipt, per attempt</div>
@@ -134,8 +138,8 @@ const Ledger: React.FC = () => {
       </Arrive>
 
       {/* row A: 7 images */}
-      <Arrive at={B1 + 20} kind="rise" box={{ x: SB.x + 20, y: 182, w: SB.w - 40, h: 40 }} dur={0.4}>
-        <div style={{ position: "absolute", left: SB.x + 20, top: 182, width: SB.w - 40, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <Arrive at={B1 + 20} kind="rise" box={{ x: SIDEBAR.x + 20, y: 182, w: SIDEBAR.w - 40, h: 40 }} dur={0.4}>
+        <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: 182, width: SIDEBAR.w - 40, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ fontSize: 17, fontWeight: 700, color: rowAConfirmed ? P.success : P.ink }}>
             {rowAConfirmed ? "OK 7 images" : "7 images"}
           </div>
@@ -144,8 +148,8 @@ const Ledger: React.FC = () => {
       </Arrive>
 
       {/* row B: 2 videos — "hero" glossed right where it first blocks the spend */}
-      <Arrive at={B1 + 36} kind="rise" box={{ x: SB.x + 20, y: 238, w: SB.w - 40, h: 52 }} dur={0.4}>
-        <div style={{ position: "absolute", left: SB.x + 20, top: 238, width: SB.w - 40 }}>
+      <Arrive at={B1 + 36} kind="rise" box={{ x: SIDEBAR.x + 20, y: 238, w: SIDEBAR.w - 40, h: 52 }} dur={0.4}>
+        <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: 238, width: SIDEBAR.w - 40 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div
               style={{
@@ -176,8 +180,8 @@ const Ledger: React.FC = () => {
 
       {/* row C: video, reviewed, via Higgsfield */}
       {showRowC && (
-        <Arrive at={B4 + 10} kind="rise" box={{ x: SB.x + 20, y: 298, w: SB.w - 40, h: 58 }} dur={0.4}>
-          <div style={{ position: "absolute", left: SB.x + 20, top: 298, width: SB.w - 40, transform: `scale(${scaleAt(B4 + 10)})` }}>
+        <Arrive at={B4 + 10} kind="rise" box={{ x: SIDEBAR.x + 20, y: 298, w: SIDEBAR.w - 40, h: 58 }} dur={0.4}>
+          <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: 298, width: SIDEBAR.w - 40, transform: `scale(${scaleAt(B4 + 10)})` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 17, fontWeight: 700, color: P.success }}>+ Video (reviewed)</div>
               <div style={{ fontSize: 17, fontWeight: 800, color: P.success }}>37.5/attempt</div>
@@ -202,10 +206,10 @@ const Ledger: React.FC = () => {
       )}
 
       {/* divider */}
-      <div style={{ position: "absolute", left: SB.x + 20, top: 364, width: SB.w - 40, height: 1, background: P.border }} />
+      <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: 364, width: SIDEBAR.w - 40, height: 1, background: P.border }} />
 
       {/* totals — "credits" glossed once, next to the number it actually counts */}
-      <div style={{ position: "absolute", left: SB.x + 20, top: 382, width: SB.w - 40 }}>
+      <div style={{ position: "absolute", left: SIDEBAR.x + 20, top: 382, width: SIDEBAR.w - 40 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: P.muted, textTransform: "uppercase", letterSpacing: 0.6 }}>
           Full run, total (credits = AI generation cost)
         </div>
@@ -243,8 +247,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — the problem: 125 credits on an unseen hero */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B1}
         dur={B2 - B1}
@@ -252,13 +256,13 @@ const Inner: React.FC = () => {
         plate={0.82}
         data={{
           statement: "125 credits (AI generation cost) on an unseen hero",
-          tags: ["7 images", "2 videos", "Hero (lead photo) not reviewed"],
+          tags: ["7 images", "2 videos", "Hero photo not reviewed"],
         }}
       />
 
       {/* b2 — before I got a say: no review, no refund */}
-      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
-      <MotionInsert
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
+      <MotionInsert area={STAGE_AREA}
         effect="statusFocus"
         from={B2}
         dur={B3 - B2}
@@ -274,8 +278,8 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the fix: full run stops after images, unspent */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
-      <MotionInsert
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page3" from={B3} hold={B4 - B3} />}
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B3}
         dur={B4 - B3}
@@ -287,11 +291,11 @@ const Inner: React.FC = () => {
           result: "Stops after images — unspent",
         }}
       />
-      <FillBand from={B3 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Full run" sub="one campaign's full image + video batch" />
-      <FillBand from={B3 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Stops after images — unspent" />
+      <FillBand from={B3 + 40} until={B4} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Full run" sub="one campaign's full image + video batch" />
+      <FillBand from={B3 + 55} until={B4} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Stops after images — unspent" />
 
       {/* b4 — the mechanism: video ordered after review, via Higgsfield (no public commit to show) */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="handoffExplain"
         from={B4}
         dur={B5 - B4}
@@ -306,16 +310,11 @@ const Inner: React.FC = () => {
           points: ["Owner looks at the 7 images first", "Orders via Higgsfield", "Reuses the hero frame"],
         }}
       />
-      <FillBand from={B4 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="BEFORE → NOW" />
-      <FillBand from={B4 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Orders via Higgsfield — reuses the hero frame" />
+      <FillBand from={B4 + 40} until={B5} box={{ x: 360, y: 30, w: 880, h: 68 }} text="BEFORE → NOW" />
+      <FillBand from={B4 + 55} until={B5} box={{ x: 360, y: 560, w: 880, h: 72 }} text="Orders via Higgsfield — reuses the hero frame" />
 
-      {/* b5 — the result: 12-37 vs 88-125 credits, holds to the end.
-          ratioBars is authored against the full 1920-wide stage with no idea the
-          ledger sits on top of its left ~320px; its shorter "Images only" bar
-          landed entirely behind the ledger. Shift+shrink just this effect so
-          both bars clear the ledger (x>=340) and still fit inside the frame. */}
-      <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: "translateX(280px) scale(0.82)" }}>
-        <MotionInsert
+      {/* b5 — the result: 12-37 vs 88-125 credits, holds to the end */}
+        <MotionInsert area={STAGE_AREA}
           effect="ratioBars"
           from={B5}
           dur={END - B5}
@@ -327,10 +326,8 @@ const Inner: React.FC = () => {
             a: { label: "Old full run", value: 125 },
             b: { label: "Images only", value: 37 },
             unit: "credits",
-            caption: "88–125 → 12–37 credits, video ordered separately",
           }}
         />
-      </div>
       <FillBand from={B5 + 40} box={{ x: 360, y: 30, w: 880, h: 68 }} text="Credits per full run" />
       <FillBand from={B5 + 55} box={{ x: 360, y: 560, w: 880, h: 72 }} text="88–125 → 12–37 credits — video ordered separately" />
 

@@ -67,19 +67,21 @@ export const MotionInsert: React.FC<{
   images?: string[];
   /** free rectangle beside a persistent panel; default = the whole frame */
   area?: Area;
-}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images, area }) => {
+  /** <1 shrinks the effect to fit a narrow `area` (cardCounter and funnelAbsorption need ~1700 / ~1520 stage px) */
+  zoom?: number;
+}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images, area, zoom = 1 }) => {
   const { width, height } = useVideoConfig();
   const entry = MOTION_EFFECTS[effect];
   // A feature clip is written by hand: missing data is a bug, not a quiet skip.
   if (!entry.hasData(data)) throw new Error(`MotionInsert: "${effect}" got no usable data`);
   // Feature clips are English; the digest's own host keeps "nb-NO".
   setMotionLocale("en-US");
-  const s = width / STAGE_W;
+  const s = (width / STAGE_W) * zoom;
   // Same scale as full frame (text keeps its size), smaller stage: every effect
   // lays itself out from the stage size it is told.
   const box = area ?? { x: 0, y: 0, w: width, h: height };
-  const stageW = area ? Math.round(box.w / s) : STAGE_W;
-  const stageH = area ? Math.round(box.h / s) : STAGE_H;
+  const stageW = Math.round(box.w / s);
+  const stageH = Math.round(box.h / s);
   const Component = entry.Component;
   return (
     <Sequence from={from} durationInFrames={dur} layout="none">

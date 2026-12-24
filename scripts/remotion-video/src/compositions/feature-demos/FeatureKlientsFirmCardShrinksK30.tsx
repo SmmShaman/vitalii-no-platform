@@ -54,6 +54,9 @@ const END = 935;
 
 const ACCENT = "#B4531F";
 const STAGE = "#0B1220";
+const SIDEBAR = { x: 24, y: 72, w: 300, h: 560 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 340, y: 0, w: 940, h: 650 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -103,10 +106,7 @@ const Sidebar: React.FC = () => {
 
   const punchAt = (at: number) => punchScale(sec(frame, at, fps), 0);
 
-  const X = 24;
-  const Y = 72;
-  const W = 300;
-  const H = 560;
+  const { x: X, y: Y, w: W, h: H } = SIDEBAR;
 
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
@@ -209,8 +209,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — five rows of buttons, before the firm's own data, over the feature's own page */}
-      {cut(frame, B1S, B1E) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1S} hold={B1E - B1S} />}
-      <MotionInsert
+      {cut(frame, B1S, B1E) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1S} hold={B1E - B1S} />}
+      <MotionInsert area={STAGE_AREA}
         effect="keywordCaption"
         from={B1S}
         dur={B1E - B1S}
@@ -224,8 +224,8 @@ const Inner: React.FC = () => {
       />
 
       {/* b2 — cramped on a phone, no separate touch design, over the features hub */}
-      {cut(frame, B2S, B2E) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2S} hold={B2E - B2S} />}
-      <MotionInsert
+      {cut(frame, B2S, B2E) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="hub" from={B2S} hold={B2E - B2S} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B2S}
         dur={B2E - B2S}
@@ -238,7 +238,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the risk: a critically failed frame could still reach a client letter */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="statusFocus"
         from={B3S}
         dur={B3E - B3S}
@@ -253,8 +253,8 @@ const Inner: React.FC = () => {
       />
 
       {/* b4 — rebuilt in JavaScript: one side panel, a guard that blocks the failed frame */}
-      {cut(frame, B4S, B4E) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B4S} hold={B4E - B4S} />}
-      <MotionInsert
+      {cut(frame, B4S, B4E) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page2" from={B4S} hold={B4E - B4S} />}
+      <MotionInsert area={STAGE_AREA}
         effect="handoffExplain"
         from={B4S}
         dur={B4E - B4S}

@@ -46,6 +46,8 @@ const ACCENT = "#F08A4B";
 const STAGE = "#1C1610";
 
 const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 320, y: 0, w: 960, h: 720 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -201,7 +203,7 @@ const AnalogyPanel: React.FC = () => {
                 }}
               />
             </div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: P.ink, marginTop: 12 }}>{r.label}</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: "#F3E9DC", marginTop: 12 }}>{r.label}</div>
           </div>
         );
       })}
@@ -246,16 +248,9 @@ const ResultPanel: React.FC = () => {
   ];
 
   return (
+    <>
     <div style={{ position: "absolute", left: SIDEBAR.w, top: 0, width: stageW, height: 720 }}>
       <AbsoluteFill style={{ background: `linear-gradient(135deg, ${P.bgTop}, ${P.bgBottom})` }} />
-      <LogWindow
-        lines={lines}
-        title="drive pack"
-        from={B6 + 6}
-        every={16}
-        opacity={1}
-        win={{ x: 60, y: 40, w: 840, h: 420 }}
-      />
       <div
         style={{
           position: "absolute",
@@ -293,6 +288,16 @@ const ResultPanel: React.FC = () => {
         </div>
       )}
     </div>
+    {/* outside the shifted stage, so its window is in frame coordinates like every other */}
+      <LogWindow
+        lines={lines}
+        title="drive pack"
+        from={B6 + 6}
+        every={16}
+        opacity={1}
+        win={{ x: 380, y: 40, w: 840, h: 420 }}
+      />
+    </>
   );
 };
 
@@ -301,8 +306,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE, fontFamily }}>
       {/* b1 — the human problem, over the feature's own page */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="titleTakeover"
         from={B1}
         dur={B2 - B1}
@@ -311,8 +316,8 @@ const Inner: React.FC = () => {
       />
 
       {/* b2 — the gap, page scrolled on */}
-      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
-      <MotionInsert
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="page2" from={B2} hold={B3 - B2} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B2}
         dur={B3 - B2}
@@ -320,7 +325,7 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           statement: "Stories didn't know I'd already driven past",
-          tags: ["Signal gone for miles", "Story kept talking past the stop", "No offline cache", "Dead air or stale talk"],
+          tags: ["Signal gone for miles", "Story ran past the stop", "No offline cache", "Dead air or stale talk"],
         }}
       />
 
@@ -328,8 +333,8 @@ const Inner: React.FC = () => {
       <AnalogyPanel />
 
       {/* b4 — how the fix works; the one tech name of the clip, with its gloss */}
-      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B4} hold={B5 - B4} />}
-      <MotionInsert
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="hub" from={B4} hold={B5 - B4} />}
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B4}
         dur={B5 - B4}
@@ -337,22 +342,24 @@ const Inner: React.FC = () => {
         plate={0.7}
         data={{
           steps: ["Phone nears a dead zone", "Android app pre-loads the drive pack", "Audio cached on the device"],
-          result: "Narration keeps playing offline",
-          system: "Drive pack = bundled stories + streets",
+          result: "Narration keeps playing",
+          system: "Drive pack",
         }}
       />
 
       {/* b5 — precision: the story now matches the car's own sentence boundaries */}
       {frame >= B5 && frame < B6 && (
-        <LiveBackdrop file={shotsFile} shot="hub2" from={B5} hold={B6 - B5} focus={{ x: 0.6, y: 0.4 }} />
+        <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="hub2" from={B5} hold={B6 - B5} focus={{ x: 0.6, y: 0.4 }} />
       )}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="handoffExplain"
         from={B5}
         dur={B6 - B5}
         accent={ACCENT}
         plate={0.7}
         data={{
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
           from: "Story ignores my position",
           to: "Story matches GPS to its own sentences",
           points: ["Checked every 100 meters", "Finishes the current sentence", "Stops cleanly, never overlaps"],

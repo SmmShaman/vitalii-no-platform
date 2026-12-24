@@ -71,6 +71,8 @@ const STAGE = "#1C1610";
 const PLATE = 0.88;
 
 const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 320, y: 0, w: 960, h: 720 };
 
 const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
@@ -117,7 +119,8 @@ const Sidebar: React.FC = () => {
       {active &&
         claims.map((c) =>
           c === active ? (
-            <Arrive key={c.at} at={c.at + 3} kind="wipe" box={{ x: 28, y: 222, w: 264, h: 110 }} dur={0.35}>
+            /* rise, not wipe: the wipe clips in frame coordinates and hid the claim inside this 320px column */
+            <Arrive key={c.at} at={c.at + 3} kind="rise" box={{ x: 28, y: 222, w: 264, h: 110 }}>
               <div style={{ position: "absolute", left: 28, top: 222, width: 264 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>{c.eyebrow}</div>
                 <div style={{ fontSize: 20, fontWeight: 700, color: P.ink, marginTop: 8, lineHeight: 1.3 }}>
@@ -217,8 +220,8 @@ const Inner: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: STAGE, fontFamily }}>
       {/* b1 — the human problem, over the feature's own page top */}
-      {cut(frame, B1, B2) === 1 && <LiveBackdrop file={shotsFile} shot="top" from={B1} hold={B2 - B1} />}
-      <MotionInsert
+      {cut(frame, B1, B2) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="top" from={B1} hold={B2 - B1} />}
+      <MotionInsert area={STAGE_AREA}
         effect="keywordCaption"
         from={B1}
         dur={B2 - B1}
@@ -232,8 +235,8 @@ const Inner: React.FC = () => {
       />
 
       {/* b2 — the gap, page scrolled to the problem text */}
-      {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="problem" from={B2} hold={B3 - B2} />}
-      <MotionInsert
+      {cut(frame, B2, B3) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="problem" from={B2} hold={B3 - B2} />}
+      <MotionInsert area={STAGE_AREA}
         effect="cornerTags"
         from={B2}
         dur={B3 - B2}
@@ -249,12 +252,16 @@ const Inner: React.FC = () => {
           Top wipe-in caption fills the empty band above pipelineFlow's chain AND
           restates step 1 ("Phone captures stroke"), whose card sits at x<320 and
           is hidden under Sidebar — pipelineFlow has no sidebar-offset. */}
-      {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="fix" from={B3} hold={B4 - B3} />}
+      {cut(frame, B3, B4) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="fix" from={B3} hold={B4 - B3} />}
       <Arrive at={B3 + 3} kind="wipe" box={{ x: 320, y: 40, w: 960, h: 86 }} dur={0.4}>
         <div
           style={{
-            width: "100%",
-            height: "100%",
+            position: "absolute",
+            left: 320,
+            top: 40,
+            width: 960,
+            height: 86,
+            boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -262,7 +269,7 @@ const Inner: React.FC = () => {
             color: "#fff",
             fontFamily,
             fontWeight: 800,
-            fontSize: 32,
+            fontSize: 28,
             letterSpacing: 0.2,
             textAlign: "center",
             padding: "0 32px",
@@ -271,7 +278,7 @@ const Inner: React.FC = () => {
           Phone and TV now talk directly — like a wire across the room
         </div>
       </Arrive>
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B3}
         dur={B4 - B3}
@@ -280,13 +287,13 @@ const Inner: React.FC = () => {
         data={{
           steps: ["Phone captures stroke", "WebRTC links the TV", "Canvas mirrors live"],
           result: "Phone <-> TV linked directly",
-          system: "WebRTC = direct peer link",
+          system: "WebRTC: direct link",
         }}
       />
 
       {/* b4 — the fallback: direct link hands off to a server relay */}
-      {cut(frame, B4, B5) === 1 && <LiveBackdrop file={shotsFile} shot="result" from={B4} hold={B5 - B4} />}
-      <MotionInsert
+      {cut(frame, B4, B5) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="result" from={B4} hold={B5 - B4} />}
+      <MotionInsert area={STAGE_AREA}
         effect="handoffExplain"
         from={B4}
         dur={B5 - B4}

@@ -34,7 +34,10 @@ const END = 897;
 const ACCENT = "#22D3EE";
 const STAGE = "#0B1620";
 
-const SIDEBAR_W = 320;
+const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+const SIDEBAR_W = SIDEBAR.w;
+/** Free rectangle beside the panel: everything else is laid out inside it. */
+const STAGE_AREA = { x: 320, y: 0, w: 960, h: 720 };
 
 function claimFor(frame: number): string {
   if (frame < B2) return "SNAPSHOT ONLY";
@@ -179,7 +182,7 @@ const ResultCard: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
   if (frame < B5 + 40) return null;
-  const box = { x: 760, y: 160, w: 420, h: 420 };
+  const box = { x: 360, y: 440, w: 880, h: 210 };
   return (
     <Arrive at={B5 + 40} kind="punch" box={box}>
       <div
@@ -193,10 +196,8 @@ const ResultCard: React.FC = () => {
           borderRadius: 8,
           boxShadow: "10px 10px 0 rgba(0,0,0,0.5)",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          gap: 28,
+          justifyContent: "space-evenly",
           fontFamily,
         }}
       >
@@ -204,7 +205,7 @@ const ResultCard: React.FC = () => {
           <div style={{ fontSize: 64, fontWeight: 800, color: P.ink }}>24h</div>
           <div style={{ fontSize: 18, fontWeight: 700, color: P.muted, marginTop: 4 }}>sugar history</div>
         </div>
-        <div style={{ width: 280, height: 2, background: P.border }} />
+        <div style={{ width: 2, height: 130, background: P.border }} />
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 64, fontWeight: 800, color: P.accent }}>5h</div>
           <div style={{ fontSize: 18, fontWeight: 700, color: P.muted, marginTop: 4 }}>weather ahead</div>
@@ -335,7 +336,7 @@ const Inner: React.FC = () => {
           win={STAGE_WIN}
         />
       )}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="keywordCaption"
         from={B1}
         dur={B2 - B1}
@@ -357,7 +358,7 @@ const Inner: React.FC = () => {
           win={STAGE_WIN}
         />
       )}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="titleTakeover"
         from={B2}
         dur={B3 - B2}
@@ -367,7 +368,7 @@ const Inner: React.FC = () => {
       />
 
       {/* b3 — the fix: 24h sugar line, drawn (no verified commit URL to show) */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="lineTrend"
         from={B3}
         dur={B4 - B3}
@@ -389,7 +390,7 @@ const Inner: React.FC = () => {
       <SugarNowCard />
 
       {/* b4 — the forecast strip, hour by hour */}
-      <MotionInsert
+      <MotionInsert area={STAGE_AREA}
         effect="pipelineFlow"
         from={B4}
         dur={B5 - B4}
@@ -407,7 +408,7 @@ const Inner: React.FC = () => {
           from={B5 + 4}
           every={16}
           opacity={1}
-          win={{ x: SIDEBAR_W + 40, y: 140, w: 640, h: 500 }}
+          win={{ x: SIDEBAR_W + 40, y: 60, w: 880, h: 345 }}
         />
       )}
       <ResultCard />
