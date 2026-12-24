@@ -232,8 +232,8 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.7}
         data={{
-          statement: "Same layout, now cramped on a phone",
-          tags: ["No separate touch layout", "Buttons squeeze together", "Same five rows, smaller screen"],
+          statement: "Same layout, cramped on a phone",
+          tags: ["No separate touch layout", "Buttons squeeze together", "Same five rows"],
         }}
       />
 

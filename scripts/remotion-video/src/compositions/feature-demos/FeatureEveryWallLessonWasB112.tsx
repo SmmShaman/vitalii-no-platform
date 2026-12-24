@@ -266,6 +266,8 @@ const Inner: React.FC = () => {
         }}
       />
 
+      <FillBand from={B2 + 20} until={B3} box={{ x: 320, y: 90, w: 920, h: 110 }} text="Steps 4 and 5 asked the same question again in other words" />
+
       {/* b3 — the fix: Claude's editor decides whether a step can be skipped */}
       <MotionInsert area={STAGE_AREA}
         effect="statusFocus"

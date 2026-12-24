@@ -279,6 +279,12 @@ async function recordShot(browser, spec, shot, id) {
   // Videos have no size of their own until they load; reserve 16:9 so the
   // page does not jump when a card comes into view.
   await page.addStyleTag({ content: `video { aspect-ratio: auto 16 / 9; }` }).catch(() => {});
+  // A re-shoot records the feature's own page, which by then plays the PREVIOUS
+  // render of this very clip: its big words ghost behind the new ones. Keep the
+  // box (scroll targets stay valid), hide the picture.
+  if (shot.url.split(/[?#]/)[0].toLowerCase().endsWith(`-${String(spec.id).toLowerCase()}`)) {
+    await page.addStyleTag({ content: `video { visibility: hidden !important; }` }).catch(() => {});
+  }
   const maxY = Math.max(...shot.scroll.map((k) => k[1]));
   const warmUntil = Date.now() + 45000;
   for (let y = 0; ; y = Math.min(maxY, y + spec.viewport.height)) {

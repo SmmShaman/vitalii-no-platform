@@ -28,7 +28,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
 import { fontFamily, Panel, IconCard } from "./bright-primitives";
-import { MotionInsert, LiveBackdrop, cut } from "./motion-primitives";
+import { MotionInsert, LiveBackdrop, cut, Arrive } from "./motion-primitives";
 import { LogWindow, LogLine } from "./live-primitives";
 import { tween, ease, mix, punchScale } from "../../components/effects/motion/grammar";
 import shotsFile from "./shots/b93.json";
@@ -141,6 +141,21 @@ const RESULT_LINES: LogLine[] = [
   { text: "drilling time back", tone: "accent" },
 ];
 
+/** One plain sentence under an effect that leaves the bottom band empty. */
+const Note: React.FC<{ from: number; until: number; text: string }> = ({ from, until, text }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < from || frame >= until) return null;
+  const box = { x: 360, y: 610, w: 880, h: 80 };
+  return (
+    <Arrive at={from} kind="rise" box={box}>
+      <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: P.card, border: `2px solid ${ACCENT}`, borderRadius: 6, fontFamily, fontSize: 24, fontWeight: 800, color: P.ink }}>
+        {text}
+      </div>
+    </Arrive>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -195,8 +210,9 @@ const Inner: React.FC = () => {
       )}
 
       {/* b4 — drawn: each word tracked on its own, due one shows first */}
-      <MotionInsert area={STAGE_AREA}
+      <MotionInsert area={{ ...STAGE_AREA, h: 600 }}
         effect="quadrantPositioning"
+        zoom={0.85}
         from={B4}
         dur={B5 - B4}
         accent={ACCENT}
@@ -215,14 +231,17 @@ const Inner: React.FC = () => {
         }}
       />
 
+      <Note from={B4 + 15} until={B5} text="Each word keeps its own schedule — the due one comes first" />
+
       {/* b5 — drawn: ten words per card, ending on the real result */}
       <MotionInsert area={STAGE_AREA}
         effect="targetOverrun"
         from={B5}
         dur={Math.round((END - B5) * 0.55)}
         accent={ACCENT}
-        data={{ label: "Words per vocabulary card", value: 10, target: 1, unit: "words" }}
+        data={{ label: "Words per vocabulary card", value: 10, target: 1, unit: "words", targetLabel: "Before: 1" }}
       />
+      <Note from={B5 + 15} until={B5 + Math.round((END - B5) * 0.55)} text="One vocabulary card now holds ten words" />
       {frame >= B5 + Math.round((END - B5) * 0.55) && (
         <LogWindow lines={RESULT_LINES} title="deck log" win={{ x: 360, y: 120, w: 880, h: 480 }} from={B5 + Math.round((END - B5) * 0.55)} every={16} opacity={1} fontSize={22} />
       )}

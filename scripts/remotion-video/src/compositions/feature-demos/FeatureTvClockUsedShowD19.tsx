@@ -182,7 +182,7 @@ const ResultCard: React.FC = () => {
   const frame = useCurrentFrame();
   const P = usePalette();
   if (frame < B5 + 40) return null;
-  const box = { x: 360, y: 440, w: 880, h: 210 };
+  const box = { x: 360, y: 460, w: 880, h: 210 };
   return (
     <Arrive at={B5 + 40} kind="punch" box={box}>
       <div
@@ -408,7 +408,7 @@ const Inner: React.FC = () => {
           from={B5 + 4}
           every={16}
           opacity={1}
-          win={{ x: SIDEBAR_W + 40, y: 60, w: 880, h: 345 }}
+          win={{ x: SIDEBAR_W + 40, y: 40, w: 880, h: 385 }}
         />
       )}
       <ResultCard />

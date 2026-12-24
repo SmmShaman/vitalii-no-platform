@@ -205,6 +205,8 @@ const Inner: React.FC = () => {
       />
       <FillCaption from={B3} dur={B4 - B3} y={140} chips={["Old: omlmcjulkwphhlgzojgw (paused)", "New: api.elvarika.com"]} tone="accent" />
 
+      <FillCaption from={B3} dur={B4 - B3} y={600} chips={["Same login", "Same keys", "Same sessions"]} tone="success" />
+
       {/* b4 — the security hole: drawn, invisible plumbing (the exploit path) */}
         <MotionInsert area={STAGE_AREA}
           effect="pipelineFlow"
@@ -219,7 +221,7 @@ const Inner: React.FC = () => {
           }}
         />
       <FillCaption from={B4} dur={B5 - B4} y={40} label="Signup endpoint, unchecked" chips={["New user signs up", "Client sends a role field", "Server trusted it blindly"]} tone="accent" />
-      <FillCaption from={B4} dur={B5 - B4} y={500} chips={["Self-granted admin access"]} tone="danger" />
+      <FillCaption from={B4} dur={B5 - B4} y={530} label="Any new account could make itself an admin" chips={["Self-granted admin access", "Closed by two guard triggers"]} tone="danger" />
 
       {/* b5 — the verdict: closed, one old piece dropped, the real number. Holds to the end. */}
         <MotionInsert area={STAGE_AREA}

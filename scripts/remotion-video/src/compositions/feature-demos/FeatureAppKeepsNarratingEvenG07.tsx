@@ -95,7 +95,7 @@ const Sidebar: React.FC = () => {
       {active &&
         claims.map((c) =>
           c === active ? (
-            <Arrive key={c.at} at={c.at + 3} kind="wipe" box={{ x: 28, y: 222, w: 264, h: 110 }} dur={0.35}>
+            <Arrive key={c.at} at={c.at + 3} kind="rise" box={{ x: 28, y: 222, w: 264, h: 110 }}>
               <div style={{ position: "absolute", left: 28, top: 222, width: 264 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2.2, color: P.accent }}>{c.eyebrow}</div>
                 <div style={{ fontSize: 20, fontWeight: 700, color: P.ink, marginTop: 8, lineHeight: 1.3 }}>
@@ -341,7 +341,7 @@ const Inner: React.FC = () => {
         accent={ACCENT}
         plate={0.7}
         data={{
-          steps: ["Phone nears a dead zone", "Android app pre-loads the drive pack", "Audio cached on the device"],
+          steps: ["Phone nears a dead zone", "Android app pre-loads it", "Audio cached on the device"],
           result: "Narration keeps playing",
           system: "Drive pack",
         }}

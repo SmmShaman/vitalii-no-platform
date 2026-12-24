@@ -72,7 +72,9 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
   const verdictText = `${over ? "+" : "−"}${fmtNum(Math.abs(pct))} %`;
   const gapStart = value * ppu;
   const vCenter = over ? (goalX + value * ppu) / 2 : (gapStart + goalX) / 2;
-  const goalText = `${motionLocale() === "en-US" ? "Target" : "Mål"}: ${fmtNum(target)}${unit ? " " + unit : ""}`;
+  // a small target puts the line near the left edge: the label then starts at the track, not off-frame
+  const goalLeft = goalX < 300;
+  const goalText = data.targetLabel ? clip(data.targetLabel, 24) : `${motionLocale() === "en-US" ? "Target" : "Mål"}: ${fmtNum(target)}${unit ? " " + unit : ""}`;
 
   return (
     <AbsoluteFill
@@ -126,7 +128,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
           <div
             style={{
               position: "absolute",
-              right: W - goalX - 8,
+              ...(goalLeft ? { left: 0 } : { right: W - goalX - 8 }),
               top: 0,
               fontFamily: look.mono,
               fontSize: 28,

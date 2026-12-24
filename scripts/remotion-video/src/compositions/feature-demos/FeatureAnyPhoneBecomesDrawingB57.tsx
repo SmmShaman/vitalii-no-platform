@@ -253,6 +253,19 @@ const Inner: React.FC = () => {
           restates step 1 ("Phone captures stroke"), whose card sits at x<320 and
           is hidden under Sidebar — pipelineFlow has no sidebar-offset. */}
       {cut(frame, B3, B4) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="fix" from={B3} hold={B4 - B3} />}
+      <MotionInsert area={STAGE_AREA}
+        effect="pipelineFlow"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={PLATE}
+        data={{
+          steps: ["Phone captures stroke", "WebRTC links the TV", "Canvas mirrors live"],
+          result: "Phone <-> TV linked directly",
+          system: "WebRTC: direct link",
+        }}
+      />
+
       <Arrive at={B3 + 3} kind="wipe" box={{ x: 320, y: 40, w: 960, h: 86 }} dur={0.4}>
         <div
           style={{
@@ -278,18 +291,6 @@ const Inner: React.FC = () => {
           Phone and TV now talk directly — like a wire across the room
         </div>
       </Arrive>
-      <MotionInsert area={STAGE_AREA}
-        effect="pipelineFlow"
-        from={B3}
-        dur={B4 - B3}
-        accent={ACCENT}
-        plate={PLATE}
-        data={{
-          steps: ["Phone captures stroke", "WebRTC links the TV", "Canvas mirrors live"],
-          result: "Phone <-> TV linked directly",
-          system: "WebRTC: direct link",
-        }}
-      />
 
       {/* b4 — the fallback: direct link hands off to a server relay */}
       {cut(frame, B4, B5) === 1 && <LiveBackdrop area={STAGE_AREA} file={shotsFile} shot="result" from={B4} hold={B5 - B4} />}
