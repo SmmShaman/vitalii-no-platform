@@ -301,6 +301,29 @@ const Inner: React.FC = () => {
           summary: "200 runs. Right name every time. Zero changed maths.",
         }}
       />
+      {/* CardCounter centers its sheet vertically, leaving the top ~170px of the
+          1280x720 canvas bare; a verbatim-narration headline (own beat's
+          spoken line) fills it instead of empty stage (Wave C fill fix). */}
+      {frame >= B5 && (
+        <Arrive at={B5 + 6} kind="rise" box={{ x: 80, y: 50, w: 1120, h: 80 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 80,
+              top: 50,
+              width: 1120,
+              fontFamily,
+              fontSize: 26,
+              fontWeight: 800,
+              color: "#F3E9DB",
+              textAlign: "center",
+              lineHeight: 1.3,
+            }}
+          >
+            200 test runs confirm it — the right kid's name every time, zero change to the maths
+          </div>
+        </Arrive>
+      )}
 
       <TimelineRibbon />
     </AbsoluteFill>

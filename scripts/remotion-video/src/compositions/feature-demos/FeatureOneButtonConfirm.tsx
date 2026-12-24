@@ -57,7 +57,11 @@ const Sidebar: React.FC = () => {
   const dots = [B1, B2, B3, B4, B5];
 
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 260, height: 720, fontFamily }}>
+    <>
+      {/* Arrive's wipe clip-path is computed against the full composition
+          frame (useVideoConfig), so it must be a direct child of the
+          full-frame stage — nesting it inside the 260px-wide column div
+          clips it to nothing. */}
       <Arrive at={B1 + 4} kind="wipe" box={SB} dur={0.45}>
         <div style={{ position: "absolute", left: 0, top: 0, width: SB.w, height: SB.h, background: P.card, borderRight: `2px solid ${P.border}` }} />
         <div style={{ position: "absolute", left: 26, top: 40, width: 210, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
@@ -69,6 +73,7 @@ const Sidebar: React.FC = () => {
         <div style={{ position: "absolute", left: 26, top: 104, width: 208, height: 2, background: P.border }} />
       </Arrive>
 
+      <div style={{ position: "absolute", left: 0, top: 0, width: 260, height: 720, fontFamily }}>
       {cut(frame, B1, B2) === 1 && (
         <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
           <div style={{ fontSize: 28, fontWeight: 800, color: P.danger, lineHeight: 1.15 }}>Same tap, twice</div>
@@ -114,7 +119,38 @@ const Sidebar: React.FC = () => {
           />
         ))}
       </div>
-    </div>
+      </div>
+    </>
+  );
+};
+
+/** b4/b5 fill helper — a single verbatim-text chip, entering once and holding
+ * for the rest of the beat, placed clear of the sidebar (x>=300) and clear of
+ * the catalog effect's own centered content. */
+const FillChip: React.FC<{ at: number; x: number; y: number; w: number; text: string }> = ({ at, x, y, w, text }) => {
+  const box = { x, y, w, h: 64 };
+  return (
+    <Arrive at={at} kind="rise" box={box}>
+      <div
+        style={{
+          position: "absolute",
+          left: x,
+          top: y,
+          width: w,
+          padding: "12px 18px",
+          background: "rgba(10,8,24,0.78)",
+          border: `1.5px solid ${ACCENT}`,
+          borderRadius: 4,
+          fontFamily,
+          fontSize: 15,
+          fontWeight: 700,
+          color: "#EDEBFF",
+          lineHeight: 1.3,
+        }}
+      >
+        {text}
+      </div>
+    </Arrive>
   );
 };
 
@@ -181,7 +217,12 @@ const Inner: React.FC = () => {
         }}
       />
 
-      {/* b4 — nothing was cut: the mechanism, drawn (no commit says "unchanged") */}
+      {/* b4 — nothing was cut: the mechanism, drawn (no commit says "unchanged").
+          PipelineFlow's own chain centers on the full virtual canvas (ignoring
+          the sidebar) and only reveals its results/title well into the beat;
+          two early verbatim chips (its own results[]/system fields) fill the
+          top-right and bottom bands that are otherwise bare for most of the
+          beat (Wave C fill fix). */}
       <MotionInsert
         effect="pipelineFlow"
         from={B4}
@@ -195,6 +236,13 @@ const Inner: React.FC = () => {
           system: "generate_application (checks unchanged)",
         }}
       />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <FillChip at={B4 + 10} x={760} y={90} w={420} text="generate_application (checks unchanged)" />
+          <FillChip at={B4 + 24} x={300} y={580} w={380} text="Queued for sending" />
+          <FillChip at={B4 + 38} x={740} y={580} w={380} text="Status: pending_manual" />
+        </>
+      )}
 
       {/* b5 — the result: the confirm session, then 2 taps -> 1. Drawn only,
           gate 2: never the feature page or hub as the last beat. Holds to END.
@@ -230,6 +278,18 @@ const Inner: React.FC = () => {
           unit: "taps",
         }}
       />
+      {/* RatioBars itself only draws a centered column late in the beat, and
+          the LogWindow above it only spans x300-1200/y150-450; two verbatim
+          chips (the spoken line + the payoff it proves) hold the top and
+          bottom bands for the whole beat so the stage never goes bare
+          (Wave C fill fix). */}
+      {frame >= B5 && (
+        <>
+          <FillChip at={B5 + 10} x={300} y={90} w={520} text="Confirming a job application now takes one tap instead of two" />
+          <FillChip at={B5 + 24} x={300} y={580} w={380} text="Before: 2 taps" />
+          <FillChip at={B5 + 38} x={740} y={580} w={380} text="Now: 1 tap" />
+        </>
+      )}
 
       <Sidebar />
     </AbsoluteFill>

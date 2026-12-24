@@ -55,7 +55,11 @@ const Sidebar: React.FC = () => {
   const dots = [B1, B2, B3, B4, B5];
 
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 260, height: 720, fontFamily }}>
+    <>
+      {/* Arrive's wipe clip-path is computed against the full composition
+          frame (useVideoConfig), so it must be a direct child of the
+          full-frame stage — nesting it inside the 260px-wide column div
+          clips it to nothing. */}
       <Arrive at={B1 + 4} kind="wipe" box={SB} dur={0.45}>
         <div style={{ position: "absolute", left: 0, top: 0, width: SB.w, height: SB.h, background: P.card, borderRight: `2px solid ${P.border}` }} />
         <div style={{ position: "absolute", left: 26, top: 40, width: 210, fontSize: 14, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
@@ -67,6 +71,7 @@ const Sidebar: React.FC = () => {
         <div style={{ position: "absolute", left: 26, top: 104, width: 208, height: 2, background: P.border }} />
       </Arrive>
 
+      <div style={{ position: "absolute", left: 0, top: 0, width: 260, height: 720, fontFamily }}>
       {cut(frame, B1, B2) === 1 && (
         <div style={{ position: "absolute", left: 26, top: 150, width: 210 }}>
           <div style={{ fontSize: 26, fontWeight: 800, color: P.danger, lineHeight: 1.2 }}>Three clocks, no idea about each other</div>
@@ -112,12 +117,45 @@ const Sidebar: React.FC = () => {
           />
         ))}
       </div>
-    </div>
+      </div>
+    </>
+  );
+};
+
+/** b4/b5 fill helper — a single verbatim-text chip, entering once and holding
+ * for the rest of the beat, placed clear of the sidebar (x>=300) and clear of
+ * the catalog effect's own centered/camera-panned content. */
+const FillChip: React.FC<{ at: number; x: number; y: number; w: number; text: string }> = ({ at, x, y, w, text }) => {
+  const box = { x, y, w, h: 64 };
+  return (
+    <Arrive at={at} kind="rise" box={box}>
+      <div
+        style={{
+          position: "absolute",
+          left: x,
+          top: y,
+          width: w,
+          padding: "12px 18px",
+          background: "rgba(10,8,24,0.78)",
+          border: `1.5px solid ${ACCENT}`,
+          borderRadius: 4,
+          fontFamily,
+          fontSize: 15,
+          fontWeight: 700,
+          color: "#EDEBFF",
+          lineHeight: 1.3,
+        }}
+      >
+        {text}
+      </div>
+    </Arrive>
   );
 };
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
+  const b4 = dataFor("b4") as { points: string[] };
+  const b5 = dataFor("b5") as { a: { label: string; value: number }; b: { label: string; value: number }; caption: string };
   return (
     <AbsoluteFill style={{ background: STAGE }}>
       {/* b1 — three clocks that know nothing about each other, over the feature's own page */}
@@ -128,16 +166,36 @@ const Inner: React.FC = () => {
       {cut(frame, B2, B3) === 1 && <LiveBackdrop file={shotsFile} shot="hub" from={B2} hold={B3 - B2} />}
       <MotionInsert effect="cornerTags" from={B2} dur={B3 - B2} accent={ACCENT} plate={0.7} data={dataFor("b2")} />
 
-      {/* b3 — chained into one script, once a day, over the GitHub Actions runs */}
+      {/* b3 — chained into one script, once a day, over the GitHub Actions runs.
+          Plate lowered from 0.7 so the live "actions" recording reads through
+          clearly instead of sitting almost black (Wave C fill fix). */}
       {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="actions" from={B3} hold={B4 - B3} />}
-      <MotionInsert effect="pipelineFlow" from={B3} dur={B4 - B3} accent={ACCENT} plate={0.7} data={dataFor("b3")} />
+      <MotionInsert effect="pipelineFlow" from={B3} dur={B4 - B3} accent={ACCENT} plate={0.42} data={dataFor("b3")} />
 
-      {/* b4 — one stage fails, the rest keep going. Drawn only — no commit shown */}
+      {/* b4 — one stage fails, the rest keep going. Drawn only — no commit shown.
+          HandoffExplain's own points sit far right and only appear in the back
+          half of the beat; two early verbatim chips (its own points[0]/points[2])
+          fill the otherwise-empty stage from the start (Wave C fill fix). */}
       <MotionInsert effect="handoffExplain" from={B4} dur={B5 - B4} accent={ACCENT} plate={0.6} base={STAGE} data={dataFor("b4")} />
+      {cut(frame, B4, B5) === 1 && (
+        <>
+          <FillChip at={B4 + 10} x={300} y={560} w={420} text={b4.points[0]} />
+          <FillChip at={B4 + 24} x={760} y={560} w={420} text={b4.points[2]} />
+        </>
+      )}
 
       {/* b5 — the payoff: 360 minutes down to 1. Drawn only, gate 2: never the
-          feature page or hub as the last beat. Holds at full brightness to END. */}
+          feature page or hub as the last beat. Holds at full brightness to END.
+          RatioBars itself only draws a centered column; two verbatim chips
+          (its own a/b labels) anchor the top corners so the full width reads
+          as filled, not just the middle (Wave C fill fix). */}
       <MotionInsert effect="ratioBars" from={B5} dur={END - B5} accent={ACCENT} plate={0.4} base={STAGE} data={dataFor("b5")} />
+      {frame >= B5 && (
+        <>
+          <FillChip at={B5 + 10} x={300} y={100} w={360} text={b5.a.label} />
+          <FillChip at={B5 + 24} x={900} y={580} w={330} text={b5.caption} />
+        </>
+      )}
 
       <Sidebar />
     </AbsoluteFill>
