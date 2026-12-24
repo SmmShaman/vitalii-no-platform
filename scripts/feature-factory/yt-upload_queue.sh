@@ -10,6 +10,8 @@
 #    supervised session — this runner only ships pre-approved artifacts
 #
 # queue.txt line format:  <meta_id>[|<old_video_id_to_delete_after_success>]
+#   <meta_id>|private:<old_id> or <meta_id>|unlisted:<old_id> hides the old video
+#   instead of deleting it (owner 2026-12-24); a failure never leads to a deletion
 # delete-queue.txt: one video id per line, deleted when the full-scope token exists.
 set -uo pipefail
 cd /root/feature-demos/yt
@@ -83,7 +85,13 @@ while [ $N -lt $MAX ] && [ -s "$Q" ]; do
   fi
   sed -i 1d "$Q"; N=$((N+1))
   SUMMARY+="uploaded $id -> https://youtu.be/$vid"$'\n'
-  if [ -n "$old" ]; then
+  if [[ "$old" == private:* || "$old" == unlisted:* ]]; then
+    if python3 archive_old.py "${old#*:}" "${old%%:*}" >>"$LOG" 2>&1; then
+      SUMMARY+="archived old ${old#*:} (${old%%:*})"$'\n'
+    else
+      note "archive failed $old"; SUMMARY+="archive FAILED $old (still public, nothing deleted)"$'\n'
+    fi
+  elif [ -n "$old" ]; then
     if [ "$FULL" = yes ] && python3 delete_old.py "$old" >>"$LOG" 2>&1; then
       SUMMARY+="deleted old $old"$'\n'
     else
