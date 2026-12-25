@@ -2,56 +2,65 @@
  "id": "b25",
  "voice": "en-US-Neural2-J",
  "beat_durations": {
-  "b1": 9.528,
-  "b2": 3.364,
-  "b3": 5.871,
-  "b4": 6.577,
-  "b5": 3.551
+  "b1": 6.163,
+  "b2": 5.904,
+  "b3": 3.168,
+  "b4": 4.847,
+  "b5": 5.427,
+  "b6": 3.872
  },
  "timeline": [
   {
    "beat": "b1",
-   "text": "A parent grants a quick TV pass. But it could quietly run for up to twelve hours - no automatic end, no guarantee the screen ever locked back up.",
+   "text": "I gave my son some TV time in Boytasks, our family's screen-time app, and started on the dishes.",
    "start_s": 0.5,
-   "end_s": 10.028,
+   "end_s": 6.663,
    "start_f": 15,
-   "end_f": 301
+   "end_f": 200
   },
   {
    "beat": "b2",
-   "text": "Like a parking meter that never expired after the car left.",
-   "start_s": 10.328,
-   "end_s": 13.692,
-   "start_f": 310,
-   "end_f": 411
+   "text": "He got bored and left. The TV stayed. One pass could run for up to twelve hours.",
+   "start_s": 6.963,
+   "end_s": 12.867,
+   "start_f": 209,
+   "end_f": 386
   },
   {
    "beat": "b3",
-   "text": "Now the pass hard-caps at sixty minutes, and burns instantly if the kid steps back on camera.",
-   "start_s": 13.992,
-   "end_s": 19.863,
-   "start_f": 420,
-   "end_f": 596
+   "text": "In the middle of the night I got up and switched it off.",
+   "start_s": 13.167,
+   "end_s": 16.335,
+   "start_f": 395,
+   "end_f": 490
   },
   {
    "beat": "b4",
-   "text": "A Cloudflare Workers check now fires from two signals, so the TV relocks even if one check misses it.",
-   "start_s": 20.163,
-   "end_s": 26.74,
-   "start_f": 605,
-   "end_f": 802
+   "text": "Now a pass lasts sixty minutes at most, and the TV counts them down.",
+   "start_s": 16.635,
+   "end_s": 21.482,
+   "start_f": 499,
+   "end_f": 644
   },
   {
    "beat": "b5",
-   "text": "Parent passes shrank from twelve hours to sixty minutes.",
-   "start_s": 27.04,
-   "end_s": 30.591,
-   "start_f": 811,
-   "end_f": 918
+   "text": "Same evening, same empty sofa. The minutes run out, and the TV locks itself.",
+   "start_s": 21.782,
+   "end_s": 27.209,
+   "start_f": 653,
+   "end_f": 816
+  },
+  {
+   "beat": "b6",
+   "text": "I didn't have to do a thing. I just got the sofa to myself.",
+   "start_s": 27.509,
+   "end_s": 31.381,
+   "start_f": 825,
+   "end_f": 941
   }
  ],
- "total_s": 32.091,
- "durationInFrames": 963,
- "measured_track_s": 30.648,
+ "total_s": 32.881,
+ "durationInFrames": 986,
+ "measured_track_s": 31.44,
  "track": "/root/feature-demos/vo-b25/vo-b25.mp3"
 }
