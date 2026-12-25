@@ -1,0 +1,85 @@
+{
+ "id": "j64",
+ "episode": "The Letter That Stepped Aside",
+ "product": { "name": "Jobbot Norway", "gloss": "my helper that sends out job applications" },
+ "set": "workshop",
+ "mood": "slate",
+ "time": "08:00",
+ "cast": [
+  { "id": "robot", "kind": "robot", "at": "door" },
+  { "id": "father", "kind": "man", "at": "off" }
+ ],
+ "props": [
+  { "id": "door", "kind": "door", "at": "f1", "state": { "handle": "no" } },
+  { "id": "queue", "kind": "queue", "at": "f2", "state": { "n": 4 } },
+  { "id": "box", "kind": "box", "at": "f3", "state": { "item": "letter" } },
+  { "id": "note", "kind": "letter", "at": "hand:robot", "hidden": true },
+  { "id": "clock", "kind": "clock", "at": "w2" }
+ ],
+ "beats": [
+  {
+   "beat": "b1",
+   "do": [
+    { "on": "helper", "who": "robot", "act": "wave" },
+    { "on": "letter", "act": "cam", "to": ["queue", "robot"] }
+   ]
+  },
+  {
+   "beat": "b2",
+   "do": [
+    { "on": "first", "act": "cam", "to": ["door", "robot"] },
+    { "on": "nowhere", "who": "robot", "act": "tap", "prop": "door" },
+    { "on": "working", "who": "door", "act": "rattle" }
+   ]
+  },
+  {
+   "beat": "b3",
+   "do": [
+    { "on": "tried", "who": "clock", "act": "spin", "to": "08:10" },
+    { "on": "again", "who": "robot", "act": "tap", "prop": "door" },
+    { "on": "again#2", "who": "door", "act": "rattle" },
+    { "on": "stood", "who": "queue", "act": "stuck" },
+    { "on": "waiting", "who": "robot", "act": "feel", "mood": "worried" },
+    { "on": "behind", "act": "cam", "to": ["queue", "robot"] }
+   ]
+  },
+  {
+   "beat": "b4",
+   "do": [
+    { "on": "hours", "who": "clock", "act": "spin", "to": "08:00" },
+    { "on": "stuck", "who": "queue", "act": "advance", "n": 1 },
+    { "on": "steps", "who": "robot", "act": "walk", "to": "box" },
+    { "on": "out", "who": "note", "act": "appear" },
+    { "on": "note", "who": "note", "act": "write", "lines": 2 },
+    { "on": "why", "who": "box", "act": "fill", "to": 1 }
+   ]
+  },
+  {
+   "beat": "b5",
+   "do": [
+    { "t": 0, "act": "rewind", "keep": [] },
+    { "t": 0.26, "act": "cam", "to": ["door", "queue", "robot"] },
+    { "t": 0.32, "who": "robot", "act": "tap", "prop": "door" },
+    { "t": 0.40, "who": "door", "act": "rattle" },
+    { "t": 0.48, "who": "clock", "act": "spin", "to": "08:00" },
+    { "t": 0.56, "who": "queue", "act": "advance", "n": 1 },
+    { "t": 0.62, "who": "robot", "act": "walk", "to": "box", "pace": "fast" },
+    { "t": 0.70, "who": "note", "act": "appear" },
+    { "t": 0.74, "who": "note", "act": "write", "lines": 2 },
+    { "t": 0.80, "who": "box", "act": "fill", "to": 1 },
+    { "t": 0.76, "who": "door", "act": "open" },
+    { "t": 0.78, "who": "queue", "act": "advance", "n": 3 }
+   ]
+  },
+  {
+   "beat": "b6",
+   "do": [
+    { "on": "Nothing", "who": "father", "act": "enter", "from": "right", "to": "box", "pace": "fast" },
+    { "on": "pick", "who": "robot", "act": "give", "to": "father", "prop": "note" },
+    { "on": "finish", "who": "father", "act": "read" },
+    { "on": "it", "act": "cam", "to": ["father", "robot", "box"] },
+    { "on": "hand", "who": "robot", "act": "wave" }
+   ]
+  }
+ ]
+}

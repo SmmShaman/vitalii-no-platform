@@ -1493,7 +1493,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureStaleSweep"
         component={FeatureStaleSweep}
-        durationInFrames={450}
+        durationInFrames={1078}
         fps={30}
         width={1280}
         height={720}
