@@ -29,6 +29,14 @@ Run by feature-factory.timer. Safe to run by hand: it takes a lock and it
 refuses to start when the shelf is already deep. `--plan` prints tonight's
 picks and the verified URLs and exits without waking anyone.
 
+EPISODES (owner 2026-12-25): "first the scenario, then the picture; every
+feature is one episode of a big series". A new clip starts with wave S
+(story-<id>.json, checked by tools/check-story.cjs and by a script editor in a
+fresh conversation); the narration is taken FROM the scenario, and wave B stages
+it as acts of people and things (shots/<id>.stage.json, stage-kit.tsx). A silent
+viewer must be able to retell the clip without sound before anyone else sees it.
+`--story=a,b,c` writes scenarios only. Prompts descend from explainer-video/prompts.
+
 LIVE UI (owner rule 2026-09-06): a UI beat plays a recording of the real
 product, not a drawn mockup. The agent writes shots/<id>.json next to the
 composition; the GitHub runner records those pages before rendering. A feature
@@ -756,6 +764,174 @@ def scene_ok(fid):
     return r.stdout.strip().splitlines()[:20] or [f"check-scene did not run: {r.stderr.strip()[-300:]}"]
 
 
+# ── episodes (owner 2026-12-25) ─────────────────────────────────────────
+# scenario -> narration -> stage. The old order was narration (a retold article)
+# -> pictures for it, which can only ever give an illustrated article.
+STORY_ROUNDS = 3
+WAVE_S_TIMEOUT = 25 * 60
+HOLD = "/root/feature-demos/hold.json"
+TTS_ENV = "/root/feature-demos/tts.env"
+
+
+def story_path(fid):
+    return f"{VO_DIR}/story-{fid}.json"
+
+
+def stage_path(fid):
+    return f"{SHOTS_DIR}/{fid}.stage.json"
+
+
+def is_stage(fid):
+    return os.path.exists(stage_path(fid))
+
+
+def load_story(fid):
+    try:
+        d = json.load(open(story_path(fid), encoding="utf-8"))
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def load_tts_env():
+    """systemd gives the service GOOGLE_TTS_KEY through a drop-in; a run started
+    by hand has to read the same file or it cannot speak a new narration."""
+    if os.environ.get("GOOGLE_TTS_KEY"):
+        return
+    try:
+        for line in open(TTS_ENV, encoding="utf-8"):
+            k, sep, v = line.strip().partition("=")
+            if sep and not k.startswith("#"):
+                os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+    except OSError:
+        pass
+
+
+def load_hold():
+    """Features whose clip was made only for the owner to look at. Their files are
+    in git, which is exactly what `stranded` looks for: without this list the next
+    night would publish them unasked. Remove an id to let it go out."""
+    try:
+        return json.load(open(HOLD))
+    except (OSError, ValueError):
+        return {}
+
+
+def hold(fid, why):
+    h = load_hold()
+    h.setdefault(fid, {"why": why, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    json.dump(h, open(HOLD, "w"), indent=1, ensure_ascii=False)
+
+
+def write_facts(p):
+    """The feature text, for the scenario's quotes: one file the agent and the
+    checker both read. Asked for as JSON because the texts contain '|' and newlines."""
+    row = json.loads(psql("SELECT row_to_json(t) FROM (SELECT title_en, short_description_en, "
+                          "problem_en, solution_en, result_en FROM features WHERE feature_id = "
+                          f"'{p['id']}') t;"))
+    path = f"{MARKER_DIR}/facts-{p['id']}.json"
+    json.dump({"id": p["id"], "product": p.get("name"), "about": p.get("desc"), "text": row},
+              open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    run(f"chown stuar:stuar {shlex.quote(path)}", check=False)
+    return row
+
+
+def told_images(fid):
+    """Pictures and plots that earlier episodes own, newest last."""
+    rows = []
+    for f in sorted(glob.glob(f"{VO_DIR}/story-*.json"), key=os.path.getmtime):
+        other = os.path.basename(f)[6:-5]
+        d = load_story(other)
+        if other != fid and d:
+            rows.append(f"- {other} ({(d.get('product') or {}).get('name')}): \"{d.get('episode')}\" — "
+                        f"{(d.get('image') or {}).get('object')}; {str(d.get('logline'))[:110]}")
+    return "\n".join(rows[-40:]) or "- (none yet, this is the first episode)"
+
+
+def story_ok(fid):
+    try:
+        r = subprocess.run(["sudo", "-u", "stuar", "node", "tools/check-story.cjs", fid],
+                           cwd=RVID, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return [f"check-story did not run: {exc!r}"]
+    if r.returncode == 0:
+        return []
+    return r.stdout.strip().splitlines()[:20] or [f"check-story did not run: {r.stderr.strip()[-300:]}"]
+
+
+def json_marker(path):
+    """The JSON object an agent wrote into its marker file, prose around it or not."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r"\{.*\}", text, flags=re.S)
+    try:
+        d = json.loads(m.group(0)) if m else None
+    except ValueError:
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def wave_s(p, stamp):
+    """Scenario of one episode: writer -> check -> script editor -> fix. True when
+    both the check and the editor are satisfied; the clip is not made otherwise."""
+    fid = p["id"]
+    text = write_facts(p)
+    facts = "\n".join(f"**{k[:-3].replace('_', ' ')}**: {v}" for k, v in text.items() if v)
+    notes = None
+    for rnd in range(1, STORY_ROUNDS + 1):
+        mark = f"{MARKER_DIR}/waveS{rnd}-{stamp}-{fid}.done"
+        fresh_session(f"wave S{rnd} {fid}")
+        brief = WAVE_S_PROMPT.format(fid=fid, rvid=CONTAINER_RVID, facts=facts, told=told_images(fid),
+                                     product=f"{p.get('name') or p.get('project')} — {(p.get('desc') or '')[:300]}",
+                                     marker=to_container(mark))
+        if notes:
+            brief += WAVE_S_FIX.format(notes="\n".join(f"- {n}" for n in notes))
+        wake(brief, f"ws{rnd}")
+        if not wait_for(mark, WAVE_S_TIMEOUT, f"wave S{rnd} {fid}"):
+            return False
+        notes = story_ok(fid)
+        if notes:
+            log(f"{fid}: scenario check — " + "; ".join(notes)[:900])
+            continue
+        mark = f"{MARKER_DIR}/waveSE{rnd}-{stamp}-{fid}.done"
+        fresh_session(f"script editor {rnd} {fid}")
+        story = {k: v for k, v in load_story(fid).items() if k != "staging"} | {"staging": load_story(fid).get("staging")}
+        wake(STORY_EDITOR_PROMPT.format(story=json.dumps(story, ensure_ascii=False, indent=1), facts=facts,
+                                        told=told_images(fid), marker=to_container(mark)), f"se{rnd}")
+        if not wait_for(mark, WAVE_S_TIMEOUT, f"script editor {rnd} {fid}"):
+            return False
+        v = json_marker(mark)
+        if v is None:
+            log(f"{fid}: the script editor left no verdict")
+            return False
+        notes = [str(x) for x in v.get("blocking") or [] if str(x).strip()]
+        log(f"{fid}: script editor round {rnd}: retell = {str(v.get('retell'))[:220]!r}"
+            + (f"; BLOCKING {len(notes)}: " + " | ".join(notes)[:900] if notes else "; approved"))
+        if not notes:
+            return True
+    return False
+
+
+def narration_from_story(fid):
+    """beats-<id>.json is the scenario's `voice` lines and nothing else. A changed
+    narration drops the old measurement: the windows belong to other words."""
+    beats = [[b["beat"], b["voice"].strip()] for b in load_story(fid)["beats"]]
+    path, vo = f"{VO_DIR}/beats-{fid}.json", f"{VO_DIR}/vo-{fid}.json"
+    try:
+        same = json.load(open(path))["beats"] == beats
+    except (OSError, ValueError, KeyError):
+        same = False
+    if same:
+        return
+    json.dump({"id": fid, "voice": "en-US-AndrewNeural", "beats": beats}, open(path, "w", encoding="utf-8"),
+              indent=1, ensure_ascii=False)
+    if os.path.exists(vo):
+        os.remove(vo)
+    run(f"chown stuar:stuar {shlex.quote(path)}", check=False)
+
+
 # ── the layout audit (2026-12-25) ───────────────────────────────────────
 # tools/audit-layout.cjs opens the clip in a browser on the GitHub runner and
 # reports text that is covered, cut, tiny, pale or foreign. It judges every
@@ -1476,6 +1652,7 @@ def main():
             log("stale lock from a dead run — removing it")
             os.remove(LOCK)
     open(LOCK, "w").write(str(os.getpid()))
+    load_tts_env()
     try:
         # --viewer=<id> --mp4=<path>: run only the blind viewer on a finished
         # clip (a test of the gate, or a second opinion on a published clip).
@@ -1536,14 +1713,21 @@ def main():
         # rendered and kept under COMPARE_DIR, R2 and the DB untouched.
         only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")), None)
         no_publish = "--no-publish" in sys.argv
-        if only:
+        story_only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--story=")), None)
+        held = set(load_hold())
+        if held:
+            log(f"on hold for the owner: {sorted(held)}")
+        stranded -= held
+        if story_only:
+            chosen, stranded = [r for r in rows if r[0] in story_only], set()
+        elif only:
             chosen = [r for r in rows if r[0] == only]
             stranded = set()
             if not chosen:
                 log(f"--only={only}: no published feature with that id")
                 return 1
         else:
-            chosen = choose(rows, voiced, live, runway, stranded)
+            chosen = choose([r for r in rows if r[0] not in held], voiced, live, runway, stranded)
         log(f"voiced: {len(voiced)}, live: {len(live)}, published: {len(rows)}, "
             f"stranded: {sorted(stranded)}; picking {len(chosen)}")
         picks = []
@@ -1588,6 +1772,19 @@ def main():
             return 0
 
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+        if story_only:
+            good = []
+            for p in picks:
+                if wave_s(p, stamp):
+                    good.append(p["id"])
+                elif os.path.exists(story_path(p["id"])):
+                    os.rename(story_path(p["id"]), f"{MARKER_DIR}/story-{p['id']}-rejected-{stamp}.json")
+            git("add -A scripts/remotion-video/vo-scripts/feature-vo")
+            git('-c user.name="feature-factory" -c user.email="factory@vitalii.no" '
+                'commit -q -m "feat(feature-story): scenarios" || true')
+            push()
+            log(f"--story: approved {good or 'none'} of {[p['id'] for p in picks]}")
+            return 0
         mark_a = f"{MARKER_DIR}/waveA-{stamp}.done"
 
         # ── wave A: the narration (new features only; a re-shoot keeps its voice)
@@ -2047,6 +2244,89 @@ def main():
         except OSError:
             pass
 
+
+WAVE_S_PROMPT = """FEATURE CLIP FACTORY — WAVE S: write the scenario of one episode.
+
+Work in `{rvid}` — that is where this repo is mounted for you; host paths do not
+exist in your container. Read `skills/feature-story/SKILL.md` in full first. It is
+all you need: do not open other clips, the docs or the code.
+
+Feature **{fid}**. Product: {product}
+
+The feature text. It is your only source of facts and NOT your script:
+
+{facts}
+
+Episodes that already exist. Their pictures and plots are taken:
+{told}
+
+Think first: write down for yourself three different situations in which a person
+would run into this problem, each with its own central picture, and take the one a
+stranger would retell to a friend at dinner. Not the first one: that is usually the
+feature text with a person added.
+
+Write `vo-scripts/feature-vo/story-{fid}.json` and run
+`node tools/check-story.cjs {fid}` until it prints nothing. Then read your `see`
+lines alone, without the `voice`: is it a story? If not, it is still an article.
+
+If `vo-scripts/feature-vo/meta-{fid}.json` does not exist, write it too, in the exact
+shape of `meta-p20.json`: `id`, `file` (`yt-feature-{fid}.mp4`), `title` (≤70
+characters, ends `| vitalii.no`), `description` (the human problem, what was built,
+the numbers, then the links block with this feature's slug), `tags` (10-12 lowercase
+phrases). Never put < or > in the title or description.
+
+Do not touch other files, do not commit. Write the marker file `{marker}` with the
+two situations you rejected and why, and stop.
+"""
+
+WAVE_S_FIX = """
+
+**SECOND LOOK.** Your scenario exists and was sent back. Notes, all to be solved:
+{notes}
+If a note says the story is a retold article or an episode seen before, do not patch
+it: take another situation. Otherwise change only what the notes name.
+"""
+
+STORY_EDITOR_PROMPT = """You are the script editor of a series of short films (30-40 seconds each) about a
+father who builds small systems for his family and his work. Everything you need is in
+this message; do not open files, do not use the web. You did not write this scenario
+and you do not owe its author anything.
+
+The scenario:
+```json
+{story}
+```
+
+The source text its facts must come from:
+
+{facts}
+
+Earlier episodes:
+{told}
+
+Read only the `see` lines first, as if the sound were off. In `retell`, tell the story
+in two sentences from those lines alone. Then look for these defects, and ONLY these:
+
+1. **Not a story**: nobody wants anything, or the `see` lines alone do not tell what
+   went wrong, what changed and how it ended.
+2. **A retold article**: a beat explains a mechanism instead of something happening to
+   somebody; `voice` lists properties of the system.
+3. **The replay is not the same situation** as the opening (other place, person, wish).
+4. **Wrong facts**: something about the product that the source text does not say, two
+   cases of the source merged into one, a trigger or a number renamed, a claimed effect
+   on people presented as a result. Invented staging that is declared is fine.
+5. **Cannot be staged**: a beat needs crowds, reading, or more than about three things
+   happening one after another in its few seconds.
+6. **Seen before**: same picture or same plot as an earlier episode.
+7. **Unkind or unsafe**: somebody is mocked or punished; a real child is identifiable;
+   medical readings or advice.
+8. **Unclear product**: after the first beat a stranger does not know what the product is.
+
+Write to the file `{marker}` this JSON and nothing else:
+{{"retell": "<two sentences>", "blocking": ["bN: <defect number>: <what exactly> — <what would solve it>"]}}
+An empty list means it goes into production tonight. Block what would really spoil the
+film; do not invent notes to look useful, and do not ask for taste changes. Then stop.
+"""
 
 WAVE_A_PROMPT = """FEATURE CLIP FACTORY — WAVE A: write the narration only.
 
