@@ -8,7 +8,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, tween, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, tween, useMotionConfig, fit } from "./grammar";
 
 const BUILD = 2.4;
 
@@ -127,7 +127,7 @@ export const QuoteMarker: React.FC<{
             textAlign: "right",
             fontFamily: look.font,
             fontWeight: 650 as number,
-            fontSize: isVertical ? 28 : 30,
+            fontSize: fit(source, 60, isVertical ? 28 : 30),
             letterSpacing: "0.04em",
             color: look.muted,
             opacity: srcP,

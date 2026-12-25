@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, punchScale, tween, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, punchScale, tween, useMotionConfig, isEnglish, word, fit, onAccent } from "./grammar";
 
 const BUILD = 4.3;
 
@@ -35,9 +35,11 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
   const isV = height > width;
 
   // geometry (world coordinates == screen coordinates before the camera move)
-  const pw = isV ? width - look.safeX * 2 : 620;
+  // English beside a side panel: both cards must fit the stage before the camera moves
+  const narrow = isEnglish() && !isV && width < 1800;
+  const pw = isV ? width - look.safeX * 2 : narrow ? Math.min(620, (width - look.safeX * 2 - 120) / 2) : 620;
   const ph = isV ? 340 : 480;
-  const gap = isV ? 170 : 200;
+  const gap = isV ? 170 : narrow ? 120 : 200;
   const oldX = look.safeX;
   const oldY = isV ? 150 : (height - ph) / 2;
   const newX = isV ? look.safeX : oldX + pw + gap;
@@ -65,7 +67,8 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
     ? `M${ax1} ${ay1} L${ax2} ${ay2} M${ax2 - hs} ${ay2 - hs} L${ax2} ${ay2} L${ax2 + hs} ${ay2 - hs}`
     : `M${ax1} ${ay1} L${ax2} ${ay2} M${ax2 - hs} ${ay2 - hs} L${ax2} ${ay2} L${ax2 - hs} ${ay2 + hs}`;
 
-  const titleSize = (s: string) => (isV ? (s.length > 22 ? 56 : 68) : s.length > 22 ? 50 : 62);
+  const titleSize = (s: string) => fit(s, 40, isV ? (s.length > 22 ? 56 : 68) : s.length > 22 ? 50 : 62);
+  const en = isEnglish();
 
   // points block, world coordinates beside / below the new state
   const ptX = isV ? look.safeX : newX + pw + 72;
@@ -88,7 +91,7 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
         flexDirection: "column",
         justifyContent: "space-between",
         background: isNew ? accentColor : look.surface,
-        color: isNew ? "#0a0a0a" : look.ink,
+        color: isNew ? onAccent(accentColor) : look.ink,
         borderRadius: look.radius,
         boxShadow: look.shadowHard,
         opacity: op,
@@ -96,7 +99,7 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
         transformOrigin: "50% 50%",
       }}
     >
-      <div style={{ fontFamily: look.mono, fontSize: 26, letterSpacing: "0.08em", opacity: 0.7 }}>{label}</div>
+      <div style={{ fontFamily: look.mono, fontSize: 26, letterSpacing: "0.08em", opacity: en ? 1 : 0.7 }}>{label}</div>
       <div
         style={{
           fontFamily: look.font,
@@ -117,7 +120,7 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, transform: `translate(${camX}px, ${camY}px)` }}>
-        {paper(clip(data?.fromLabel, 12) || "FØR", from, false, oldX, oldY, 1, oldP, (1 - oldP) * -25)}
+        {paper(clip(data?.fromLabel, 12) || word("beforeCaps"), from, false, oldX, oldY, 1, oldP, (1 - oldP) * -25)}
         <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
           <path
             d={arrowPath}
@@ -132,7 +135,7 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
             opacity={lineP > 0 ? 1 : 0}
           />
         </svg>
-        {paper(clip(data?.toLabel, 12) || "NÅ", to, true, newX, newY, newScale, newVis, 0)}
+        {paper(clip(data?.toLabel, 12) || word("nowCaps"), to, true, newX, newY, newScale, newVis, 0)}
         {points.map((p, i) => {
           const s = 2.95 + i * 0.34;
           const a = tween(t, s, 0.32, ease.power3Out);
@@ -161,7 +164,7 @@ export const HandoffExplain: React.FC<{ data: Record<string, unknown>; accentCol
                 style={{
                   fontFamily: look.font,
                   fontWeight: 600,
-                  fontSize: isV ? 42 : 40,
+                  fontSize: fit(p, 56, isV ? 42 : 40),
                   lineHeight: 1.14,
                   letterSpacing: look.tracking.body,
                   color: look.ink,

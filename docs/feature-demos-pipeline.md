@@ -21,6 +21,20 @@ clips. The pilot (v06, v12, j59 — 2026-08-11) proved the flow; follow it exact
    framed callouts (not subtitles), commercial benefit-led voiceover,
    loop-friendly silent site version.
 
+## New clips are drawn by the scene kit (owner, 2026-12-25)
+
+The agent writes CONTENT only: `shots/<id>.scene.json` (what each beat shows) plus
+`shots/<id>.json` (recordings). `scene-kit.tsx` owns every position, size, colour and time, and
+the factory generates the composition and its `Root.tsx` entry. Before a render
+`node tools/check-scene.cjs <id>` rejects text that will not fit; after it, on the GitHub runner,
+`tools/audit-layout.cjs` measures the picture (text covered, cut, tiny, pale, foreign) and a
+publishing render stops before R2 when it finds something. A blind viewer's `blocking` list
+(covered or cut words, a foreign word, a wrong number, a glitch) keeps a clip home whatever its
+score. The one brief is `scripts/remotion-video/skills/feature-motion/SKILL.md`. Clips made
+before this date stay hand-placed `.tsx` files; they get the audit, not the kit.
+
+The templates, archetypes and hand-placing rules further down are for the older clips only.
+
 ## UI beats play the real product (owner rule, 2026-09-06)
 
 A beat about the interface no longer shows a drawn mockup: it plays a recording of the

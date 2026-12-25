@@ -2,6 +2,9 @@
 
 Work dir: C:\Users\stuar\Projects\vitalii_claude-code-in-browser\scripts\remotion-video
 
+> **2026-12-25 — for OLD hand-placed clips only.** A new clip is written as
+> `shots/<id>.scene.json` by `skills/feature-motion/SKILL.md`; the scene kit draws it.
+
 > **2026-08-30 — ART DIRECTION IS NO LONGER FIXED.** Until today every clip copied
 > the composition, rhythm and palette of one reference file, so 35 different stories
 > looked like one video. From now on the STORY LOGIC stays fixed (problem → solution →

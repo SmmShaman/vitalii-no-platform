@@ -29,7 +29,7 @@
  * effect a sentence gets.
  */
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOTION_EFFECTS, type MotionEffectType } from "../../components/effects/motion";
 import {
   MotionStageContext,
@@ -69,8 +69,16 @@ export const MotionInsert: React.FC<{
   area?: Area;
   /** <1 shrinks the effect to fit a narrow `area` (cardCounter and funnelAbsorption need ~1700 / ~1520 stage px) */
   zoom?: number;
-}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images, area, zoom = 1 }) => {
-  const { width, height } = useVideoConfig();
+  /**
+   * Seconds the effect may take to land its last element, and its own natural build
+   * time. The effect is sped up, or slowed to at most 0.55×, to land exactly then, so it
+   * keeps building through a long beat instead of freezing after three seconds.
+   * Without it the effect runs on its own clock (all clips before 2026-12-25).
+   */
+  land?: { at: number; build: number };
+}> = ({ effect, data, from, dur, accent, plate = PLATE, base, images, area, zoom = 1, land }) => {
+  const { width, height, fps } = useVideoConfig();
+  const frame = useCurrentFrame();
   const entry = MOTION_EFFECTS[effect];
   // A feature clip is written by hand: missing data is a bug, not a quiet skip.
   if (!entry.hasData(data)) throw new Error(`MotionInsert: "${effect}" got no usable data`);
@@ -83,6 +91,10 @@ export const MotionInsert: React.FC<{
   const stageW = Math.round(box.w / s);
   const stageH = Math.round(box.h / s);
   const Component = entry.Component;
+  // `pace` inside the effect only ever speeds up (its hold is 1.2 s); slower is a frozen, remapped frame.
+  const stageDur = land ? Math.min(dur, Math.round((land.at + 1.2) * fps)) : dur;
+  const slow = land ? Math.min(1, Math.max(0.55, land.build / land.at)) : 1;
+  const inner = <Component data={data} accentColor={accent} images={images} />;
   return (
     <Sequence from={from} durationInFrames={dur} layout="none">
       <div style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h, overflow: "hidden", background: base }}>
@@ -98,8 +110,8 @@ export const MotionInsert: React.FC<{
             transformOrigin: "0 0",
           }}
         >
-          <MotionStageContext.Provider value={{ width: stageW, height: stageH, durationInFrames: dur }}>
-            <Component data={data} accentColor={accent} images={images} />
+          <MotionStageContext.Provider value={{ width: stageW, height: stageH, durationInFrames: stageDur }}>
+            {slow < 1 ? <Freeze frame={Math.max(0, frame - from) * slow}>{inner}</Freeze> : inner}
           </MotionStageContext.Provider>
         </div>
       </div>

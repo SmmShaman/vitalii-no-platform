@@ -51,6 +51,12 @@ on:
         default: 'true'
         type: choice
         options: ['true', 'false']
+      audit:
+        description: 'enforce = a clip with unreadable text is not published; report = only say so'
+        required: false
+        default: 'enforce'
+        type: choice
+        options: ['enforce', 'report']
   repository_dispatch:
     types: [feature-clip-render]
 
@@ -155,6 +161,7 @@ jobs:
       FEATURE_ID: ${{ github.event.inputs.feature_id || github.event.client_payload.feature_id }}
       COMPOSITION: ${{ github.event.inputs.composition || github.event.client_payload.composition }}
       DO_UPLOAD: ${{ github.event.inputs.upload || github.event.client_payload.upload || 'true' }}
+      AUDIT_MODE: ${{ github.event.inputs.audit || github.event.client_payload.audit || 'enforce' }}
       R2_BUCKET: news-images
       R2_PUBLIC_BASE: https://pub-612755c33acf4a878ca21c80dcd5cbe8.r2.dev
 
@@ -192,6 +199,8 @@ jobs:
           set -euo pipefail
           SPEC="src/compositions/feature-demos/shots/${FEATURE_ID}.json"
           if [ ! -f "$SPEC" ]; then echo "no $SPEC — a drawn clip, nothing to record"; exit 0; fi
+          N=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1])).get('shots') or []))" "$SPEC")
+          if [ "$N" = "0" ]; then echo "$SPEC lists no shots — nothing to record"; exit 0; fi
           npm install --no-save --no-audit --no-fund playwright@1.61.1
           npx playwright install --with-deps chromium
           node tools/record-ui.cjs "$FEATURE_ID"
@@ -265,6 +274,28 @@ jobs:
           done
           echo "::error::render failed three times"; exit 1
 
+      # ── Layout audit ───────────────────────────────────────────────────────
+      # Owner 2026-12-25: opens the clip in the browser and looks for text a
+      # viewer cannot read — covered, cut, tiny, pale, foreign. A review render
+      # (upload=false) only reports; a publishing one stops before R2.
+      - name: Audit the layout
+        working-directory: ./scripts/remotion-video
+        run: |
+          set -uo pipefail
+          OUT="${{ github.workspace }}/audit-${FEATURE_ID}.json"
+          rm -f "$OUT"
+          timeout 420 node tools/audit-layout.cjs --comp "$COMPOSITION" --id "$FEATURE_ID" --out "$OUT"
+          RC=$?
+          if [ "$RC" -eq 0 ]; then exit 0; fi
+          if [ "$DO_UPLOAD" != "true" ]; then
+            echo "::warning::layout audit exit $RC — this render is for review, not published"; exit 0
+          fi
+          if [ "$AUDIT_MODE" = "report" ]; then
+            echo "::warning::layout audit exit $RC — publishing anyway (audit=report)"; exit 0
+          fi
+          echo "::error::layout audit exit $RC — text a viewer cannot read, or the audit did not run; not published"
+          exit 1
+
       - name: Mux voice onto picture
         run: |
           set -euo pipefail
@@ -337,6 +368,7 @@ jobs:
             ${{ github.workspace }}/feature-${{ env.FEATURE_ID }}.mp4
             ${{ github.workspace }}/contact-${{ env.FEATURE_ID }}.jpg
             ${{ github.workspace }}/vo-measured.json
+            ${{ github.workspace }}/audit-${{ env.FEATURE_ID }}.json
           retention-days: 14
 
       # ── Publish ────────────────────────────────────────────────────────────

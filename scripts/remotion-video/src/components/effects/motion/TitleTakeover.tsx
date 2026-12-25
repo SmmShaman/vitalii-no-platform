@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, pace, punchScale, tween, wipeLR, useMotionConfig } from "./grammar";
+import { clip, ease, look, pace, punchScale, tween, wipeLR, useMotionConfig, isEnglish, fit } from "./grammar";
 
 const BUILD = 1.1;
 const CONDENSE = 0.86; // horizontal squeeze that gives Inter a display-condensed look
@@ -52,7 +52,7 @@ export const TitleTakeover: React.FC<{
   const maxSize = height * 0.3;
   let lines = [title];
   let fontSize = Math.min(targetW / (title.length * glyph), maxSize);
-  if (isVertical && fontSize < 120 && words.length > 1) {
+  if ((isVertical ? fontSize < 120 : isEnglish() && fontSize < 110) && words.length > 1) {
     lines = splitTwo(words);
     const longest = Math.max(...lines.map((l) => l.length));
     fontSize = Math.min(targetW / (longest * glyph), maxSize);
@@ -94,7 +94,7 @@ export const TitleTakeover: React.FC<{
               marginTop: fontSize * 0.1,
               fontFamily: look.font,
               fontWeight: 500,
-              fontSize: isVertical ? 36 : 43,
+              fontSize: fit(kicker, 60, isVertical ? 36 : 43),
               letterSpacing: look.tracking.body,
               textAlign: "right",
               color: look.ink,

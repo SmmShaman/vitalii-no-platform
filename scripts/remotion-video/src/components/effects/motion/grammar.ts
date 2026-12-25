@@ -40,6 +40,49 @@ export const setMotionLocale = (locale: string) => {
   numLocale = locale;
 };
 export const motionLocale = () => numLocale;
+/** True for English hosts. Call during render only: the locale is set by the host while rendering. */
+export const isEnglish = () => numLocale === "en-US";
+
+/** Built-in words that can reach the screen: [nb-NO, en-US]. An empty English word means "show nothing". */
+const WORDS = {
+  total: ["Totalt", "Total"],
+  items: ["poster", ""],
+  process: ["Prosessen", ""],
+  before: ["Før", "Before"],
+  now: ["Nå", "Now"],
+  beforeCaps: ["FØR", "BEFORE"],
+  nowCaps: ["NÅ", "NOW"],
+  other: ["Andre", "Other"],
+  ofWhole: ["100 % av helheten", "100% of the whole"],
+  target: ["Mål", "Target"],
+} as const;
+export const word = (key: keyof typeof WORDS): string => WORDS[key][isEnglish() ? 1 : 0];
+/** Percent suffix: Norwegian puts a space before the sign, English does not. */
+export const pctSign = () => (isEnglish() ? "%" : " %");
+
+/**
+ * English path only: shrink `size` in proportion when a text is longer than the `n` characters the layout
+ * was authored for (never below 0.7 of `size`, nor below 24 px). Norwegian gets `size` back untouched.
+ */
+export function fit(text: string | string[], n: number, size: number): number {
+  if (!isEnglish()) return size;
+  const len = Array.isArray(text) ? Math.max(0, ...text.map((x) => x.length)) : text.length;
+  if (len <= n) return size;
+  return Math.max(Math.min(size, 24), size * Math.max(0.7, n / len));
+}
+
+/** Dark or white text for a solid accent fill, whichever reads better (Norwegian keeps its dark ink). */
+export function onAccent(accent: string, dark = "#0a0a0a"): string {
+  if (!isEnglish()) return dark;
+  const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim());
+  if (!m) return dark;
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (lum + 0.05) / 0.055 >= 1.05 / (lum + 0.05) ? dark : "#FFFFFF";
+}
 
 // ── Easings (t in 0..1) ──
 export const ease = {
@@ -106,10 +149,13 @@ export function num(v: unknown): number {
   return parseFloat(String(v ?? "").replace(/[^0-9.,-]/g, "").replace(",", "."));
 }
 
-/** Truncate a label to `n` characters with an ellipsis. */
+/**
+ * Truncate a label to `n` characters with an ellipsis (digest only). English text is never cut: the
+ * effect shrinks it with `fit` and the clip validator enforces the maximum length before render.
+ */
 export function clip(s: unknown, n = 28): string {
   const str = String(s ?? "").trim();
-  return str.length > n ? str.slice(0, n - 1).trimEnd() + "…" : str;
+  return !isEnglish() && str.length > n ? str.slice(0, n - 1).trimEnd() + "…" : str;
 }
 
 /**

@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, mix, punchScale, wipeLR, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, mix, punchScale, wipeLR, clip, look, useMotionConfig, isEnglish, word, fit, onAccent } from "./grammar";
 
 function parseSteps(data: Record<string, unknown>): string[] {
   const raw = Array.isArray(data?.steps) ? (data.steps as unknown[]) : [];
@@ -61,7 +61,8 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
   const results = parseResults(data);
   const k = results.length;
   const multi = k > 1;
-  const title = clip(data?.system || "Prosessen", 22);
+  const title = clip(data?.system || word("process"), 22);
+  const en = isEnglish();
 
   // ── timeline (absolute seconds) ──
   const stageT = (i: number) => 0.16 + i * BUILD_PITCH;
@@ -79,7 +80,9 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
 
   // ── natural (pre-compaction) chain geometry ──
   const safeX = look.safeX;
-  const arrowLen = 64;
+  // English beside a side panel: tighter arrows and result column, so the chain keeps a readable scale
+  const narrow = isEnglish() && !isVertical && width < 1800;
+  const arrowLen = narrow ? 40 : 64;
   const availW = width - safeX * 2;
   let cw: number;
   let ch: number;
@@ -101,8 +104,8 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
   // ── final (compacted) layout ──
   const pad = 40;
   const titleOver = 32; // title slab straddles the frame's top edge
-  const gapOut = isVertical ? 110 : 130;
-  const resW = isVertical ? 0 : 440;
+  const gapOut = isVertical ? 110 : narrow ? 80 : 130;
+  const resW = isVertical ? 0 : narrow ? 340 : 440;
   const rhSingle = isVertical ? 200 : 220;
   const rhMulti = isVertical ? 210 : 150;
   const rowGap = isVertical ? 24 : 28;
@@ -110,6 +113,18 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
   if (!isVertical) {
     const avail = availW - (k ? gapOut + resW : 0) - pad * 2;
     s = Math.min(s, avail / chainW);
+  }
+  // English: the chain is shown at scale `s`, so size the text for what reaches the screen
+  let stepFont = font;
+  let numFont = 26;
+  const stepPad = narrow ? 12 : en ? 16 : 24;
+  if (en) {
+    const min = 24 / s;
+    const longestWord = Math.max(...steps.flatMap((x) => x.split(/\s+/).map((w) => w.length)));
+    numFont = Math.max(26, min);
+    stepFont = Math.max(min, fit(steps, 22, font));
+    const wordFit = (cw - stepPad * 2) / (longestWord * 0.6);
+    if (wordFit < stepFont) stepFont = Math.max(font * 0.7, wordFit);
   }
   const fw = chainW * s + pad * 2;
   const fh = chainH * s + pad * 2;
@@ -245,7 +260,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
                 flexDirection: "column",
                 alignItems: "flex-start",
                 justifyContent: "center",
-                padding: "0 24px",
+                padding: `0 ${stepPad}px`,
                 opacity: Math.min(1, p * 4),
                 transform: `translateY(${(1 - p) * 28}px) rotate(${(1 - p) * tilt}deg)`,
               }}
@@ -254,7 +269,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
                 style={{
                   fontFamily: look.mono,
                   fontWeight: 500,
-                  fontSize: 26,
+                  fontSize: numFont,
                   color: look.muted,
                   marginBottom: 10,
                 }}
@@ -265,7 +280,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
                 style={{
                   fontFamily: look.font,
                   fontWeight: 750,
-                  fontSize: font,
+                  fontSize: stepFont,
                   letterSpacing: look.tracking.head,
                   color: look.ink,
                   lineHeight: 1.1,
@@ -317,7 +332,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
       </svg>
 
       {/* title written last, straddling the frame's top edge */}
-      {titleP > 0 && (
+      {titleP > 0 && title && (
         <div
           style={{
             position: "absolute",
@@ -332,7 +347,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
             borderRadius: look.radius,
             fontFamily: look.font,
             fontWeight: 800,
-            fontSize: 44,
+            fontSize: fit(title, 22, 44),
             letterSpacing: look.tracking.head,
             whiteSpace: "nowrap",
             clipPath: wipeLR(titleP),
@@ -358,7 +373,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
               height: r.h,
               boxSizing: "border-box",
               background: accentColor,
-              color: "#0a0a0a",
+              color: onAccent(accentColor),
               borderRadius: look.radius,
               display: "flex",
               alignItems: "center",
@@ -367,7 +382,7 @@ export const PipelineFlow: React.FC<{ data: Record<string, unknown>; accentColor
               textAlign: "center",
               fontFamily: look.font,
               fontWeight: 850,
-              fontSize: multi ? (isVertical ? 38 : 46) : isVertical ? 64 : 58,
+              fontSize: fit(results, multi ? 24 : 28, multi ? (isVertical ? 38 : 46) : isVertical ? 64 : 58),
               letterSpacing: look.tracking.head,
               lineHeight: 1.08,
               overflowWrap: "anywhere",

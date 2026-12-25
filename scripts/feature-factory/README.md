@@ -7,3 +7,8 @@ This directory is a mirror committed for review and history; after editing here,
 night's picks without waking the agent.
 
 Rules it implements: `CLAUDE.md` (project root) and `docs/feature-demos-pipeline.md`.
+
+Since 2026-12-25 the agent writes content (`shots/<id>.scene.json`) and the host generates the
+composition; `python3 factory.py --only=<id> --no-publish` runs the whole chain for one feature
+without touching R2, the database or the live clip and leaves the mp4 in
+`/root/feature-demos/compare/`.

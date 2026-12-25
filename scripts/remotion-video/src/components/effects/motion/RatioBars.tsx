@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, motionLocale } from "./grammar";
+import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, motionLocale, isEnglish, fit } from "./grammar";
 
 type Side = { label: string; value: number };
 
@@ -37,7 +37,11 @@ export const RatioBars: React.FC<{
   const b = parseSide(data?.b);
   if (!a || !b) return null;
   const isVertical = height > width;
-  const unit = data.unit ? String(data.unit).slice(0, 12) : "";
+  const en = isEnglish();
+  const unit = data.unit ? String(data.unit).slice(0, en ? undefined : 12) : "";
+  // English: a long unit is named once above the bars, not glued to every value
+  const headUnit = en && unit.length > 8 ? unit : "";
+  const tipUnit = headUnit ? "" : unit;
   const title = data.title ? clip(data.title, 60) : "";
   const caption = data.caption ? clip(data.caption, 20) : "";
 
@@ -60,7 +64,7 @@ export const RatioBars: React.FC<{
   const barMax = Math.max(areaW - valueW - bracketW - ratioW, 120);
   const barH = isVertical ? 90 : 84;
   const rowGap = isVertical ? 190 : 170;
-  const labelSize = isVertical ? 36 : 38;
+  const labelSize = fit([a.label, b.label], width < 1800 ? 34 : 44, isVertical ? 36 : 38);
   const valSize = isVertical ? 56 : 52;
   const rowTop = (i: number) => labelSize + 22 + i * rowGap;
   const areaH = rowTop(1) + barH;
@@ -88,7 +92,7 @@ export const RatioBars: React.FC<{
           <div style={{ clipPath: wipeLR(titleP), marginBottom: 44 }}>
             <div
               style={{
-                fontSize: isVertical ? 72 : 84,
+                fontSize: fit(title, 46, isVertical ? 72 : 84),
                 fontWeight: 800,
                 letterSpacing: look.tracking.head,
                 lineHeight: 1.05,
@@ -98,6 +102,9 @@ export const RatioBars: React.FC<{
               {title}
             </div>
           </div>
+        )}
+        {headUnit && (
+          <div style={{ fontFamily: look.mono, fontSize: 28, color: look.muted, marginBottom: 24, opacity: labelP }}>{headUnit}</div>
         )}
         <div style={{ position: "relative", width: areaW, height: areaH }}>
           {rows.map((r, i) => {
@@ -152,8 +159,8 @@ export const RatioBars: React.FC<{
                   }}
                 >
                   {fmtNum(shown)}
-                  {unit && (
-                    <span style={{ fontFamily: look.mono, fontSize: 28, fontWeight: 500, marginLeft: 8, color: look.muted }}>{unit}</span>
+                  {tipUnit && (
+                    <span style={{ fontFamily: look.mono, fontSize: 28, fontWeight: 500, marginLeft: 8, color: look.muted }}>{tipUnit}</span>
                   )}
                 </div>
               </React.Fragment>
@@ -194,7 +201,7 @@ export const RatioBars: React.FC<{
               {ratioText}
             </div>
             {caption && (
-              <div style={{ fontFamily: look.mono, fontSize: 26, color: look.muted, marginTop: 6, whiteSpace: "nowrap" }}>{caption}</div>
+              <div style={{ fontFamily: look.mono, fontSize: 26, color: look.muted, marginTop: 6, whiteSpace: "nowrap", ...(en ? { whiteSpace: "normal" as const, width: ratioW - 40 } : {}) }}>{caption}</div>
             )}
           </div>
         </div>

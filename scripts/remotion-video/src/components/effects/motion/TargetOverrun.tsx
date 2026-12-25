@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, motionLocale } from "./grammar";
+import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, isEnglish, word, pctSign, fit, onAccent } from "./grammar";
 
 export function hasTargetOverrunData(data: Record<string, unknown>): boolean {
   if (!data) return false;
@@ -27,7 +27,8 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
   const isVertical = height > width;
   const value = Math.max(0, num(data.value));
   const target = num(data.target);
-  const unit = data.unit ? String(data.unit).slice(0, 12) : "";
+  const en = isEnglish();
+  const unit = data.unit ? String(data.unit).slice(0, en ? undefined : 12) : "";
   const label = clip(data.label, 60);
   const note = data.note ? clip(data.note, 70) : "";
   const over = value > target;
@@ -69,12 +70,13 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
   const noteP = tween(t, noteAt, 0.4, ease.power3Out);
   const gapP = tween(t, verdictAt - 0.1, 0.3, ease.expoOut);
 
-  const verdictText = `${over ? "+" : "−"}${fmtNum(Math.abs(pct))} %`;
+  const verdictText = `${over ? "+" : "−"}${fmtNum(Math.abs(pct))}${pctSign()}`;
   const gapStart = value * ppu;
   const vCenter = over ? (goalX + value * ppu) / 2 : (gapStart + goalX) / 2;
   // a small target puts the line near the left edge: the label then starts at the track, not off-frame
-  const goalLeft = goalX < 300;
-  const goalText = data.targetLabel ? clip(data.targetLabel, 24) : `${motionLocale() === "en-US" ? "Target" : "Mål"}: ${fmtNum(target)}${unit ? " " + unit : ""}`;
+  const goalText = data.targetLabel ? clip(data.targetLabel, 24) : `${word("target")}: ${fmtNum(target)}${unit ? " " + unit : ""}`;
+  // English text is never cut, so the room needed left of the line follows its length
+  const goalLeft = goalX < (en ? Math.max(300, goalText.length * 17) : 300);
 
   return (
     <AbsoluteFill
@@ -91,7 +93,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
         <div style={{ clipPath: wipeLR(labelP) }}>
           <div
             style={{
-              fontSize: isVertical ? 68 : 80,
+              fontSize: fit(label, 48, isVertical ? 68 : 80),
               fontWeight: 800,
               letterSpacing: look.tracking.head,
               lineHeight: 1.08,
@@ -113,6 +115,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
             opacity: trackP,
             textShadow: "0 2px 12px rgba(0,0,0,0.5)",
             whiteSpace: "nowrap",
+            ...(en ? { display: "flex", alignItems: "baseline", flexWrap: "wrap" as const } : {}),
           }}
         >
           {fmtNum(shown)}
@@ -197,7 +200,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
                 transform: `scaleY(${goalP})`,
               }}
             />
-            <div style={{ position: "absolute", left: 0, top: trackH + 14, fontFamily: look.mono, fontSize: 26, color: look.faint, opacity: trackP }}>0</div>
+            <div style={{ position: "absolute", left: 0, top: trackH + 14, fontFamily: look.mono, fontSize: 26, color: en ? look.muted : look.faint, opacity: trackP }}>0</div>
             {showVerdict && (
               <div
                 style={{
@@ -214,7 +217,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
                     background: over ? accentColor : look.surface,
                     border: `2px solid ${accentColor}`,
                     borderRadius: look.radius,
-                    color: over ? "#0a0a0a" : look.ink,
+                    color: over ? onAccent(accentColor) : look.ink,
                     fontWeight: 800,
                     fontSize: isVertical ? 44 : 48,
                     letterSpacing: look.tracking.head,
@@ -232,7 +235,7 @@ export const TargetOverrun: React.FC<{ data: Record<string, unknown>; accentColo
           <div
             style={{
               marginTop: 8,
-              fontSize: 36,
+              fontSize: fit(note, 70, 36),
               fontWeight: 500,
               color: look.muted,
               opacity: noteP,

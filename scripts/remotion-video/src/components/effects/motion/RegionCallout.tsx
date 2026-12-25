@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, tween, wipeLR, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, tween, wipeLR, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Region = { x: number; y: number; w: number; h: number };
 
@@ -41,7 +41,9 @@ export const RegionCallout: React.FC<{
   const { t } = pace(frame, fps, durationInFrames, BUILD);
 
   // plane geometry
-  const planeW = isVertical ? width - look.safeX * 2 : 1240;
+  const en = isEnglish();
+  // English on a narrower stage: a smaller photo plane keeps room for the margin note
+  const planeW = isVertical ? width - look.safeX * 2 : en && width < 1800 ? Math.round(width * 0.58) : 1240;
   const planeH = isVertical ? 800 : height - look.safeY - look.safeBottom;
   const planeX = look.safeX;
   const planeY = isVertical ? 140 : look.safeY;
@@ -60,7 +62,7 @@ export const RegionCallout: React.FC<{
   const winP = tween(t, 0.16, 0.28);
 
   // note box (estimated height) and leader path in page px
-  const noteFs = isVertical ? 40 : 36;
+  const noteFs = fit(note, 70, isVertical ? 40 : 36);
   const noteH = isVertical ? 170 : 230;
   let pts: [number, number][];
   let noteLeft = noteX, noteTop: number;
@@ -129,16 +131,16 @@ export const RegionCallout: React.FC<{
           style={{
             position: "absolute",
             left: noteLeft,
-            top: noteTop - 44,
+            top: en ? noteTop - 12 : noteTop - 44,
             width: noteW,
             color: accentColor,
             fontFamily: look.mono,
-            fontSize: 26,
+            fontSize: fit(label, 40, 26),
             fontWeight: 500,
             textTransform: "uppercase",
             letterSpacing: "0.06em",
             opacity: labelP,
-            transform: `translateY(${(1 - labelP) * 8}px)`,
+            transform: en ? `translateY(calc(-100% + ${(1 - labelP) * 8}px))` : `translateY(${(1 - labelP) * 8}px)`,
           }}
         >
           {label}

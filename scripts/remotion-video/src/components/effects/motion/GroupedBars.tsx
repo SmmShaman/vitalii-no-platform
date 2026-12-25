@@ -5,13 +5,13 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, word, fit } from "./grammar";
 
 type Metric = { label: string; unit: string; a: number; b: number };
 
 function parse(data: Record<string, unknown>): { series: [string, string]; metrics: Metric[] } {
   const s = Array.isArray(data?.series) ? (data.series as unknown[]) : [];
-  const series: [string, string] = [clip(s[0] ?? "Før", 18) || "A", clip(s[1] ?? "Nå", 18) || "B"];
+  const series: [string, string] = [clip(s[0] ?? word("before"), 18) || "A", clip(s[1] ?? word("now"), 18) || "B"];
   const raw = Array.isArray(data?.metrics) ? (data.metrics as unknown[]) : [];
   const metrics = raw
     .map((r) => {
@@ -44,7 +44,7 @@ export const GroupedBars: React.FC<{
   const { t } = pace(frame, fps, durationInFrames, 1 + (nBars - 1) * STEP + GROW);
 
   const panelW = Math.min(width - look.safeX * 2, isVertical ? 940 : 1500);
-  const labelSize = isVertical ? 40 : 40;
+  const labelSize = fit(metrics.map((m) => m.label), 40, isVertical ? 40 : 40);
   const valSize = isVertical ? 40 : 44;
   const valW = isVertical ? 230 : 260;
   const trackH = isVertical ? 60 : 52;
@@ -74,7 +74,7 @@ export const GroupedBars: React.FC<{
           }}
         >
           {series.map((s, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 32, fontWeight: 600 }}>
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: fit(series, 24, 32), fontWeight: 600 }}>
               <span style={{ width: 28, height: 28, background: seriesColor[i], display: "inline-block" }} />
               {s}
             </div>

@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, clip, look, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Cell = string | boolean;
 type Row = { label: string; values: Cell[] };
@@ -52,11 +52,16 @@ export const FeatureMatrix: React.FC<{
   const { t } = pace(frame, fps, durationInFrames, 1 + (rows.length - 1) * STEP + 0.3 + nOpt * 0.25 + 0.4);
 
   const panelW = Math.min(width - look.safeX * 2, isVertical ? 940 : 1600);
-  const labelW = isVertical ? 210 : 320;
+  const en = isEnglish();
+  const labelW = isVertical ? 210 : en && width < 1800 ? 240 : 320;
   const gap = isVertical ? 14 : 28;
   const cols = `${labelW}px repeat(${nOpt}, 1fr)`;
-  const cellSize = isVertical ? (nOpt === 3 ? 28 : 34) : nOpt === 3 ? 36 : 42;
-  const headSize = isVertical ? (nOpt === 3 ? 30 : 38) : nOpt === 3 ? 40 : 48;
+  const cellSize = fit(
+    rows.flatMap((r) => r.values.map((v) => (typeof v === "boolean" ? "" : v))),
+    nOpt === 3 ? 24 : 36,
+    isVertical ? (nOpt === 3 ? 28 : 34) : nOpt === 3 ? 36 : 42,
+  );
+  const headSize = fit(options, nOpt === 3 ? 13 : 20, isVertical ? (nOpt === 3 ? 30 : 38) : nOpt === 3 ? 40 : 48);
 
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: look.font, color: look.ink }}>
@@ -87,6 +92,7 @@ export const FeatureMatrix: React.FC<{
                 letterSpacing: look.tracking.head,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
+                ...(en ? { whiteSpace: "normal" as const, lineHeight: 1.15 } : {}),
               }}
             >
               {o}
@@ -115,7 +121,7 @@ export const FeatureMatrix: React.FC<{
                   transformOrigin: "left center",
                   borderLeft: `4px solid ${accentColor}`,
                   paddingLeft: 16,
-                  fontSize: isVertical ? 30 : 36,
+                  fontSize: fit(r.label, 26, isVertical ? 30 : 36),
                   fontWeight: 650,
                   lineHeight: 1.15,
                   letterSpacing: look.tracking.body,

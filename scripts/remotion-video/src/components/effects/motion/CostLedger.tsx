@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, word, fit } from "./grammar";
 
 type Line = { label: string; value: number };
 
@@ -41,12 +41,12 @@ export const CostLedger: React.FC<{
 
   const title = data.title ? clip(data.title, 60) : "";
   const unit = data.unit ? clip(data.unit, 16) : "";
-  const totalLabel = clip(data.totalLabel ?? "Totalt", 20) || "Totalt";
+  const totalLabel = clip(data.totalLabel ?? word("total"), 20) || word("total");
   const sum = Math.round(lines.reduce((s, l) => s + l.value, 0) * 100) / 100;
 
   const panelW = Math.min(width - look.safeX * 2, isVertical ? 940 : 1400);
-  const rowSize = isVertical ? 42 : 46;
-  const titleSize = isVertical ? 72 : 80;
+  const rowSize = fit(lines.map((l) => l.label), width < 1800 ? 28 : 40, isVertical ? 42 : 46);
+  const titleSize = fit(title, 40, isVertical ? 72 : 80);
 
   const totalStart = 1 + n * STEP;
   const rise = tween(t, totalStart, 0.4, ease.power3Out);
@@ -117,7 +117,7 @@ export const CostLedger: React.FC<{
             paddingTop: 18,
           }}
         >
-          <span style={{ fontSize: isVertical ? 40 : 44, fontWeight: 700, letterSpacing: look.tracking.head }}>{totalLabel}</span>
+          <span style={{ fontSize: fit(totalLabel, 20, isVertical ? 40 : 44), fontWeight: 700, letterSpacing: look.tracking.head }}>{totalLabel}</span>
           <span
             style={{
               fontSize: isVertical ? 110 : 130,

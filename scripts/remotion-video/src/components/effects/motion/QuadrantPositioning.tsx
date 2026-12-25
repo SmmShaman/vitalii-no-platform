@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, num, pace, tween, wipeLR, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, num, pace, tween, wipeLR, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Item = { label: string; x: number; y: number };
 const BUILD = 3.4;
@@ -41,6 +41,7 @@ export const QuadrantPositioning: React.FC<{ data: Record<string, unknown>; acce
   const n = items.length;
   const { t } = pace(frame, fps, durationInFrames, BUILD);
   const isV = height > width;
+  const en = isEnglish();
 
   // plot rectangle (axes cross in its centre); items live in an inner area
   const L = look.safeX;
@@ -71,7 +72,7 @@ export const QuadrantPositioning: React.FC<{ data: Record<string, unknown>; acce
     position: "absolute",
     fontFamily: look.font,
     fontWeight: 700,
-    fontSize: 36,
+    fontSize: fit([xLabel, yLabel], 24, 36),
     letterSpacing: look.tracking.body,
     color: look.ink,
     opacity: labP,
@@ -129,10 +130,14 @@ export const QuadrantPositioning: React.FC<{ data: Record<string, unknown>; acce
                 borderRadius: look.radius,
                 fontFamily: look.font,
                 fontWeight: isF ? 850 : 650,
-                fontSize: isV ? 40 : 40,
+                fontSize: fit(it.label, 24, isV ? 40 : 40),
                 letterSpacing: look.tracking.head,
                 color: accOn > 0.5 ? accentColor : look.ink,
                 whiteSpace: "nowrap",
+                // English: wrap inside the room left beside the dot instead of leaving the frame
+                ...(en
+                  ? { whiteSpace: "normal" as const, lineHeight: 1.15, width: "max-content", maxWidth: Math.min(560, (flip ? x : width - x) - dot / 2 - 40) }
+                  : {}),
               }}
             >
               {it.label}

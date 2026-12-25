@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, fmtNum, num, clip, look, useMotionConfig, motionLocale } from "./grammar";
+import { pace, tween, ease, fmtNum, num, clip, look, useMotionConfig, motionLocale, isEnglish, word, fit } from "./grammar";
 
 interface Card {
   label: string;
@@ -44,9 +44,14 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
 
   const isVertical = height > width;
   const n = cards.length;
+  const en = isEnglish();
   const unit = data.unit ? clip(data.unit, 12) : "";
-  const totalLabel = data.totalLabel ? clip(data.totalLabel, 20) : "Totalt";
-  const countLabel = data.countLabel ? clip(data.countLabel, 14) : "poster";
+  const totalLabel = data.totalLabel ? clip(data.totalLabel, 20) : word("total");
+  const countLabel = data.countLabel ? clip(data.countLabel, 14) : word("items");
+  // English without a count label: a bare count says nothing, so the count row and auto summary go.
+  const showCount = !en || !!countLabel;
+  // English: a long unit is named once, on the total, not on every card.
+  const cardUnit = en && unit.length > 4 ? "" : unit;
 
   const cardT = (i: number) => FIRST + i * STEP;
   const lastTick = cardT(n - 1) + TICK;
@@ -68,15 +73,19 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
   const fmtRun = (x: number) =>
     x.toLocaleString(motionLocale(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   const totalText = fmtRun(running);
-  const summary = data.summary ? clip(data.summary, 64) : `${n} ${countLabel} · ${fmtRun(total)}${unit ? " " + unit : ""}`;
+  const summary = data.summary
+    ? clip(data.summary, 64)
+    : showCount ? `${n} ${countLabel} · ${fmtRun(total)}${unit ? " " + unit : ""}` : "";
 
   // ── geometry ──
   const safeX = look.safeX;
   const cardH = 112;
   const cardGap = 20;
-  const cardsW = isVertical ? width - safeX * 2 : 760;
-  const sheetW = isVertical ? width - safeX * 2 : 844;
-  const sheetH = isVertical ? 470 : 560;
+  // English on a narrower stage (beside a side panel): the two columns shrink instead of leaving the frame
+  const pairW = en && width < 1800 ? width - safeX * 2 - 60 : 1704;
+  const cardsW = isVertical ? width - safeX * 2 : Math.min(760, Math.round(pairW * 0.47));
+  const sheetW = isVertical ? width - safeX * 2 : Math.min(844, pairW - cardsW);
+  const sheetH = !showCount ? 340 : isVertical ? 470 : 560;
   const sheetIn = tween(t, 0.16, 0.3, ease.power3Out);
   const sumIn = tween(t, tSummary, 0.25, ease.linear);
 
@@ -101,6 +110,7 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
         transform: `translateX(${(1 - sheetIn) * 24}px)`,
       }}
     >
+      {showCount && (
       <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
         <div
           style={{
@@ -115,14 +125,15 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
         >
           {Math.round(count)}
         </div>
-        <div style={{ fontFamily: look.font, fontWeight: 600, fontSize: 38, color: look.muted }}>{countLabel}</div>
+        <div style={{ fontFamily: look.font, fontWeight: 600, fontSize: fit(countLabel, 14, 38), color: look.muted }}>{countLabel}</div>
       </div>
-      <div style={{ height: look.ruleW, background: look.rule }} />
+      )}
+      {showCount && <div style={{ height: look.ruleW, background: look.rule }} />}
       <div>
-        <div style={{ fontFamily: look.font, fontWeight: 600, fontSize: 30, color: look.muted, marginBottom: 8 }}>
+        <div style={{ fontFamily: look.font, fontWeight: 600, fontSize: fit(totalLabel, 20, 30), color: look.muted, marginBottom: 8 }}>
           {totalLabel}
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18, whiteSpace: "nowrap" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 18, whiteSpace: "nowrap", ...(en ? { flexWrap: "wrap" as const } : {}) }}>
           <div
             style={{
               fontFamily: look.font,
@@ -172,12 +183,13 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
                 flex: 1,
                 fontFamily: look.font,
                 fontWeight: 650,
-                fontSize: 36,
+                fontSize: fit(c.label, 16, 36),
                 letterSpacing: look.tracking.body,
                 color: look.ink,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
+                ...(en ? { whiteSpace: "normal" as const, overflow: "visible" as const, lineHeight: 1.1 } : {}),
               }}
             >
               {c.label}
@@ -194,7 +206,7 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
               }}
             >
               {fmtNum(c.value)}
-              {unit && <span style={{ fontSize: 30, fontWeight: 600, color: look.muted, marginLeft: 10 }}>{unit}</span>}
+              {cardUnit && <span style={{ fontSize: 30, fontWeight: 600, color: look.muted, marginLeft: 10 }}>{cardUnit}</span>}
             </div>
           </div>
         );
@@ -207,7 +219,7 @@ export const CardCounter: React.FC<{ data: Record<string, unknown>; accentColor:
       style={{
         fontFamily: look.font,
         fontWeight: 700,
-        fontSize: 48,
+        fontSize: fit(summary, 64, 48),
         letterSpacing: look.tracking.head,
         lineHeight: 1.12,
         color: look.ink,

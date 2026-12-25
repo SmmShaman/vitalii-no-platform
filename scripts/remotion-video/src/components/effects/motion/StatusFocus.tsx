@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import { clip, DIM, ease, look, mix, pace, tween, wipeLR, useMotionConfig } from "./grammar";
+import { clip, DIM, ease, look, mix, pace, tween, wipeLR, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Verdict = "yes" | "unclear" | "no";
 type Claim = { text: string; verdict: Verdict };
@@ -76,7 +76,7 @@ export const StatusFocus: React.FC<{
   const blockH = rowH * n + titleH;
   const blockTop = top0 + Math.max(0, (availH + titleH - blockH) / 2);
   const rowsTop = blockTop + titleH;
-  const fs = isVertical ? 50 : 54;
+  const fs = fit(claims.map((c) => c.text), 64, isVertical ? 50 : 54);
   const markSize = isVertical ? 72 : 84;
 
   // focus position (continuous index), band wipe, marks
@@ -113,7 +113,7 @@ export const StatusFocus: React.FC<{
             top: blockTop,
             width: copyW,
             color: look.muted,
-            fontSize: 32,
+            fontSize: fit(title, 48, 32),
             fontWeight: 600,
             letterSpacing: look.tracking.body,
             fontFamily: look.mono,
@@ -157,7 +157,7 @@ export const StatusFocus: React.FC<{
               display: "flex",
               alignItems: "center",
               gap: 32,
-              opacity: enter * mix(f, DIM, 1),
+              opacity: enter * mix(f, isEnglish() ? 0.55 : DIM, 1),
             }}
           >
             <div

@@ -178,12 +178,37 @@ export const LiveWindow: React.FC<{
  *
  * Text is large on purpose (fontSize 20 ≈ 22 px at 1280): every line must be
  * readable in a 2-second glance. Show at most ~8 lines per beat.
+ *
+ * A line longer than the window WRAPS under itself (2026-12-25). It used to run
+ * past the right edge and lose its end; lines that fit look exactly as before.
  * ──────────────────────────────────────────────────────────────────────── */
 export type LogLine = {
   /** left column, e.g. a time stamp "02:14" or a step "#4" — optional */
   t?: string;
   text: string;
   tone?: "ink" | "muted" | "danger" | "success" | "accent";
+};
+
+/** Width of the time column: at least 3.2 em, more when a stamp is longer. */
+const logTimeW = (t: string, fontSize: number) => Math.max(fontSize * 3.2, t.length * fontSize * 0.602);
+/** Rows a log line takes in a window `w` px wide (every monospace here is ≤ 0.602 em per character). */
+export const logRows = (l: LogLine, w: number, fontSize: number, padRight = 8): number => {
+  const free = w - 22 - padRight - (l.t !== undefined ? logTimeW(l.t, fontSize) + 18 : 0);
+  const cols = Math.max(4, Math.floor(free / (fontSize * 0.602)));
+  // Greedy word wrap; a word longer than the row breaks anywhere.
+  let rows = 1;
+  let used = 0;
+  for (const word of l.text.split(" ")) {
+    const need = used ? used + 1 + word.length : word.length;
+    if (need <= cols) {
+      used = need;
+      continue;
+    }
+    if (used) rows++;
+    rows += Math.max(0, Math.ceil(word.length / cols) - 1);
+    used = word.length % cols || Math.min(word.length, cols);
+  }
+  return rows;
 };
 
 export const LogWindow: React.FC<{
@@ -195,14 +220,23 @@ export const LogWindow: React.FC<{
   opacity: number;
   win?: Win;
   fontSize?: number;
-}> = ({ lines, title = "worker log", from, every = 14, opacity, win = WIN_DEFAULT, fontSize = 20 }) => {
+  /** a monospace that is loaded by the clip; default = the system stack */
+  font?: string;
+  padRight?: number;
+}> = ({ lines, title = "worker log", from, every = 14, opacity, win = WIN_DEFAULT, fontSize = 20, font, padRight = 8 }) => {
   const frame = useCurrentFrame();
   const B = usePalette();
   if (opacity <= 0.004) return null;
   const lineH = Math.round(fontSize * 1.75);
   const fit = Math.max(1, Math.floor((win.h - WIN_BAR - 28) / lineH));
-  const shown = lines.filter((_, i) => frame >= from + i * every).slice(-fit);
-  const first = Math.max(0, lines.filter((_, i) => frame >= from + i * every).length - fit);
+  // The newest lines that fit: a wrapped line counts with all its rows.
+  const landed = lines.filter((_, i) => frame >= from + i * every);
+  let first = landed.length;
+  for (let rows = 0; first > 0; first--) {
+    rows += logRows(landed[first - 1], win.w, fontSize, padRight);
+    if (rows > fit && first < landed.length) break;
+  }
+  const shown = landed.slice(first);
   const color = (tone?: LogLine["tone"]) =>
     tone === "danger" ? B.danger : tone === "success" ? B.success : tone === "accent" ? B.accent
     : tone === "muted" ? B.muted : B.ink;
@@ -213,26 +247,38 @@ export const LogWindow: React.FC<{
         style={{
           position: "absolute",
           left: 0,
-          top: WIN_BAR,
+          // BrowserWindow already puts its children under the bar. Until 2026-12-25 the bar was
+          // added twice, which pushed the last line out of the window's bottom edge.
+          top: 0,
           width: win.w,
           height: win.h - WIN_BAR,
-          padding: "14px 22px",
-          fontFamily: '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace',
+          boxSizing: "border-box",
+          padding: `14px ${padRight}px 14px 22px`,
+          fontFamily: font ?? '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace',
           fontSize,
           lineHeight: `${lineH}px`,
           color: B.ink,
-          whiteSpace: "pre",
+          whiteSpace: "pre-wrap",
           overflow: "hidden",
         }}
       >
         {shown.map((l, i) => {
           const idx = first + i;
-          const born = from + idx * every;
-          const a = seg(frame, born, born + 6);
+          const at = from + idx * every;
+          const a = seg(frame, at, at + 6);
           return (
             <div key={idx} style={{ opacity: a, transform: `translateY(${(1 - a) * 6}px)`, display: "flex", gap: 18 }}>
-              {l.t !== undefined ? <span style={{ color: B.muted, minWidth: fontSize * 3.2 }}>{l.t}</span> : null}
-              <span style={{ color: color(l.tone), fontWeight: l.tone === "danger" || l.tone === "success" ? 700 : 500 }}>
+              {l.t !== undefined ? (
+                <span style={{ color: B.muted, minWidth: fontSize * 3.2, flexShrink: 0, whiteSpace: "pre" }}>{l.t}</span>
+              ) : null}
+              <span
+                style={{
+                  color: color(l.tone),
+                  fontWeight: l.tone === "danger" || l.tone === "success" ? 700 : 500,
+                  minWidth: 0,
+                  overflowWrap: "anywhere",
+                }}
+              >
                 {l.text}
               </span>
             </div>

@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, isEnglish, word, pctSign, fit } from "./grammar";
 
 type Item = { label: string; value: number };
 
@@ -22,7 +22,7 @@ function parseItems(data: Record<string, unknown>): Item[] {
     .slice(0, 6);
   if (items.length < 2) return items;
   const sum = items.reduce((s, i) => s + i.value, 0);
-  if (sum < 99.5 && items.length < 6) return [...items, { label: "Andre", value: 100 - sum }];
+  if (sum < 99.5 && items.length < 6) return [...items, { label: word("other"), value: 100 - sum }];
   return items.map((i) => ({ ...i, value: (i.value / sum) * 100 }));
 }
 
@@ -58,8 +58,9 @@ export const CompositionStrip: React.FC<{
   const total = items.reduce((s, i) => s + i.value, 0);
   const W = Math.min(width - look.safeX * 2, 1700);
   const stripH = isVertical ? 150 : 170;
-  const titleSize = isVertical ? 72 : 84;
-  const legendSize = isVertical ? 34 : 37;
+  const titleSize = fit(title, 46, isVertical ? 72 : 84);
+  const en = isEnglish();
+  const legendSize = fit(items.map((i) => i.label), width < 1800 ? 16 : 26, isVertical ? 34 : 37);
   const pctSize = isVertical ? 38 : 40;
   const swatch = 34;
   const cols = isVertical ? 1 : 2;
@@ -149,9 +150,9 @@ export const CompositionStrip: React.FC<{
             opacity: stripP,
           }}
         >
-          <span>0 %</span>
-          <span style={{ opacity: tagP, clipPath: wipeLR(tagP), color: look.ink }}>100 % av helheten</span>
-          <span>100 %</span>
+          <span>0{pctSign()}</span>
+          <span style={{ opacity: tagP, clipPath: wipeLR(tagP), color: look.ink }}>{word("ofWhole")}</span>
+          <span>100{pctSign()}</span>
         </div>
         {/* legend: reserved layout, rows rise after their segment */}
         <div
@@ -175,7 +176,7 @@ export const CompositionStrip: React.FC<{
               }}
             >
               <span style={{ width: swatch, height: swatch, background: s.color, flexShrink: 0 }} />
-              <span style={{ fontSize: legendSize, fontWeight: 600, color: look.muted, flex: 1, whiteSpace: "nowrap", overflow: "hidden" }}>
+              <span style={{ fontSize: legendSize, fontWeight: 600, color: look.muted, flex: 1, whiteSpace: "nowrap", overflow: "hidden", ...(en ? { whiteSpace: "normal" as const, overflow: "visible" as const, lineHeight: 1.15 } : {}) }}>
                 {s.it.label}
               </span>
               <span
@@ -189,7 +190,7 @@ export const CompositionStrip: React.FC<{
                   whiteSpace: "nowrap",
                 }}
               >
-                {fmtNum(s.it.value)} %
+                {fmtNum(s.it.value)}{pctSign()}
               </span>
             </div>
           ))}

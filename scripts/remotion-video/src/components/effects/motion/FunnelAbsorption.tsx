@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, punchScale, tween, wipeTD, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, punchScale, tween, wipeTD, useMotionConfig, fit, onAccent, isEnglish } from "./grammar";
 
 const BUILD = 3.3;
 
@@ -37,7 +37,7 @@ export const FunnelAbsorption: React.FC<{ data: Record<string, unknown>; accentC
   // funnel silhouette
   const fTop = isV ? 130 : 80;
   const fBot = isV ? 1090 : 620;
-  const halfTop = isV ? width / 2 - look.safeX : 760;
+  const halfTop = isV ? width / 2 - look.safeX : isEnglish() ? Math.min(760, width / 2 - 20) : 760;
   const halfBot = isV ? 170 : 230;
   const halfAt = (y: number) => mix((y - fTop) / (fBot - fTop), halfTop, halfBot);
   const poly = `${cx - halfTop},${fTop} ${cx + halfTop},${fTop} ${cx + halfBot},${fBot} ${cx - halfBot},${fBot}`;
@@ -72,7 +72,7 @@ export const FunnelAbsorption: React.FC<{ data: Record<string, unknown>; accentC
   const absEnd = absStart(n - 1) + 0.6;
   const resStart = absEnd + 0.1;
   const resY = gateY + gateH + (isV ? 90 : 56);
-  const resSize = isV ? (result.length > 24 ? 66 : 84) : result.length > 26 ? 64 : 82;
+  const resSize = fit(result, 48, isV ? (result.length > 24 ? 66 : 84) : result.length > 26 ? 64 : 82);
   const rp = tween(t, resStart, 0.35, ease.expoOut);
   const rs = punchScale(t, resStart, 0.88);
   const absorbed = Math.min(n, Math.max(0, Math.floor((t - 1.55) / 0.14 + 0.5)));
@@ -114,7 +114,7 @@ export const FunnelAbsorption: React.FC<{ data: Record<string, unknown>; accentC
               transform: `scale(${sc})`,
               fontFamily: look.font,
               fontWeight: 600,
-              fontSize: isV ? 34 : 30,
+              fontSize: fit(inputs, 26, isV ? 34 : 30),
               lineHeight: 1.12,
               letterSpacing: look.tracking.body,
               color: look.ink,
@@ -142,7 +142,7 @@ export const FunnelAbsorption: React.FC<{ data: Record<string, unknown>; accentC
           fontFamily: look.mono,
           fontSize: 34,
           fontWeight: 500,
-          color: "#0a0a0a",
+          color: onAccent(accentColor),
         }}
       >
         {absorbed} / {n}

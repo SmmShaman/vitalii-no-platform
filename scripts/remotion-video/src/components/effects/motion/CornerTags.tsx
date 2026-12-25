@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, pace, tween, wipeLR, mix, useMotionConfig } from "./grammar";
+import { clip, ease, look, pace, tween, wipeLR, mix, useMotionConfig, fit, onAccent, isEnglish } from "./grammar";
 
 const s = (v: unknown, n: number) => clip(v, n);
 
@@ -40,10 +40,11 @@ export const CornerTags: React.FC<{
   const { t } = pace(frame, fps, durationInFrames, Math.min(BUILD, build));
 
   const len = statement.length;
-  const fontSize = isVertical ? (len > 55 ? 68 : 82) : len > 60 ? 84 : len > 36 ? 98 : 112;
+  const sized = fit(statement, 45, isVertical ? (len > 55 ? 68 : 82) : len > 60 ? 84 : len > 36 ? 98 : 112);
+  const fontSize = isEnglish() ? Math.min(96, sized) : sized; // English: three lines must clear the corner tags
   const stP = tween(t, 0.16, 0.4, ease.power3Out);
 
-  const tagFont = isVertical ? 36 : 42;
+  const tagFont = fit(tags, 26, isVertical ? 36 : 42);
   const padX = look.safeX;
   const padY = look.safeY + (isVertical ? 60 : 24);
 
@@ -94,7 +95,7 @@ export const CornerTags: React.FC<{
               maxWidth: isVertical ? (width - padX * 2) * 0.48 : 520,
               padding: "16px 28px",
               background: accentColor,
-              color: "#111",
+              color: onAccent(accentColor, "#111"),
               fontSize: tagFont,
               fontWeight: 800,
               lineHeight: 1.1,

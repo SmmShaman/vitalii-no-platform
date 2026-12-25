@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, punchScale, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, punchScale, fmtNum, num, clip, look, useMotionConfig, isEnglish, fit } from "./grammar";
 
 function parse(data: Record<string, unknown>) {
   const value = num(data?.value);
@@ -41,7 +41,7 @@ export const PercentRing: React.FC<{
   const noteStart = 3.9;
   const { t } = pace(frame, fps, durationInFrames, notes.length ? noteStart + (notes.length - 1) * 0.65 + 0.3 : 3.6);
 
-  const size = isVertical ? 760 : 560;
+  const size = isVertical ? 760 : isEnglish() && width < 1800 ? 440 : 560;
   const R = 115;
   const C = 2 * Math.PI * R;
   const cp = tween(t, 1.0, 2.4, ease.power2Out);
@@ -104,7 +104,7 @@ export const PercentRing: React.FC<{
       <div
         style={{
           clipPath: wipeLR(tween(t, 0.16, 0.4, ease.expoOut)),
-          fontSize: isVertical ? 76 : 84,
+          fontSize: fit(label, width < 1800 ? 30 : 60, isVertical ? 76 : 84),
           fontWeight: 780,
           lineHeight: 1.05,
           letterSpacing: look.tracking.head,
@@ -120,7 +120,7 @@ export const PercentRing: React.FC<{
             clipPath: wipeLR(tween(t, noteStart + i * 0.65, 0.3, ease.expoOut)),
             borderLeft: `5px solid ${accentColor}`,
             paddingLeft: 22,
-            fontSize: isVertical ? 42 : 38,
+            fontSize: fit(n, 90, isVertical ? 42 : 38),
             fontWeight: 500,
             lineHeight: 1.2,
             letterSpacing: look.tracking.body,

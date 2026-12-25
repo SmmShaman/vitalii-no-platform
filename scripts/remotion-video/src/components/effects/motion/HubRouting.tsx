@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, punchScale, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, ease, punchScale, clip, look, useMotionConfig, isEnglish, fit, onAccent } from "./grammar";
 
 function parseInputs(data: Record<string, unknown>): string[] {
   const raw = Array.isArray(data?.inputs) ? (data.inputs as unknown[]) : [];
@@ -105,12 +105,14 @@ export const HubRouting: React.FC<{ data: Record<string, unknown>; accentColor: 
 
   // ── geometry ──
   const safeX = look.safeX;
-  const itemW = isVertical ? 480 : 460;
+  // English on a narrower stage: narrower columns so the inputs never run under the hub
+  const narrow = isEnglish() && !isVertical && width < 1800;
+  const itemW = isVertical ? 480 : narrow ? Math.min(460, (width - safeX * 2 - 360 - 140) / 2) : 460;
   const itemH = isVertical ? 112 : 120;
   const pitch = isVertical ? 136 : Math.min(150, 760 / Math.max(n, m, 1));
-  const hubW = isVertical ? 300 : 440;
+  const hubW = isVertical ? 300 : narrow ? 360 : 440;
   const hubH = isVertical ? 300 : 360;
-  const font = 42;
+  const font = fit([...inputs, ...outputs], narrow ? 20 : 26, 42);
 
   const inH = (n - 1) * pitch + itemH;
   const outH = m > 0 ? (m - 1) * pitch + itemH : 0;
@@ -227,7 +229,7 @@ export const HubRouting: React.FC<{ data: Record<string, unknown>; accentColor: 
           height: hubH,
           boxSizing: "border-box",
           background: accentColor,
-          color: "#0a0a0a",
+          color: onAccent(accentColor),
           borderRadius: look.radius,
           display: "flex",
           alignItems: "center",
@@ -236,7 +238,7 @@ export const HubRouting: React.FC<{ data: Record<string, unknown>; accentColor: 
           textAlign: "center",
           fontFamily: look.font,
           fontWeight: 850,
-          fontSize: hub.length > 16 ? 56 : hub.length > 10 ? 66 : 80,
+          fontSize: fit(hub, 24, hub.length > 16 ? 56 : hub.length > 10 ? 66 : 80),
           letterSpacing: look.tracking.hero,
           lineHeight: 1.04,
           overflowWrap: "anywhere",

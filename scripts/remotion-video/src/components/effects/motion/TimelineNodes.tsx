@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, tween, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, tween, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Node = { date: string; label: string };
 const BUILD = 4.6;
@@ -47,8 +47,9 @@ export const TimelineNodes: React.FC<{ data: Record<string, unknown>; accentColo
   const spanX = width - look.safeX * 2;
   const colW = spanX / n;
   const maxLen = Math.max(...nodes.map((x) => x.date.length));
-  const dateSize = isV ? 110 : Math.max(64, Math.min(130, Math.floor((colW * 0.92) / (maxLen * 0.6))));
-  const labelSize = isV ? 40 : 36;
+  const en = isEnglish();
+  const dateSize = isV ? 110 : Math.max(en ? 40 : 64, Math.min(130, Math.floor((colW * 0.92) / (maxLen * 0.6))));
+  const labelSize = fit(nodes.map((x) => x.label), 40, isV ? 40 : 36);
 
   const trackY = height / 2 + (isV ? 0 : 20);
   const trackX = look.safeX + 50;
@@ -60,7 +61,7 @@ export const TimelineNodes: React.FC<{ data: Record<string, unknown>; accentColo
     const date = tween(t, s + 0.1, 0.3, ease.power3Out);
     const lab = tween(t, s + 0.28, 0.25, ease.power3Out);
     const isA = i === ai;
-    const dim = isA ? 1 : mix(act, 1, 0.55);
+    const dim = isA ? 1 : mix(act, 1, en ? 0.65 : 0.55);
     const dotSize = isA ? mix(act, 28, 44) : 28;
     const cx = look.safeX + colW / 2 + i * colW;
     const cy = look.safeY + 40 + rowH * i + rowH / 2;
@@ -87,7 +88,7 @@ export const TimelineNodes: React.FC<{ data: Record<string, unknown>; accentColo
           lineHeight: 1.18,
           letterSpacing: look.tracking.body,
           color: look.ink,
-          opacity: lab * (isA ? 1 : mix(act, 1, 0.7)),
+          opacity: lab * (isA ? 1 : mix(act, 1, en ? 0.85 : 0.7)),
           transform: `translateY(${(1 - lab) * 15}px)`,
         }}
       >

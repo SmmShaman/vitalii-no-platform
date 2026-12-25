@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, DIM, useMotionConfig } from "./grammar";
+import { pace, tween, ease, wipeLR, fmtNum, num, clip, look, DIM, useMotionConfig, isEnglish, fit } from "./grammar";
 
 type Item = { label: string; value: number };
 
@@ -41,7 +41,11 @@ export const SequentialBars: React.FC<{
   const n = items.length;
   const isVertical = height > width;
   const title = data.title ? clip(data.title, 60) : "";
-  const unit = data.unit ? String(data.unit).slice(0, 12) : "";
+  const en = isEnglish();
+  const unit = data.unit ? String(data.unit).slice(0, en ? undefined : 12) : "";
+  // English: a long unit is named once under the title, not on every column
+  const headUnit = en && unit.length > 5 ? unit : "";
+  const tipUnit = headUnit ? "" : unit;
   const highlight = data.highlight === true;
 
   const lastEnd = FIRST + (n - 1) * STEP + GROW;
@@ -57,9 +61,9 @@ export const SequentialBars: React.FC<{
   const tallest = items.reduce((b, it, i) => (Math.abs(it.value) > Math.abs(items[b].value) ? i : b), 0);
 
   const W = Math.min(width - look.safeX * 2, 1700);
-  const numSize = isVertical ? 60 : 52;
-  const labelSize = isVertical ? 32 : 34;
-  const titleSize = isVertical ? 72 : 84;
+  let numSize = isVertical ? 60 : 52;
+  const labelSize = fit(items.map((i) => i.label), 14, isVertical ? 32 : 34);
+  const titleSize = fit(title, 46, isVertical ? 72 : 84);
   const tagH = numSize + 18;
   const chartH = isVertical ? Math.min(height * 0.42, 800) : 470;
   const unitPx = (chartH - tagH * (1 + (negMax > 0 ? 1 : 0))) / range;
@@ -69,6 +73,11 @@ export const SequentialBars: React.FC<{
   const gap = Math.min(76, 250 / n);
   const barW = Math.min(215, (W - gap * (n + 1)) / n);
   const rowW = barW * n + gap * (n + 1);
+  if (en) {
+    // English: the value tag must stay inside its own column
+    const chars = Math.max(...items.map((i) => fmtNum(i.value).length + (tipUnit ? tipUnit.length * 0.5 + 0.5 : 0)));
+    numSize = Math.max(28, Math.min(numSize, (barW + gap - 8) / (chars * 0.6)));
+  }
   const left = (i: number) => gap + i * (barW + gap);
 
   return (
@@ -98,6 +107,9 @@ export const SequentialBars: React.FC<{
             </div>
           </div>
         )}
+        {headUnit && (
+          <div style={{ fontFamily: look.mono, fontSize: 28, color: look.muted, marginBottom: 24, paddingLeft: gap, opacity: baseP }}>{headUnit}</div>
+        )}
         <div style={{ position: "relative", width: rowW, height: boxH + 24 + labelSize * 1.3, margin: "0 auto" }}>
           {items.map((it, i) => {
             const s = FIRST + i * STEP;
@@ -106,7 +118,7 @@ export const SequentialBars: React.FC<{
             const neg = it.value < 0;
             const decimals = Number.isInteger(it.value) || Math.abs(it.value) >= 10 ? 0 : 1;
             const shown = g >= 1 ? it.value : Math.round(it.value * g * 10 ** decimals) / 10 ** decimals;
-            const op = highlight && i !== tallest ? 1 - (1 - DIM) * dimP : 1;
+            const op = highlight && i !== tallest ? 1 - (1 - (en ? 0.55 : DIM)) * dimP : 1;
             return (
               <React.Fragment key={i}>
                 <div
@@ -140,9 +152,9 @@ export const SequentialBars: React.FC<{
                   }}
                 >
                   {fmtNum(shown)}
-                  {unit && (
+                  {tipUnit && (
                     <span style={{ fontFamily: look.mono, fontSize: Math.max(24, numSize * 0.45), fontWeight: 500, marginLeft: 8, color: look.muted }}>
-                      {unit}
+                      {tipUnit}
                     </span>
                   )}
                 </div>

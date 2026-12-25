@@ -57,6 +57,19 @@ orders what is left in it.
 | Render cell — no PC needed | `.github/workflows/feature-clip.yml` |
 | Beat texts + measurements + YouTube SEO, per feature | `scripts/remotion-video/vo-scripts/feature-vo/` |
 
+**New clips are drawn by the scene kit (owner, 2026-12-25).** The agent writes CONTENT only: `shots/<id>.scene.json` (what each beat shows) plus
+`shots/<id>.json` (recordings). `scene-kit.tsx` owns every position, size, colour and time, and
+the factory generates the composition and its `Root.tsx` entry. Before a render
+`node tools/check-scene.cjs <id>` rejects text that will not fit; after it, on the GitHub runner,
+`tools/audit-layout.cjs` measures the picture (text covered, cut, tiny, pale, foreign) and a
+publishing render stops before R2 when it finds something. A blind viewer's `blocking` list
+(covered or cut words, a foreign word, a wrong number, a glitch) keeps a clip home whatever its
+score. The one brief is `scripts/remotion-video/skills/feature-motion/SKILL.md`. Clips made
+before this date stay hand-placed `.tsx` files; they get the audit, not the kit.
+Why: the agent
+placed ~300 lines of absolute boxes per clip without seeing them, so elements covered each other.
+Everything below about archetypes and hand-written compositions describes the older clips.
+
 **UI beats play the REAL product (owner rule, 2026-09-06).** After comparing the drawn p61
 with a version that plays recordings of the live pages inside the browser window, the owner
 chose the recordings and ordered them for every clip from now on, and for the ones already

@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clip, ease, look, mix, pace, tween, useMotionConfig } from "./grammar";
+import { clip, ease, look, mix, pace, tween, useMotionConfig, isEnglish, onAccent } from "./grammar";
 
 const BUILD = 3.15;
 const PAPER = "#F5F2EA";
@@ -134,12 +134,12 @@ export const CopyCorrection: React.FC<{
             }}
           >
             {label && (
-              <div style={{ fontSize: fs * 0.36, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: fs * 0.12, color: "#8A3F00" }}>
+              <div style={{ fontSize: isEnglish() ? Math.max(24, fs * 0.36) : fs * 0.36, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: fs * 0.12, color: "#8A3F00" }}>
                 {label}
               </div>
             )}
             <span>{right}</span>
-            <Badge size={badge} p={checkP} bg={accentColor} fg={INK} kind="check" />
+            <Badge size={badge} p={checkP} bg={accentColor} fg={onAccent(accentColor, INK)} kind="check" />
           </div>
         )}
       </div>

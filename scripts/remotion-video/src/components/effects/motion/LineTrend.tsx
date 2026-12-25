@@ -6,7 +6,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig } from "./grammar";
+import { pace, tween, mix, ease, wipeLR, fmtNum, num, clip, look, useMotionConfig, isEnglish, pctSign, fit } from "./grammar";
 
 type Pt = { label: string; value: number };
 
@@ -47,14 +47,14 @@ export const LineTrend: React.FC<{
   const last = n - 1;
   const isVertical = height > width;
   const title = data.title ? clip(data.title, 60) : "";
-  const unit = data.unit ? String(data.unit).slice(0, 12) : "";
+  const unit = data.unit ? String(data.unit).slice(0, isEnglish() ? undefined : 12) : "";
 
   const vals = pts.map((q) => q.value);
   const first = vals[0];
   const end = vals[last];
   const change = first !== 0 ? Math.round(((end - first) / Math.abs(first)) * 100) : NaN;
   const auto = `${pts[0].label} → ${pts[last].label}: ${fmtNum(first)} → ${fmtNum(end)}${unit ? " " + unit : ""}${
-    Number.isFinite(change) ? ` (${change > 0 ? "+" : change < 0 ? "−" : ""}${fmtNum(Math.abs(change))} %)` : ""
+    Number.isFinite(change) ? ` (${change > 0 ? "+" : change < 0 ? "−" : ""}${fmtNum(Math.abs(change))}${pctSign()})` : ""
   }`;
   const summary = clip(data.conclusion || auto, 80);
 
@@ -131,7 +131,7 @@ export const LineTrend: React.FC<{
           <div style={{ clipPath: wipeLR(titleP), marginBottom: 12 }}>
             <div
               style={{
-                fontSize: isVertical ? 72 : 84,
+                fontSize: fit(title, 46, isVertical ? 72 : 84),
                 fontWeight: 800,
                 letterSpacing: look.tracking.head,
                 lineHeight: 1.05,
@@ -232,7 +232,7 @@ export const LineTrend: React.FC<{
             background: look.surface,
             padding: "14px 24px",
             borderRadius: `0 ${look.radius}px ${look.radius}px 0`,
-            fontSize: isVertical ? 34 : 36,
+            fontSize: fit(summary, 90, isVertical ? 34 : 36),
             fontWeight: 600,
             letterSpacing: look.tracking.body,
             lineHeight: 1.25,
