@@ -72,13 +72,25 @@
     },
     {
      "on": "doctor",
-     "who": "father",
-     "act": "point",
-     "at": "days",
-     "until": "how"
+     "who": "days",
+     "act": "mark"
     },
     {
      "on": "doctor",
+     "act": "cam",
+     "to": [
+      "days"
+     ]
+    },
+    {
+     "on": "ask",
+     "who": "father",
+     "act": "point",
+     "at": "days",
+     "until": "week"
+    },
+    {
+     "on": "week",
      "act": "cam",
      "to": [
       "father",
@@ -86,10 +98,10 @@
      ]
     },
     {
-     "on": "week",
+     "on": "went",
      "who": "father",
-     "act": "look",
-     "at": "book"
+     "act": "feel",
+     "mood": "worried"
     }
    ]
   },
@@ -118,36 +130,46 @@
      "until": 0.22
     },
     {
-     "t": 0.3,
-     "who": "days",
-     "act": "flip",
-     "to": 3
+     "t": 0.24,
+     "act": "cam",
+     "to": [
+      "days",
+      "book"
+     ]
     },
     {
-     "t": 0.36,
+     "t": 0.28,
+     "who": "days",
+     "act": "flip",
+     "to": 3,
+     "until": 0.4
+    },
+    {
+     "t": 0.44,
      "who": "book",
      "act": "vanish"
     },
     {
-     "t": 0.55,
+     "t": 0.62,
      "who": "book",
      "act": "write",
      "lines": 4,
-     "until": 0.7
+     "until": 0.76
     },
     {
-     "t": 0.76,
+     "t": 0.8,
      "who": "days",
      "act": "flip",
-     "to": 4
+     "to": 4,
+     "until": 0.9
     },
     {
-     "t": 0.82,
+     "t": 0.93,
      "who": "book",
      "act": "vanish"
     },
     {
-     "t": 0.93,
+     "t": 0.97,
      "who": "father",
      "act": "feel",
      "mood": "worried"
@@ -205,27 +227,34 @@
      ]
     },
     {
+     "on": "Now",
+     "who": "pump",
+     "act": "send"
+    },
+    {
      "on": "own",
      "who": "book",
      "act": "glow"
     },
     {
      "on": "pump",
-     "who": "pump",
-     "act": "send"
-    },
-    {
-     "on": "pump",
      "who": "book",
      "act": "write",
      "lines": 2,
-     "until": "down"
+     "until": "written"
     },
     {
      "on": "down",
      "who": "days",
      "act": "flip",
-     "to": 5
+     "to": 5,
+     "until": "stays"
+    },
+    {
+     "on": "stays",
+     "who": "book",
+     "act": "glow",
+     "until": 1
     },
     {
      "on": "stays",
@@ -255,18 +284,88 @@
      ]
     },
     {
-     "t": 0.36,
+     "t": 0.37,
+     "who": "days",
+     "act": "flip",
+     "to": 3,
+     "until": 0.46
+    },
+    {
+     "t": 0.37,
+     "who": "book",
+     "act": "write",
+     "lines": 3,
+     "until": 0.46
+    },
+    {
+     "t": 0.46,
+     "who": "days",
+     "act": "flip",
+     "to": 4,
+     "until": 0.55
+    },
+    {
+     "t": 0.46,
+     "who": "book",
+     "act": "write",
+     "lines": 4,
+     "until": 0.55
+    },
+    {
+     "t": 0.55,
+     "who": "days",
+     "act": "flip",
+     "to": 5,
+     "until": 0.64
+    },
+    {
+     "t": 0.55,
+     "who": "book",
+     "act": "write",
+     "lines": 5,
+     "until": 0.64
+    },
+    {
+     "t": 0.64,
+     "who": "days",
+     "act": "flip",
+     "to": 6,
+     "until": 0.73
+    },
+    {
+     "t": 0.64,
+     "who": "book",
+     "act": "write",
+     "lines": 6,
+     "until": 0.73
+    },
+    {
+     "t": 0.73,
+     "who": "days",
+     "act": "flip",
+     "to": 7,
+     "until": 0.82
+    },
+    {
+     "t": 0.73,
+     "who": "book",
+     "act": "write",
+     "lines": 7,
+     "until": 0.82
+    },
+    {
+     "t": 0.82,
      "who": "days",
      "act": "flip",
      "to": 8,
-     "until": 0.92
+     "until": 0.91
     },
     {
-     "t": 0.36,
+     "t": 0.82,
      "who": "book",
      "act": "write",
      "lines": 8,
-     "until": 0.92
+     "until": 0.91
     },
     {
      "t": 0.95,
