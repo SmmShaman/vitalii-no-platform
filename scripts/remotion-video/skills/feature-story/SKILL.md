@@ -25,7 +25,8 @@ If the feature is invisible (a queue, a check, a cost), give the mechanism a bod
 people, the retry is somebody rattling a locked door. The body never hides the real thing: `b1` or `b2`
 says in plain words what it stands for ("these are job applications, each waiting for a link"), and it keeps
 a mark of the real thing on it. A tray of "slips" that nobody can name is a riddle, not a story. If it is about a screen, somebody uses that screen for
-a reason. If it is about safety or health, stay calm and never show real readings.
+a reason. If it is about safety or health, stay calm and never show real readings. Nobody guesses, writes
+down or decides a medical value: the wish is to look back, to sleep, to be ready for the doctor's questions.
 
 ## What the stage has
 
