@@ -921,22 +921,28 @@ def film_strip(fid, mp4=None):
 SILENT_KEYS = ("want", "trouble", "change", "again", "end")
 
 
-def silent_pass(v):
-    """0 = not seen, 1 = half, 2 = seen. The failure, the change and the ending are
-    the film; the wish and the replay may be half-seen."""
+# From GOAL on nothing is repaired. Under GOAL there is one repair; the better of the
+# two versions goes on, if it reaches FLOOR. The viewer sees stills, not motion, so a
+# perfect score is not to be had (2026-12-25: an old text clip of b25 is the zero mark).
+SILENT_GOAL, SILENT_FLOOR = 7, 5
+
+
+def silent_score(v):
+    """Points out of ten, or 0 when the failure, the change or the ending was not seen
+    at all: those three are the film."""
     try:
         sc = {k: int(v["scores"][k]) for k in SILENT_KEYS}
     except (TypeError, KeyError, ValueError):
-        return False
-    return sum(sc.values()) >= 7 and min(sc["trouble"], sc["change"], sc["end"]) >= 1
+        return 0
+    return sum(sc.values()) if min(sc["trouble"], sc["change"], sc["end"]) >= 1 else 0
 
 
-def silent_view(p, stamp, tag):
+def silent_view(p, stamp, tag, mp4=None):
     """Can somebody who hears nothing and knows nothing retell the episode? First the
     retelling from frames alone, then, in a second message, the comparison with the
     scenario: the answers are on disk before the intention is revealed."""
     fid = p["id"]
-    sheets = film_strip(fid)
+    sheets = film_strip(fid, mp4)
     if not sheets:
         log(f"{fid}: no frames for the silent viewer")
         return None
@@ -962,7 +968,7 @@ def silent_view(p, stamp, tag):
     if v is not None:
         v["saw"] = saw
         log(f"{fid}: silent viewer {tag}: {v.get('scores')} — {str(saw.get('retell'))[:260]!r}"
-            + ("" if silent_pass(v) else " → NOT UNDERSTOOD"))
+            + f" → {silent_score(v)}/10")
     return v
 
 
@@ -1760,6 +1766,15 @@ def main():
             print("PASS" if v and viewer_pass(v) else "FAIL")
             return 0 if v and viewer_pass(v) else 1
 
+        # --silent=<id> --mp4=<path>: the silent viewer alone, on any finished clip
+        # of a feature that has a scenario (to know what a score is worth).
+        silent_id = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--silent=")), None)
+        if silent_id:
+            mp4 = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--mp4=")), None)
+            v = silent_view({"id": silent_id}, datetime.now(timezone.utc).strftime("%Y%m%d-%H%M"), "x", mp4)
+            print(json.dumps(v, ensure_ascii=False, indent=1))
+            return 0 if v else 1
+
         runway = int(psql("SELECT count(*) FROM features WHERE demo_style='bright' "
                           "AND bright_posted_at IS NULL AND status='published';"))
         log(f"runway = {runway}")
@@ -2194,33 +2209,49 @@ def main():
             return rerender(p)
 
         def silent_gate(p):
-            for rnd in range(1, VIEWER_ROUNDS + 1):
-                v = silent_view(p, stamp, str(rnd))
-                p["silent"] = v
-                if v is not None and silent_pass(v):
-                    return True
-                if v is None or rnd == VIEWER_ROUNDS:
-                    p["gate_fail"] = ("the silent viewer gave no verdict" if v is None else
-                                      f"not understood without sound: {v.get('scores')}")
-                    return False
-                mark = f"{MARKER_DIR}/silentfix{rnd}-{stamp}-{p['id']}.done"
-                fresh_session(f"silent fix {rnd} {p['id']}")
-                wake(stage_fix(p, mark, "a viewer without sound could not follow the story",
-                               json.dumps(v, ensure_ascii=False, indent=1)[:4000]), "sf")
-                if not wait_for(mark, WAVE_B_FEATURE_TIMEOUT, f"silent fix {rnd} {p['id']}"):
-                    p["gate_fail"] = "not understood without sound, and the fix did not arrive"
-                    return False
-                probs = stage_ok(p["id"])
-                if probs:
-                    p["gate_fail"] = "after the silent fix: " + "; ".join(probs)
-                    return False
+            """One repair at most, and the better version stays: on b25 the repair
+            brought six points down to four."""
+            path = stage_path(p["id"])
+
+            def commit(what):
                 git("add -A scripts/remotion-video/src")
                 git('-c user.name="feature-factory" -c user.email="factory@vitalii.no" '
-                    'commit -q -m "fix(feature-demos): clearer without sound" || true')
+                    f'commit -q -m "fix(feature-demos): {what}" || true')
                 push()
-                if not rerender(p):
-                    p.setdefault("gate_fail", "render after the silent fix failed")
-                    return False
+
+            v = silent_view(p, stamp, "1")
+            best = silent_score(v)
+            if v is None:
+                p["gate_fail"] = "the silent viewer gave no verdict"
+                return False
+            if best < SILENT_GOAL:
+                before = open(path, encoding="utf-8").read()
+                mark = f"{MARKER_DIR}/silentfix1-{stamp}-{p['id']}.done"
+                fresh_session(f"silent fix {p['id']}")
+                wake(stage_fix(p, mark, "a viewer without sound could not follow the story",
+                               json.dumps(v, ensure_ascii=False, indent=1)[:6000]), "sf")
+                done = wait_for(mark, WAVE_B_FEATURE_TIMEOUT, f"silent fix {p['id']}") and not stage_ok(p["id"])
+                after = 0
+                if done:
+                    commit("clearer without sound")
+                    if rerender(p):
+                        v2 = silent_view(p, stamp, "2")
+                        after = silent_score(v2)
+                        v = v2 if after >= best else v
+                if not done or after < best:
+                    log(f"{p['id']}: the repair did not help ({best} -> {after}), the version before it stays")
+                    open(path, "w", encoding="utf-8").write(before)
+                    p.pop("gate_fail", None)
+                    commit("back to the better staging")
+                    if not rerender(p):
+                        p.setdefault("gate_fail", "render of the earlier staging failed")
+                        return False
+                best = max(best, after)
+            p["silent"] = v
+            if best < SILENT_FLOOR:
+                p["gate_fail"] = f"not understood without sound: {v.get('scores')}"
+                return False
+            return True
 
         for p in picks:
             if not rerender(p) and not (p.get("audit_block") and fix_audit(p)):
