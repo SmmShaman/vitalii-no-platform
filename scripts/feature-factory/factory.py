@@ -1966,6 +1966,12 @@ def main():
                 else:
                     log(f"{p['id']}: composition file missing or unreadable — dropped")
                 continue
+            if "--keep-stage" in sys.argv and is_stage(p["id"]) and not stage_ok(p["id"]):
+                log(f"{p['id']}: --keep-stage, the staging in git is used as it is")
+                p["kept"] = True
+                if write_wrapper(p):
+                    drawn.append(p)
+                continue
             mark = f"{MARKER_DIR}/waveB-{stamp}-{p['id']}.done"
             fresh_session(f"wave B {p['id']}")
             brief = STAGE_PROMPT.format(table=p["table"], marker=to_container(mark), rvid=CONTAINER_RVID,
@@ -2079,7 +2085,7 @@ def main():
                     log(f"{p['id']}: frame fill {fill_text(p['fill'])}")
 
         # an episode is reviewed by its own director from a dense film strip
-        for p, _ in [x for x in sheets if is_stage(x[0]["id"])]:
+        for p, _ in [x for x in sheets if is_stage(x[0]["id"]) and not x[0].get("kept")]:
             strips = film_strip(p["id"])
             mark = f"{MARKER_DIR}/waveC-{stamp}-{p['id']}.done"
             fresh_session(f"wave C {p['id']}")
@@ -2593,9 +2599,15 @@ file except the images listed here, do not read the repo, do not use git or the 
 One film, a frame every {step} s. Read each sheet left to right, top to bottom:
 {sheets}
 
+First go frame by frame and note only what is there: who is in the picture and where
+(an EMPTY sofa, an empty room are things to note), day or night, what is on the screen,
+what changed since the frame before. Never carry a person over from the last frame: look.
+Then answer from those notes.
+
 Write to the file `{marker}` this JSON and nothing else, from what you SEE. Say "I don't
 know" instead of guessing:
-{{"retell": "<the story in three sentences>",
+{{"frames": ["1: ...", "2: ..."],
+  "retell": "<the story in three sentences>",
   "want": "<who is there and what do they want?>",
   "trouble": "<what goes wrong at first?>",
   "change": "<what new thing appears and what does it do?>",

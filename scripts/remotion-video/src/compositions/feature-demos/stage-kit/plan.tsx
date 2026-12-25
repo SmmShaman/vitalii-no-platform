@@ -731,6 +731,7 @@ export function planStage(spec: StageSpec, vo: StageVo): StagePlan {
     if (b.caption !== undefined) {
       if (String(b.caption).length > 40) bad(`${win.beat}.caption`, "at most 40 characters");
       const from = Math.max(win.from + 4, win === beats[0] ? plan.titleTo + 8 : 0);
+      if (plan.captions.length) bad(`${win.beat}.caption`, "one caption in the whole film: the voice tells, the picture shows. Keep the one that holds a fact nobody can see");
       if (win.to - from < 45) bad(`${win.beat}.caption`, "the beat is too short for it, leave it out");
       plan.captions.push({ from, to: win.to - 5, fit: fit.text(`${win.beat}.caption`, b.caption, { w: 900, h: 44, max: 32, min: 26, weight: 700, maxLines: 1 }) });
     }

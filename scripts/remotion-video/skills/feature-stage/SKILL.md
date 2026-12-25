@@ -13,6 +13,8 @@ Write `src/compositions/feature-demos/shots/<id>.stage.json`, then run `node too
 3. Stage the FAILURE: somebody wants it, does it, and we see it go wrong (nothing comes, door rattles, page is blank), then a face.
 4. Stage the CHANGE: one object does something it never did before. Camera on it, nothing else moves.
 5. REPLAY: `rewind`, then the same person makes the same moves from the same side as in the old way. Only the end differs. `keep` the prop that is new or changed.
+   `rewind` puts everybody back where `cast` and `props` have them, so open the film IN the situation: the father already at the sink, the boy already on the sofa. Then the replay costs no walking.
+   What happens "by itself" happens with nobody near it: people are busy elsewhere, backs turned, or gone.
 6. Cause before effect: start the cause early enough to have landed (a walk 1-2 s, a `scan` locks after 65 %), then the effect. What the voice says happens FIRST is seen first.
 7. Camera: wide for who is where, close on what matters or must be read, wide for the consequence. One or two moves a beat, over 1 s apart.
 8. After every turn somebody reacts (`feel`, `look`). End on a person, not on a screen.
@@ -24,7 +26,7 @@ Top: `id`, `episode` ≤34 chars, `product` {name, gloss: what it does, ≤48 ch
 - Floor anchors f1..f5 from left to right, wall w1 w2 w3. Never two things at one anchor; put tv, sofa, desk and sink at f1, f3, f5 and leave f2, f4 for people.
 - cast {id, kind man/woman/boy/girl/robot, at: anchor, prop id (beside it, or on its seat) or "off", mood?, look?}. Look: top rust/teal/mustard/navy/plum/green/red/sky/cream/grey; hair brown/dark/blond/ginger/grey; skin light/tan/brown/dark; wear none/beard/glasses/cap/apron/postman/pajamas.
 - props {id, kind, at: anchor, "hand:<cast>" or "on:<desk, table or tv listed before>", state?, hidden?: true until `appear`}. `on:` things stand left to right in the order listed.
-- beats {beat, do[], caption? ≤40 chars, time?}. Each act: `who`, `act`, its arguments and a start: `"on"`: a word of THIS beat's voice (`"word#2"` = second time) or `"t"`: 0..1 of the beat. Acts marked * also take `"until"` (word or number).
+- beats {beat, do[], caption? ≤40 chars, time?}. At most ONE caption in the film, usually none: never the voice in short form. Each act: `who`, `act`, its arguments and a start: `"on"`: a word of THIS beat's voice (`"word#2"` = second time) or `"t"`: 0..1 of the beat. Acts marked * also take `"until"` (word or number).
 
 ## People
 - enter(from, to, pace?) walks in from "left" or "right"
