@@ -1,0 +1,66 @@
+{
+ "id": "d20",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 5.789,
+  "b2": 5.574,
+  "b3": 3.358,
+  "b4": 5.343,
+  "b5": 4.506,
+  "b6": 4.918
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Diabet is the app I built around my son's insulin pump. The doctor will ask how his week went.",
+   "start_s": 0.5,
+   "end_s": 6.289,
+   "start_f": 15,
+   "end_f": 189
+  },
+  {
+   "beat": "b2",
+   "text": "But the pump only remembers the last 24 hours. Each new day wiped out the last.",
+   "start_s": 6.589,
+   "end_s": 12.163,
+   "start_f": 198,
+   "end_f": 365
+  },
+  {
+   "beat": "b3",
+   "text": "I looked for a night last week, and the page was empty.",
+   "start_s": 12.463,
+   "end_s": 15.821,
+   "start_f": 374,
+   "end_f": 475
+  },
+  {
+   "beat": "b4",
+   "text": "Now the app keeps its own book. Whatever the pump reports is written down, and stays.",
+   "start_s": 16.121,
+   "end_s": 21.464,
+   "start_f": 484,
+   "end_f": 644
+  },
+  {
+   "beat": "b5",
+   "text": "Same desk, same week. The days pass, and the page fills up.",
+   "start_s": 21.764,
+   "end_s": 26.27,
+   "start_f": 653,
+   "end_f": 788
+  },
+  {
+   "beat": "b6",
+   "text": "It can hold up to five years. This time, we're ready for the doctor's questions.",
+   "start_s": 26.57,
+   "end_s": 31.488,
+   "start_f": 797,
+   "end_f": 945
+  }
+ ],
+ "total_s": 32.988,
+ "durationInFrames": 990,
+ "measured_track_s": 31.536,
+ "track": "/root/feature-demos/vo-d20/vo-d20.mp3"
+}

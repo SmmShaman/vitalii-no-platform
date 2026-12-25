@@ -1,0 +1,30 @@
+{
+ "id": "d20",
+ "voice": "en-US-AndrewNeural",
+ "beats": [
+  [
+   "b1",
+   "Diabet is the app I built around my son's insulin pump. The doctor will ask how his week went."
+  ],
+  [
+   "b2",
+   "But the pump only remembers the last 24 hours. Each new day wiped out the last."
+  ],
+  [
+   "b3",
+   "I looked for a night last week, and the page was empty."
+  ],
+  [
+   "b4",
+   "Now the app keeps its own book. Whatever the pump reports is written down, and stays."
+  ],
+  [
+   "b5",
+   "Same desk, same week. The days pass, and the page fills up."
+  ],
+  [
+   "b6",
+   "It can hold up to five years. This time, we're ready for the doctor's questions."
+  ]
+ ]
+}
