@@ -7,14 +7,16 @@
     {
       "beat": "b1",
       "claim": "The old pass had no real limit",
-      "scene": "list",
-      "title": "A parent's quick TV pass",
-      "items": [
-        "Grants a quick TV pass",
-        "Could quietly run 12 hours",
-        "No automatic end",
-        "No guarantee it ever relocked"
-      ]
+      "scene": "effect",
+      "effect": "statusFocus",
+      "data": {
+        "title": "A parent's quick TV pass",
+        "claims": [
+          { "text": "Could run 12 hours", "verdict": "yes" },
+          { "text": "Automatic end", "verdict": "no" },
+          { "text": "Guaranteed to relock", "verdict": "no" }
+        ]
+      }
     },
     {
       "beat": "b2",
@@ -33,14 +35,14 @@
     },
     {
       "beat": "b4",
-      "claim": "Two signals back up the lock",
-      "scene": "list",
-      "title": "How the relock decides",
-      "items": [
-        "Kid seen on camera",
-        "TV stops answering",
-        "Either signal relocks the TV"
-      ]
+      "claim": "A small cloud check backs the lock",
+      "scene": "effect",
+      "effect": "hubRouting",
+      "data": {
+        "inputs": ["Kid seen on camera", "TV stops answering"],
+        "hub": "Cloud check",
+        "output": "TV relocks itself"
+      }
     },
     {
       "beat": "b5",
