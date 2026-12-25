@@ -34,13 +34,13 @@
     {
       "beat": "b4",
       "claim": "Two signals back up the lock",
-      "scene": "effect",
-      "effect": "hubRouting",
-      "data": {
-        "inputs": ["Kid seen on camera", "TV stops answering"],
-        "hub": "Small cloud check",
-        "output": "TV relocks itself"
-      }
+      "scene": "list",
+      "title": "How the relock decides",
+      "items": [
+        "Kid seen on camera",
+        "TV stops answering",
+        "Either signal relocks the TV"
+      ]
     },
     {
       "beat": "b5",
