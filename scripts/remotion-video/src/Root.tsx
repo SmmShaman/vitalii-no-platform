@@ -3930,7 +3930,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FeatureParentPassExpiresEvenB25"
         component={FeatureParentPassExpiresEvenB25}
-        durationInFrames={963}
+        durationInFrames={986}
         fps={30}
         width={1280}
         height={720}

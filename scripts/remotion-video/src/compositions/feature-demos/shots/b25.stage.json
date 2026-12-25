@@ -1,0 +1,74 @@
+{
+ "id": "b25",
+ "episode": "The TV That Went to Bed",
+ "product": {"name": "Boytasks", "gloss": "our family's screen-time app"},
+ "set": "livingroom",
+ "mood": "sand",
+ "time": "19:00",
+ "cast": [
+  {"id": "dad", "kind": "man", "at": "tv", "look": {"top": "navy", "hair": "brown", "wear": "apron"}},
+  {"id": "son", "kind": "boy", "at": "off", "look": {"top": "sky", "hair": "blond"}}
+ ],
+ "props": [
+  {"id": "tv", "kind": "tv", "at": "f1"},
+  {"id": "sofa", "kind": "sofa", "at": "f3"},
+  {"id": "sink", "kind": "sink", "at": "f5", "state": {"n": 4}},
+  {"id": "clock", "kind": "clock", "at": "w2"}
+ ],
+ "beats": [
+  {"beat": "b1", "caption": "Evening TV time, dishes begin.", "do": [
+   {"on": "my", "who": "son", "act": "enter", "from": "right", "to": "sofa", "pace": "fast"},
+   {"on": "our", "who": "son", "act": "sit", "at": "sofa"},
+   {"on": "tv", "who": "tv", "act": "show", "view": {"type": "video"}},
+   {"on": "boytasks", "who": "dad", "act": "walk", "to": "sink", "pace": "fast"},
+   {"on": "started", "who": "sink", "act": "on"},
+   {"on": "started", "who": "dad", "act": "work", "at": "sink", "until": "dishes"},
+   {"on": "our", "act": "cam", "to": ["son", "tv"]},
+   {"on": "started", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b2", "caption": "One pass could run twelve hours.", "do": [
+   {"on": "got", "who": "son", "act": "stand"},
+   {"on": "left", "who": "son", "act": "exit", "to": "right", "pace": "fast"},
+   {"on": "stayed", "who": "clock", "act": "spin", "to": "23:30"},
+   {"on": "stayed", "act": "cam", "to": ["sofa", "tv"]},
+   {"on": "hours", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b3", "caption": "Middle of the night, switched off.", "do": [
+   {"on": "the", "who": "dad", "act": "walk", "to": "tv", "pace": "fast"},
+   {"on": "in", "who": "clock", "act": "spin", "to": "00:30"},
+   {"on": "switched", "who": "dad", "act": "tap", "prop": "tv"},
+   {"on": "off", "who": "tv", "act": "off"},
+   {"on": "night", "act": "cam", "to": ["dad", "tv"]},
+   {"on": "off", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b4", "caption": "Now sixty minutes, then it counts down.", "do": [
+   {"on": "now", "who": "clock", "act": "spin", "to": "08:00"},
+   {"on": "pass", "who": "dad", "act": "tap", "prop": "tv"},
+   {"on": "sixty", "who": "tv", "act": "timer", "value": 60, "unit": "min"},
+   {"on": "tv", "who": "tv", "act": "count", "to": 45, "until": "down"},
+   {"on": "down", "who": "dad", "act": "feel", "mood": "relieved"},
+   {"on": "sixty", "act": "cam", "to": "tv"},
+   {"on": "down", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b5", "caption": "Minutes run out. It locks itself.", "do": [
+   {"t": 0, "act": "rewind"},
+   {"on": "sofa", "who": "son", "act": "enter", "from": "right", "to": "sofa", "pace": "fast"},
+   {"on": "sofa", "who": "tv", "act": "show", "view": {"type": "video"}},
+   {"on": "the", "who": "tv", "act": "timer", "value": 60, "unit": "min"},
+   {"on": "minutes", "who": "tv", "act": "count", "to": 0, "until": "locks"},
+   {"on": "tv", "who": "son", "act": "exit", "to": "right", "pace": "fast"},
+   {"on": "locks", "who": "tv", "act": "lock"},
+   {"on": "sofa", "act": "cam", "to": ["sofa", "tv"]},
+   {"on": "locks", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b6", "caption": "Nothing to do. Sofa to himself.", "do": [
+   {"on": "i", "who": "dad", "act": "dry", "until": "thing"},
+   {"on": "thing", "who": "dad", "act": "look", "at": "tv"},
+   {"on": "i#2", "who": "dad", "act": "feel", "mood": "relieved"},
+   {"on": "just", "who": "dad", "act": "walk", "to": "sofa", "pace": "fast"},
+   {"on": "sofa", "who": "dad", "act": "sit", "at": "sofa"},
+   {"on": "thing", "act": "cam", "to": ["dad", "tv"]},
+   {"on": "sofa", "act": "cam", "to": "wide"}
+  ]}
+ ]
+}
