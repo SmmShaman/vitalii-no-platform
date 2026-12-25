@@ -1,0 +1,21 @@
+{
+  "id": "v13",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/telegram-posts-now-fetch-the-real-article-before-rewriting-or-get-skipped-v13",
+      "frames": 220,
+      "scroll": [[0, 0], [219, 820]],
+      "mouse": [[0, 560, 200], [219, 560, 320]]
+    },
+    {
+      "name": "commit1",
+      "url": "https://github.com/SmmShaman/vitalii-no-platform/commit/8e5fc755",
+      "frames": 200,
+      "scroll": [[0, 140], [199, 720]],
+      "mouse": [[0, 600, 160], [199, 600, 360]]
+    }
+  ]
+}

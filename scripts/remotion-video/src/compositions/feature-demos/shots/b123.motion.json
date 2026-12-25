@@ -1,0 +1,57 @@
+{
+  "id": "b123",
+  "composition": "FeatureAfterTestComesBackB123",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "cornerTags",
+      "backdrop": "page",
+      "data": {
+        "statement": "His daily set drilled everything equally",
+        "tags": ["Order of operations", "Area grids", "Decimal conversions"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "Hand-retyping a sheet after every test wasn't sustainable",
+        "keywords": ["Hand-retyping", "wasn't", "sustainable"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "pipelineFlow",
+      "backdrop": null,
+      "data": {
+        "steps": ["Test result", "resolveRepairPlan()", "Fixed slots", "Drill cards"],
+        "result": "Just what he missed",
+        "system": "Cloudflare Workers (runs the nightly job)"
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "handoffExplain",
+      "backdrop": null,
+      "data": {
+        "from": "No feedback loop",
+        "to": "Two tries, then the why",
+        "points": ["Chips, grid or arrows per shape", "Hint after the first miss", "Right answer after the second"],
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW"
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": "percentRing",
+      "backdrop": null,
+      "data": {
+        "value": 60,
+        "label": "normal bar his repair plan still clears",
+        "threshold": 60,
+        "notes": ["Repair skills scored apart from the week's ordinary share"]
+      }
+    }
+  ]
+}

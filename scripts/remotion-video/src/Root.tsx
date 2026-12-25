@@ -236,6 +236,8 @@ import { FeatureUnknownFaceUsedMeanB66 } from "./compositions/feature-demos/Feat
 import { FeatureOneKidFinishesEveryoneB65 } from "./compositions/feature-demos/FeatureOneKidFinishesEveryoneB65";
 import { FeatureFirst20SecondsUsedP75 } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75";
 import { FeatureFirst20SecondsUsedP75Motion } from "./compositions/feature-demos/FeatureFirst20SecondsUsedP75Motion";
+import { FeatureAfterTestComesBackB123 } from "./compositions/feature-demos/FeatureAfterTestComesBackB123";
+import { FeatureSecondBlindOpinionChatgptK37 } from "./compositions/feature-demos/FeatureSecondBlindOpinionChatgptK37";
 import { FeaturePrintableA4ReportTurnsD21 } from "./compositions/feature-demos/FeaturePrintableA4ReportTurnsD21";
 import { FeatureRemoteControlPageParentsB122 } from "./compositions/feature-demos/FeatureRemoteControlPageParentsB122";
 import { FeatureEveryGenerationAttemptShowsK44 } from "./compositions/feature-demos/FeatureEveryGenerationAttemptShowsK44";
@@ -2519,6 +2521,24 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureFirst20SecondsUsedP75Motion"
         component={FeatureFirst20SecondsUsedP75Motion}
         durationInFrames={972}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureAfterTestComesBackB123"
+        component={FeatureAfterTestComesBackB123}
+        durationInFrames={995}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureSecondBlindOpinionChatgptK37"
+        component={FeatureSecondBlindOpinionChatgptK37}
+        durationInFrames={937}
         fps={30}
         width={1280}
         height={720}

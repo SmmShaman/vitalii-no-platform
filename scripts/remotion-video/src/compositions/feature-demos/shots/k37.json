@@ -1,0 +1,21 @@
+{
+  "id": "k37",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/a-second-blind-opinion-from-chatgpt-before-the-final-call-k37",
+      "frames": 230,
+      "scroll": [[0, 0], [229, 760]],
+      "mouse": [[0, 560, 220], [229, 560, 300]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 150,
+      "scroll": [[0, 0], [149, 1200]],
+      "mouse": [[0, 220, 180], [60, 640, 280], [149, 420, 220]]
+    }
+  ]
+}

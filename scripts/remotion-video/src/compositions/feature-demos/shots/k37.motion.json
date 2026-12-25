@@ -1,0 +1,56 @@
+{
+  "id": "k37",
+  "composition": "FeatureSecondBlindOpinionChatgptK37",
+  "beats": [
+    {
+      "beat": "b1",
+      "effect": "keywordCaption",
+      "backdrop": "page",
+      "data": {
+        "line1": "One AI's read decided every campaign call — a wrong read went straight into the pitch",
+        "keywords": ["One AI's read", "wrong read", "straight"]
+      }
+    },
+    {
+      "beat": "b2",
+      "effect": "cornerTags",
+      "backdrop": null,
+      "data": {
+        "statement": "No independent check existed",
+        "tags": ["Dossier already written", "Texts already sent", "One model, one read"]
+      }
+    },
+    {
+      "beat": "b3",
+      "effect": "handoffExplain",
+      "backdrop": "page",
+      "data": {
+        "from": "One AI's read only",
+        "to": "ChatGPT reads independently first",
+        "fromLabel": "BEFORE",
+        "toLabel": "NOW",
+        "points": ["Same site text, up to 20,000 characters", "Up to 12 photos, near-duplicates dropped", "Reads before my usual AI sees the case"]
+      }
+    },
+    {
+      "beat": "b4",
+      "effect": "statusFocus",
+      "backdrop": null,
+      "data": {
+        "title": "What counts as independent",
+        "claims": [
+          { "text": "Reasoned from text and photos", "verdict": "yes" },
+          { "text": "Ran a search or any tool", "verdict": "no" }
+        ]
+      }
+    },
+    {
+      "beat": "b5",
+      "effect": null,
+      "backdrop": null,
+      "data": {
+        "note": "drawn verdict stamp + LogWindow built from the feature row's own numbers (no runtime log exists); gate 2: no feature page/hub on the last beat"
+      }
+    }
+  ]
+}

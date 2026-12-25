@@ -1,169 +1,272 @@
-/**
- * FeatureTelegramFetchOrSkip — feature v13 — 1280x720, 15s @ 30fps, silent, loop-friendly.
- *
- * Story: RSS already required a real fetched article before rewriting, but
- * Telegram-sourced posts only ever got a footer "Resources" link list —
- * nothing downloaded or read it, and process-news had no minimum-length
- * guard, so a two-sentence Telegram caption could get rewritten and
- * published as a full article → the RSS extraction logic moved into a
- * shared _shared/article-fetch.ts module → in auto-publish-news, Telegram
- * rows under 400 characters (MIN_REWRITE_CHARS) now walk the post's
- * external links via isFetchableSourceUrl and fetch the first one that
- * yields a real article body → if none do, the row is marked 'skipped', a
- * deliberate stop, and schedule-publisher only ever picks up 'scheduled'
- * rows.
- */
+// FeatureTelegramFetchOrSkip — feature v13 — 1280x720, 986 frames @ 30fps, VOICE-SYNCED.
+// archetype 2 zoom-in, mood mint. Motion direction v2 (feature-motion skill, 2026-10-07).
+// RE-SHOOT: narration kept exactly, picture rebuilt in bright v2 staging.
+//
+// Beat → effect (data only from the feature row and commit 8e5fc755):
+// b1 15-209   "A two-line caption — and the system rewrote it into a full article,
+//             as if it had read the real story." keywordCaption over a wide view of
+//             the feature's own page. Portfolio & News Platform named in a small plate.
+// b2 209-373  "Telegram posts skipped straight to rewriting. No one ever fetched what
+//             they linked to." cornerTags over the same page, camera pushed in further.
+// b3 373-542  "Now, anything under 400 characters stops first and fetches the real
+//             article." handoffExplain over the real commit 8e5fc755 diff, zoomed to
+//             one hunk — old state -> new state.
+// b4 542-722  "Found it? Rewrite from that. Found nothing? Skip it — never publish a
+//             thin rewrite." pipelineFlow over the same commit, pushed in deeper into
+//             the decision branch.
+// b5 722-986  "Telegram posts now fetch the real article first, same as RSS — the bar
+//             is 400 characters." drawn verdict + LogWindow built from the feature's own
+//             numbers (no runtime log exists for this path); holds to the end, no
+//             feature page/hub (gate 2).
+//
+// Persistent archetype element: the camera itself (LiveBackdrop push-zoom growing beat
+// by beat, archetype 2) plus a small fetch-or-skip gate track (y=606-698, safe-bottom
+// band) whose four stops light up one by one and never go dark again.
+
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
-import { T, hexA } from "./theme";
-import { Bg, SchemaNode, Connector, Token, Caption, Badge, Pill, Pt, seg, loopFade, fontFamily } from "./primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOODS, PaletteProvider, usePalette } from "./bright-theme";
+import { fontFamily } from "./bright-primitives";
+import { MotionInsert, LiveBackdrop, Arrive, cut } from "./motion-primitives";
+import { LogWindow } from "./live-primitives";
+import { tween, ease, punchScale } from "../../components/effects/motion/grammar";
+import shotsFile from "./shots/v13.json";
 
-// ── Layout ──────────────────────────────────────────────────────────
-const TELEGRAM_POST = { x: 90, y: 56, w: 380, h: 90 };
-const TELEGRAM_POST_R: Pt = { x: TELEGRAM_POST.x + TELEGRAM_POST.w, y: TELEGRAM_POST.y + TELEGRAM_POST.h / 2 };
+const B1 = 15;
+const B2 = 209;
+const B3 = 373;
+const B4 = 542;
+const B5 = 722;
+const END = 986;
 
-const THIN_REWRITE = { x: 650, y: 56, w: 380, h: 90 };
-const THIN_REWRITE_L: Pt = { x: THIN_REWRITE.x, y: THIN_REWRITE.y + THIN_REWRITE.h / 2 };
+const ACCENT = "#14B8A6";
+const STAGE = "#0B1F1C";
 
-const SHARED = { x: 150, y: 240, w: 380, h: 96 };
-const SHARED_R: Pt = { x: SHARED.x + SHARED.w, y: SHARED.y + SHARED.h / 2 };
-const SHARED_B: Pt = { x: SHARED.x + SHARED.w / 2, y: SHARED.y + SHARED.h };
+// Gate-track geometry (1280x720, below the effects' safe bottom at y~587).
+const GT = { x: 40, y: 606, w: 1200, h: 92 };
+const STOP_X = [60, 360, 700, 980];
+const STOP_W = [260, 300, 260, 200];
+const STOP_AT = [B1 + 10, B2 + 10, B3 + 10, B4 + 10];
+const STOP_LABEL = ["CAPTION", "WALK LINKS", "FETCH ARTICLE", "REWRITE / SKIP"];
 
-const WALK = { x: 650, y: 240, w: 380, h: 96 };
-const WALK_L: Pt = { x: WALK.x, y: WALK.y + WALK.h / 2 };
-const WALK_B: Pt = { x: WALK.x + WALK.w / 2, y: WALK.y + WALK.h };
+const sec = (frame: number, at: number, fps: number) => (frame - at) / fps;
 
-const OUTCOME = { x: 380, y: 410, w: 440, h: 92 };
-const OUTCOME_T: Pt = { x: OUTCOME.x + OUTCOME.w / 2, y: OUTCOME.y };
-
-const TELEGRAM_TO_THIN: Pt[] = [TELEGRAM_POST_R, THIN_REWRITE_L];
-const SHARED_TO_WALK: Pt[] = [SHARED_R, WALK_L];
-const WALK_TO_OUTCOME: Pt[] = [WALK_B, { x: WALK_B.x, y: 370 }, OUTCOME_T];
-
-export const FeatureTelegramFetchOrSkip: React.FC = () => {
+const Stop: React.FC<{ at: number; x: number; w: number; label: string }> = ({ at, x, w, label }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const lf = loopFade(frame, durationInFrames);
-
-  const pop = (start: number, damping = 11) =>
-    frame < start ? 0 : spring({ frame: frame - start, fps, config: { damping, mass: 0.6 } });
-  const appear = (start: number, len = 18) =>
-    interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  // Beat 1: footer links never downloaded, thin rewrites publish
-  const teleOp = pop(6) * lf;
-  const teleLit = interpolate(frame, [6, 28, 96, 116], [0, 0.5, 0.5, 0.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const t1 = seg(frame, 24, 48);
-  const t1Vis = frame >= 24 && frame < 70 ? 1 : 0;
-  const thinOp = appear(30, 18) * lf;
-  const thinLit = interpolate(frame, [36, 58, 96, 116], [0, 0.5, 0.5, 0.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const xScale = pop(64) * interpolate(frame, [92, 112], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap1In = seg(frame, 24, 46, Easing.out(Easing.cubic));
-  const cap1Out = interpolate(frame, [96, 116], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap1 = cap1In * cap1Out * lf;
-
-  // Beat 2: shared module walks footer links, filters junk
-  const t2 = seg(frame, 152, 178);
-  const t2Vis = frame >= 152 && frame < 200 ? 1 : 0;
-  const sharedOp = appear(148, 18) * lf;
-  const sharedLit = interpolate(frame, [148, 172, 330, 350], [0, 0.75, 0.75, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const walkOp = appear(184, 18) * lf;
-  const walkLit = interpolate(frame, [188, 210, 330, 350], [0, 0.75, 0.75, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill2In = seg(frame, 200, 222, Easing.out(Easing.cubic));
-  const pill2Op = pill2In * interpolate(frame, [222, 242], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap2In = seg(frame, 158, 180, Easing.out(Easing.cubic));
-  const cap2Out = interpolate(frame, [222, 242], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap2 = cap2In * cap2Out * lf;
-
-  // Beat 3: real article rewrites, otherwise a deliberate skip
-  const t3 = seg(frame, 254, 282);
-  const t3Vis = frame >= 254 && frame < 322 ? 1 : 0;
-  const outcomeOp = appear(268, 18) * lf;
-  const outcomeLit = interpolate(frame, [276, 298, 330, 350], [0, 0.7, 0.7, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const pill3In = seg(frame, 284, 306, Easing.out(Easing.cubic));
-  const pill3Op = pill3In * interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) * lf;
-  const cap3In = seg(frame, 266, 288, Easing.out(Easing.cubic));
-  const cap3Out = interpolate(frame, [316, 336], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const cap3 = cap3In * cap3Out * lf;
-
-  // Beat 4: result
-  const finalCapIn = seg(frame, 372, 394, Easing.out(Easing.cubic));
-  const finalCap = finalCapIn * lf;
-  const finalCheck = pop(378) * lf;
-  const metricOp = seg(frame, 358, 380, Easing.out(Easing.cubic)) * lf;
-
+  const P = usePalette();
+  const { fps } = useVideoConfig();
+  if (frame < at) return null;
+  const p = tween(sec(frame, at, fps), 0, 0.3, ease.power3Out);
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <Bg />
-
-      <Connector pts={TELEGRAM_TO_THIN} color={T.danger} width={2.5} progress={t1} opacity={0.8 * t1Vis * lf} />
-      <Connector pts={SHARED_TO_WALK} color={T.accent} width={2.5} progress={t2} opacity={0.8 * t2Vis * lf} />
-      <Connector pts={WALK_TO_OUTCOME} color={T.success} width={2.5} progress={t3} opacity={0.8 * t3Vis * lf} />
-
-      <SchemaNode {...TELEGRAM_POST} state="danger" lit={teleLit} opacity={teleOp} label="Telegram post + footer links" fontSize={17}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>links never downloaded</div>
-      </SchemaNode>
-      <SchemaNode {...THIN_REWRITE} state="danger" lit={thinLit} opacity={thinOp} label="Rewritten from 2 sentences" fontSize={17}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>no minimum-length guard</div>
-      </SchemaNode>
-      <Token pts={TELEGRAM_TO_THIN} t={t1} color={T.danger} opacity={t1Vis * lf} />
-      <Badge x={THIN_REWRITE.x + THIN_REWRITE.w - 20} y={THIN_REWRITE.y - 18} kind="cross" scale={xScale} opacity={xScale} size={26} />
-
-      <SchemaNode {...SHARED} state="accent" lit={sharedLit} opacity={sharedOp} label="_shared/article-fetch.ts" fontSize={18}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>same extraction RSS already used</div>
-      </SchemaNode>
-      <SchemaNode {...WALK} state="accent" lit={walkLit} opacity={walkOp} label="&lt;400 chars? walk footer links" fontSize={17}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>isFetchableSourceUrl filters junk</div>
-      </SchemaNode>
-      <Token pts={SHARED_TO_WALK} t={t2} opacity={t2Vis * lf} />
-      <Pill x={SHARED.x + 10} y={SHARED.y - 46} text="MIN_REWRITE_CHARS threshold, shared" color={T.accent} opacity={pill2Op} fontSize={16} />
-
-      <SchemaNode {...OUTCOME} state="success" lit={outcomeLit} opacity={outcomeOp} label="Real article → rewrite, else 'skipped'" fontSize={17}>
-        <div style={{ fontSize: 13, color: T.muted, fontWeight: 500, marginTop: 2 }}>a deliberate stop, not a failure</div>
-      </SchemaNode>
-      <Token pts={WALK_TO_OUTCOME} t={t3} color={T.success} opacity={t3Vis * lf} />
-      <Pill x={OUTCOME.x + 10} y={OUTCOME.y + OUTCOME.h + 14} text="schedule-publisher only picks 'scheduled' rows" color={T.success} opacity={pill3Op} fontSize={15} />
-
-      <Caption x={90} y={648} w={1100} text="Footer links sat there unread — thin captions got rewritten as full articles" color={T.danger} opacity={cap1} fontSize={22} weight={600} />
-      <Caption x={90} y={648} w={1100} text="Short Telegram posts now walk their own links for real article content" color={T.text} opacity={cap2} fontSize={22} weight={600} />
-      <Caption x={90} y={648} w={1100} text="No usable link means a permanent 'skipped', not an endless retry" color={T.success} opacity={cap3} fontSize={22} weight={600} />
-
-      <div style={{ position: "absolute", left: 0, top: 598, width: 1280, textAlign: "center", opacity: metricOp }}>
-        <div style={{ fontSize: 22, fontWeight: 600, color: T.muted }}>Same fetch-or-skip gate RSS already passes</div>
+    <div style={{ position: "absolute", left: x, top: GT.y + 14, width: w, opacity: p }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div
+          style={{
+            width: 18,
+            height: 18,
+            borderRadius: "50%",
+            background: P.accent,
+            flexShrink: 0,
+            transform: `scale(${punchScale(sec(frame, at, fps), 0)})`,
+          }}
+        />
+        <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, letterSpacing: 0.5, lineHeight: 1.2 }}>{label}</div>
       </div>
+    </div>
+  );
+};
+
+const GateTrack: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B1) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, fontFamily }}>
+      <Arrive at={B1 + 4} kind="wipe" box={GT} dur={0.45}>
+        <div
+          style={{
+            position: "absolute",
+            left: GT.x,
+            top: GT.y,
+            width: GT.w,
+            height: GT.h,
+            background: P.card,
+            borderRadius: 4,
+            boxShadow: "6px 6px 0 rgba(0,0,0,0.3)",
+          }}
+        />
+        <div style={{ position: "absolute", left: GT.x + 14, top: GT.y - 20, fontSize: 12, fontWeight: 800, letterSpacing: 2, color: P.accent }}>
+          FETCH-OR-SKIP GATE · 400 CHAR THRESHOLD
+        </div>
+      </Arrive>
+      {STOP_X.map((x, i) => (
+        <Stop key={STOP_LABEL[i]} at={STOP_AT[i]} x={GT.x + x - 20} w={STOP_W[i]} label={STOP_LABEL[i]} />
+      ))}
+    </div>
+  );
+};
+
+/** Small product plate, b1 only — the viewer-test "name it in beat 1" rule. */
+const ProductPlate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < B1 || frame >= B2) return null;
+  const box = { x: 40, y: 606 - 118, w: 460, h: 100 };
+  return (
+    <Arrive at={B1 + 10} kind="rise" box={box}>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 640,
-          width: 1280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          opacity: finalCap,
+          left: box.x,
+          top: box.y,
+          width: box.w,
+          height: box.h,
+          background: P.card,
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 6,
+          padding: "14px 18px",
+          fontFamily,
+          boxShadow: "4px 4px 0 rgba(0,0,0,0.25)",
         }}
       >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: "50%",
-            background: T.success,
-            color: "#12321c",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 21,
-            fontWeight: 700,
-            transform: `scale(${finalCheck})`,
-            boxShadow: `0 0 16px ${hexA(T.success, 0.5)}`,
-          }}
-        >
-          ✓
+        <div style={{ fontSize: 15, fontWeight: 800, color: P.accent, letterSpacing: 0.5 }}>Portfolio &amp; News Platform</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: P.muted, marginTop: 4, lineHeight: 1.35 }}>
+          My own site's content pipeline — collects tech news, writes trilingual stories about its own commits
         </div>
-        <div style={{ fontSize: 27, fontWeight: 600, color: T.success }}>no more rewrites built from a caption</div>
+      </div>
+    </Arrive>
+  );
+};
+
+/** b5 — the drawn verdict stamp, holds to the end (no feature page/hub on the last beat). */
+const VerdictStamp: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const { fps } = useVideoConfig();
+  if (frame < B5) return null;
+  const p = tween(sec(frame, B5 + 10, fps), 0, 0.35, ease.power3Out);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily }}>
+      <div
+        style={{
+          padding: "28px 56px",
+          border: `6px solid ${P.success}`,
+          borderRadius: 10,
+          color: P.success,
+          fontSize: 48,
+          fontWeight: 900,
+          letterSpacing: 3,
+          transform: `scale(${punchScale(sec(frame, B5 + 10, fps), 0)}) rotate(-4deg)`,
+          opacity: p,
+          background: "rgba(255,255,255,0.04)",
+        }}
+      >
+        FETCH OR SKIP
       </div>
     </AbsoluteFill>
   );
 };
+
+const Inner: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: STAGE }}>
+      {/* b1 — the problem: thin captions rewritten as full articles, over a wide view of the page */}
+      {cut(frame, B1, B2) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page" from={B1} hold={B2 - B1} push={0.06} focus={{ x: 0.5, y: 0.3 }} />
+      )}
+      <MotionInsert
+        effect="keywordCaption"
+        from={B1}
+        dur={B2 - B1}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          line1: "A two-line caption got rewritten into a full article",
+          line2: "as if the system had read the real story",
+          keywords: ["two-line caption", "full article"],
+        }}
+      />
+      <ProductPlate />
+
+      {/* b2 — no independent check existed before this: links never fetched */}
+      {cut(frame, B2, B3) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="page" from={B2} hold={B3 - B2} push={0.14} focus={{ x: 0.5, y: 0.55 }} />
+      )}
+      <MotionInsert
+        effect="cornerTags"
+        from={B2}
+        dur={B3 - B2}
+        accent={ACCENT}
+        plate={0.72}
+        data={{
+          statement: "No one fetched what it linked to",
+          tags: ["Links never opened", "No length check", "Still published"],
+        }}
+      />
+
+      {/* b3 — the fix: under 400 chars, fetch the real article first, over the real commit */}
+      {cut(frame, B3, B4) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="commit1" from={B3} hold={B4 - B3} push={0.22} focus={{ x: 0.5, y: 0.42 }} />
+      )}
+      <MotionInsert
+        effect="handoffExplain"
+        from={B3}
+        dur={B4 - B3}
+        accent={ACCENT}
+        plate={0.7}
+        data={{
+          from: "Rewrite the caption",
+          to: "Fetch the real article",
+          fromLabel: "BEFORE",
+          toLabel: "NOW",
+          points: ["Triggers under 400 characters", "Walks the post's own links", "First real article wins"],
+        }}
+      />
+
+      {/* b4 — the decision: found it, rewrite; found nothing, skip — never a thin rewrite */}
+      {cut(frame, B4, B5) === 1 && (
+        <LiveBackdrop file={shotsFile} shot="commit1" from={B4} hold={B5 - B4} push={0.3} focus={{ x: 0.5, y: 0.6 }} />
+      )}
+      <MotionInsert
+        effect="pipelineFlow"
+        from={B4}
+        dur={B5 - B4}
+        accent={ACCENT}
+        plate={0.72}
+        data={{
+          steps: ["Under 400 characters", "Walk the post's links", "Real article found?"],
+          results: ["Rewrite from it", "Skip the post"],
+        }}
+      />
+
+      {/* b5 — the result: Telegram now fetches first, same gate as RSS. Holds to the end. */}
+      <VerdictStamp />
+      {frame >= B5 + 40 && (
+        <LogWindow
+          lines={[
+            { t: "01", text: "Telegram post under 400 characters", tone: "accent" },
+            { t: "02", text: "Post's own links opened, not ignored", tone: "success" },
+            { t: "03", text: "First real article found", tone: "success" },
+            { t: "04", text: "Rewrite built from the real article", tone: "success" },
+            { t: "05", text: "No real article found -> marked 'skipped'", tone: "muted" },
+          ]}
+          title="article-fetch.ts"
+          from={B5 + 40}
+          every={14}
+          opacity={1}
+          win={{ x: 640, y: 180, w: 580, h: 300 }}
+          fontSize={20}
+        />
+      )}
+
+      <GateTrack />
+    </AbsoluteFill>
+  );
+};
+
+export const FeatureTelegramFetchOrSkip: React.FC = () => (
+  <PaletteProvider value={MOODS.mint}>
+    <Inner />
+  </PaletteProvider>
+);

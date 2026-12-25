@@ -35,7 +35,10 @@ const END = 854;
 const ACCENT = "#5B9BFF";
 const STAGE = "#0E1526";
 
-const SIDEBAR_W = 320;
+/** Module-level sidebar rectangle (plain numbers) — the host checks coverage from this. */
+const SIDEBAR = { x: 0, y: 0, w: 320, h: 720 };
+/** The free rectangle to the right of the sidebar — every effect/window stages inside it. */
+const STAGE_AREA = { x: SIDEBAR.w, y: 0, w: 1280 - SIDEBAR.w, h: 720 };
 
 function claimFor(frame: number): string {
   if (frame < B2) return "NO ON/OFF BUTTON";
@@ -60,10 +63,10 @@ const SidebarClaim: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        left: 0,
-        top: 0,
-        width: SIDEBAR_W,
-        height: 720,
+        left: SIDEBAR.x,
+        top: SIDEBAR.y,
+        width: SIDEBAR.w,
+        height: SIDEBAR.h,
         background: P.card,
         borderRight: `2px solid ${P.border}`,
         fontFamily,
@@ -106,7 +109,7 @@ const SidebarClaim: React.FC = () => {
 const ProductPlate: React.FC = () => {
   const frame = useCurrentFrame();
   if (cut(frame, B1, B2) !== 1) return null;
-  const box = { x: SIDEBAR_W + 40, y: 130, w: 560, h: 72 };
+  const box = { x: SIDEBAR.w + 40, y: 130, w: 560, h: 72 };
   return (
     <Arrive at={B1 + 4} kind="rise" box={box}>
       <div
@@ -217,7 +220,7 @@ const ResultCard: React.FC = () => {
   );
 };
 
-const STAGE_WIN = { x: SIDEBAR_W + 40, y: 110, w: 1280 - SIDEBAR_W - 80, h: 500 };
+const STAGE_WIN = { x: STAGE_AREA.x + 40, y: 110, w: STAGE_AREA.w - 80, h: 500 };
 
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
@@ -241,6 +244,7 @@ const Inner: React.FC = () => {
         dur={B2 - B1}
         accent={ACCENT}
         plate={0.72}
+        area={STAGE_AREA}
         data={{
           title: "Before: TV power",
           claims: [
@@ -269,6 +273,7 @@ const Inner: React.FC = () => {
         dur={B3 - B2}
         accent={ACCENT}
         plate={0.72}
+        area={STAGE_AREA}
         data={{
           statement: "A stuck lock meant fixing it by hand",
           tags: ["SSH into the panel", "Run the unlock by hand", "Guess whose lock it was", "Card named no one"],
@@ -282,6 +287,7 @@ const Inner: React.FC = () => {
         dur={B4 - B3}
         accent={ACCENT}
         base={STAGE}
+        area={STAGE_AREA}
         data={{
           from: "Fixed by hand, card names no one",
           to: "Two buttons, card names the child",
@@ -300,7 +306,7 @@ const Inner: React.FC = () => {
           from={B4 + 4}
           every={16}
           opacity={1}
-          win={{ x: SIDEBAR_W + 40, y: 140, w: 640, h: 500 }}
+          win={{ x: STAGE_AREA.x + 40, y: 140, w: 640, h: 500 }}
         />
       )}
       <ResultCard />

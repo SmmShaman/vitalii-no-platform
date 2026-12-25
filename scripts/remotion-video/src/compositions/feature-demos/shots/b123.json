@@ -1,0 +1,21 @@
+{
+  "id": "b123",
+  "viewport": { "width": 1120, "height": 466 },
+  "dsf": 1.25,
+  "shots": [
+    {
+      "name": "page",
+      "url": "https://vitalii.no/features/after-a-test-comes-back-the-wall-builds-ten-drills-just-for-what-they-missed-b123",
+      "frames": 220,
+      "scroll": [[0, 0], [219, 820]],
+      "mouse": [[0, 560, 220], [100, 540, 400], [219, 560, 300]]
+    },
+    {
+      "name": "hub",
+      "url": "https://vitalii.no/features",
+      "frames": 150,
+      "scroll": [[0, 0], [149, 1200]],
+      "mouse": [[0, 220, 180], [60, 640, 280], [149, 420, 220]]
+    }
+  ]
+}
