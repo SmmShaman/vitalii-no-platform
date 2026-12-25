@@ -1271,28 +1271,37 @@ def fresh_session(what):
 API = "https://api.github.com/repos/SmmShaman/vitalii-no-platform/actions"
 
 
-def latest_run_id(tok):
-    runs = json.loads(run(f'curl -s -H "Authorization: Bearer {tok}" '
-                          f'"{API}/workflows/feature-clip.yml/runs?per_page=1"'))
-    w = runs.get("workflow_runs") or [{}]
-    return w[0].get("id")
+def clip_runs(tok, fid):
+    """Ids of this feature's recent runs, newest first. The workflow's run-name
+    carries the feature id, so a run that shows up late is never taken for
+    another feature's."""
+    try:
+        runs = json.loads(run(f'curl -s --max-time 30 -H "Authorization: Bearer {tok}" '
+                              f'"{API}/workflows/feature-clip.yml/runs?per_page=30"', check=False))
+        return [w["id"] for w in runs.get("workflow_runs") or []
+                if (w.get("display_title") or "").startswith(f"Feature clip {fid} ")]
+    except (ValueError, KeyError, AttributeError, TypeError):
+        return []
 
 
 def run_and_wait(fid, comp, upload, timeout=25 * 60):
     """Fire a render and block until GitHub finishes it. Returns (run id, conclusion).
 
-    The run id is claimed by watching for one that did not exist before the
-    dispatch, rather than by grabbing the newest — the newest can still be
-    somebody else's run for a few seconds after POSTing."""
+    The run id is claimed by watching for one of this feature that did not exist
+    before the dispatch. GitHub accepted a dispatch on 2026-12-25 and listed the
+    run seven minutes later, so the wait is fifteen, not two."""
     tok = gh_token()
-    before = latest_run_id(tok)
-    dispatch(fid, comp, mode="render", upload=upload)
+    before = set(clip_runs(tok, fid))
+    code = dispatch(fid, comp, mode="render", upload=upload)
+    if code != "204":
+        log(f"{fid}: GitHub refused the dispatch — HTTP {code}")
     rid = None
-    for _ in range(20):
-        time.sleep(6)
-        cur = latest_run_id(tok)
-        if cur and cur != before:
-            rid = cur
+    listed_by = time.time() + (15 * 60 if code == "204" else 0)
+    while time.time() < listed_by:
+        time.sleep(10)
+        new = [i for i in clip_runs(tok, fid) if i not in before]
+        if new:
+            rid = new[0]
             break
     if rid is None:
         log(f"{fid}: no new run appeared after dispatch")

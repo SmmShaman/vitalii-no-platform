@@ -21,6 +21,9 @@ name: Feature Clip Render
 # Edge voice are rebuilt with --fit, which lands every beat on its committed
 # length, so their pictures and Root.tsx stay valid.
 
+# The factory finds its run by this title (2026-12-25): keep "Feature clip <id> ".
+run-name: "Feature clip ${{ github.event.inputs.feature_id || github.event.client_payload.feature_id }} ${{ github.event.inputs.mode || github.event.client_payload.mode || 'render' }}"
+
 on:
   workflow_dispatch:
     inputs:
