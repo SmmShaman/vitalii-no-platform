@@ -124,6 +124,8 @@ function main() {
         break;
       }
   });
+  const name = flat(s.product && s.product.name);
+  if (beats[0] && name && !flat(beats[0].voice).includes(name)) bad("b1.voice", `must name the product ("${s.product.name}") and say what it is`);
   if (beats.length && (total < 55 || total > 95)) bad("beats", `${total} spoken words in all, use 65 to 85`);
   for (const c of ids) if (!used.has(c)) bad("claims", `"${c}" is used by no beat: show it or drop it`);
   beats.filter((b) => b && b.role === "change" && !(b.uses || []).length).forEach((b) => bad(`${b.beat}.uses`, "the change must stand on a claim"));

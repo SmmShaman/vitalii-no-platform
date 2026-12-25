@@ -74,14 +74,18 @@ a reason. If it is about safety or health, stay calm and never show real reading
 1. **Facts only from the feature text.** Whatever says what the product does, did or achieved is a `claim`
    with a `quote` copied character by character from the text in your task. Numbers in `voice` or `see` that
    say something about the product must stand in a quote. Two triggers, two cases, two limits in the text stay
-   two: never merge them into one, never rename them.
+   two: never merge them into one, never rename them. WHO does something is a fact too: if the
+   text says a parent grants it, no child earns it.
 2. **Staging is free, and declared.** People, the hour, the weather, metaphors: invent them and list them in
    `staging`. Never invent a result, a customer, a saving or a quarrel that "really happened". People have
    roles, not names ("the father", "his son"); no real names of children.
 3. **`see` is something a camera can film.** A person or an object does a thing and something changes. Never
    "text appears", "a list shows", "an icon represents". No split screens of before and after.
-4. **`voice` does not describe the picture and does not read the feature text.** Short spoken sentences,
-   65–85 words for the whole clip, 20 at most in a beat. With the sound off the story must still work.
+4. **`voice` does not describe the picture and does not read the feature text.** It is a person telling a
+   friend what happened: whole, natural sentences with somebody doing something, never clipped notes
+   ("old pass, twelve hours, unstoppable"). Read it aloud once; whatever you would not say, rewrite. 65–85
+   words for the whole clip, 20 at most in a beat. With the sound off the story must still work.
+   `b1` names the product together with what it is: "Plantpal, her plant reminder".
 5. **`again` really is the same situation**: same place, same person, same wish as in `want`.
 6. **One tech word at most**, and only with a plain gloss. No file names, function names, model versions.
 7. **One picture per episode.** Your task lists the images earlier episodes used. Take another object and
