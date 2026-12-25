@@ -1,0 +1,57 @@
+{
+ "id": "b123",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.768,
+  "b2": 3.844,
+  "b3": 7.571,
+  "b4": 5.15,
+  "b5": 6.628
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "\u0404\u0433\u043e\u0440's test flagged the same three mistakes \u2014 his daily math set kept drilling everything equally.",
+   "start_s": 0.5,
+   "end_s": 7.268,
+   "start_f": 15,
+   "end_f": 218
+  },
+  {
+   "beat": "b2",
+   "text": "Hand-retyping him a custom sheet every time wasn't sustainable.",
+   "start_s": 7.568,
+   "end_s": 11.412,
+   "start_f": 227,
+   "end_f": 342
+  },
+  {
+   "beat": "b3",
+   "text": "Now a Cloudflare Workers function builds drills from just what he missed \u2014 order of operations, area grids, decimals.",
+   "start_s": 11.712,
+   "end_s": 19.283,
+   "start_f": 351,
+   "end_f": 578
+  },
+  {
+   "beat": "b4",
+   "text": "Two tries per card, a hint after the first miss, the right answer after the second.",
+   "start_s": 19.583,
+   "end_s": 24.733,
+   "start_f": 587,
+   "end_f": 742
+  },
+  {
+   "beat": "b5",
+   "text": "The nightly check now grades that work on its own, so his plan still clears the normal bar \u2014 60 percent.",
+   "start_s": 25.033,
+   "end_s": 31.661,
+   "start_f": 751,
+   "end_f": 950
+  }
+ ],
+ "total_s": 33.161,
+ "durationInFrames": 995,
+ "measured_track_s": 31.728,
+ "track": "/root/feature-demos/vo-b123/vo-b123.mp3"
+}

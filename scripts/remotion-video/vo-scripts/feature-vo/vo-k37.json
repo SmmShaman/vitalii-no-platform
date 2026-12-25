@@ -1,0 +1,57 @@
+{
+ "id": "k37",
+ "voice": "en-US-Neural2-J",
+ "beat_durations": {
+  "b1": 6.254,
+  "b2": 4.209,
+  "b3": 6.848,
+  "b4": 5.446,
+  "b5": 5.265
+ },
+ "timeline": [
+  {
+   "beat": "b1",
+   "text": "Every campaign call rested on one AI's read of a business \u2014 a wrong read went straight into the pitch.",
+   "start_s": 0.5,
+   "end_s": 6.754,
+   "start_f": 15,
+   "end_f": 203
+  },
+  {
+   "beat": "b2",
+   "text": "No independent check existed before the dossier and texts got written.",
+   "start_s": 7.054,
+   "end_s": 11.263,
+   "start_f": 212,
+   "end_f": 338
+  },
+  {
+   "beat": "b3",
+   "text": "Now ChatGPT reads the same site text and photos on its own, before my usual AI sees the case.",
+   "start_s": 11.563,
+   "end_s": 18.411,
+   "start_f": 347,
+   "end_f": 552
+  },
+  {
+   "beat": "b4",
+   "text": "If it searches the web instead of just reading, the opinion gets thrown out as not independent.",
+   "start_s": 18.711,
+   "end_s": 24.157,
+   "start_f": 561,
+   "end_f": 725
+  },
+  {
+   "beat": "b5",
+   "text": "Every business now gets a blind second opinion \u2014 reusable for 45 days.",
+   "start_s": 24.457,
+   "end_s": 29.722,
+   "start_f": 734,
+   "end_f": 892
+  }
+ ],
+ "total_s": 31.222,
+ "durationInFrames": 937,
+ "measured_track_s": 29.784,
+ "track": "/root/feature-demos/vo-k37/vo-k37.mp3"
+}

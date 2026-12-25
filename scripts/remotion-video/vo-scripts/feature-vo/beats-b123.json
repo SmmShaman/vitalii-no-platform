@@ -1,0 +1,7 @@
+{"id": "b123", "voice": "en-US-AndrewNeural", "beats": [
+ ["b1", "Єгор's test flagged the same three mistakes — his daily math set kept drilling everything equally."],
+ ["b2", "Hand-retyping him a custom sheet every time wasn't sustainable."],
+ ["b3", "Now a Cloudflare Workers function builds drills from just what he missed — order of operations, area grids, decimals."],
+ ["b4", "Two tries per card, a hint after the first miss, the right answer after the second."],
+ ["b5", "The nightly check now grades that work on its own, so his plan still clears the normal bar — 60 percent."]
+]}
