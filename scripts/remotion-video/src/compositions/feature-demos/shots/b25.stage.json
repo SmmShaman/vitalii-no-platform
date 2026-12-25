@@ -74,6 +74,12 @@
      }
     },
     {
+     "on": "time",
+     "who": "dad",
+     "act": "feel",
+     "mood": "happy"
+    },
+    {
      "on": "boytasks",
      "act": "cam",
      "to": [
@@ -137,6 +143,14 @@
      "pace": "fast"
     },
     {
+     "on": "stayed",
+     "act": "cam",
+     "to": [
+      "tv",
+      "clock"
+     ]
+    },
+    {
      "on": "one",
      "who": "clock",
      "act": "spin",
@@ -144,7 +158,7 @@
      "until": "hours"
     },
     {
-     "on": "one",
+     "on": "twelve",
      "act": "cam",
      "to": "wide"
     },
@@ -210,7 +224,7 @@
      "prop": "tv"
     },
     {
-     "on": "pass",
+     "on": "lasts",
      "who": "tv",
      "act": "show",
      "view": {
@@ -269,7 +283,13 @@
      "until": 0.97
     },
     {
-     "t": 0.3,
+     "t": 0.29,
+     "who": "son",
+     "act": "feel",
+     "mood": "tired"
+    },
+    {
+     "t": 0.35,
      "who": "son",
      "act": "exit",
      "to": "left",
@@ -318,6 +338,11 @@
     },
     {
      "on": "thing",
+     "act": "cam",
+     "to": "dad"
+    },
+    {
+     "on": "thing",
      "who": "dad",
      "act": "look",
      "at": "tv"
@@ -334,6 +359,11 @@
      "act": "walk",
      "to": "sofa",
      "pace": "fast"
+    },
+    {
+     "on": "sofa",
+     "act": "cam",
+     "to": "wide"
     },
     {
      "on": "sofa",
