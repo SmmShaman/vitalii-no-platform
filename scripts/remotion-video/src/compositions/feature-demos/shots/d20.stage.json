@@ -1,0 +1,68 @@
+{
+ "id": "d20",
+ "episode": "The Logbook That Kept Every Night",
+ "product": {"name": "Diabet", "gloss": "the app I built around my son's insulin pump"},
+ "set": "study",
+ "mood": "violet",
+ "time": "20:00",
+ "cast": [
+  {"id": "father", "kind": "man", "at": "chair", "mood": "neutral", "look": {"top": "navy", "hair": "brown"}},
+  {"id": "son", "kind": "boy", "at": "off", "look": {"top": "sky", "hair": "blond"}}
+ ],
+ "props": [
+  {"id": "desk", "kind": "desk", "at": "f3"},
+  {"id": "book", "kind": "book", "at": "on:desk"},
+  {"id": "pump", "kind": "pump", "at": "on:desk"},
+  {"id": "days", "kind": "calendar", "at": "w2", "state": {"day": 2, "month": "MAY"}},
+  {"id": "chair", "kind": "chair", "at": "f2"}
+ ],
+ "beats": [
+  {"beat": "b1", "do": [
+   {"on": "pump", "who": "pump", "act": "send"},
+   {"on": "doctor", "act": "cam", "to": ["father", "book"]},
+   {"on": "week", "who": "father", "act": "point", "at": "days", "until": "went"},
+   {"on": "went", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b2", "do": [
+   {"on": "pump", "who": "pump", "act": "send"},
+   {"on": "remembers", "act": "cam", "to": ["book", "pump"]},
+   {"on": "remembers", "who": "book", "act": "write", "lines": 3, "until": "hours"},
+   {"on": "new", "who": "days", "act": "flip", "to": 3, "until": "wiped"},
+   {"on": "wiped", "who": "book", "act": "vanish"},
+   {"on": "out", "who": "father", "act": "feel", "mood": "worried"},
+   {"on": "last#2", "act": "cam", "to": "wide"}
+  ]},
+  {"beat": "b3", "do": [
+   {"on": "looked", "who": "father", "act": "take", "prop": "book"},
+   {"on": "last", "who": "father", "act": "read", "until": "page"},
+   {"on": "page", "act": "cam", "to": ["father", "book"]},
+   {"on": "and", "who": "father", "act": "shrug"},
+   {"on": "empty", "who": "father", "act": "feel", "mood": "puzzled"}
+  ]},
+  {"beat": "b4", "do": [
+   {"t": 0, "act": "cam", "to": "wide"},
+   {"on": "Now", "who": "father", "act": "put", "at": "desk", "prop": "book"},
+   {"on": "pump", "who": "pump", "act": "send", "until": "reports"},
+   {"on": "written", "act": "cam", "to": ["pump", "book"]},
+   {"on": "written", "who": "book", "act": "write", "lines": 1, "until": "stays"},
+   {"on": "stays", "who": "father", "act": "feel", "mood": "relieved"}
+  ]},
+  {"beat": "b5", "do": [
+   {"t": 0, "act": "rewind", "keep": ["book"]},
+   {"t": 0.5, "who": "days", "act": "flip", "to": 5, "until": 0.85},
+   {"t": 0.55, "who": "book", "act": "write", "lines": 4, "until": 0.75},
+   {"t": 0.75, "act": "cam", "to": ["days", "book"]},
+   {"t": 0.8, "who": "book", "act": "write", "lines": 8, "until": 0.98},
+   {"t": 0.98, "who": "father", "act": "feel", "mood": "proud"}
+  ]},
+  {"beat": "b6", "do": [
+   {"t": 0, "act": "cam", "to": "wide"},
+   {"on": "five", "who": "son", "act": "enter", "from": "right", "to": "desk", "pace": "fast"},
+   {"on": "years", "who": "father", "act": "take", "prop": "book"},
+   {"on": "ready", "who": "father", "act": "read", "until": "doctor's"},
+   {"on": "doctor's", "act": "cam", "to": ["father", "son"]},
+   {"on": "questions", "who": "father", "act": "feel", "mood": "proud"},
+   {"on": "questions", "who": "son", "act": "feel", "mood": "happy"}
+  ]}
+ ]
+}

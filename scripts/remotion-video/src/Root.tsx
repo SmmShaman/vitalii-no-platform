@@ -430,6 +430,7 @@ import { FeatureThreeFirmsBurned43K46 } from "./compositions/feature-demos/Featu
 import { FeatureOneFirmSent150K45 } from "./compositions/feature-demos/FeatureOneFirmSent150K45";
 import { FeatureBlockedTvStoppedAskingB125 } from "./compositions/feature-demos/FeatureBlockedTvStoppedAskingB125";
 import { FeatureMathStoryProblemsStoppedB124 } from "./compositions/feature-demos/FeatureMathStoryProblemsStoppedB124";
+import { FeatureBridgeRemembersFiveYearsD20 } from "./compositions/feature-demos/FeatureBridgeRemembersFiveYearsD20";
 
 // Load Comfortaa globally — must happen at module level before any render
 const { fontFamily } = loadFont();
@@ -4264,6 +4265,15 @@ export const RemotionRoot: React.FC = () => {
         id="FeatureMathStoryProblemsStoppedB124"
         component={FeatureMathStoryProblemsStoppedB124}
         durationInFrames={963}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="FeatureBridgeRemembersFiveYearsD20"
+        component={FeatureBridgeRemembersFiveYearsD20}
+        durationInFrames={990}
         fps={30}
         width={1280}
         height={720}
