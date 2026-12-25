@@ -1,34 +1,88 @@
-{"id": "b25",
- "episode": "The TV That Caught Him First",
- "logline": "A father wants a quiet moment at the sink; this time the TV keeps its own clock and catches the sneak first.",
- "product": {"name": "Boytasks", "gloss": "unlocks YouTube once homework and chores are done"},
- "who": "a father with his hands in the sink while his son watches an earned show",
- "want": "a few quiet minutes at the sink while the TV plays his son's earned show",
- "image": {"object": "the living-room TV", "what": "a screen that dims itself on schedule, then goes black the instant it catches the boy sneaking back for a look"},
- "set": "a kitchen sink within sight of the living-room TV, lit by the same lamp",
+{
+ "id": "b25",
+ "episode": "The TV That Went to Bed",
+ "logline": "A father gives his son some TV time, and for once nobody has to get up and end it.",
+ "product": {
+  "name": "Boytasks",
+  "gloss": "our family's screen-time app"
+ },
+ "who": "a father at the kitchen sink",
+ "want": "to give his son a show and have a quiet evening",
+ "image": {
+  "object": "a TV alone at night",
+  "what": "a TV playing to an empty sofa in the dark, and later locking itself with nobody near"
+ },
+ "set": "living room with a kitchen corner: TV, sofa, sink",
  "claims": [
-  {"id": "c1", "say": "a pass used to run as long as twelve hours and only stopped if switched off by hand", "quote": "used to last up to 12 hours and only ended manually"},
-  {"id": "c2", "say": "a pass now caps at sixty minutes instead of twelve hours", "quote": "now hard-cap at 60 minutes instead of 12 hours"},
-  {"id": "c3", "say": "the old pass never reacted if the gated kid walked back into camera view", "quote": "no reaction if the gated child walked in front of the camera mid-pass"},
-  {"id": "c4", "say": "the camera seeing him now burns every pass for the day on the spot", "quote": "all of today's passes are burned immediately and normal watch rules resume on the spot"},
-  {"id": "c5", "say": "the TV now relocks on two independent triggers instead of one", "quote": "relocks reliably on two independent triggers (presence check and PC heartbeat) instead of one"}],
- "staging": ["the father, the son and the kitchen-sink evening are invented for the story", "the boy's sneak-back moment is invented staging for the camera check and the timer relock already in the facts"],
+  {
+   "id": "c1",
+   "say": "a pass could run up to twelve hours",
+   "quote": "used to last up to 12 hours and only ended manually"
+  },
+  {
+   "id": "c2",
+   "say": "a pass now lasts sixty minutes at most",
+   "quote": "parent passes now hard-cap at 60 minutes instead of 12 hours"
+  },
+  {
+   "id": "c3",
+   "say": "the TV relocks itself when the last pass times out",
+   "quote": "the TV relocks itself the moment the last pass times out"
+  }
+ ],
+ "staging": [
+  "the dishes, the night walk in pajamas, the mug and the countdown ring on the TV are invented for the story"
+ ],
  "beats": [
-  {"beat": "b1", "role": "want", "uses": [],
-   "see": "A father runs the tap over a sink of dishes while, through the doorway, his son settles onto the couch as the TV comes on.",
-   "voice": "Boytasks, my kids' screen-time app, let his show start, so I reached the sink."},
-  {"beat": "b2", "role": "old", "uses": ["c1"],
-   "see": "Suds dry on his hands and the counter gets wiped twice before the father walks past the living room again - the television is still playing to an empty couch.",
-   "voice": "The old pass ran twelve hours and only stopped if I switched it off."},
-  {"beat": "b3", "role": "old", "uses": ["c3"],
-   "see": "Later the boy creeps back past the camera for one more peek. The picture plays on exactly as if no one had moved.",
-   "voice": "And it never noticed if he snuck back into camera view."},
-  {"beat": "b4", "role": "change", "uses": ["c2", "c4"],
-   "see": "That evening a fresh pass starts with a small ring instead of an open clock, and when the boy leans toward the camera for a look, the screen cuts off before he sits.",
-   "voice": "Now a pass caps at sixty minutes, and the camera catching him burns every pass."},
-  {"beat": "b5", "role": "again", "uses": [],
-   "see": "Same sink, same tap running, same show for his son. This time the screen dims itself right on the ring, and when the boy edges toward the camera, it goes dark before he reaches the couch.",
-   "voice": "Same kitchen, same show - it just ends on the ring, and his sneak gets caught first."},
-  {"beat": "b6", "role": "end", "uses": ["c5"],
-   "see": "Dad dries his hands and glances into the living room without really checking - the screen is already dark, locked by whichever check happened to notice first.",
-   "voice": "It now relocks on two separate checks instead of one, camera or not."}]}
+  {
+   "beat": "b1",
+   "role": "want",
+   "uses": [],
+   "see": "Evening. The son sits down on the sofa and the TV comes on. The father turns on the tap and starts on the dishes.",
+   "voice": "I gave my son some TV time in Boytasks, our family's screen-time app, and started on the dishes."
+  },
+  {
+   "beat": "b2",
+   "role": "old",
+   "uses": [
+    "c1"
+   ],
+   "see": "The son gets up and walks out. The clock hands run, the window goes dark, and the TV keeps playing to an empty sofa.",
+   "voice": "He got bored and left. The TV stayed. One pass could run for up to twelve hours."
+  },
+  {
+   "beat": "b3",
+   "role": "old",
+   "uses": [
+    "c1"
+   ],
+   "see": "Night. The father walks in wearing pajamas, tired, finds the TV still playing and switches it off by hand.",
+   "voice": "In the middle of the night I got up and switched it off."
+  },
+  {
+   "beat": "b4",
+   "role": "change",
+   "uses": [
+    "c2"
+   ],
+   "see": "Next day the father touches the TV, and a ring with the number 60 appears in the corner of the picture.",
+   "voice": "Now a pass lasts sixty minutes at most, and the TV counts them down."
+  },
+  {
+   "beat": "b5",
+   "role": "again",
+   "uses": [
+    "c3"
+   ],
+   "see": "The evening plays again: same sofa, same dishes. The son leaves, the TV plays to nobody, the ring runs down to zero, the picture dims and a padlock closes over the screen. Nobody is near it.",
+   "voice": "Same evening, same empty sofa. The minutes run out, and the TV locks itself."
+  },
+  {
+   "beat": "b6",
+   "role": "end",
+   "uses": [],
+   "see": "The father dries his hands, turns around, sees the locked TV, smiles and sits down on the sofa.",
+   "voice": "I didn't have to do a thing. I just got the sofa to myself."
+  }
+ ]
+}

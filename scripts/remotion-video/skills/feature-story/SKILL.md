@@ -56,6 +56,18 @@ that is not here cannot be filmed.
 | `again` | 1–2 | the SAME situation as in `want`/`old`, the change at work |
 | `end` | 1 | how it ended for the person; the feature's number, if it has one |
 
+**One case, one story.** A feature text often holds two or three fixes. Film the ONE that hurts a person most
+and leave the others out; the page has the rest. Seven beats or two `change` beats mean you kept two.
+
+**Then read it as a table**, `voice` on the left, `see` on the right. A viewer hears a line and looks: is it
+happening right there? Any half of a sentence with nothing to look at goes out, or gets an act. Order counts:
+what is said first is seen first. `end` is a person's sentence ("I just got the sofa to myself"), never one
+about how the system is built ("two independent checks"). The name of the product is the given one: never
+invent another.
+
+Good episodes to read before you write: `story-b25.json`, `story-d20.json`, `story-j64.json`. Take the craft,
+not the plots.
+
 ## The file
 
 ```json

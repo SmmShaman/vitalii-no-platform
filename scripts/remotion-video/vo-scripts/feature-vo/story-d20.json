@@ -1,33 +1,95 @@
-{"id": "d20",
- "episode": "The Logbook That Never Forgot",
- "logline": "A father who checks on his son every night finally gets a book that remembers every one of them.",
- "product": {"name": "Pumpdiary", "gloss": "keeps a running diary of his son's insulin pump"},
- "who": "a father who checks on his sleeping son's pump every night",
- "want": "to know whether tonight is really a rough night, not just worry talking",
- "image": {"object": "the night logbook", "what": "a logbook that used to go blank by morning, now bound thick with every night written straight into its spine"},
- "set": "a study at night, lit by a desk lamp, with a logbook and a quiet tablet on the desk",
+{
+ "id": "d20",
+ "episode": "The Logbook That Kept Every Night",
+ "logline": "A father wants to look back a week, and this time the pages are still there.",
+ "product": {
+  "name": "Diabet",
+  "gloss": "the app I built around my son's insulin pump"
+ },
+ "who": "a father at his desk",
+ "want": "to look back a week before the doctor asks about it",
+ "image": {
+  "object": "the big open logbook",
+  "what": "a logbook whose lines fade every new day, and later stay and fill the page"
+ },
+ "set": "study: desk, open logbook, small pump, wall calendar",
  "claims": [
-  {"id": "c1", "say": "the pump only ever showed the last 24 hours", "quote": "only exposes the last 24 hours"},
-  {"id": "c2", "say": "there was no way to look back at an older night", "quote": "there was no way to look back at how a night went a week ago"},
-  {"id": "c3", "say": "the bridge now writes every event into its own book", "quote": "writes every event"},
-  {"id": "c4", "say": "sixty nights of sugar behavior are now one call away", "quote": "the last 60 nights of sugar behavior"},
-  {"id": "c5", "say": "history now reaches back up to five years", "quote": "stretches back up to 5 years"}],
- "staging": ["the father and the night hour are invented for the story",
-  "the logbook and its spine stand in for the pump's saved history",
-  "the second, bound logbook represents the new database, not a real notebook"],
+  {
+   "id": "c1",
+   "say": "the pump only gives the last 24 hours",
+   "quote": "The CareLink pump only exposes the last 24 hours of boluses, meals, and auto-basal activity"
+  },
+  {
+   "id": "c2",
+   "say": "a week back was gone",
+   "quote": "there was no way to look back at how a night went a week ago"
+  },
+  {
+   "id": "c3",
+   "say": "every event is now saved",
+   "quote": "now saves every bolus, meal, auto-basal adjustment and refill to its own database"
+  },
+  {
+   "id": "c4",
+   "say": "up to five years are kept",
+   "quote": "keeping up to 5 years of history"
+  }
+ ],
+ "staging": [
+  "the paper logbook, the desk and the coming doctor's visit are invented for the story"
+ ],
  "beats": [
-  {"beat": "b1", "role": "want", "uses": [],
-   "see": "Night in the study. A father sits under a desk lamp, opens a thick logbook to a blank page, and checks a quiet tablet beside it.",
-   "voice": "Meet Pumpdiary, his son's pump watcher. Tonight he just wants one answer: was last night rough, too?"},
-  {"beat": "b2", "role": "old", "uses": ["c1", "c2"],
-   "see": "He flips the logbook back one page. It is already blank, the ink from last night gone, as if it never happened.",
-   "voice": "The pump only kept the last 24 hours. Turn back a page, and that night was already gone."},
-  {"beat": "b3", "role": "change", "uses": ["c3"],
-   "see": "A sturdier logbook appears beside it, its spine already thick with pages. As the tablet blinks, a new line writes itself straight into the bound book, never a loose page.",
-   "voice": "So Pumpdiary changed. Now it writes every event into its own bound book, right away, not just the newest page."},
-  {"beat": "b4", "role": "again", "uses": [],
-   "see": "Same desk, same father, nights later. He flips the logbook back, not one page this time but dozens, and every night is still written in.",
-   "voice": "Same desk, same father, nights later. He flips back through weeks this time, and every night is still on the page."},
-  {"beat": "b5", "role": "end", "uses": ["c4", "c5"],
-   "see": "He closes the logbook, finally reassured, and sets it on the shelf where it will stay bound for good.",
-   "voice": "Now sixty nights sit bound in that book, with five years more waiting behind them. He finally stopped guessing."}]}
+  {
+   "beat": "b1",
+   "role": "want",
+   "uses": [],
+   "see": "Evening. The father sits at his desk with a big open logbook and a small pump beside it. He points at the calendar on the wall.",
+   "voice": "Diabet is the app I built around my son's insulin pump. The doctor will ask how his week went."
+  },
+  {
+   "beat": "b2",
+   "role": "old",
+   "uses": [
+    "c1"
+   ],
+   "see": "A line appears in the logbook. The calendar flips to the next day and the line fades away. Another line, another day, gone again.",
+   "voice": "But the pump only remembers the last 24 hours. Each new day wiped out the last."
+  },
+  {
+   "beat": "b3",
+   "role": "old",
+   "uses": [
+    "c2"
+   ],
+   "see": "The father lifts the logbook to read it. The page is blank. He looks puzzled and shrugs.",
+   "voice": "I looked for a night last week, and the page was empty."
+  },
+  {
+   "beat": "b4",
+   "role": "change",
+   "uses": [
+    "c3"
+   ],
+   "see": "The pump on the desk blinks, and a line writes itself into the logbook. The calendar flips, and the line stays.",
+   "voice": "Now the app keeps its own book. Whatever the pump reports is written down, and stays."
+  },
+  {
+   "beat": "b5",
+   "role": "again",
+   "uses": [
+    "c3"
+   ],
+   "see": "The week plays again: same desk, same calendar. Day after day flips by, and line under line the page fills up.",
+   "voice": "Same desk, same week. The days pass, and the page fills up."
+  },
+  {
+   "beat": "b6",
+   "role": "end",
+   "uses": [
+    "c4"
+   ],
+   "see": "The son walks in. The father picks up the full logbook, relieved, and they stand together, ready to go.",
+   "voice": "It can hold up to five years. This time, we're ready for the doctor's questions."
+  }
+ ]
+}

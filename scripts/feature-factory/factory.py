@@ -2485,6 +2485,10 @@ in two sentences from those lines alone. Then look for these defects, and ONLY t
    before, from the scenario alone. If you need the source text to write it, block.
 9. **Nobody talks like that**: a `voice` line a listener cannot follow on first hearing,
    or clipped telegraph style instead of a sentence.
+10. **Said but not shown**: go beat by beat and put `voice` next to `see`. A part of a
+   sentence that nobody can see happening in that beat, or that happens in another order,
+   is blocking. So is a last line about how the system is built instead of about the person.
+11. **Two stories in one**: more than one fix from the source is told. Name the one to keep.
 
 Write to the file `{marker}` this JSON and nothing else:
 {{"retell": "<two sentences>", "does": "<one plain sentence>", "blocking": ["bN: <defect number>: <what exactly> — <what would solve it>"]}}

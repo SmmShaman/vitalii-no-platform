@@ -1,37 +1,101 @@
-{"id": "j64",
- "episode": "The Hook That Took the Old Slips",
- "logline": "His hall tray used to keep dead slips forever; now it lifts them onto a hook after 24 hours, tagged.",
- "product": {"name": "Jobbot Norway", "gloss": "finds Norwegian job listings and applies for him"},
- "who": "a father sorting his evening tray of job-application slips",
- "want": "to clear the tray of stuck application slips before sitting down to dinner",
- "image": {"object": "the front-hall tray", "what": "a wall tray of waiting slips, one flagged the moment its search comes back empty, another lifted onto a side hook with a tag after 24 hours"},
- "set": "a front hall with a small wall tray by the door, lit by the hall lamp",
+{
+ "id": "j64",
+ "episode": "The Letter That Stepped Aside",
+ "logline": "One letter with nowhere to go holds up the whole line, until it learns to step aside.",
+ "product": {
+  "name": "Jobbot Norway",
+  "gloss": "my helper that sends out job applications"
+ },
+ "who": "a small robot with a line of letters",
+ "want": "to get every job application out of the door",
+ "image": {
+  "object": "a line of letters",
+  "what": "a line of letters stuck behind one that has nowhere to go, then moving again"
+ },
+ "set": "workshop: a line of letters, a door, a box",
  "claims": [
-  {"id": "c1", "say": "a search that ran and found nothing left the row in place with only a note", "quote": "only wrote a note to the row and left it in place"},
-  {"id": "c2", "say": "a row waiting on a broken search channel had no upper limit on how long it could wait", "quote": "sat with no upper bound at all"},
-  {"id": "c3", "say": "stuck rows now age out to manual review after 24 hours", "quote": "age out to manual review after 24 hours"},
-  {"id": "c4", "say": "nothing is deleted, so any of them can still be pushed through by hand", "quote": "nothing is deleted"},
-  {"id": "c5", "say": "a search that finds nothing now flags the row for manual review right away, not just a note", "quote": "a completed search that found nothing now also sets status to manual_review instead of only writing a note"}],
- "staging": ["the father, the evening and the front-hall tray are invented for the story", "the side shelf for the immediate fix and the side hook with its tag for the 24-hour sweep are invented staging for the two real changes: the immediate flag and the sweep_stale cutoff"],
+  {
+   "id": "c1",
+   "say": "some applications wait on a search that does not work",
+   "quote": "a row waiting on a search channel that simply doesn't work right now"
+  },
+  {
+   "id": "c2",
+   "say": "they waited without limit and buried the good ones",
+   "quote": "a queue full of unworkable rows buried the ones the resolver could actually act on"
+  },
+  {
+   "id": "c3",
+   "say": "after 24 hours they go to manual review",
+   "quote": "now age out to manual review after 24 hours instead of being retried forever"
+  },
+  {
+   "id": "c4",
+   "say": "the reason is written on it",
+   "quote": "Matching rows move to manual_review with an error_message explaining why"
+  },
+  {
+   "id": "c5",
+   "say": "nothing is deleted, the owner can finish it",
+   "quote": "Nothing is deleted, so the Telegram card for any of them still works and the owner can push one through by hand"
+  }
+ ],
+ "staging": [
+  "the robot, the letters on legs, the door and the box are pictures of a queue of job applications"
+ ],
  "beats": [
-  {"beat": "b1", "role": "want", "uses": [],
-   "see": "Evening. A father sets his bag down and leans over a small wall tray by the front door, sorting through waiting slips.",
-   "voice": "Jobbot Norway, my job-search helper, drops one slip here per open application."},
-  {"beat": "b2", "role": "old", "uses": ["c1"],
-   "see": "He lifts a slip with a faded note on it, searched, found nothing, and drops it right back onto the same pile.",
-   "voice": "One slip just says: found nothing. It stays, note and all, every evening."},
-  {"beat": "b3", "role": "old", "uses": ["c2"],
-   "see": "Another slip hangs on a dead phone line taped beside the tray; the receiver stays silent no matter how often he checks it.",
-   "voice": "Another just waits on a dead line, with nothing to ever stop it."},
-  {"beat": "b4", "role": "change", "uses": ["c5"],
-   "see": "A fresh slip stamped 'nothing found' never lands in the pile at all - a small hand sweeps it straight onto a side shelf.",
-   "voice": "That one fixes itself the instant it finishes - no 24-hour wait."},
-  {"beat": "b5", "role": "change", "uses": ["c3"],
-   "see": "A small hook beside the tray swings out, lifts the oldest silent slip onto itself, and clips on a tag naming the reason.",
-   "voice": "The dead-line kind gets 24 hours, then it's lifted onto a hook, tagged with why."},
-  {"beat": "b6", "role": "again", "uses": [],
-   "see": "Same evening light, same tray by the door. He looks it over and finds only slips he can still act on.",
-   "voice": "Same tray, same light - now it only holds slips he can still act on."},
-  {"beat": "b7", "role": "end", "uses": ["c4"],
-   "see": "He lifts the tagged slip off the hook and pockets it on his way to dinner.",
-   "voice": "Nothing is thrown away. I can still pull one down and finish it myself."}]}
+  {
+   "beat": "b1",
+   "role": "want",
+   "uses": [],
+   "see": "Morning. A small robot stands at a door. A line of letters on legs waits in front of it. The robot waves to them.",
+   "voice": "This is Jobbot Norway, my helper. Every letter in this line is a job application waiting to go out."
+  },
+  {
+   "beat": "b2",
+   "role": "old",
+   "uses": [
+    "c1"
+   ],
+   "see": "The first letter steps up. The door has no handle. The robot tries it and it only rattles.",
+   "voice": "The first one had nowhere to go: the search for its form wasn't working."
+  },
+  {
+   "beat": "b3",
+   "role": "old",
+   "uses": [
+    "c2"
+   ],
+   "see": "The clock hands run round and round. The robot rattles the door again. The whole line stands still behind the first letter. The robot looks worried.",
+   "voice": "So it tried again. And again. And the good ones stood waiting behind it."
+  },
+  {
+   "beat": "b4",
+   "role": "change",
+   "uses": [
+    "c3",
+    "c4"
+   ],
+   "see": "The robot takes the first letter out of the line and puts it into a box at the side.",
+   "voice": "Now, after 24 hours, a stuck one steps out of the line, with a note saying why."
+  },
+  {
+   "beat": "b5",
+   "role": "again",
+   "uses": [
+    "c3"
+   ],
+   "see": "The morning plays again: same line, same door that will not open. The clock runs once round, the first letter goes into the box, the door opens and the other letters walk through one after another.",
+   "voice": "Same line, same dead end. A day goes by, it steps aside, and the rest get moving."
+  },
+  {
+   "beat": "b6",
+   "role": "end",
+   "uses": [
+    "c5"
+   ],
+   "see": "The father walks in, takes the letter out of the box and reads it. The robot waves to him.",
+   "voice": "Nothing gets thrown away. I pick that one up and finish it by hand."
+  }
+ ]
+}
