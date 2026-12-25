@@ -27,6 +27,24 @@ says in plain words what it stands for ("these are job applications, each waitin
 a mark of the real thing on it. A tray of "slips" that nobody can name is a riddle, not a story. If it is about a screen, somebody uses that screen for
 a reason. If it is about safety or health, stay calm and never show real readings.
 
+## What the stage has
+
+The film is acted by a drawn cast in ONE place that stays for the whole clip. Write `see` with these; a thing
+that is not here cannot be filmed.
+
+- **Places:** a living room with a kitchen corner (sink, dishes), a study, a street, a workshop. No second
+  room, no doorway view, no crowd.
+- **People:** man, woman, boy, girl, and a friendly robot as the helper or the program itself. They walk in and
+  out, sit, stand, take, carry, put down, give, tap, work with both hands, dry hands, point, wave, shrug,
+  read, sleep, change clothes; they look worried, puzzled, relieved, tired, surprised, sad, proud. They do not
+  lean, creep, wipe or run.
+- **Things:** TV, laptop, tablet, phone (video, loading, error, a short message, a list, a chart, a countdown
+  ring, a red padlock); clock, calendar, ticket (stamped, counted down, burnt), door (opens, rattles, bolts),
+  camera (asleep, awake, scans), big open logbook, box, jar, shelf, a queue of up to six letters on legs that
+  moves up or gets stuck, gauge, lamp, bag, mailbox, short sign, server rack, small medical pump without a
+  reading, plant, letter or envelope, key, parcel, mug, sofa, chair, desk, table.
+- **Time:** the hours can fly by (clock, daylight, night), and the evening can be rewound and played again.
+
 ## The acts (each act = one beat of the clip, `b1`, `b2`…, 5 or 6 beats)
 
 | role | beats | what the viewer sees |
