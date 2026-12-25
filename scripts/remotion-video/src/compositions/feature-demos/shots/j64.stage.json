@@ -67,7 +67,7 @@
     { "t": 0.70, "who": "note", "act": "appear" },
     { "t": 0.74, "who": "note", "act": "write", "lines": 2 },
     { "t": 0.80, "who": "box", "act": "fill", "to": 1 },
-    { "t": 0.76, "who": "door", "act": "open" },
+    { "t": 0.60, "who": "door", "act": "open" },
     { "t": 0.78, "who": "queue", "act": "advance", "n": 3 }
    ]
   },
