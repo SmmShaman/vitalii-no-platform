@@ -284,7 +284,7 @@ jobs:
       - name: Audit the layout
         working-directory: ./scripts/remotion-video
         run: |
-          set -uo pipefail
+          set +e   # the runner's shell is `bash -e`: a finding must reach the lines below
           OUT="${{ github.workspace }}/audit-${FEATURE_ID}.json"
           rm -f "$OUT"
           timeout 420 node tools/audit-layout.cjs --comp "$COMPOSITION" --id "$FEATURE_ID" --out "$OUT"

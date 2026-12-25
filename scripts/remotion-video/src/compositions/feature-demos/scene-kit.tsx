@@ -448,6 +448,9 @@ const only = (F: Fitter, path: string, d: Record<string, unknown>, keys: string[
 };
 
 /** Character ceilings of the native scenes. The fit decides last: a narrow place may ask for less. */
+/** Scenes with a single thought, and the longest beat they can carry. */
+export const THIN = ["number", "statement", "titleTakeover"];
+export const THIN_MAX_S = 7;
 export const LIMITS = {
   product: { name: 22, gloss: 60 },
   claim: 40,
@@ -687,6 +690,11 @@ export function planClip(spec: SceneSpec, vo: VoFile, shots?: ShotsFile): ClipPl
         ? { w: 1200, h: 66, max: 52, min: 34, weight: 800, maxLines: 1 }
         : { w: 1200, h: 60, max: 46, min: 34, weight: 800, maxLines: 1 });
     const box = b.scene === "effect" ? SLOTS[layout].stage : stageInner(layout);
+    // One figure or one sentence stands still once it has landed: on 2026-12-25 a "12 hours"
+    // filled a 9.8 s beat and nothing moved for 8.4 s.
+    const secs = ((next ? to : t.end_f + 30) - from) / 30;
+    const thin = b.scene === "effect" ? String(b.effect) : String(b.scene);
+    if (THIN.includes(thin) && secs > THIN_MAX_S) F.problem(`${b.beat}.scene`, `"${thin}" is too little for a beat of ${secs.toFixed(1)} s (at most ${THIN_MAX_S} s): use live, log, list with 3-5 items, compare with points, or split`);
     const plan = planScene(b, box, b.beat, { layout, shots, F, frames: to - from });
     if (plan) beats.push({ beat: b.beat, claim: claimFit, plan, from, to });
   });
@@ -821,7 +829,7 @@ const NumberScene: React.FC<DrawProps<"number">> = ({ plan, box, t, sec }) => {
   const K = useKit();
   const S = plan.size;
   const start = plan.from ? 0.6 : 0.15;
-  const run = Math.min(1.4, Math.max(0.6, sec * 0.3));
+  const run = Math.min(2.2, Math.max(0.6, sec * 0.3));
   const v = plan.count ? mix(tween(t, start, run, ease.power2Out), plan.count[0], plan.count[1]) : 0;
   const shown = plan.count ? v.toLocaleString("en-US", { minimumFractionDigits: plan.decimals, maximumFractionDigits: plan.decimals }) : String(plan.value);
   return (
@@ -839,7 +847,7 @@ const NumberScene: React.FC<DrawProps<"number">> = ({ plan, box, t, sec }) => {
         {plan.unit ? <In t={t} at={start} kind="punch" style={{ fontSize: S * 0.34, marginLeft: S * 0.1, letterSpacing: 0 }}>{plan.unit}</In> : null}
       </div>
       <div data-audit="ignore" style={{ width: Math.min(box.w - 96, 520) * tween(t, start, run, ease.power2Out), height: 8, background: K.bright, borderRadius: 4 }} />
-      <Lines fit={plan.label} color={K.onDeep} align="center" t={t} at={Math.min(start + run * 0.6, stepAt(1, 2, sec))} step={0.2} />
+      <Lines fit={plan.label} color={K.onDeep} align="center" t={t} at={Math.max(start + run * 0.6, stepAt(1, 2, sec) * 0.8)} step={0.2} />
     </div>
   );
 };

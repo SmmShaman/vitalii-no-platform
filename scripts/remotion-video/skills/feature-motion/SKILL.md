@@ -12,20 +12,22 @@ This file is all you need to read. Then run, until it prints nothing:
 `node tools/check-scene.cjs <id>`  (each line names a field and the fix; exit 2 = the check broke, report it)
 
 ```json
-{"id": "b25", "product": {"name": "Boytasks", "gloss": "kids finish tasks to unlock YouTube"},
+{"id": "x00", "product": {"name": "Plantpal", "gloss": "tells you when your plants need water"},
  "layout": "rail", "mood": "dawn",
  "beats": [
-  {"beat": "b1", "claim": "A quick pass could run all night", "scene": "live", "shot": "remote",
-   "note": "One tap opens the TV with no tasks done"},
-  {"beat": "b2", "claim": "Nobody checked the meter", "scene": "statement",
-   "text": "Like a parking meter that never expired after the car left", "mark": "never expired"},
-  {"beat": "b3", "claim": "Now it ends by itself", "scene": "compare",
-   "before": {"label": "Before", "text": "Up to 12 hours"}, "after": {"label": "Now", "text": "60 minutes at most"}},
-  {"beat": "b4", "claim": "Two signals guard the lock", "scene": "effect", "effect": "hubRouting",
-   "data": {"inputs": ["Kid seen on camera", "TV stops answering"], "hub": "One small Worker", "output": "The TV locks"}},
-  {"beat": "b5", "claim": "Twelve times shorter", "scene": "number",
-   "value": 60, "unit": "minutes", "from": "12 h", "label": "is the longest a parent pass can last"}]}
+  {"beat": "b1", "claim": "The plants dried out on holiday", "scene": "live", "shot": "home",
+   "note": "Plantpal reminds you, but only if you open it"},
+  {"beat": "b2", "claim": "A reminder nobody saw", "scene": "statement",
+   "text": "Like a note on the fridge while you are at the beach", "mark": "at the beach"},
+  {"beat": "b3", "claim": "Now a neighbour gets the message", "scene": "compare",
+   "before": {"label": "Before", "text": "One phone, yours"}, "after": {"label": "Now", "text": "Two phones, one task"}},
+  {"beat": "b4", "claim": "Two readings decide", "scene": "effect", "effect": "hubRouting",
+   "data": {"inputs": ["Dry soil", "Warm weather"], "hub": "Soil check", "output": "Neighbour is asked"}},
+  {"beat": "b5", "claim": "Nothing died this summer", "scene": "number",
+   "value": 14, "unit": "plants", "label": "were watered while the owner was away"}]}
 ```
+
+(An invented product: copy the shape, never the words. Every fact comes from your task.)
 
 - `beats`: the beats of `vo-scripts/feature-vo/vo-<id>.json`, same names and order.
 - `product`: name ≤ 22 characters, gloss ≤ 60: what it does for a person, in plain words.
@@ -60,6 +62,8 @@ This file is all you need to read. Then run, until it prints nothing:
 | a real person's exact words | `quoteMarker` |
 | the story in 2–5 words (first or last beat) | `titleTakeover` |
 
+`number`, `statement` and `titleTakeover` hold one thought: only in a beat of at most 7 s (210 frames). A longer
+beat gets `live`, `log`, `list` (3–5 items), `compare` with `points`, `split` or another effect.
 At least 3 different scenes in a clip, no effect twice, no scene (except `effect`) twice in a row.
 Prefer effects not in the task's `Recent effects`.
 
@@ -100,8 +104,8 @@ Prefer effects not in the task's `Recent effects`.
 ## Recordings: `shots/<id>.json`
 
 ```json
-{"id": "b25", "viewport": {"width": 860, "height": 500}, "dsf": 1.25, "shots": [
- {"name": "remote", "url": "https://kids.vitalii.no/remote", "frames": 295,
+{"id": "x00", "viewport": {"width": 860, "height": 500}, "dsf": 1.25, "shots": [
+ {"name": "home", "url": "https://example.com/", "frames": 295,
   "scroll": [[0, 0], [294, 460]], "mouse": [[0, 430, 200], [294, 430, 320]], "clicks": [120]}]}
 ```
 
