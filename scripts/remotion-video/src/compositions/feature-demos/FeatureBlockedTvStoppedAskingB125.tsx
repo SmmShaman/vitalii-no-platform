@@ -335,6 +335,52 @@ const ZoomStage: React.FC = () => {
             <div
               style={{
                 position: "absolute",
+                left: pad,
+                top: pad,
+                fontSize: fs(box.h, 0.04, 11, 16),
+                fontWeight: 800,
+                letterSpacing: 1.2,
+                color: P.ink,
+              }}
+            >
+              ALL 10, BACK TO BACK
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                left: box.w * 0.07,
+                top: box.h * 0.42,
+                width: box.w * 0.2,
+                opacity: 0.5,
+              }}
+            >
+              <div style={{ fontSize: fs(box.h, 0.032, 10, 14), color: P.muted, fontWeight: 700, letterSpacing: 1 }}>
+                BEFORE
+              </div>
+              <div style={{ fontSize: fs(box.h, 0.04, 11, 16), color: P.muted, marginTop: 6, lineHeight: 1.3 }}>
+                1 card · days apart
+              </div>
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                right: box.w * 0.07,
+                top: box.h * 0.42,
+                width: box.w * 0.2,
+                textAlign: "right",
+                opacity: tween(sec(frame, B5 + 20, fps), 0, 0.4, ease.power3Out),
+              }}
+            >
+              <div style={{ fontSize: fs(box.h, 0.032, 10, 14), color: P.accent, fontWeight: 700, letterSpacing: 1 }}>
+                NOW
+              </div>
+              <div style={{ fontSize: fs(box.h, 0.04, 11, 16), color: P.ink, marginTop: 6, lineHeight: 1.3 }}>
+                10 cards · one sitting
+              </div>
+            </div>
+            <div
+              style={{
+                position: "absolute",
                 left: box.w / 2,
                 top: box.h * 0.36,
                 transform: `translateX(-50%) scale(${punchScale(sec(frame, B5 + 10, fps), 0)})`,
@@ -355,6 +401,19 @@ const ZoomStage: React.FC = () => {
               >
                 ONE SITTING
               </div>
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                right: pad,
+                bottom: box.h * 0.14,
+                fontSize: fs(box.h, 0.032, 10, 13),
+                color: P.muted,
+                fontFamily: "monospace",
+                opacity: tween(sec(frame, B5 + 36, fps), 0, 0.4, ease.linear),
+              }}
+            >
+              no walking away · no days between
             </div>
             <DotTrack box={{ x: 0, y: 0, w: box.w, h: box.h }} lit={10} full />
           </div>

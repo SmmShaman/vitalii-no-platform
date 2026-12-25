@@ -144,7 +144,7 @@ const VerdictStamp: React.FC = () => {
   if (frame < B5) return null;
   const p = tween(sec(frame, B5 + 10, fps), 0, 0.35, ease.power3Out);
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily }}>
+    <div style={{ position: "absolute", left: 60, top: 0, width: 520, height: 720, display: "flex", alignItems: "center", justifyContent: "center", fontFamily }}>
       <div
         style={{
           padding: "28px 56px",
@@ -161,7 +161,63 @@ const VerdictStamp: React.FC = () => {
       >
         INDEPENDENT
       </div>
-    </AbsoluteFill>
+    </div>
+  );
+};
+
+/** b2's cornerTags only fills 3 of its 4 corner slots (TL/TR/BR) — the bottom-left
+ * quadrant is left empty by the effect itself. b4's statusFocus claims run left-
+ * aligned, leaving the right half of the frame empty. Both fillers restate facts
+ * already in that beat's own MotionInsert `data`, nothing new. */
+const BottomLeftFact: React.FC<{ from: number; to: number; text: string }> = ({ from, to, text }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < from || frame >= to) return null;
+  return (
+    <Arrive at={from + 20} kind="rise" box={{ x: 60, y: 470, w: 380, h: 100 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 470,
+          width: 380,
+          padding: "16px 20px",
+          background: P.card,
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 6,
+          fontFamily,
+          boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
+        }}
+      >
+        <div style={{ fontSize: 14, fontWeight: 700, color: P.ink, lineHeight: 1.35 }}>{text}</div>
+      </div>
+    </Arrive>
+  );
+};
+
+const RightSideFact: React.FC<{ from: number; to: number; text: string }> = ({ from, to, text }) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < from || frame >= to) return null;
+  return (
+    <Arrive at={from + 20} kind="rise" box={{ x: 900, y: 220, w: 240, h: 260 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 900,
+          top: 220,
+          width: 240,
+          padding: "18px 18px",
+          background: P.card,
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 6,
+          fontFamily,
+          boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
+        }}
+      >
+        <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, lineHeight: 1.4 }}>{text}</div>
+      </div>
+    </Arrive>
   );
 };
 
@@ -198,6 +254,7 @@ const Inner: React.FC = () => {
           tags: ["Dossier already written", "Texts already sent", "One model, one read"],
         }}
       />
+      <BottomLeftFact from={B2} to={B3} text="The dossier and texts went out before any second read existed" />
 
       {/* b3 — ChatGPT reads independently, over the feature's own page */}
       {cut(frame, B3, B4) === 1 && <LiveBackdrop file={shotsFile} shot="page" from={B3} hold={B4 - B3} />}
@@ -232,6 +289,7 @@ const Inner: React.FC = () => {
           ],
         }}
       />
+      <RightSideFact from={B4} to={B5} text="Disqualified the moment it searches or calls a tool instead of just reading" />
 
       {/* b5 — the result: a blind opinion exists, reusable for 45 days. Holds to the end. */}
       <VerdictStamp />

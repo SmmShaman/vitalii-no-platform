@@ -146,7 +146,7 @@ const VerdictStamp: React.FC = () => {
   if (frame < B5) return null;
   const p = tween(sec(frame, B5 + 10, fps), 0, 0.35, ease.power3Out);
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: 580, height: 606, display: "flex", alignItems: "center", justifyContent: "center", fontFamily }}>
       <div
         style={{
           padding: "28px 56px",
@@ -163,7 +163,33 @@ const VerdictStamp: React.FC = () => {
       >
         FETCH OR SKIP
       </div>
-    </AbsoluteFill>
+    </div>
+  );
+};
+
+/** b5's left half was otherwise empty once the stamp moved clear of the LogWindow —
+ * restate the gate's own threshold, already named in the GateTrack header. */
+const ThresholdNote: React.FC = () => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  const { fps } = useVideoConfig();
+  if (frame < B5 + 60) return null;
+  const p = tween(sec(frame, B5 + 60, fps), 0, 0.3, ease.power3Out);
+  return (
+    <div style={{ position: "absolute", left: 60, top: 420, width: 460, opacity: p, fontFamily }}>
+      <div
+        style={{
+          padding: "18px 24px",
+          background: "rgba(255,255,255,0.06)",
+          border: `2px solid ${P.accentEdge}`,
+          borderRadius: 6,
+        }}
+      >
+        <div style={{ fontSize: 14, fontWeight: 700, color: P.ink, lineHeight: 1.4 }}>
+          Telegram now fetches first, same gate as RSS — 400 characters is the bar
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -242,6 +268,7 @@ const Inner: React.FC = () => {
 
       {/* b5 — the result: Telegram now fetches first, same gate as RSS. Holds to the end. */}
       <VerdictStamp />
+      <ThresholdNote />
       {frame >= B5 + 40 && (
         <LogWindow
           lines={[

@@ -137,6 +137,69 @@ const ProductPlate: React.FC = () => {
   );
 };
 
+/** b3/b4/b5 are "drawn only" MotionInserts whose own compacted diagrams leave wide
+ * flat margins on this STAGE plate (measured frame-fill well under threshold). Each
+ * beat gets a top title plus two side facts pulled straight from that same beat's
+ * MotionInsert `data` — no new claims, just the margins filled with what's already
+ * being said. */
+const MarginFacts: React.FC<{ from: number; to: number; title: string; left: string; right: string }> = ({
+  from,
+  to,
+  title,
+  left,
+  right,
+}) => {
+  const frame = useCurrentFrame();
+  const P = usePalette();
+  if (frame < from || frame >= to) return null;
+  return (
+    <>
+      <Arrive at={from + 6} kind="rise" box={{ x: 40, y: 44, w: 1200, h: 56 }}>
+        <div style={{ position: "absolute", left: 40, top: 44, fontSize: 27, fontWeight: 800, color: P.ink, fontFamily, letterSpacing: 0.3 }}>
+          {title}
+        </div>
+      </Arrive>
+      <Arrive at={from + 18} kind="rise" box={{ x: 40, y: 260, w: 220, h: 160 }}>
+        <div
+          style={{
+            position: "absolute",
+            left: 40,
+            top: 260,
+            width: 220,
+            padding: "16px 16px",
+            background: P.card,
+            border: `2px solid ${P.accentEdge}`,
+            borderRadius: 6,
+            fontFamily,
+            boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, lineHeight: 1.35 }}>{left}</div>
+        </div>
+      </Arrive>
+      <Arrive at={from + 30} kind="rise" box={{ x: 1020, y: 260, w: 220, h: 160 }}>
+        <div
+          style={{
+            position: "absolute",
+            left: 1020,
+            top: 260,
+            width: 220,
+            padding: "16px 16px",
+            background: P.card,
+            border: `2px solid ${P.accentEdge}`,
+            borderRadius: 6,
+            fontFamily,
+            boxShadow: "4px 4px 0 rgba(0,0,0,0.4)",
+            textAlign: "right",
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 700, color: P.ink, lineHeight: 1.35 }}>{right}</div>
+        </div>
+      </Arrive>
+    </>
+  );
+};
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   return (
@@ -184,6 +247,13 @@ const Inner: React.FC = () => {
           system: "Cloudflare Workers (runs the nightly job)",
         }}
       />
+      <MarginFacts
+        from={B3}
+        to={B4}
+        title="Cloudflare Workers builds it, every night"
+        left="resolveRepairPlan() reads the test result"
+        right="Output: fixed slots → drill cards"
+      />
 
       {/* b4 — the two-try coaching loop (drawn) */}
       <MotionInsert
@@ -201,6 +271,13 @@ const Inner: React.FC = () => {
           points: ["Chips, grid or arrows per shape", "Hint after the first miss", "Right answer after the second"],
         }}
       />
+      <MarginFacts
+        from={B4}
+        to={B5}
+        title="Two tries, then the why"
+        left="Hint shown after the first miss"
+        right="Right answer shown after the second"
+      />
 
       {/* b5 — the result, holds to the end (no feature page/hub backdrop) */}
       <MotionInsert
@@ -216,6 +293,13 @@ const Inner: React.FC = () => {
           threshold: 60,
           notes: ["Repair skills scored apart from the week's ordinary share"],
         }}
+      />
+      <MarginFacts
+        from={B5}
+        to={END}
+        title="Still clears the normal bar"
+        left="60% is the threshold"
+        right="Scored apart from the week's ordinary share"
       />
 
       <LowerThird />
