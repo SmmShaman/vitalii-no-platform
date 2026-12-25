@@ -2470,7 +2470,8 @@ in two sentences from those lines alone. Then look for these defects, and ONLY t
    somebody; `voice` lists properties of the system.
 3. **The replay is not the same situation** as the opening (other place, person, wish).
 4. **Wrong facts**: something about the product that the source text does not say, two
-   cases of the source merged into one, a trigger or a number renamed, somebody else
+   cases of the source merged into one (compare the condition in `change` with what is
+   seen in `again`: the same waiting time, the same cause), a trigger or a number renamed, somebody else
    doing it than in the source (who grants, who decides, who is warned), a claimed effect
    on people presented as a result. Invented staging that is declared is fine.
 5. **Cannot be staged**: a beat needs crowds, reading, or more than about three things
@@ -2478,12 +2479,15 @@ in two sentences from those lines alone. Then look for these defects, and ONLY t
 6. **Seen before**: same picture or same plot as an earlier episode.
 7. **Unkind or unsafe**: somebody is mocked or punished; a real child is identifiable;
    medical readings or advice.
-8. **Unclear product**: after the first beat a stranger does not know what the product is.
+8. **Unclear product**: after the first two beats a stranger does not know what the product
+   is and what the things on the screen really are. Fill in `does` first: one plain
+   sentence, without the film's metaphor, on what the product now does that it did not do
+   before, from the scenario alone. If you need the source text to write it, block.
 9. **Nobody talks like that**: a `voice` line a listener cannot follow on first hearing,
    or clipped telegraph style instead of a sentence.
 
 Write to the file `{marker}` this JSON and nothing else:
-{{"retell": "<two sentences>", "blocking": ["bN: <defect number>: <what exactly> — <what would solve it>"]}}
+{{"retell": "<two sentences>", "does": "<one plain sentence>", "blocking": ["bN: <defect number>: <what exactly> — <what would solve it>"]}}
 An empty list means it goes into production tonight. Block what would really spoil the
 film; do not invent notes to look useful, and do not ask for taste changes. Then stop.
 """

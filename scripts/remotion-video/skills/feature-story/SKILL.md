@@ -22,7 +22,9 @@ You write `vo-scripts/feature-vo/story-<id>.json`, then run until it prints noth
 6. **Which one picture** stays in the head, and has no other episode used it?
 
 If the feature is invisible (a queue, a check, a cost), give the mechanism a body: the queue is a line of
-people, the retry is somebody rattling a locked door. If it is about a screen, somebody uses that screen for
+people, the retry is somebody rattling a locked door. The body never hides the real thing: `b1` or `b2`
+says in plain words what it stands for ("these are job applications, each waiting for a link"), and it keeps
+a mark of the real thing on it. A tray of "slips" that nobody can name is a riddle, not a story. If it is about a screen, somebody uses that screen for
 a reason. If it is about safety or health, stay calm and never show real readings.
 
 ## The acts (each act = one beat of the clip, `b1`, `b2`…, 5 or 6 beats)
@@ -74,7 +76,8 @@ a reason. If it is about safety or health, stay calm and never show real reading
 1. **Facts only from the feature text.** Whatever says what the product does, did or achieved is a `claim`
    with a `quote` copied character by character from the text in your task. Numbers in `voice` or `see` that
    say something about the product must stand in a quote. Two triggers, two cases, two limits in the text stay
-   two: never merge them into one, never rename them. WHO does something is a fact too: if the
+   two: never merge them into one, never rename them. If one case waits a day and the other is settled at
+   once, show ONE of them all the way through `old`, `change` and `again`; the second gets a line or nothing. WHO does something is a fact too: if the
    text says a parent grants it, no child earns it.
 2. **Staging is free, and declared.** People, the hour, the weather, metaphors: invent them and list them in
    `staging`. Never invent a result, a customer, a saving or a quarrel that "really happened". People have
