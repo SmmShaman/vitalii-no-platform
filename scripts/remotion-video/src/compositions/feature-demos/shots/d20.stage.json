@@ -39,7 +39,10 @@
   {
    "id": "book",
    "kind": "book",
-   "at": "on:desk"
+   "at": "on:desk",
+   "state": {
+    "label": "Diabet"
+   }
   },
   {
    "id": "pump",
@@ -392,10 +395,22 @@
      "pace": "fast"
     },
     {
+     "on": "hold",
+     "act": "cam",
+     "to": [
+      "book"
+     ]
+    },
+    {
      "on": "years",
      "who": "father",
      "act": "take",
      "prop": "book"
+    },
+    {
+     "on": "This",
+     "act": "cam",
+     "to": "wide"
     },
     {
      "on": "ready",
