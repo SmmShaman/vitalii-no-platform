@@ -11,6 +11,7 @@ Write `src/compositions/feature-demos/shots/<id>.stage.json`, then run `node too
 1. One world for the whole clip. No slides: a beat changes the state of people and things already there.
 2. With the sound off a stranger must follow it. If an idea exists only in a caption, give it a body: a thing that opens, fills, droops, burns, stays shut.
 3. Stage the FAILURE: somebody wants it, does it, and we see it go wrong (nothing comes, door rattles, page is blank), then a face.
+   A failure that is a small thing (a line fades, a number drops) happens TWICE, with the cause and the effect in one close shot. Once, in a wide shot, nobody notices.
 4. Stage the CHANGE: one object does something it never did before. Camera on it, nothing else moves.
 5. REPLAY: `rewind`, then the same person makes the same moves from the same side as in the old way. Only the end differs. `keep` the prop that is new or changed.
    `rewind` puts everybody back where `cast` and `props` have them, so open the film IN the situation: the father already at the sink, the boy already on the sofa. Then the replay costs no walking.
