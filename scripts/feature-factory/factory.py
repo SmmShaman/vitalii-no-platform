@@ -1789,7 +1789,9 @@ def main():
                 + (f"\n  measured frame fill at each beat's reading hold (cells of 48 touched; "
                    f"{FILL_MIN_CELLS} is the line): {fill_text(p['fill'])}"
                    + (" — the ✗ beats are EMPTY; fill the canvas there" if p.get("fill_bad") else "")
-                   if p.get("fill") else "")
+                   # not for a scene clip: the kit sets the margins, and on 2026-12-25
+                   # this line made the agent swap a good diagram for a list
+                   if p.get("fill") and not is_scene(p["id"]) else "")
                 for p, sheet in sheets)
             mark_c = f"{MARKER_DIR}/waveC-{stamp}.done"
             fresh_session("wave C")

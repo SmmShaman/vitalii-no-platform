@@ -108,6 +108,11 @@ function main() {
   const kinds = new Set(spec.beats.map((b) => b.scene));
   const want = Math.min(3, spec.beats.length);
   if (kinds.size < want) problems.push(`beats: only ${kinds.size} different scenes (${[...kinds].join(", ")}), use at least ${want}`);
+  // Text on cards is a slide show: something has to be shown, not told.
+  const TOLD = ["titleTakeover", "quoteMarker", "copyCorrection", "cornerTags"];
+  const shown = new Set(flat.filter((s) => s.scene === "live" || s.scene === "log" || (s.scene === "effect" && !TOLD.includes(s.effect))).map((s) => s.beat));
+  if (spec.beats.length >= 4 && shown.size < 2)
+    problems.push(`beats: only ${shown.size} beat(s) SHOW something, at least 2 must be a live, a log or a diagram/chart effect (hubRouting, pipelineFlow, ratioBars, timelineNodes...), the rest may be text`);
   spec.beats.forEach((b, i) => {
     const prev = spec.beats[i - 1];
     if (prev && b.scene === prev.scene && b.scene !== "effect") problems.push(`${b.beat}: same scene "${b.scene}" as the beat before, use another one`);

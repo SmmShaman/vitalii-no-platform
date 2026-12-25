@@ -64,6 +64,7 @@ This file is all you need to read. Then run, until it prints nothing:
 
 `number`, `statement` and `titleTakeover` hold one thought: only in a beat of at most 7 s (210 frames). A longer
 beat gets `live`, `log`, `list` (3–5 items), `compare` with `points`, `split` or another effect.
+In a clip of 4 or more beats at least 2 must SHOW something: `live`, `log`, or an effect that draws a diagram or chart.
 At least 3 different scenes in a clip, no effect twice, no scene (except `effect`) twice in a row.
 Prefer effects not in the task's `Recent effects`.
 
