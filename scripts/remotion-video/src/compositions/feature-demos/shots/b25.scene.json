@@ -1,0 +1,51 @@
+{
+  "id": "b25",
+  "product": { "name": "Boytasks", "gloss": "kids finish tasks to unlock YouTube" },
+  "layout": "rail",
+  "mood": "sand",
+  "beats": [
+    {
+      "beat": "b1",
+      "claim": "A quick pass could run for 12 hours",
+      "scene": "number",
+      "value": 12,
+      "unit": "hours",
+      "label": "a parent pass could quietly run, with no guarantee it relocked"
+    },
+    {
+      "beat": "b2",
+      "claim": "Nobody watched the meter run out",
+      "scene": "statement",
+      "text": "Like a parking meter that never expired after the car left.",
+      "mark": "never expired"
+    },
+    {
+      "beat": "b3",
+      "claim": "A hard cap replaces the open-ended pass",
+      "scene": "compare",
+      "before": { "label": "Before", "text": "Ran up to 12 hours" },
+      "after": { "label": "Now", "text": "60-minute hard cap" },
+      "points": ["Burns if kid returns on camera"]
+    },
+    {
+      "beat": "b4",
+      "claim": "Two signals back up the lock",
+      "scene": "effect",
+      "effect": "hubRouting",
+      "data": {
+        "inputs": ["Kid seen on camera", "TV stops answering"],
+        "hub": "Small cloud check",
+        "output": "TV relocks itself"
+      }
+    },
+    {
+      "beat": "b5",
+      "claim": "Twelve times shorter",
+      "scene": "number",
+      "value": 60,
+      "unit": "minutes",
+      "from": "12 h",
+      "label": "is the new hard cap on a parent's TV pass"
+    }
+  ]
+}
