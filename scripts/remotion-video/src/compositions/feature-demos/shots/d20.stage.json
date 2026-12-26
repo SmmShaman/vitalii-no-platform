@@ -114,7 +114,11 @@
     {
      "t": 0.0,
      "act": "cam",
-     "to": "wide"
+     "to": [
+      "book",
+      "pump",
+      "days"
+     ]
     },
     {
      "t": 0.02,
@@ -129,6 +133,14 @@
      "until": 0.22
     },
     {
+     "t": 0.24,
+     "act": "cam",
+     "to": [
+      "days",
+      "book"
+     ]
+    },
+    {
      "t": 0.28,
      "who": "days",
      "act": "flip",
@@ -141,38 +153,23 @@
      "act": "vanish"
     },
     {
-     "t": 0.49,
-     "act": "cam",
-     "to": [
-      "days",
-      "book"
-     ]
-    },
-    {
-     "t": 0.53,
+     "t": 0.62,
      "who": "book",
      "act": "write",
      "lines": 4,
-     "until": 0.66
-    },
-    {
-     "t": 0.68,
-     "who": "days",
-     "act": "flip",
-     "to": 4,
-     "until": 0.8
-    },
-    {
-     "t": 0.82,
-     "who": "book",
-     "act": "vanish"
+     "until": 0.76
     },
     {
      "t": 0.8,
-     "act": "cam",
-     "to": [
-      "father"
-     ]
+     "who": "days",
+     "act": "flip",
+     "to": 4,
+     "until": 0.9
+    },
+    {
+     "t": 0.93,
+     "who": "book",
+     "act": "vanish"
     },
     {
      "t": 0.97,
@@ -209,12 +206,7 @@
      "on": "empty",
      "who": "father",
      "act": "feel",
-     "mood": "puzzled"
-    },
-    {
-     "on": "empty",
-     "who": "father",
-     "act": "shrug"
+     "mood": "sad"
     }
    ]
   },
@@ -260,14 +252,6 @@
      "act": "flip",
      "to": 5,
      "until": "stays"
-    },
-    {
-     "on": "down",
-     "act": "cam",
-     "to": [
-      "father",
-      "book"
-     ]
     },
     {
      "on": "stays",
@@ -371,14 +355,6 @@
      "act": "write",
      "lines": 7,
      "until": 0.82
-    },
-    {
-     "t": 0.8,
-     "act": "cam",
-     "to": [
-      "father",
-      "book"
-     ]
     },
     {
      "t": 0.82,
