@@ -1,6 +1,7 @@
 /**
  * Free image generation — shared by every function that needs an image OUTSIDE
- * the main process-image flow (blog covers, video thumbnails, Telegram bot edits).
+ * the main process-image flow (blog covers, Telegram bot edits). Digest thumbnails are the
+ * one paid exception (owner, 2026-12-26): Higgsfield, see scripts/thumbnail-worker.
  *
  * Owner rule 2026-10-07: images are FREE only → Cloudflare Workers AI
  * FLUX.1-schnell (~200/day). OpenRouter (prepaid) and the billed

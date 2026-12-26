@@ -1,0 +1,12 @@
+# The queue lives on the VPS and A1 has no inbound port, so the worker polls. An empty tick is one HTTP call.
+[Unit]
+Description=Digest thumbnail worker poll (5 min)
+
+[Timer]
+OnBootSec=3min
+OnActiveSec=1min
+OnUnitInactiveSec=5min
+AccuracySec=20s
+
+[Install]
+WantedBy=timers.target

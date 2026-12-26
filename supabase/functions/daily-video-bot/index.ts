@@ -26,7 +26,7 @@ import { triggerDailyVideoRender } from "../_shared/github-actions.ts";
 import { HUMANIZER_VIDEO, VOICE_SPOKEN } from "../_shared/humanizer-prompt.ts";
 import { generateImageFree, generateImageFluxFree } from "../_shared/free-image.ts";
 
-const VERSION = "2026-08-21-v39-agent-submit-digest";
+const VERSION = "2026-12-26-v40-higgsfield-thumbnails";
 const MAX_DETAILED = 10;
 
 const supabase = createClient(
@@ -2673,9 +2673,7 @@ async function triggerRender(targetDate: string, chatId?: number, messageId?: nu
 // THUMBNAIL GENERATION + SELECTION (4 variants via Gemini)
 // ══════════════════════════════════════════════════════════════
 
-// Thumbnails go through free Cloudflare FLUX —
-// the paid Google image models were removed per owner policy 2026-08-06.
-const TOTAL_THUMBNAIL_TIMEOUT = 120_000; // 2 min max for all variants combined
+// Thumbnails are drawn by Higgsfield (owner, 2026-12-26) — see "THUMBNAIL QUEUE" below.
 
 // 4 overlay styles applied on top of real article images
 const THUMBNAIL_STYLES = [
@@ -2706,20 +2704,6 @@ const THUMBNAIL_STYLES = [
 ];
 
 // ── Image helpers ──
-
-async function downloadImageAsBase64(url: string): Promise<string | null> {
-  try {
-    const resp = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-    if (!resp.ok) return null;
-    const buffer = await resp.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
-    let binary = "";
-    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-    return btoa(binary);
-  } catch {
-    return null;
-  }
-}
 
 function getPngDimensions(data: Uint8Array): { width: number; height: number } | null {
   // PNG header: bytes 0-7 = signature, bytes 16-23 = IHDR width(4) + height(4)
@@ -2810,36 +2794,6 @@ async function convertToJpegViaGemini(pngBuffer: Uint8Array): Promise<Uint8Array
     console.error(`❌ JPEG conversion error: ${err.message}`);
   }
   return null;
-}
-
-async function callGeminiImage(prompt: string, inputImageBase64?: string): Promise<Uint8Array | null> {
-  try {
-    const res = await generateImageFree(
-      prompt,
-      "16:9",
-      inputImageBase64 ? { data: inputImageBase64, mimeType: "image/jpeg" } : undefined,
-    );
-    if (!res?.base64) return null;
-
-    const binaryStr = atob(res.base64);
-    const bytes = new Uint8Array(binaryStr.length);
-    for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
-
-    // Check dimensions (PNG or JPEG)
-    const isPng = bytes[0] === 137 && bytes[1] === 80;
-    const isJpg = bytes[0] === 0xFF && bytes[1] === 0xD8;
-    if (isPng) {
-      const dims = getPngDimensions(bytes);
-      if (dims) console.log(`📐 PNG output (${res.provider}): ${dims.width}×${dims.height}`);
-    } else if (isJpg) {
-      console.log(`📐 JPEG output (${res.provider}, ${(bytes.length / 1024).toFixed(0)} KB)`);
-    }
-
-    return bytes;
-  } catch (err: any) {
-    console.error(`❌ Free image cascade: ${err.message}`);
-    return null;
-  }
 }
 
 // Generate a punchy 2-4 word headline for thumbnail overlay via AI
@@ -2967,200 +2921,14 @@ OUTPUT: Image only, no text response.`;
 }
 
 async function generateThumbnails(targetDate: string, chatId?: number): Promise<Response> {
-  if (!Deno.env.get("OPENROUTER_API_KEY") && !Deno.env.get("CF_AI_TOKEN")) {
-    return json({ error: "No free image provider configured (OPENROUTER_API_KEY / CF_AI_TOKEN)" }, 500);
-  }
-
   const theChatId = chatId || Number(TELEGRAM_CHAT_ID);
-
-  // Fetch draft + articles
-  const { data: draft, error: draftErr } = await supabase
-    .from("daily_video_drafts")
-    .select("*")
-    .eq("target_date", targetDate)
-    .single();
-
-  if (draftErr || !draft) {
-    await sendMessage(theChatId, `❌ Драфт не знайдено для ${targetDate}`);
-    return json({ error: "Draft not found" }, 404);
+  const queued = await queueThumbnailJob(targetDate, "variants", theChatId);
+  if (!queued.ok) {
+    await sendMessage(theChatId, `⚠️ Превью не замовлено: ${escapeHtml(queued.error!)}`);
+    return json({ error: queued.error }, 409);
   }
-
-  // Get articles for title generation
-  const articleIds = (draft.article_ids || []).filter(
-    (id: string) => !(draft.excluded_article_ids || []).includes(id),
-  );
-
-  const { data: articles } = await supabase
-    .from("news")
-    .select("id, title_en, title_no, original_title, tags, image_url, processed_image_url")
-    .in("id", articleIds);
-
-  const ordered = articleIds.map((id: string) => articles?.find((a: any) => a.id === id)).filter(Boolean);
-
-  const displayDate = formatDateNorwegian(targetDate);
-
-  // Generate punchy thumbnail headline via AI
-  let thumbnailHeadline = await generateThumbnailHeadline(ordered);
-  if (!thumbnailHeadline) {
-    // Fallback: use first article's title, uppercase, no emojis
-    const fallbackTitle = (ordered[0]?.title_no || ordered[0]?.title_en || "TECH-NYHETER").toUpperCase();
-    thumbnailHeadline = fallbackTitle.split(/\s+/).slice(0, 3).join(" ");
-  }
-
-  // Collect article images (up to 4)
-  const articleImages: { url: string; title: string }[] = [];
-  for (const a of ordered) {
-    const imgUrl = a.processed_image_url || a.image_url;
-    if (imgUrl) {
-      articleImages.push({ url: imgUrl, title: a.title_no || a.title_en || "" });
-      if (articleImages.length >= 4) break;
-    }
-  }
-
-  const hasImages = articleImages.length > 0;
-  console.log(`📸 Found ${articleImages.length} article images`);
-
-  await sendMessage(theChatId, `🖼️ <b>Генерую 4 варіанти превью...</b>\n\n📅 ${displayDate}\n📝 ${escapeHtml(thumbnailHeadline)}\n📸 Зображень з статей: ${articleImages.length}\n\n⏳ Це може зайняти 1-2 хвилини`);
-
-  // Download article images as base64 (parallel)
-  let imageBase64List: (string | null)[] = [];
-  if (hasImages) {
-    console.log("📥 Downloading article images...");
-    imageBase64List = await Promise.all(
-      articleImages.map((img) => downloadImageAsBase64(img.url)),
-    );
-    const downloadedCount = imageBase64List.filter(Boolean).length;
-    console.log(`✅ Downloaded ${downloadedCount}/${articleImages.length} images`);
-  }
-
-  // Assign images to 4 variants: distribute available images, cycle if fewer than 4
-  const variantImages: (string | null)[] = [];
-  const validImages = imageBase64List.filter(Boolean) as string[];
-  for (let i = 0; i < 4; i++) {
-    variantImages.push(validImages.length > 0 ? validImages[i % validImages.length] : null);
-  }
-
-  // Generate 4 variants sequentially to avoid Gemini rate limits
-  const variants: { style: typeof THUMBNAIL_STYLES[0]; buffer: Uint8Array }[] = [];
-  const startTime = Date.now();
-
-  for (let i = 0; i < THUMBNAIL_STYLES.length; i++) {
-    if (Date.now() - startTime > TOTAL_THUMBNAIL_TIMEOUT) {
-      console.warn(`⏱️ Total timeout reached after ${variants.length} variants (${((Date.now() - startTime) / 1000).toFixed(0)}s)`);
-      break;
-    }
-
-    const style = THUMBNAIL_STYLES[i];
-    const img = variantImages[i];
-    const imgLabel = img ? `📸 image ${(i % validImages.length) + 1}` : "🎨 text-only";
-    console.log(`🎨 Variant ${i + 1}/${THUMBNAIL_STYLES.length}: ${style.name} (${imgLabel})`);
-
-    const prompt = buildThumbPrompt(thumbnailHeadline, displayDate, ordered.length, style, !!img);
-    const buffer = await callGeminiImage(prompt, img || undefined);
-
-    if (buffer) {
-      variants.push({ style, buffer });
-      console.log(`✅ Variant ${i + 1}: ${(buffer.length / 1024).toFixed(0)} KB`);
-    } else {
-      console.warn(`⚠️ Variant ${i + 1} (${style.name}) failed, skipping`);
-    }
-  }
-
-  if (variants.length === 0) {
-    await sendMessage(theChatId, "❌ Не вдалось згенерувати жоден варіант превью. Спробуйте ще раз.");
-    return json({ error: "All variants failed" }, 500);
-  }
-
-  // Upload variants to Supabase Storage (JPEG if > 1.5MB to stay under YouTube 2MB limit)
-  const variantData: { index: number; style: string; styleName: string; url: string }[] = [];
-  const MAX_SIZE = 1_500_000; // 1.5MB threshold (leave margin for YouTube's 2MB limit)
-
-  for (let i = 0; i < variants.length; i++) {
-    const v = variants[i];
-    let uploadBuffer = v.buffer;
-    // Detect actual format from header bytes (Gemini 3 Pro returns JPEG, others return PNG)
-    const isJpeg = uploadBuffer[0] === 0xFF && uploadBuffer[1] === 0xD8;
-    let mimeType = isJpeg ? "image/jpeg" : "image/png";
-    let ext = isJpeg ? "jpg" : "png";
-
-    // If PNG is too large, try re-requesting as JPEG via Gemini passthrough
-    if (!isJpeg && uploadBuffer.length > MAX_SIZE) {
-      console.log(`📐 Variant ${i}: ${(uploadBuffer.length / 1024 / 1024).toFixed(2)} MB > 1.5MB, requesting JPEG...`);
-      const jpegBuffer = await convertToJpegViaGemini(uploadBuffer);
-      if (jpegBuffer && jpegBuffer.length < uploadBuffer.length) {
-        uploadBuffer = jpegBuffer;
-        mimeType = "image/jpeg";
-        ext = "jpg";
-        console.log(`✅ Compressed: ${(uploadBuffer.length / 1024).toFixed(0)} KB`);
-      } else {
-        console.log(`⚠️ JPEG conversion failed, keeping PNG`);
-      }
-    }
-
-    const storagePath = `thumbnails/${targetDate}/variant_${i}_${v.style.id}.${ext}`;
-
-    const publicUrl = await uploadToR2(storagePath, uploadBuffer, mimeType);
-
-    if (!publicUrl) {
-      console.error(`❌ R2 upload failed for ${v.style.id}`);
-      continue;
-    }
-
-    variantData.push({
-      index: i,
-      style: v.style.id,
-      styleName: v.style.name,
-      url: publicUrl,
-    });
-  }
-
-  // Save variants to draft
-  await supabase
-    .from("daily_video_drafts")
-    .update({
-      thumbnail_variants: variantData,
-      clickbait_title: thumbnailHeadline,
-    })
-    .eq("target_date", targetDate);
-
-  // Send each variant as a photo with caption
-  for (const v of variantData) {
-    const style = THUMBNAIL_STYLES[v.index] || THUMBNAIL_STYLES[0];
-    const caption = `${style.emoji} <b>Варіант #${v.index + 1}: ${v.styleName}</b>`;
-
-    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: theChatId,
-        photo: v.url,
-        caption,
-        parse_mode: "HTML",
-      }),
-    });
-  }
-
-  // Send selection keyboard
-  const buttons = variantData.map((v) => {
-    const style = THUMBNAIL_STYLES[v.index] || THUMBNAIL_STYLES[0];
-    return { text: `${style.emoji} #${v.index + 1}`, callback_data: `dv_th_${v.index}_${targetDate}` };
-  });
-
-  // 2 buttons per row
-  const keyboard: any[][] = [];
-  for (let i = 0; i < buttons.length; i += 2) {
-    keyboard.push(buttons.slice(i, i + 2));
-  }
-  keyboard.push([{ text: "🔄 Перегенерувати", callback_data: `dv_thr_${targetDate}` }]);
-
-  await sendMessage(
-    theChatId,
-    `🖼️ <b>Оберіть превью для ${displayDate}:</b>\n\nЗгенеровано ${variantData.length} варіантів. Натисніть щоб обрати:`,
-    { reply_markup: { inline_keyboard: keyboard } },
-  );
-
-  console.log(`✅ Sent ${variantData.length} thumbnail variants to Telegram`);
-  return json({ ok: true, variants: variantData.length });
+  await sendMessage(theChatId, `🖼️ <b>Higgsfield малює ${THUMBNAIL_STYLES.length} варіанти превью...</b>\n\n📅 ${formatDateNorwegian(targetDate)}\n📝 ${escapeHtml(queued.headline!)}\n\n⏳ Зазвичай до 10 хвилин`);
+  return json({ ok: true, queued: queued.id });
 }
 
 async function selectThumbnail(targetDate: string, variantIndex: number, chatId?: number, messageId?: number): Promise<Response> {
@@ -3319,7 +3087,7 @@ async function notifyComplete(targetDate: string, youtubeUrl: string): Promise<R
   const displayDate = formatDateNorwegian(targetDate);
 
   if (youtubeUrl) {
-    await sendMessage(chatId, `🎉 <b>Відео готове!</b>\n\n📺 ${displayDate}\n🔗 ${youtubeUrl}\n\n⏳ Генерую заставку...`, {
+    await sendMessage(chatId, `🎉 <b>Відео готове!</b>\n\n📺 ${displayDate}\n🔗 ${youtubeUrl}\n\n⏳ Higgsfield малює заставку...`, {
       disable_web_page_preview: false,
     });
   } else {
@@ -3327,154 +3095,242 @@ async function notifyComplete(targetDate: string, youtubeUrl: string): Promise<R
     return json({ ok: true });
   }
 
-  // Auto-generate single thumbnail and set on YouTube
-  try {
-    await autoGenerateAndSetThumbnail(targetDate, youtubeVideoId!, chatId);
-  } catch (e: any) {
-    console.error(`⚠️ Auto-thumbnail failed: ${e.message}`);
-    await sendMessage(chatId, `⚠️ Заставку не вдалось згенерувати: ${e.message.slice(0, 100)}`);
-  }
+  // Order one thumbnail; the A1 worker delivers it and thumbJobResult() puts it on YouTube
+  await warnIfThumbnailWorkerStalled(chatId);
+  const queued = await queueThumbnailJob(targetDate, "auto", chatId);
+  if (!queued.ok) await sendMessage(chatId, `⚠️ Заставку не замовлено: ${escapeHtml(queued.error!)}`);
 
   return json({ ok: true });
 }
 
-/**
- * Generate a single thumbnail (dark_overlay style) and set it on YouTube automatically.
- * Saves tokens by generating only 1 variant instead of 4.
- */
-async function autoGenerateAndSetThumbnail(targetDate: string, youtubeVideoId: string, chatId: number | string): Promise<void> {
-  if (!Deno.env.get("OPENROUTER_API_KEY") && !Deno.env.get("CF_AI_TOKEN")) {
-    console.log("⏭️ No free image provider configured, skipping thumbnail");
-    return;
-  }
+// ══════════════════════════════════════════════════════════════
+// THUMBNAIL QUEUE (Higgsfield)
+// Higgsfield is reachable only through the Claude MCP connector, which lives on A1.
+// This function writes the order (full prompts included) to `thumbnail_jobs`;
+// scripts/thumbnail-worker on A1 claims it, draws it and posts the JPEGs back.
+// ══════════════════════════════════════════════════════════════
 
+const THUMB_WORKER_TOKEN = Deno.env.get("THUMB_WORKER_TOKEN") ?? "";
+const THUMB_MAX_ATTEMPTS = 6;
+const THUMB_RETRY_MIN = 15;
+const THUMB_CLAIM_STALE_MIN = 45;
+
+async function queueThumbnailJob(
+  targetDate: string,
+  kind: "auto" | "variants",
+  chatId: number | string,
+): Promise<{ ok: boolean; id?: string; headline?: string; error?: string }> {
   const { data: draft } = await supabase
     .from("daily_video_drafts")
-    .select("article_ids, excluded_article_ids")
+    .select("article_ids, excluded_article_ids, youtube_video_id")
     .eq("target_date", targetDate)
     .single();
+  if (!draft) return { ok: false, error: `драфт за ${targetDate} не знайдено` };
 
-  if (!draft) return;
+  const { data: open } = await supabase
+    .from("thumbnail_jobs")
+    .select("id")
+    .eq("target_date", targetDate)
+    .in("status", ["queued", "claimed"])
+    .limit(1);
+  if (open?.length) return { ok: false, error: "замовлення за цей день уже в роботі" };
 
   const articleIds = (draft.article_ids || []).filter(
     (id: string) => !(draft.excluded_article_ids || []).includes(id),
   );
-
   const { data: articles } = await supabase
     .from("news")
-    .select("id, title_en, title_no, original_title, tags, image_url, processed_image_url")
+    .select("id, title_en, title_no, original_title")
     .in("id", articleIds);
-
   const ordered = articleIds.map((id: string) => articles?.find((a: any) => a.id === id)).filter(Boolean);
-  if (!ordered.length) return;
+  if (!ordered.length) return { ok: false, error: "у драфті нема статей" };
 
-  const displayDate = formatDateNorwegian(targetDate);
-
-  // Generate headline (reuse existing function)
   let headline = await generateThumbnailHeadline(ordered);
   if (!headline) {
-    const fallback = (ordered[0]?.title_no || ordered[0]?.title_en || "TECH-NYHETER").toUpperCase();
+    const fallback = (ordered[0].title_no || ordered[0].title_en || "TECH-NYHETER").toUpperCase();
     headline = fallback.split(/\s+/).slice(0, 3).join(" ");
   }
 
-  // Get first article image
-  let imageBase64: string | null = null;
-  for (const a of ordered) {
-    const imgUrl = a.processed_image_url || a.image_url;
-    if (imgUrl) {
-      imageBase64 = await downloadImageAsBase64(imgUrl);
-      if (imageBase64) break;
-    }
+  const styles = kind === "auto" ? [THUMBNAIL_STYLES[0]] : THUMBNAIL_STYLES;
+  const displayDate = formatDateNorwegian(targetDate);
+
+  const items = styles.map((style, index) => {
+    // Always a scene of its own, never the article photo: a redrawn publisher's photo would be a stored copy
+    // (see "Copyright Agent" in CLAUDE.md), and our FLUX pictures bring garbled logos into the thumbnail.
+    const story = ordered[index % ordered.length];
+    const title = story.title_no || story.title_en || story.original_title || headline;
+    const prompt = buildThumbPrompt(headline, displayDate, ordered.length, style, false) +
+      `\n\nVISUAL SUBJECT (right 40% of the frame): an original symbolic scene for this news story: "${title}". Do not write this sentence in the image. No recognizable real people, no company logos.`;
+    return { index, style: style.id, style_name: style.name, prompt, hf_job_id: null, status: "queued", url: null };
+  });
+
+  const { data: job, error } = await supabase
+    .from("thumbnail_jobs")
+    .insert({ target_date: targetDate, kind, headline, youtube_video_id: draft.youtube_video_id, chat_id: Number(chatId), items })
+    .select("id")
+    .single();
+  if (error || !job) return { ok: false, error: error?.message || "insert failed" };
+  console.log(`🖼️ Thumbnail job ${job.id}: ${kind}, ${items.length} item(s), headline "${headline}"`);
+  return { ok: true, id: job.id, headline };
+}
+
+/** A dead worker is silent by nature, so the next digest reports the order it never picked up. */
+async function warnIfThumbnailWorkerStalled(chatId: number | string): Promise<void> {
+  const { data } = await supabase
+    .from("thumbnail_jobs")
+    .select("target_date")
+    .in("status", ["queued", "claimed"])
+    .lt("created_at", new Date(Date.now() - 3 * 3600_000).toISOString());
+  if (data?.length) {
+    await sendMessage(chatId, `⚠️ Сторож заставок на A1 не відповідає: не намальовано за ${data.map((d: any) => d.target_date).join(", ")}`);
   }
+}
 
-  // Generate 1 thumbnail — dark_overlay style (best readability)
-  const style = THUMBNAIL_STYLES[0]; // dark_overlay
-  const prompt = buildThumbPrompt(headline, displayDate, ordered.length, style, !!imageBase64);
-  console.log(`🖼️ Auto-thumbnail: ${style.name}, headline: "${headline}"`);
+async function thumbJobNext(): Promise<Response> {
+  const now = new Date();
+  const stale = new Date(now.getTime() - THUMB_CLAIM_STALE_MIN * 60_000).toISOString();
+  const { data: rows, error } = await supabase
+    .from("thumbnail_jobs")
+    .select("*")
+    .or(`and(status.eq.queued,not_before.lte.${now.toISOString()}),and(status.eq.claimed,claimed_at.lt.${stale})`)
+    .order("created_at")
+    .limit(1);
+  if (error) return json({ error: error.message }, 500);
+  const job = rows?.[0];
+  if (!job) return new Response(null, { status: 204 });
 
-  const buffer = await callGeminiImage(prompt, imageBase64 || undefined);
-  if (!buffer) {
-    await sendMessage(chatId, `⚠️ Gemini не згенерував заставку`);
-    return;
+  // `attempts` doubles as the lock: a second claimer sees another value and gets nothing.
+  const { data: claimed } = await supabase
+    .from("thumbnail_jobs")
+    .update({ status: "claimed", claimed_at: now.toISOString(), attempts: job.attempts + 1 })
+    .eq("id", job.id)
+    .eq("attempts", job.attempts)
+    .select("id, target_date, kind, items, attempts");
+  return claimed?.length ? json(claimed[0]) : new Response(null, { status: 204 });
+}
+
+/** Paid Higgsfield job ids, saved right after submit so that a retry only collects them. */
+async function thumbJobSubmitted(body: any): Promise<Response> {
+  const { data: job } = await supabase.from("thumbnail_jobs").select("items").eq("id", body.id).single();
+  if (!job) return json({ error: "job not found" }, 404);
+  const items = job.items.map((it: any) => {
+    const sent = (body.jobs || []).find((j: any) => j.index === it.index);
+    return sent?.job_id ? { ...it, hf_job_id: sent.job_id, status: "submitted" } : it;
+  });
+  const { error } = await supabase.from("thumbnail_jobs").update({ items }).eq("id", body.id);
+  return error ? json({ error: error.message }, 500) : json({ ok: true });
+}
+
+async function thumbJobFail(body: any): Promise<Response> {
+  const { data: job } = await supabase.from("thumbnail_jobs").select("*").eq("id", body.id).single();
+  if (!job) return json({ error: "job not found" }, 404);
+  if (job.status !== "claimed") return json({ ok: true, ignored: job.status });
+  const reason = String(body.error || "невідома помилка").slice(0, 500);
+  const retry = body.retry === true && job.attempts < THUMB_MAX_ATTEMPTS;
+  await supabase.from("thumbnail_jobs").update(
+    retry
+      ? { status: "queued", not_before: new Date(Date.now() + THUMB_RETRY_MIN * 60_000).toISOString(), error: reason }
+      : { status: "failed", finished_at: new Date().toISOString(), error: reason },
+  ).eq("id", job.id);
+  console.warn(`⚠️ Thumbnail job ${job.id} attempt ${job.attempts}: ${reason} (retry=${retry})`);
+  if (!retry) {
+    await sendMessage(job.chat_id || TELEGRAM_CHAT_ID, `⚠️ Higgsfield не згенерував заставку за ${job.target_date}: ${escapeHtml(reason.slice(0, 200))}`, {
+      reply_markup: { inline_keyboard: [[{ text: "🔄 Перегенерувати", callback_data: `dv_thr_${job.target_date}` }]] },
+    });
   }
+  return json({ ok: true, retry });
+}
 
-  // Detect format and compress if needed
-  const isJpeg = buffer[0] === 0xFF && buffer[1] === 0xD8;
-  let uploadBuffer: Uint8Array = buffer;
-  let mimeType = isJpeg ? "image/jpeg" : "image/png";
-  let ext = isJpeg ? "jpg" : "png";
+/** The worker delivers ready 1280x720 JPEGs (< 2 MB, YouTube's limit). */
+async function thumbJobResult(body: any): Promise<Response> {
+  const { data: job } = await supabase.from("thumbnail_jobs").select("*").eq("id", body.id).single();
+  if (!job) return json({ error: "job not found" }, 404);
+  if (job.status !== "claimed") return json({ ok: true, ignored: job.status });
+  const chatId = job.chat_id || TELEGRAM_CHAT_ID;
 
-  const MAX_SIZE = 1_500_000;
-  if (!isJpeg && uploadBuffer.length > MAX_SIZE) {
-    const jpegBuffer = await convertToJpegViaGemini(uploadBuffer);
-    if (jpegBuffer && jpegBuffer.length < uploadBuffer.length) {
-      uploadBuffer = jpegBuffer;
-      mimeType = "image/jpeg";
-      ext = "jpg";
-    }
+  const ready: { item: any; bytes: Uint8Array; url: string }[] = [];
+  for (const img of body.images || []) {
+    const item = job.items.find((it: any) => it.index === img.index);
+    if (!item) continue;
+    const bytes = Uint8Array.from(atob(img.base64), (c) => c.charCodeAt(0));
+    if (bytes[0] !== 0xFF || bytes[1] !== 0xD8) return json({ error: `image ${img.index} is not a JPEG` }, 400);
+    const url = await uploadToR2(`thumbnails/${job.target_date}/${job.id.slice(0, 8)}_${item.style}.jpg`, bytes, "image/jpeg");
+    if (url) ready.push({ item, bytes, url });
   }
+  if (!ready.length) return json({ error: "no image stored" }, 502);
 
-  // Upload to Cloudflare R2
-  const storagePath = `thumbnails/${targetDate}/auto_thumbnail.${ext}`;
-  const thumbnailUrl = await uploadToR2(storagePath, uploadBuffer, mimeType);
-
-  if (!thumbnailUrl) {
-    console.error(`❌ Thumbnail R2 upload failed`);
-    return;
-  }
-
-  // Save to draft
+  const variants = ready.map((r) => ({ index: r.item.index, style: r.item.style, styleName: r.item.style_name, url: r.url }));
   await supabase.from("daily_video_drafts").update({
-    thumbnail_variants: [{ index: 0, style: style.id, styleName: style.name, url: thumbnailUrl }],
-    selected_thumbnail_url: thumbnailUrl,
-    clickbait_title: headline,
-  }).eq("target_date", targetDate);
+    thumbnail_variants: variants,
+    clickbait_title: job.headline,
+    ...(job.kind === "auto" ? { selected_thumbnail_url: ready[0].url } : {}),
+  }).eq("target_date", job.target_date);
+  await supabase.from("thumbnail_jobs").update({
+    status: "done",
+    finished_at: new Date().toISOString(),
+    credits: body.credits ?? null,
+    error: null,
+    items: job.items.map((it: any) => {
+      const r = ready.find((x) => x.item.index === it.index);
+      return r ? { ...it, status: "done", url: r.url } : { ...it, status: "failed" };
+    }),
+  }).eq("id", job.id);
 
-  // Set on YouTube
+  if (job.kind === "variants") {
+    await sendThumbnailVariants(chatId, job.target_date, variants);
+    return json({ ok: true, variants: variants.length });
+  }
+
+  const youtubeSet = await setYouTubeThumbnail(job.youtube_video_id, ready[0].bytes);
+  const caption = youtubeSet.ok
+    ? `🖼️ <b>Заставку встановлено!</b>`
+    : `⚠️ <b>Заставку намальовано, але YouTube її не прийняв</b> (${escapeHtml(youtubeSet.error!)})`;
+  await sendPhoto(chatId, ready[0].url, `${caption}\n\n🎨 Higgsfield · ${ready[0].item.style_name}\n📝 "${escapeHtml(job.headline)}"`, {
+    inline_keyboard: [[{ text: "🔄 Перегенерувати", callback_data: `dv_thr_${job.target_date}` }]],
+  });
+  return json({ ok: true, youtube_set: youtubeSet.ok, error: youtubeSet.error });
+}
+
+async function setYouTubeThumbnail(videoId: string | null, jpeg: Uint8Array): Promise<{ ok: boolean; error?: string }> {
+  if (!videoId) return { ok: false, error: "нема відео" };
   try {
     const { getYouTubeConfig, getYouTubeAccessToken } = await import("../_shared/youtube-helpers.ts");
     const ytConfig = getYouTubeConfig();
-
-    if (ytConfig) {
-      const accessToken = await getYouTubeAccessToken(ytConfig);
-      let imgBuffer = await resizeImage(uploadBuffer, 1280, 720);
-      let ytContentType = mimeType;
-
-      const MAX_YT_SIZE = 2 * 1024 * 1024;
-      if (imgBuffer.length > MAX_YT_SIZE) {
-        const jpegBuf = await convertToJpegViaGemini(imgBuffer);
-        if (jpegBuf && jpegBuf.length < MAX_YT_SIZE) {
-          imgBuffer = jpegBuf;
-          ytContentType = "image/jpeg";
-        }
-      }
-
-      const ytResp = await fetch(
-        `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${youtubeVideoId}&uploadType=media`,
-        {
-          method: "POST",
-          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": ytContentType },
-          body: imgBuffer,
-        },
-      );
-
-      if (ytResp.ok) {
-        console.log(`✅ YouTube thumbnail set for ${youtubeVideoId}`);
-        await sendMessage(chatId, `🖼️ <b>Заставку встановлено!</b>\n\n🎨 ${style.name}\n📝 "${headline}"`, {
-          reply_markup: { inline_keyboard: [[{ text: "🔄 Перегенерувати", callback_data: `dv_thr_${targetDate}` }]] },
-        });
-      } else {
-        const errBody = await ytResp.text();
-        console.error(`❌ YouTube thumbnail failed: ${ytResp.status} ${errBody.slice(0, 200)}`);
-        await sendMessage(chatId, `⚠️ Заставку згенеровано, але не вдалось встановити на YouTube (${ytResp.status})`);
-      }
-    } else {
-      await sendMessage(chatId, `🖼️ <b>Заставку згенеровано!</b>\n\n🎨 ${style.name}\n📝 "${headline}"\n⚠️ YouTube credentials не налаштовані`);
-    }
-  } catch (ytErr: any) {
-    console.error(`⚠️ YouTube thumbnail error: ${ytErr.message}`);
-    await sendMessage(chatId, `🖼️ Заставку згенеровано, але YouTube помилка: ${ytErr.message.slice(0, 100)}`);
+    if (!ytConfig) return { ok: false, error: "YouTube credentials не налаштовані" };
+    const accessToken = await getYouTubeAccessToken(ytConfig);
+    const resp = await fetch(
+      `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}&uploadType=media`,
+      { method: "POST", headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "image/jpeg" }, body: jpeg },
+    );
+    if (resp.ok) return { ok: true };
+    console.error(`❌ YouTube thumbnail failed: ${resp.status} ${(await resp.text()).slice(0, 200)}`);
+    return { ok: false, error: `HTTP ${resp.status}` };
+  } catch (e: any) {
+    return { ok: false, error: String(e.message).slice(0, 100) };
   }
+}
+
+async function sendPhoto(chatId: number | string, photo: string, caption: string, replyMarkup?: any): Promise<void> {
+  const resp = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, photo, caption, parse_mode: "HTML", ...(replyMarkup ? { reply_markup: replyMarkup } : {}) }),
+  });
+  if (!resp.ok) console.error(`❌ sendPhoto ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
+}
+
+async function sendThumbnailVariants(chatId: number | string, targetDate: string, variants: { index: number; styleName: string; url: string }[]): Promise<void> {
+  for (const v of variants) {
+    await sendPhoto(chatId, v.url, `${THUMBNAIL_STYLES[v.index].emoji} <b>Варіант #${v.index + 1}: ${v.styleName}</b>`);
+  }
+  // The button carries the position in thumbnail_variants: a failed style must not shift the choice.
+  const buttons = variants.map((v, pos) => ({ text: `${THUMBNAIL_STYLES[v.index].emoji} #${v.index + 1}`, callback_data: `dv_th_${pos}_${targetDate}` }));
+  const keyboard: any[][] = [];
+  for (let i = 0; i < buttons.length; i += 2) keyboard.push(buttons.slice(i, i + 2));
+  keyboard.push([{ text: "🔄 Перегенерувати", callback_data: `dv_thr_${targetDate}` }]);
+  await sendMessage(chatId, `🖼️ <b>Оберіть превью для ${formatDateNorwegian(targetDate)}:</b>\n\nНатисніть, щоб обрати:`, {
+    reply_markup: { inline_keyboard: keyboard },
+  });
 }
 
 // ── Router ──
@@ -3661,6 +3517,21 @@ Deno.serve(async (req) => {
       case "regenerate_thumbnails":
         if (!targetDate) return json({ error: "target_date required" }, 400);
         return await generateThumbnails(targetDate, chatId);
+
+      // Called only by scripts/thumbnail-worker on A1. Functions run without JWT checks,
+      // so these need their own secret.
+      case "thumb_next":
+      case "thumb_submitted":
+      case "thumb_fail":
+      case "thumb_result": {
+        if (!THUMB_WORKER_TOKEN || req.headers.get("x-worker-token") !== THUMB_WORKER_TOKEN) return json({ error: "forbidden" }, 403);
+        const name = action || body.action;
+        if (name === "thumb_next") return await thumbJobNext();
+        if (!body.id) return json({ error: "id required" }, 400);
+        if (name === "thumb_submitted") return await thumbJobSubmitted(body);
+        if (name === "thumb_fail") return await thumbJobFail(body);
+        return await thumbJobResult(body);
+      }
 
       default:
         return json({ error: `Unknown action: ${action || body.action}`, version: VERSION }, 400);

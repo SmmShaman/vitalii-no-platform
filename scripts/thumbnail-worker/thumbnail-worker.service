@@ -1,0 +1,12 @@
+[Unit]
+Description=Digest thumbnail worker (one tick)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/thumbnail-worker/env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/node %h/.local/share/thumbnail-worker/worker.mjs
+TimeoutStartSec=45min
+KillSignal=SIGINT
+Nice=5
