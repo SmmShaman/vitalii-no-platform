@@ -57,7 +57,11 @@ orders what is left in it.
 | Render cell — no PC needed | `.github/workflows/feature-clip.yml` |
 | Beat texts + measurements + YouTube SEO, per feature | `scripts/remotion-video/vo-scripts/feature-vo/` |
 
-**New clips are drawn by the scene kit (owner, 2026-12-25).** The agent writes CONTENT only: `shots/<id>.scene.json` (what each beat shows) plus
+**New clips are acted episodes (owner, 2026-12-25 evening):** scenario first (`story-<id>.json`), then a
+staging of one persistent world (`shots/<id>.stage.json`, `stage-kit.tsx`). Whole chain, gates, trial flags and the
+pause: `docs/feature-demos-pipeline.md`, section "New clips are acted episodes". The scene kit below is for clips made before.
+
+**Scene kit (2026-12-25, daytime).** The agent writes CONTENT only: `shots/<id>.scene.json` (what each beat shows) plus
 `shots/<id>.json` (recordings). `scene-kit.tsx` owns every position, size, colour and time, and
 the factory generates the composition and its `Root.tsx` entry. Before a render
 `node tools/check-scene.cjs <id>` rejects text that will not fit; after it, on the GitHub runner,

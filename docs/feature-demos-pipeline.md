@@ -21,7 +21,34 @@ clips. The pilot (v06, v12, j59 — 2026-08-11) proved the flow; follow it exact
    framed callouts (not subtitles), commercial benefit-led voiceover,
    loop-friendly silent site version.
 
-## New clips are drawn by the scene kit (owner, 2026-12-25)
+## New clips are acted episodes (owner, 2026-12-25 evening)
+
+The scene kit below made clean clips that were still the feature text put on screen. The owner: first a
+scenario that stands on its own, then the film; every feature is one understandable episode of a series.
+
+| Step | Who | What | Refuses |
+|---|---|---|---|
+| S. Scenario | agent (Sonnet) | `vo-scripts/feature-vo/story-<id>.json`, brief `skills/feature-story/SKILL.md` | `tools/check-story.cjs`: facts without a verbatim quote, numbers, length, a picture used before |
+| Script editor | a cold agent | reads the scenario only; up to 3 rounds | retold article, two cases in one, said but not shown, ending about the system |
+| Narration | host | `beats-<id>.json` = the scenario's `voice` lines; a changed text is measured again | |
+| B. Staging | agent | `shots/<id>.stage.json`: who does what at which word, brief `skills/feature-stage/SKILL.md` | `tools/check-stage.cjs` |
+| Picture | `stage-kit.tsx` | one persistent world, every coordinate and drawing; the factory writes the composition | |
+| C. Self-review | agent | film strip, a frame every 1.25 s | |
+| Layout audit | GitHub runner | `tools/audit-layout.cjs` | unreadable text |
+| Silent viewer | a cold agent | retells the film from frames alone, then compares with the scenario | under 5/10, or failure, change or ending not seen. Under 7: one repair, the better version stays |
+| D. Viewer | a cold agent | frames + narration | `blocking` list |
+
+- "Cold" is real since 2026-12-25: `fresh_session()` stops the agent's container and drops its stored
+  conversation id. Before that every "fresh" wave continued the same conversation.
+- One case per episode. A feature text with three fixes gives one film about the one that hurts most.
+- Trials: `--story=a,b` (scenarios only), `--only=<id> --no-publish`, `--keep-stage` (film a staging that is in
+  git as it is), `--silent=<id> --mp4=<file>`. A `--no-publish` id goes into `/root/feature-demos/hold.json` and is
+  never picked or published until it is taken out of that file.
+- Pause: `/root/feature-demos/PAUSED` + the timer disabled. Resume: delete the file and
+  `systemctl enable --now feature-factory.timer`.
+- Reference episodes: b25, d20, j64.
+
+## Before that, the same day: the scene kit (older clips only)
 
 The agent writes CONTENT only: `shots/<id>.scene.json` (what each beat shows) plus
 `shots/<id>.json` (recordings). `scene-kit.tsx` owns every position, size, colour and time, and
