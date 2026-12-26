@@ -52,6 +52,42 @@ export async function generateImageFluxFree(
   return null
 }
 
+/**
+ * Illustration for an ordinary news article: FLUX.2 klein 4B on the same free Cloudflare account
+ * (104 of the 10,000 free neurons a day per picture, so ~96 a day), FLUX.1-schnell when it refuses.
+ * klein draws true 1280x720; schnell is always square and likes to invent lettering.
+ */
+export async function generateNewsIllustration(scene: string): Promise<FreeImageResult | null> {
+  const model = '@cf/black-forest-labs/flux-2-klein-4b'
+  const token = Deno.env.get('CF_AI_TOKEN')
+  if (!token) {
+    console.warn('⚠️ CF_AI_TOKEN not set, no free illustration')
+    return null
+  }
+  const prompt = `${scene.replace(/\s+/g, ' ').trim().substring(0, 700)} Editorial photograph, photorealistic, natural light, ` +
+    'no text, no letters, no logos, no watermarks, no recognisable real person.'
+  try {
+    const form = new FormData()
+    form.append('prompt', prompt)
+    form.append('width', '1280')
+    form.append('height', '720')
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${model}`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` },
+      body: form,
+      signal: AbortSignal.timeout(20_000),
+    })
+    if (res.ok) {
+      const image = (await res.json())?.result?.image
+      if (image) return { base64: image, provider: 'Cloudflare FLUX.2', model }
+    }
+    console.warn(`⚠️ FLUX.2 klein gave no image: HTTP ${res.status}`)
+  } catch (e) {
+    console.warn(`⚠️ FLUX.2 klein exception: ${(e as Error)?.message || e}`)
+  }
+  return generateImageFluxFree(prompt, '16:9')
+}
+
 /** Cloudflare Workers AI FLUX.1-schnell — free, ~200/day. Returns raw base64 or null. */
 async function generateImageViaCloudflareFlux(
   prompt: string,

@@ -122,9 +122,10 @@ function stripFence(text: string): string {
   return text
 }
 
-function okResponse(text: string, usage: unknown): Response {
+// `truncated` must reach the caller: a JSON answer cut by max_tokens used to look like a finished one.
+function okResponse(text: string, usage: unknown, truncated = false): Response {
   return new Response(JSON.stringify({
-    choices: [{ message: { content: text, role: 'assistant' }, finish_reason: 'stop' }],
+    choices: [{ message: { content: text, role: 'assistant' }, finish_reason: truncated ? 'length' : 'stop' }],
     usage: usage || { total_tokens: 0 },
   }), { status: 200, headers: { 'Content-Type': 'application/json' } })
 }
@@ -169,7 +170,7 @@ async function tryGroq(call: LlmCall, model: string): Promise<Response | null> {
         if (text) {
           const u = groqData.usage || {}
           console.log(`🟢 Groq (${model}) — ${text.length} chars | tokens: ${u.prompt_tokens || 0}+${u.completion_tokens || 0}`)
-          return okResponse(text, groqData.usage)
+          return okResponse(text, groqData.usage, groqData?.choices?.[0]?.finish_reason === 'length')
         }
       }
 
@@ -234,7 +235,7 @@ async function tryClaude(call: LlmCall, model: string): Promise<Response | null>
       if (text) {
         const u = data.usage || {}
         console.log(`🟣 Claude (${model}) — ${text.length} chars | tokens: ${u.input_tokens || 0}+${u.output_tokens || 0}`)
-        return okResponse(text, { prompt_tokens: u.input_tokens, completion_tokens: u.output_tokens, total_tokens: (u.input_tokens || 0) + (u.output_tokens || 0) })
+        return okResponse(text, { prompt_tokens: u.input_tokens, completion_tokens: u.output_tokens, total_tokens: (u.input_tokens || 0) + (u.output_tokens || 0) }, data.stop_reason === 'max_tokens')
       }
     }
     const errText = await res.text().catch(() => '')
