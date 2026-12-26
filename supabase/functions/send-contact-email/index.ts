@@ -10,6 +10,8 @@ const corsHeaders = {
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
+const TELEGRAM_BOT_TOKEN = Deno.env.get('TELEGRAM_TECH_BOT_TOKEN') || Deno.env.get('TELEGRAM_BOT_TOKEN')
+const TELEGRAM_CHAT_ID = Deno.env.get('TELEGRAM_TECH_CHAT_ID') || Deno.env.get('TELEGRAM_CHAT_ID')
 const ADMIN_EMAIL = Deno.env.get('ADMIN_EMAIL') || 'berbeha@vitalii.no'
 
 // Rate limiting map (in-memory, resets on cold start)
@@ -31,7 +33,9 @@ interface ContactEmailResponse {
 }
 
 /**
- * Send contact form email via Resend API
+ * Deliver a contact form message: saved to the database, sent to the owner in
+ * Telegram, and emailed via Resend when a key is configured.
+ * The visitor sees success only if at least one of these really worked.
  * Includes spam protection: honeypot, timestamp check, rate limiting
  */
 serve(async (req) => {
@@ -135,21 +139,18 @@ serve(async (req) => {
 
     if (dbError) {
       console.error('❌ Database error:', dbError)
-      // Continue to send email even if DB fails
+      // Continue: Telegram or email can still deliver the message
     } else {
       console.log('✅ Contact form saved to database')
     }
 
-    // 6. Send email via Resend API
+    // 6. Tell the owner in Telegram
+    const notified = await notifyOwner(requestData)
+    const delivered = !dbError || notified
+
+    // 7. Send email via Resend API (optional)
     if (!RESEND_API_KEY) {
-      console.warn('⚠️ RESEND_API_KEY not configured, skipping email send')
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: 'Message received! (Email delivery pending configuration)'
-        } as ContactEmailResponse),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      )
+      return delivered ? receivedResponse() : notDeliveredResponse()
     }
 
     const emailHtml = `
@@ -216,14 +217,7 @@ serve(async (req) => {
     if (!emailResponse.ok) {
       const errorText = await emailResponse.text()
       console.error('❌ Resend API error:', emailResponse.status, errorText)
-      // Don't fail the request - message was saved to DB
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: 'Message received! We will get back to you soon.'
-        } as ContactEmailResponse),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      )
+      return delivered ? receivedResponse() : notDeliveredResponse()
     }
 
     const emailResult = await emailResponse.json()
@@ -251,6 +245,53 @@ serve(async (req) => {
     )
   }
 })
+
+function receivedResponse(): Response {
+  return new Response(
+    JSON.stringify({
+      success: true,
+      message: 'Message received! We will get back to you soon.'
+    } as ContactEmailResponse),
+    { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+  )
+}
+
+function notDeliveredResponse(): Response {
+  console.error('❌ Contact message not delivered by any channel')
+  return new Response(
+    JSON.stringify({
+      success: false,
+      message: `Your message could not be delivered. Please write to ${ADMIN_EMAIL}.`
+    } as ContactEmailResponse),
+    { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+  )
+}
+
+/** Plain text on purpose: the visitor's input must not be parsed as markup. */
+async function notifyOwner(data: ContactEmailRequest): Promise<boolean> {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    console.warn('⚠️ Telegram is not configured, owner not notified')
+    return false
+  }
+  // Telegram rejects messages over 4096 characters; the full text is in the database
+  const clip = (s: string, max: number) => (s.length > max ? s.slice(0, max) + '…' : s)
+  const text = `📬 Нове повідомлення з форми vitalii.no\n\n` +
+    `Ім'я: ${clip(data.name.trim(), 200)}\nEmail: ${clip(data.email.trim(), 200)}\n\n${clip(data.message.trim(), 3400)}`
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text, link_preview_options: { is_disabled: true } }),
+      signal: AbortSignal.timeout(10_000),
+    })
+    if (!res.ok) console.error('❌ Telegram error:', res.status, await res.text())
+    return res.ok
+  } catch (error) {
+    // The error text of a failed fetch may contain the bot URL, so log only its name
+    console.error('❌ Telegram request failed:', (error as Error).name)
+    return false
+  }
+}
 
 /**
  * Escape HTML to prevent XSS
