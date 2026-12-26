@@ -24,7 +24,7 @@ New prop = one entry in `PROPS` + one drawing in `DRAW_PROP`. New verb = one ent
 - `clock spin(to)` and `ticket count(to)` start from the current value, there is no `from`. `time` is also an act.
 - `door` state `handle: "yes" | "no"`. `sit` takes `at` (`on` is the timing word).
 - `cast.at` may be a prop id (beside it, or on its seat) or "off". `props.at` may be "on:<desk, table, tv>".
-- `cards` became `queue` (letters on legs, first at the anchor, f2..f5). It has no `aside`.
+- `cards` became `queue` (letters on legs, first at the anchor, f2..f5). `aside` (since 26.12) makes the first letter jump to a prop; its landing point is worked out in `propAt`.
 - Added: camera `wake`/`doze`, screens `timer`/`count`/`dim`, `gauge.limit`, sink, plant, letter, towel, film, key, parcel, mug,
   sofa, chair, desk, table; people `work`, `dry`, `read`, `dress`.
 

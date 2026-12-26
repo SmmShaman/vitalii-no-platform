@@ -55,7 +55,7 @@ Top: `id`, `episode` ≤34 chars, `product` {name, gloss: what it does, ≤48 ch
 
 ## Things (every one also: appear, leave, shake, glow*)
 `?` = optional, `≤n` = characters, `item`: parcel/book/film/letter/dish.
-- clock [wall, top] always shows the time of the stage | spin*(to "HH:MM")
+- clock [wall, top] always shows the time of the stage | spin*(to "HH:MM"; the time it already shows = no turn, for a whole day aim ten minutes short)
 - calendar [wall] tear-off calendar with a big day number | state day? 1-31, month? ≤3 | flip*(to 1-31), mark
 - ticket [hand, top, wall] a pass; `value` is a number or "∞" | state value? ≤3, unit? ≤5 | stamp(value 0-999, unit? ≤5), count*(to 0-999), burn, tear
 - door [floor; tall] `handle` "no" is a blank door nobody can open | state open? 0-1, handle? yes/no, number? ≤3 | open, close, rattle, bolt
@@ -64,7 +64,7 @@ Top: `id`, `episode` ≤34 chars, `product` {name, gloss: what it does, ≤48 ch
 - box [floor, top, hand] open cardboard box; `item` says what is in it | state n? 0-6, item? | fill*(to 0-6), empty
 - jar [top, floor] glass jar of coins | state n? 0-10 | fill*(to 0-10), empty
 - shelf [floor; tall] tall rack with 12 places; `item` says for what | state n? 0-12, item? | fill*(to 0-12), empty
-- queue [floor] up to 6 letters on legs in line; the first at the anchor, the rest to its left | state n? 0-6 | add*(n 1-6), advance*(n? 1-6), stuck, go
+- queue [floor] up to 6 letters on legs in line; the first at the anchor, the rest to its left; they leave to the right, so a door stands at the NEXT anchor. `odd` "yes": the first is grey with a question mark, it has nowhere to go | state n? 0-6, odd? yes/no | add*(n 1-6), advance*(n? 1-6), aside*(to a prop, e.g. a box: the first letter jumps out of line; `fill` the box as it lands), stuck, go
 - gauge [wall, floor] dial, green on the `good` side of `limit`, red on the other | state value? 0-1, limit? 0-1, label? ≤6, good? below/above | set*(to 0-1), limit(to 0-1)
 - lamp [floor, top] small lamp | state on? 0-1 | on, off
 - bag [floor, hand, top] things stick out as it fills | state n? 0-4 | fill*(to 0-4), empty

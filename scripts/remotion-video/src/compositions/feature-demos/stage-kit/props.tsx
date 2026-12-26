@@ -53,9 +53,9 @@ const Calendar: D = ({ st }) => {
       <rect x={-52} y={-112} width={112} height={114} rx={6} fill="#2A1530" opacity={0.16} /><rect x={-56} y={-116} width={112} height={114} rx={6} fill={A("#FFFDF5")} />
       <path d="M-56 -86 V-110 Q-56 -116 -50 -116 H50 Q56 -116 56 -110 V-86Z" fill={A("#C93A36")} />{[-28, 28].map((x) => <rect key={x} x={x - 3} y={-122} width={6} height={16} rx={3} fill={A("#5C6680")} />)}
       <Words x={0} y={-93} w={80} size={21} text={String(st.s.month?.v ?? "")} fill="#FFFFFF" scale={st.scale} anchor="middle" weight={800} />
-      <Words x={0} y={-24} w={90} size={62} text={String(Math.round(d))} fill="#33232E" scale={st.scale} anchor="middle" weight={900} />
+      <Words x={0} y={-24} w={90} size={62} text={String(fr > 0.02 ? Math.ceil(d) : Math.round(d))} fill="#33232E" scale={st.scale} anchor="middle" weight={900} />
       {mark > 0 ? <ellipse cy={-46} rx={47} ry={35} fill="none" stroke="#D9443F" strokeWidth={6} pathLength={1} strokeDasharray={`${mark} 2`} transform="rotate(-8 0 -46)" strokeLinecap="round" /> : null}
-      {fr > 0.02 && fr < 0.98 ? <g transform={`translate(${fr * 70} ${fr * 120}) rotate(${fr * 50} 0 -40)`} opacity={1 - fr}><rect x={-52} y={-84} width={104} height={80} fill={A("#FFF6E2")} /><rect x={-30} y={-58} width={60} height={30} rx={6} fill="#D8CDBD" /></g> : null}
+      {fr > 0.02 && fr < 0.98 ? <g transform={`translate(${fr * 26} ${fr * 78}) rotate(${fr * 24} 0 -40)`} opacity={clamp((1 - fr) * 2.5)}><rect x={-54} y={-86} width={108} height={82} rx={4} fill={A("#FFFDF5")} stroke={A("#D8CDBD")} strokeWidth={2} /><Words x={0} y={-24} w={90} size={62} text={String(Math.floor(d))} fill="#33232E" scale={st.scale} anchor="middle" weight={900} /></g> : null}
     </g>
   );
 };
@@ -228,23 +228,32 @@ const Shelf: D = ({ st }) => {
 };
 const Queue: D = ({ st }) => {
   const { clock, A } = useScene();
-  const { n, out } = st.n;
+  const { n, out, aside = 0, dx = 0, dy = 0 } = st.n;
   const stuck = !!st.s.stuck?.v;
+  const odd = st.s.odd?.v === "yes";
   const items = [];
   for (let i = Math.ceil(n) - 1; i >= 0; i--) {
     const come = clamp(n - i);
-    const pos = i - out;
-    if (pos < -2.2) continue;
-    const x = pos >= 0 ? -pos * (stuck ? 64 : 74) - (1 - smooth(come)) * 260 : -pos * 170;
-    const walking = come < 1 || out % 1 > 0.02;
+    const jump = i === 0 ? aside : 0;
+    if (jump >= 1) continue;
+    const pos = i - (i > 0 ? smooth(clamp(aside * 1.6 - 0.6)) : 0) - (jump > 0 ? 0 : out);
+    // who has left is gone: nobody stays standing behind the door
+    if (pos <= -1) continue;
+    const grey = odd && i === 0;
+    const u = smooth(jump);
+    const x = pos >= 0 ? -pos * (stuck ? 64 : 74) - (1 - smooth(come)) * 260 + dx * u : -pos * 230;
+    const y = jump > 0 ? dy * u - Math.sin(Math.PI * u) * 150 : pos < 0 ? pos * 40 : 0;
+    const walking = come < 1 || out % 1 > 0.02 || (i > 0 && aside % 1 > 0.4);
     const step = walking ? Math.sin(clock / 2 + i) : 0;
+    const frown = stuck || grey;
     items.push(
-      <g key={i} transform={`translate(${x + (stuck ? Math.sin(clock / 3 + i * 1.7) * 1.6 : 0)} ${-Math.abs(step) * 6}) scale(1.28)`} opacity={pos < 0 ? clamp(2.2 + pos) : clamp(come * 3)}>
-        <ellipse cy={1} rx={30} ry={5} fill="#2A1530" opacity={0.22} />
+      <g key={i} transform={`translate(${x + (stuck ? Math.sin(clock / 3 + i * 1.7) * 1.6 : 0)} ${y - Math.abs(step) * 6}) scale(${1.28 * (1 - 0.3 * u)}) rotate(${-14 * Math.sin(Math.PI * u)})`} opacity={pos < 0 ? clamp((1 + pos) * 5) : jump > 0 ? clamp((1 - jump) * 9) : clamp(come * 3)}>
+        {jump > 0 ? null : <ellipse cy={1} rx={30} ry={5} fill="#2A1530" opacity={0.22} />}
         <path d={`M-10 -18 L${-11 + step * 8} -2 h9 M10 -18 L${9 - step * 8} -2 h9`} fill="none" stroke={A("#4A3B4A")} strokeWidth={5} strokeLinecap="round" />
         <g transform={`translate(0 -14) rotate(${stuck ? -5 + (i % 3) * 5 : step * 3})`}>
-          <Envelope w={62} h={50} c={["#FFF6E0", "#FBE3C4", "#E4F0F7"][i % 3]} /><circle cx={-3} cy={-19} r={3.8} fill="#33232E" /><circle cx={15} cy={-19} r={3.8} fill="#33232E" />
-          <path d={stuck ? "M-1 -6 Q6 -13 13 -6 M-9 -28 L1 -25 M21 -28 L11 -25" : "M-1 -11 Q6 -4 13 -11"} stroke="#33232E" strokeWidth={3} fill="none" strokeLinecap="round" />
+          <Envelope w={62} h={50} c={grey ? "#B9B6C6" : ["#FFF6E0", "#FBE3C4", "#E4F0F7"][i % 3]} /><circle cx={-3} cy={-19} r={3.8} fill="#33232E" /><circle cx={15} cy={-19} r={3.8} fill="#33232E" />
+          <path d={frown ? "M-1 -6 Q6 -13 13 -6 M-9 -28 L1 -25 M21 -28 L11 -25" : "M-1 -11 Q6 -4 13 -11"} stroke="#33232E" strokeWidth={3} fill="none" strokeLinecap="round" />
+          {grey ? <g transform="translate(0 -72)"><path d="M-17 -17 H17 V13 H6 L0 21 L-6 13 H-17Z" fill={A("#FFFDF5")} stroke="#C93A36" strokeWidth={3} strokeLinejoin="round" /><path d="M-6 -7 A6.5 6.5 0 1 1 2 -1 Q0 0 0 3 M0 8 V8.5" fill="none" stroke="#C93A36" strokeWidth={4} strokeLinecap="round" /></g> : null}
         </g>
       </g>,
     );

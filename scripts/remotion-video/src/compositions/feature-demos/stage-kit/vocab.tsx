@@ -147,12 +147,13 @@ export const PROPS: Record<string, PropDef> = {
   jar: { where: ["top", "floor"], hw: 42, h: 104, touch: (s) => ({ x: s * 26, y: -80 }), state: { n: N(0, 10, false) }, nums: { n: 0 }, verbs: fillVerbs(10), does: "glass jar of coins" },
   shelf: { where: ["floor"], hw: 88, h: 372, takes: true, tall: true, touch: (s) => ({ x: s * 60, y: -210 }), state: { n: N(0, 12, false), item: ITEM }, nums: { n: 0 }, verbs: fillVerbs(12), does: "tall rack with 12 places; `item` says for what" },
   queue: {
-    where: ["floor"], hw: 40, h: 84, state: { n: N(0, 6, false) }, nums: { n: 0, out: 0 }, verbs: {
+    where: ["floor"], hw: 40, h: 84, state: { n: N(0, 6, false), odd: O(["yes", "no"]) }, nums: { n: 0, out: 0, aside: 0 }, verbs: {
       add: { args: { n: N(1, 6) }, dur: 1.4, lasts: true, does: "`n` more letters trot in at the back", run: (a, x) => a.num("n", a.get("n") + x.n, { d: a.d, e: "lin" }) },
-      advance: { args: { n: N(1, 6, false) }, dur: 1.2, lasts: true, does: "`n` letters at the front leave, the rest move up", run: (a, x) => a.num("out", a.get("out") + (x.n ?? 1), { d: a.d, e: "lin" }) },
+      advance: { args: { n: N(1, 6, false) }, dur: 1.2, lasts: true, does: "`n` letters at the front walk off to the right (through a door at the next anchor), the rest move up", run: (a, x) => a.num("out", a.get("out") + (x.n ?? 1), { d: a.d, e: "lin" }) },
+      aside: { args: { to: { t: "ref", of: ["prop"], req: true } }, dur: 1.1, lasts: true, does: "the first letter jumps out of line, over the others, to the prop `to` (`fill` a box as it lands); the rest move up", run: (a, x) => { a.set("asideTo", x.to); a.num("aside", 1, { d: a.d, e: "lin", from: 0 }); } },
       stuck: { dur: 1.2, does: "the letters bump into each other and frown", run: (a) => a.set("stuck", true) },
       go: { dur: 0.4, does: "the letters cheer up", run: (a) => a.set("stuck", false) },
-    }, does: "up to 6 letters on legs in line; the first at the anchor, the rest to its left",
+    }, does: "up to 6 letters on legs in line; the first at the anchor, the rest to its left; `odd` \"yes\": the first one is grey with a question mark, it has nowhere to go",
   },
   gauge: {
     where: ["wall", "floor"], hw: 66, h: 132, state: { value: N(0, 1, false), limit: N(0, 1, false), label: X(6, false), good: O(["below", "above"]) }, nums: { value: 0, limit: 0.7 }, verbs: {

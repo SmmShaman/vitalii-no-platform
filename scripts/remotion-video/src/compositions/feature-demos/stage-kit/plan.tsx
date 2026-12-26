@@ -105,6 +105,8 @@ export function propAt(plan: Pick<StagePlan, "epochs" | "cast" | "props">, id: s
   for (const k in t.n) n[k] = num(t.n[k], at);
   const s: PState["s"] = {};
   for (const k in t.s) s[k] = step(t.s[k], at);
+  // where a letter that steps out of line has to land, seen from the head of the line
+  if (kind === "queue" && s.asideTo?.v) { const q = propAt(plan, String(s.asideTo.v), f); n.dx = q.x - p.x; n.dy = q.y - 58 - p.y; }
   const sh = s.shake;
   if (sh?.v && sh.since < sh.v) p = { x: p.x + Math.sin(sh.since * 1.9) * 7 * (1 - sh.since / sh.v), y: p.y };
   return { ...p, loc: l.v, st: { n, s, hung: l.v.t === "at" && !!l.v.hung }, vis: n.vis };
@@ -118,7 +120,7 @@ export function boxOf(plan: Pick<StagePlan, "epochs" | "cast" | "props">, id: st
     const d = PROPS[p.kind];
     const at = propAt(plan, id, f);
     const b = d.focus ?? { x: -d.hw, y: -d.h, w: d.hw * 2, h: d.h };
-    if (p.kind === "queue") return { x: at.x - 45 - 72 * Math.max(1, Math.min(5, at.st.n.n - at.st.n.out - 1)), y: at.y - 110, w: 90 + 72 * Math.max(1, Math.min(5, at.st.n.n - at.st.n.out - 1)), h: 116 };
+    if (p.kind === "queue") return { x: at.x - 45 - 72 * Math.max(1, Math.min(5, at.st.n.n - at.st.n.out - at.st.n.aside - 1)), y: at.y - 110, w: 90 + 72 * Math.max(1, Math.min(5, at.st.n.n - at.st.n.out - at.st.n.aside - 1)), h: 116 };
     return { x: at.x + b.x, y: at.y + b.y, w: b.w, h: b.h };
   }
   const { body } = actorAt(plan, id, f);
