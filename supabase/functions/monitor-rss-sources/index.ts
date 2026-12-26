@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
+import { recordStep } from '../_shared/pipeline-step.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.0'
 const VERSION = '2026-03-29-v1-redeploy'
 
@@ -113,6 +114,9 @@ serve(async (req) => {
 
     const selectedSources: NewsMonitorSource[] = (sources as NewsMonitorSource[]).slice(startIdx, endIdx)
     console.log(`🎯 Processing batch ${batchIndex} (sources ${startIdx}-${endIdx - 1} of ${sources.length}): ${selectedSources.map(s => s.name).join(', ')}`)
+
+    const runId = crypto.randomUUID()
+    await recordStep('news-rss', 'feeds', 'start', { runId })
 
     // Statistics
     let sourcesProcessed = 0
@@ -251,6 +255,8 @@ serve(async (req) => {
         errors.push(`${src.name}: ${sourceError.message}`)
       }
     }
+
+    await recordStep('news-rss', 'feeds', selectedSources.length > 0 && sourcesProcessed === 0 ? 'fail' : 'ok', { runId })
 
     // 5. Send qualified articles to Telegram
     console.log(`\n📤 Sending ${qualifiedNewsIds.length} qualified articles to Telegram...`)

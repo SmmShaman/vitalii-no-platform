@@ -6,6 +6,7 @@ import { generateLocalizedSlug } from '../_shared/slug-helpers.ts'
 import { getRandomOpeningStyle } from '../_shared/opening-styles.ts'
 import { generateNewsIllustration } from '../_shared/free-image.ts'
 import { uploadToR2 } from '../_shared/r2-upload.ts'
+import { recordStep, type StepState } from '../_shared/pipeline-step.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -35,6 +36,9 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
   }
+
+  let step: ((stage: string, state: StepState) => Promise<void>) | null = null
+  let stage = 'rewrite'
 
   try {
     const { newsId }: WebsitePublishRequest = await req.json()
@@ -68,6 +72,9 @@ serve(async (req) => {
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
+
+    if (news.source_type === 'rss') step = (s, state) => recordStep('news-rss', s, state, { objectId: newsId })
+    await step?.(stage, 'start')
 
     const title = news.original_title || ''
     let content = news.original_content || ''
@@ -204,6 +211,8 @@ ${VOICE_JOURNALISM}`
       }
     }
 
+    await step?.(stage, 'ok')
+
     // Append source links per language (plain HTML, no markdown)
     let hostname = 'Source'
     try { hostname = new URL(sourceUrl).hostname.replace('www.', '') } catch {}
@@ -252,6 +261,8 @@ ${VOICE_JOURNALISM}`
     }
 
     if (!isOwn(news.processed_image_url)) {
+      stage = 'draw'
+      await step?.(stage, 'start')
       const scene = String(rewritten.image_scene || `A calm, generic scene about: ${rewritten.en.title}`)
       const picture = await generateNewsIllustration(scene)
       const bytes = picture && Uint8Array.from(atob(picture.base64), (c) => c.charCodeAt(0))
@@ -264,8 +275,10 @@ ${VOICE_JOURNALISM}`
       update.image_model_used = picture.model
       update.image_processed_at = new Date().toISOString()
       console.log(`🖼️ ${picture.model}: ${url}`)
+      await step?.(stage, 'ok')
     }
 
+    stage = 'publish'
     const { error: updateError } = await supabase
       .from('news')
       .update(update)
@@ -274,6 +287,8 @@ ${VOICE_JOURNALISM}`
     if (updateError) throw updateError
 
     console.log(`✅ Published to website: ${newsId} (EN/NO/UA trilingual)`)
+    await step?.(stage, 'ok')
+    step = null // what follows is optional and must not read as a failed publication
 
     // Cross-link enrichment (non-blocking)
     fetch(`${SUPABASE_URL}/functions/v1/enrich-article-links`, {
@@ -298,6 +313,7 @@ ${VOICE_JOURNALISM}`
 
   } catch (error: any) {
     console.error('❌ Website publish failed:', error)
+    await step?.(stage, 'fail')
     return new Response(
       JSON.stringify({ success: false, error: error.message }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

@@ -10,6 +10,7 @@ import {
   type DuplicateResult
 } from '../_shared/duplicate-helpers.ts'
 import { escapeHtml } from '../_shared/social-media-helpers.ts'
+import { recordStep } from '../_shared/pipeline-step.ts'
 import { fetchArticleContent } from '../_shared/article-fetch.ts'
 import { getShortSummary, formatCompactVariants, CATEGORY_SHORT, buildPresetKeyboard } from '../_shared/telegram-format-helpers.ts'
 
@@ -316,6 +317,10 @@ serve(async (req) => {
     return new Response('ok', { headers: corsHeaders })
   }
 
+  // The id exists before the row does, so the steps before the insert belong to the same article
+  const newsId = crypto.randomUUID()
+  let scoring = false
+
   try {
     const requestData: RSSAnalysisRequest = await req.json()
     const hasDirectContent = requestData.content && requestData.content.length >= 100
@@ -363,6 +368,12 @@ serve(async (req) => {
         }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
+    }
+
+    // Only the scheduled RSS monitor sends sourceId; an article forwarded by hand is another pipeline
+    if (requestData.sourceId) {
+      scoring = true
+      await recordStep('news-rss', 'score', 'start', { objectId: newsId })
     }
 
     // ============================================
@@ -430,6 +441,7 @@ serve(async (req) => {
 
     if (!articleContent.text || articleContent.text.length < 30) {
       console.log('⚠️ Could not extract sufficient content from article')
+      if (scoring) await recordStep('news-rss', 'score', 'fail', { objectId: newsId })
       return new Response(
         JSON.stringify({
           success: false,
@@ -668,6 +680,7 @@ serve(async (req) => {
     const { data: newsRecord, error: insertError } = await supabase
       .from('news')
       .insert({
+        id: newsId,
         original_title: title,
         original_content: articleContent.text.substring(0, 10000),
         original_url: requestData.url || null,
@@ -703,6 +716,14 @@ serve(async (req) => {
     }
 
     console.log('📝 News record created:', newsRecord.id)
+    if (scoring) {
+      // the same test as in monitor-rss-sources, which decides what goes on to website-publish
+      const wanted = qualityPassed &&
+        analysis.relevance_score >= await readIntSetting(supabase, 'RSS_MIN_RELEVANCE_SCORE', DEFAULT_MIN_RELEVANCE)
+      scoring = false
+      await recordStep('news-rss', 'score', wanted ? 'ok' : 'skip', { objectId: newsId })
+      if (wanted) await recordStep('news-rss', 'save', 'ok', { objectId: newsId })
+    }
     console.log('🔍 DEBUG: Full newsRecord:', JSON.stringify({
       id: newsRecord.id,
       title: newsRecord.original_title?.substring(0, 50),
@@ -830,6 +851,7 @@ serve(async (req) => {
 
   } catch (error: any) {
     console.error('❌ Error analyzing RSS article:', error)
+    if (scoring) await recordStep('news-rss', 'score', 'fail', { objectId: newsId })
     return new Response(
       JSON.stringify({
         success: false,
