@@ -198,16 +198,23 @@ Rules:
 export async function fetchRecentTitles(
   supabase: SupabaseClient,
   daysBack: number = 7,
-  limit: number = 20
+  limit: number = 20,
+  excludeId?: string
 ): Promise<{ id: string; title: string }[]> {
   const since = new Date();
   since.setDate(since.getDate() - daysBack);
 
-  const { data, error } = await supabase
+  let query = supabase
     .from('news')
     .select('id, original_title')
     .neq('pre_moderation_status', 'rejected')
-    .gte('created_at', since.toISOString())
+    .gte('created_at', since.toISOString());
+
+  // Callers that save the row before judging it must exclude it here, or the
+  // newest "recent article" is the post itself and it is rejected as its own copy.
+  if (excludeId) query = query.neq('id', excludeId);
+
+  const { data, error } = await query
     .order('created_at', { ascending: false })
     .limit(limit);
 

@@ -282,7 +282,8 @@ serve(async (req) => {
               moderationResult = await preModerate(
                 article.title,
                 article.description,
-                article.url
+                article.url,
+                newsEntry.id
               )
               console.log(`Pre-moderation result: ${moderationResult.approved ? '✅ Approved' : '❌ Rejected'} - ${moderationResult.reason}`)
             } else {
@@ -697,7 +698,8 @@ ${article.description.substring(0, 500)}${article.description.length > 500 ? '..
 async function preModerate(
   title: string,
   content: string,
-  url: string
+  url: string,
+  newsId: string
 ): Promise<{ approved: boolean; reason: string; is_advertisement: boolean; is_duplicate: boolean; quality_score: number; moderated: boolean }> {
   try {
     const response = await fetch(
@@ -708,7 +710,7 @@ async function preModerate(
           'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ title, content, url })
+        body: JSON.stringify({ title, content, url, newsId })
       }
     )
 

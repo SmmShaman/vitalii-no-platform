@@ -767,7 +767,8 @@ serve(async (req) => {
                 moderationResult = await preModerate(
                   post.text.substring(0, 200),
                   post.text,
-                  post.originalUrl
+                  post.originalUrl,
+                  newsEntry.id
                 )
                 console.log(`Pre-moderation result: ${moderationResult.approved ? '✅ Approved' : '❌ Rejected'} - ${moderationResult.reason}`)
               } else {
@@ -1428,7 +1429,8 @@ ${escapeHtml(uploadedPhotoUrl)}`
 async function preModerate(
   title: string,
   content: string,
-  url: string
+  url: string,
+  newsId: string
 ): Promise<{ approved: boolean; reason: string; is_advertisement: boolean; is_duplicate: boolean; quality_score: number; moderated: boolean }> {
   try {
     const response = await fetch(
@@ -1439,7 +1441,7 @@ async function preModerate(
           'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ title, content, url })
+        body: JSON.stringify({ title, content, url, newsId })
       }
     )
 

@@ -54,7 +54,8 @@ serve(async (req) => {
   }
 
   try {
-    const { title, content, url } = await req.json()
+    // newsId: the row being judged, when the caller has already saved it
+    const { title, content, url, newsId } = await req.json()
 
     console.log('🤖 AI Pre-moderation started for:', title?.substring(0, 50))
 
@@ -87,7 +88,7 @@ serve(async (req) => {
     const minQuality = parseInt(minSetting?.key_value ?? '', 10) || DEFAULT_MIN_QUALITY
 
     // Fetch recent titles for duplicate context
-    const recentTitles = await fetchRecentTitles(supabase, 7, 20)
+    const recentTitles = await fetchRecentTitles(supabase, 7, 20, newsId)
     const recentTitlesContext = recentTitles.length > 0
       ? `\n\nRECENT ARTICLES (last 7 days) for duplicate comparison:\n${recentTitles.map((a, i) => `${i + 1}. ${a.title}`).join('\n')}\n\nIf the article above covers the SAME event/story as any recent article, set is_duplicate to true.`
       : ''
