@@ -9,21 +9,32 @@ completed. Nothing was broken loudly enough to be seen.
 Everything here checks for ABSENCE, because that is the failure mode that hides:
 a post that did not happen, an agent that said nothing, a clip nobody rendered.
 """
-import glob, hashlib, json, os, re, shlex, subprocess, sys, time
+import glob, hashlib, json, os, re, shlex, sqlite3, subprocess, sys, time
 from datetime import datetime, timezone
 
 PUB_OUTBOUND = ("/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1777451495719-mbqkcm/"
                 "sess-1777451495730-s9ey7l/outbound.db")
 
 # Any agent can die the way the publisher did: context too large to resume, so
-# every wake returns nothing and every task still gets marked done. Size alone
-# is NOT the tell — jobbot sits at 67.9 MB and compacts cleanly — so watch for
-# silence instead, and give each agent a threshold that fits its own rhythm.
-# jobbot is idle at weekends by design, hence the longer window.
+# every wake returns nothing and every task still gets marked done.
+# (name, session base, silence limit h, token limit, container prefix)
+# Token limits sit just above each agent's own auto-compaction point (~132k by
+# default, ~148k for the factory). Every archived death had 138-142k loaded.
+# jobbot has a gate script that wakes it only for real work, so its silence is
+# normal: it is judged by unanswered wakes (container prefix set), and the hour
+# limit is only a backstop.
+NANO = ("Nano (публікатор)", "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1777451495719-mbqkcm",
+        0, 135_000, None)
 WATCHED_AGENTS = [
-    ("jobbot", "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1784275710688-s87c7v", 60),
-    ("vitalii-no (завод)", "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1784275709437-x6pw1l", 40),
+    ("jobbot", "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1784275710688-s87c7v",
+     240, 135_000, "nanoclaw-v2-jobbot-"),
+    ("vitalii-no (завод)", "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1784275709437-x6pw1l",
+     40, 150_000, None),
 ]
+FACTORY_AGENT = "vitalii-no (завод)"
+FACTORY_PAUSED = "/root/feature-demos/PAUSED"   # owner's pause: silence is expected
+WAKE_GRACE_H = 2      # a form fill may take a while before it answers
+GATE_MAX_AGE_H = 12   # gate tasks run around the clock; none for this long = dead
 # The publisher posts at 08:00 and 20:00 UTC, so 26h covers a missed pair plus slack.
 MAX_POST_AGE_H = 26
 MAX_SILENCE_H = 26
@@ -114,6 +125,65 @@ def hours_since(ts_text):
     return (datetime.now(timezone.utc) - dt).total_seconds() / 3600
 
 
+def current_transcript(base):
+    """Transcript the next wake will resume, or None. A missing file is healthy:
+    jobbot-agent-rotate.sh moves it away and the runner then starts fresh."""
+    for db in glob.glob(f"{base}/*/outbound.db"):
+        with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as c:
+            row = c.execute("select value from session_state "
+                            "where key='continuation:claude'").fetchone()
+        if row:
+            f = f"{base}/.claude-shared/projects/-workspace-agent/{row[0]}.jsonl"
+            if os.path.exists(f):
+                return f
+    return None
+
+
+def context_load(path):
+    """(tokens, dead) for a transcript. Tokens come from the API usage of the last
+    real reply; megabytes lie, because base64 images are huge on disk and cheap
+    in context (2026-12-26: 1.12 MB was 79k tokens). A dead agent logs a synthetic
+    "Prompt is too long" with zero usage, so that text is checked explicitly."""
+    tokens, dead = 0, False
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if '"usage"' not in line and "compact_boundary" not in line:
+                continue
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if d.get("isSidechain"):
+                continue
+            if d.get("subtype") == "compact_boundary":
+                tokens, dead = 0, False
+                continue
+            m = d.get("message")
+            if d.get("type") != "assistant" or not isinstance(m, dict):
+                continue
+            if m.get("model") == "<synthetic>":
+                dead = dead or "Prompt is too long" in json.dumps(m.get("content"))
+                continue
+            u = m.get("usage") or {}
+            n = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens",
+                                            "cache_creation_input_tokens"))
+            if n:
+                tokens, dead = n, False
+    return tokens, dead
+
+
+def unanswered_wake_h(prefix, last_reply):
+    """Hours since the first wake the agent never answered, or None."""
+    names = run("docker ps --format '{{.Names}}'").split()
+    name = next((n for n in names if n.startswith(prefix)), None)
+    if not name:
+        return None
+    since = last_reply.strip().replace(" ", "T")[:19] + "Z"
+    r = run(f"docker logs --timestamps --since {since} {shlex.quote(name)} 2>&1 "
+            f"| grep -m1 wakeAgent=true")
+    return hours_since(r.split()[0][:19]) if r else None
+
+
 def main():
     alarms = []
 
@@ -127,7 +197,6 @@ def main():
 
     # An agent whose session has blown its context marks tasks completed and
     # writes nothing at all — so the absence of any outbound is the tell.
-    import sqlite3
     try:
         c = sqlite3.connect(PUB_OUTBOUND)
         row = list(c.execute("select timestamp from messages_out order by rowid desc limit 1"))
@@ -140,40 +209,27 @@ def main():
         alarms.append(f"Не вдалося перевірити мовчання агента: {e}")
 
     # ── the measurement that would have caught Nano a week early ──
-    # An agent's conversation is compacted automatically when it fills, and the
-    # transcript records each compaction as a compact_boundary. What kills an
-    # agent is not the FILE size — Nano died at 47.5 MB while jobbot ran fine at
-    # 67.9 MB — but how much has piled up SINCE the last compaction, because
-    # that is what a resume must load before it can compact anything. Nano died
-    # with 0.73 MB there; jobbot was at 0.69 MB and one working day from the
-    # same death. Warn well before that.
-    TAIL_WARN_MB = 0.55
-    for name, base, _ in [("Nano (публікатор)",
-                           "/home/stuar/nanoclaw-v2/data/v2-sessions/ag-1777451495719-mbqkcm", 0)] + WATCHED_AGENTS:
-        biggest = None
-        for f in glob.glob(f"{base}/.claude-shared/projects/-workspace-agent/*.jsonl"):
-            if biggest is None or os.path.getsize(f) > os.path.getsize(biggest):
-                biggest = f
-        if not biggest:
-            continue
+    # Tokens, not megabytes: see context_load(). The old 0.55 MB limit cried wolf
+    # whenever an agent had looked at a few screenshots.
+    for name, base, _, limit_tok, _ in [NANO] + WATCHED_AGENTS:
         try:
-            last, sizes = -1, []
-            with open(biggest, "rb") as fh:
-                for i, line in enumerate(fh):
-                    sizes.append(len(line))
-                    if b"compact_boundary" in line:
-                        last = i
-            tail_mb = sum(sizes[last + 1:]) / 1048576
-        except Exception:
+            path = current_transcript(base)
+            tokens, dead = context_load(path) if path else (0, False)
+        except Exception as e:
+            alarms.append(f"Не вдалося виміряти розмову агента <b>{name}</b>: {e}")
             continue
-        if tail_mb > TAIL_WARN_MB:
-            alarms.append(f"Розмова агента <b>{name}</b> накопичила "
-                          f"<b>{tail_mb:.2f} МБ</b> після останнього стиснення "
-                          f"(поріг {TAIL_WARN_MB}, смертельно ~0.73). "
-                          f"Час відкласти зошит, поки він ще відкривається.")
+        if dead:
+            alarms.append(f"Агент <b>{name}</b> більше не відкриває свою розмову "
+                          f"(<code>Prompt is too long</code>). Потрібна нова розмова.")
+        elif tokens > limit_tok:
+            alarms.append(f"Розмова агента <b>{name}</b> займає <b>{tokens // 1000} тис. токенів</b> "
+                          f"(поріг {limit_tok // 1000}) і не стиснулася сама. "
+                          f"Час почати нову, поки ця ще відкривається.")
 
     # Same silence check, for the other agents that matter.
-    for name, base, limit_h in WATCHED_AGENTS:
+    for name, base, limit_h, _, prefix in WATCHED_AGENTS:
+        if name == FACTORY_AGENT and os.path.exists(FACTORY_PAUSED):
+            continue
         newest = None
         for db in glob.glob(f"{base}/*/outbound.db"):
             try:
@@ -185,6 +241,23 @@ def main():
                 continue
         if newest is None:
             continue
+        if prefix:
+            w = unanswered_wake_h(prefix, newest)
+            if w is not None and w > WAKE_GRACE_H:
+                alarms.append(f"Агента <b>{name}</b> розбудили {w:.0f} год тому, а відповіді нема. "
+                              f"Перевір <code>docker logs</code>.")
+                continue
+            gate = None
+            for db in glob.glob(f"{base}/*/inbound.db"):
+                with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as cc:
+                    t = cc.execute("select max(timestamp) from messages_in "
+                                   "where kind='task' and status='completed'").fetchone()[0]
+                gate = max(filter(None, (gate, t)), default=None)
+            g = hours_since(gate)
+            if g is None or g > GATE_MAX_AGE_H:
+                alarms.append(f"Агент <b>{name}</b> не виконує планових перевірок "
+                              f"(остання: {gate or 'невідомо'}). Контейнер, схоже, стоїть.")
+                continue
         q = hours_since(newest)
         if q is not None and q > limit_h:
             alarms.append(f"Агент <b>{name}</b> мовчить {q:.0f} год (межа {limit_h}). "
