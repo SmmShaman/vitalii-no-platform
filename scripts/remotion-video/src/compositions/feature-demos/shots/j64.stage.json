@@ -29,7 +29,10 @@
   {
    "id": "door",
    "kind": "door",
-   "at": "f5"
+   "at": "f5",
+   "state": {
+    "handle": "no"
+   }
   },
   {
    "id": "line",
@@ -101,7 +104,7 @@
      "on": "first",
      "act": "cam",
      "to": [
-      "line",
+      "robot",
       "door"
      ]
     },
@@ -141,7 +144,11 @@
     {
      "t": 0.02,
      "act": "cam",
-     "to": "wide"
+     "to": [
+      "clock",
+      "door",
+      "robot"
+     ]
     },
     {
      "t": 0.02,
@@ -174,6 +181,14 @@
     },
     {
      "on": "stood",
+     "act": "cam",
+     "to": [
+      "line",
+      "robot"
+     ]
+    },
+    {
+     "on": "stood",
      "who": "line",
      "act": "stuck"
     },
@@ -200,8 +215,7 @@
      "act": "cam",
      "to": [
       "line",
-      "box",
-      "robot"
+      "box"
      ]
     },
     {
@@ -224,6 +238,13 @@
     },
     {
      "on": "saying",
+     "act": "cam",
+     "to": [
+      "robot"
+     ]
+    },
+    {
+     "on": "saying",
      "who": "robot",
      "act": "feel",
      "mood": "relieved"
@@ -236,6 +257,14 @@
     {
      "t": 0,
      "act": "rewind"
+    },
+    {
+     "t": 0.25,
+     "act": "cam",
+     "to": [
+      "robot",
+      "door"
+     ]
     },
     {
      "t": 0.25,
@@ -256,6 +285,14 @@
      "until": 0.52
     },
     {
+     "t": 0.5,
+     "act": "cam",
+     "to": [
+      "line",
+      "box"
+     ]
+    },
+    {
      "t": 0.52,
      "who": "line",
      "act": "aside",
@@ -267,6 +304,14 @@
      "who": "box",
      "act": "fill",
      "to": 1
+    },
+    {
+     "t": 0.68,
+     "act": "cam",
+     "to": [
+      "line",
+      "door"
+     ]
     },
     {
      "t": 0.68,
