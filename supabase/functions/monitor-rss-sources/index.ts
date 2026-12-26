@@ -129,7 +129,7 @@ serve(async (req) => {
       .from('api_settings').select('key_value').eq('key_name', 'RSS_MIN_RELEVANCE_SCORE').maybeSingle()
     const minRelevance = parseInt(relevanceSetting?.key_value ?? '', 10) || 5
 
-    // 3. Process selected sources (stop after 120s to stay within Supabase 150s limit)
+    // 3. Process selected sources (stop after 120s; the self-hosted worker itself lives 400s)
     const BUDGET_MS = 120_000
     for (const src of selectedSources) {
       if (Date.now() - startTime > BUDGET_MS) {
@@ -189,7 +189,8 @@ serve(async (req) => {
           }
           try {
             const analyzeCtrl = new AbortController()
-            const analyzeTimer = setTimeout(() => analyzeCtrl.abort(), 25_000)
+            // Scoring took 45 s on 2026-12-26: an aborted call still saves the article, but nobody publishes it
+            const analyzeTimer = setTimeout(() => analyzeCtrl.abort(), 60_000)
             let analysisResponse: Response
             try {
               analysisResponse = await fetch(
