@@ -10,6 +10,7 @@
 
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { classifySource, findCredit, isSafeImageUrl, judgePhoto } from './photo-rights.js';
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -21,8 +22,6 @@ const MIN_IMAGE_SIZE = 20_000;   // 20 KB minimum
 const MAX_IMAGE_SIZE = 10_000_000; // 10 MB maximum
 const FETCH_TIMEOUT_MS = 10_000;
 const USER_AGENT = 'Mozilla/5.0 (compatible; DailyNewsBot/1.0)';
-// Bing News serves its RSS to a browser UA; the bot UA above is fine for article pages.
-const BROWSER_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 // Domains to skip (ad networks, trackers, social widgets)
 const BLOCKED_DOMAINS = new Set([
@@ -247,16 +246,25 @@ async function downloadImage(url, destPath) {
  * @param {string} prefix - Filename prefix (e.g., "article_0")
  * @param {object} options
  * @param {number} options.maxImages - Max images to return (default 5)
- * @param {string[]} options.existingImages - Already known image URLs to include
- * @returns {Promise<{images: string[], attribution: string[]}>}
+ * @param {string[]} options.existingImages - Our own image URLs to include (others are ignored)
+ * @param {string[]} options.subjects - Companies the story is about (their own photos are allowed)
+ * @returns {Promise<{images: string[], credits: Record<string, string>}>}
  */
 export async function scrapeArticleImages(articleUrl, publicDir, prefix, options = {}) {
-  const { maxImages = MAX_IMAGES_PER_ARTICLE, existingImages = [] } = options;
-  const result = { images: [], attribution: [] };
+  const { maxImages = MAX_IMAGES_PER_ARTICLE, existingImages = [], subjects = [] } = options;
+  const result = { images: [], credits: {} };
 
   if (!articleUrl) return result;
 
   await mkdir(publicDir, { recursive: true });
+
+  // Rights gate (photo-rights.js): Norwegian media photos are never copied, so the
+  // page is not even opened.
+  const source = classifySource(articleUrl);
+  if (source.kind === 'norwegian-media') {
+    console.log(`[scraper] ${source.name}: Norwegian media, photos not used`);
+    return result;
+  }
 
   console.log(`[scraper] Fetching: ${articleUrl}`);
 
@@ -293,7 +301,7 @@ export async function scrapeArticleImages(articleUrl, publicDir, prefix, options
 
   // Add existing images from DB (highest priority)
   for (const url of existingImages) {
-    if (url) candidates.unshift({ url, priority: 11, source: 'db' });
+    if (url && isSafeImageUrl(url)) candidates.unshift({ url, priority: 11, source: 'db' });
   }
 
   // Resolve URLs, deduplicate, filter blocked
@@ -313,10 +321,19 @@ export async function scrapeArticleImages(articleUrl, publicDir, prefix, options
   // Sort by priority (highest first)
   resolved.sort((a, b) => b.priority - a.priority);
 
-  // Download top candidates
+  // Download top candidates that pass the rights gate
   let downloaded = 0;
+  const refused = {};
   for (const candidate of resolved) {
     if (downloaded >= maxImages) break;
+
+    const verdict = isSafeImageUrl(candidate.url)
+      ? { ok: true, credit: '' }
+      : judgePhoto(source, findCredit(html, candidate.url), subjects);
+    if (!verdict.ok) {
+      refused[verdict.reason] = (refused[verdict.reason] || 0) + 1;
+      continue;
+    }
 
     const ext = getImageExtension(candidate.url, '');
     const filename = `${prefix}_scraped_${downloaded}${ext}`;
@@ -325,166 +342,33 @@ export async function scrapeArticleImages(articleUrl, publicDir, prefix, options
     const dl = await downloadImage(candidate.url, destPath);
     if (dl) {
       result.images.push(filename);
-      result.attribution.push(`Source: ${new URL(articleUrl).hostname}`);
-      console.log(`[scraper]   ✅ ${filename} (${(dl.size / 1024).toFixed(0)} KB, ${candidate.source})`);
+      if (verdict.credit) result.credits[filename] = verdict.credit;
+      console.log(`[scraper]   ✅ ${filename} (${(dl.size / 1024).toFixed(0)} KB, ${candidate.source}) — ${verdict.credit || 'own'}`);
       downloaded++;
     }
   }
 
+  for (const [reason, n] of Object.entries(refused)) console.log(`[scraper]   ⛔ ${n} refused: ${reason}`);
   console.log(`[scraper] ${articleUrl}: ${downloaded}/${resolved.length} images downloaded`);
   return result;
 }
 
 /**
- * Norwegian outlets are never used as a related-article image source (owner rule,
- * 2026-10-11): their photos are largely NTB/Scanpix, and a downloaded copy in a
- * rendered video is exactly the exposure the Copyright Agent claims were about.
- * Everything under .no is skipped, plus Norwegian outlets on other TLDs.
- */
-const NORWEGIAN_HOSTS = ['e24.com', 'nettavisen.com', 'tek.com'];
-// Syndication shells: the page is a JS app with no article photos in the HTML.
-const RELATED_SKIP_HOSTS = ['msn.com', 'bing.com', 'news.google.com', 'consent.google.com'];
-
-function isNorwegianHost(host) {
-  return host.endsWith('.no') || NORWEGIAN_HOSTS.some(h => host === h || host.endsWith(`.${h}`));
-}
-
-/**
- * Search news for related articles covering the same story.
- * Returns up to `limit` article URLs on other (non-Norwegian) news sites.
+ * Scrape images for all segments from their source articles.
  *
- * Bing News RSS, because Google News RSS no longer resolves (0 related articles in
- * every digest render checked in Oct 2026):
- * its <link>s are opaque news.google.com/rss/articles/CBMi... ids that redirect to
- * consent.google.com, never to the article, so every story got 0 related articles.
- * Bing wraps each link as bing.com/news/apiclick.aspx?...&url=<real article URL>.
- * From GitHub runners Bing returns an empty feed, so that case goes through the VPS.
+ * Photos from "similar" articles (Bing) were dropped on 2026-12-27: their authors are
+ * unknown, and they were often about something else (a Chinese admiral illustrated the
+ * chip-law story on 26.12).
  *
- * @param {string} headline - Article headline to search for
- * @param {string} originalUrl - Original article URL (to exclude from results)
- * @param {number} limit - Max URLs to return (default 3)
- * @returns {Promise<string[]>}
- */
-async function searchRelatedArticles(headline, originalUrl, limit = 3) {
-  if (!headline || headline.length < 10) return [];
-
-  // Use first 8 words of headline for a focused search
-  const query = headline.split(/\s+/).slice(0, 8).join(' ');
-  const label = `"${query.substring(0, 40)}..."`;
-
-  try {
-    // Bing answers GitHub runners (Azure IPs) with an empty feed; the VPS gets real
-    // results, so an empty direct answer falls back to the related-news-search function.
-    let via = 'Bing';
-    let candidates = await bingNewsDirect(query);
-    if (candidates.length === 0) {
-      const viaVps = await bingNewsViaVps(query);
-      if (viaVps.error) {
-        console.log(`[search] ${label} → Bing empty here, VPS fallback failed: ${viaVps.error}`);
-      } else {
-        candidates = viaVps.urls;
-        via = 'Bing via VPS';
-      }
-    }
-
-    const links = [];
-    const seenHosts = new Set();
-    const origHost = originalUrl ? safeHost(originalUrl) : '';
-    let skippedNo = 0;
-
-    for (const realUrl of candidates) {
-      if (links.length >= limit) break;
-      const host = safeHost(realUrl);
-      if (!host || host === origHost || seenHosts.has(host)) continue;
-      if (RELATED_SKIP_HOSTS.some(h => host === h || host.endsWith(`.${h}`))) continue;
-      if (isNorwegianHost(host)) { skippedNo++; continue; }
-
-      seenHosts.add(host);
-      links.push(realUrl);
-    }
-
-    const noNote = skippedNo > 0 ? `, ${skippedNo} Norwegian skipped` : '';
-    console.log(`[search] ${label} → ${links.length} related articles (${candidates.length} ${via} results${noNote})`);
-    if (links.length > 0) {
-      links.forEach((l, i) => console.log(`[search]   ${i + 1}. ${safeHost(l)}`));
-    }
-    return links;
-  } catch (e) {
-    console.log(`[search] Bing News search failed: ${e.name === 'AbortError' ? 'timeout' : e.message}`);
-    return [];
-  }
-}
-
-/** Bing News RSS fetched from this machine → real article URLs (may be [] on runners). */
-async function bingNewsDirect(query) {
-  const url = `https://www.bing.com/news/search?format=rss&setlang=en-US&cc=US&q=${encodeURIComponent(query)}`;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { signal: controller.signal, headers: { 'User-Agent': BROWSER_USER_AGENT } });
-    if (!res.ok) return [];
-    const xml = await res.text();
-    const urls = [];
-    for (const m of xml.matchAll(/<item>[\s\S]*?<\/item>/gi)) {
-      const rawLink = (m[0].match(/<link>([^<]+)/) || [])[1];
-      if (!rawLink) continue;
-      let realUrl = rawLink.trim().replace(/&amp;/g, '&');
-      try { realUrl = new URL(realUrl).searchParams.get('url') || realUrl; } catch { continue; }
-      urls.push(realUrl);
-    }
-    return urls;
-  } catch {
-    return [];
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-/** The same search run on the VPS (supabase/functions/related-news-search). */
-async function bingNewsViaVps(query) {
-  const base = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!base || !key) return { error: 'SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set', urls: [] };
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20_000);
-  try {
-    const res = await fetch(`${base}/functions/v1/related-news-search`, {
-      method: 'POST',
-      signal: controller.signal,
-      headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) return { error: `HTTP ${res.status} ${data.error || ''}`.trim(), urls: [] };
-    return { urls: Array.isArray(data.urls) ? data.urls : [] };
-  } catch (e) {
-    return { error: e.name === 'AbortError' ? 'timeout' : e.message, urls: [] };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-function safeHost(u) {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; }
-}
-
-/**
- * Scrape images for all segments from their source articles
- * AND from related (non-Norwegian) articles found via Bing News search.
- *
- * @param {Array<{sourceLink: string, headline?: string, existingImages?: string[]}>} articles
+ * @param {Array<{sourceLink: string, subjects?: string[], existingImages?: string[]}>} articles
  * @param {string} publicDir
- * @returns {Promise<Record<number, {images: string[], attribution: string[]}>>}
+ * @returns {Promise<Record<number, {images: string[], credits: Record<string, string>}>>}
  */
 export async function scrapeAllArticleImages(articles, publicDir) {
   const result = {};
 
   for (let i = 0; i < articles.length; i++) {
-    result[i] = { images: [], attribution: [] };
-  }
-
-  // Step 1: Scrape original article images
-  for (let i = 0; i < articles.length; i++) {
+    result[i] = { images: [], credits: {} };
     const article = articles[i];
     if (!article.sourceLink) {
       console.log(`[scraper] Segment ${i}: no source link, skipping`);
@@ -492,57 +376,13 @@ export async function scrapeAllArticleImages(articles, publicDir) {
     }
 
     try {
-      const scraped = await scrapeArticleImages(
-        article.sourceLink,
-        publicDir,
-        `seg_${i}`,
-        { maxImages: 4, existingImages: article.existingImages || [] },
-      );
-      result[i] = scraped;
+      result[i] = await scrapeArticleImages(article.sourceLink, publicDir, `seg_${i}`, {
+        maxImages: 4,
+        existingImages: article.existingImages || [],
+        subjects: article.subjects || [],
+      });
     } catch (e) {
       console.log(`[scraper] Segment ${i} failed: ${e.message}`);
-    }
-  }
-
-  // Step 2: Search for related articles and scrape additional images
-  console.log(`\n[scraper] 🔍 Searching for related articles to get more images...`);
-  for (let i = 0; i < articles.length; i++) {
-    const existing = result[i].images.length;
-    if (existing >= 6) {
-      console.log(`[scraper] Segment ${i}: already has ${existing} images, skipping search`);
-      continue;
-    }
-
-    const headline = articles[i].headline || '';
-    const sourceLink = articles[i].sourceLink || '';
-    if (!headline) continue;
-
-    try {
-      const relatedUrls = await searchRelatedArticles(headline, sourceLink, 3);
-
-      for (let j = 0; j < relatedUrls.length; j++) {
-        const currentCount = result[i].images.length;
-        if (currentCount >= 8) break;
-
-        const maxExtra = 8 - currentCount;
-        try {
-          const extra = await scrapeArticleImages(
-            relatedUrls[j],
-            publicDir,
-            `seg_${i}_related_${j}`,
-            { maxImages: Math.min(3, maxExtra), existingImages: [] },
-          );
-          if (extra.images.length > 0) {
-            result[i].images.push(...extra.images);
-            result[i].attribution.push(...extra.attribution);
-            console.log(`[scraper]   +${extra.images.length} from ${new URL(relatedUrls[j]).hostname}`);
-          }
-        } catch (e) {
-          console.log(`[scraper]   Related ${j} failed: ${e.message}`);
-        }
-      }
-    } catch (e) {
-      console.log(`[scraper] Search failed for segment ${i}: ${e.message}`);
     }
   }
 

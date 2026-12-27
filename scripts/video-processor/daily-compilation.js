@@ -29,6 +29,8 @@ import { generateAIThumbnail } from './generate-ai-thumbnail.js';
 import { generateAllAvatarClips } from './generate-avatar.js';
 import { downloadPexelsMedia } from './pexels-media.js';
 import { scrapeAllArticleImages } from './scrape-article-images.js';
+import { downloadCommonsPhotos } from './commons-photos.js';
+import { isSafeImageUrl } from './photo-rights.js';
 import { directVisuals, summarizeMotionUsage } from './visual-director.js';
 import { buildFactSheets } from './research-facts.js';
 import { buildKeywordSet, describesSameTopic } from './relevance.js';
@@ -583,6 +585,7 @@ async function loadFromDraft(draftId) {
   // Build plan from draft data
   const segmentScripts = (draft.segment_scripts || []).map(s => s.scriptNo || s);
   const webImagesPerSegment = (draft.segment_scripts || []).map(s => s.webImages || []);
+  const entitiesPerSegment = (draft.segment_scripts || []).map(s => s.entities || {});
   const visualSegments = draft.visual_scenario || [];
 
   const hasOverflow = articles.length > MAX_DETAILED;
@@ -607,6 +610,7 @@ async function loadFromDraft(draftId) {
     hasOverflow,
     overflowCount,
     webImagesPerSegment,
+    entitiesPerSegment,
     visualDirectivesAi,
   };
 
@@ -981,15 +985,11 @@ async function main() {
 
   // Visual Director results — log only, no Telegram (bot handles notifications)
 
-  // Step 3.1: Per-phrase image search (from Visual Director imageSearchQuery)
-  // Uses Google Custom Search API (GOOGLE_API_KEY + GOOGLE_CSE_ID) or Serper as fallback
+  // Step 3.1: Per-phrase image search (from Visual Director imageSearchQuery).
+  // Pexels only: a web image search returns photos whose author we cannot name (photo-rights.js).
   console.log('\n🔍 Step 2.6: Per-phrase image search...');
-  const GOOGLE_KEY = process.env.GOOGLE_API_KEY;
-  const GOOGLE_CSE = process.env.GOOGLE_CSE_ID;
-  const SERPER_KEY = process.env.SERPER_API_KEY || process.env.GOOGLE_SERPER_API_KEY;
-  const hasImageSearch = (GOOGLE_KEY && GOOGLE_CSE) || SERPER_KEY;
+  const hasImageSearch = !!process.env.PEXELS_API_KEY;
 
-  console.log(`  🔑 Image search: GOOGLE_KEY=${!!GOOGLE_KEY}, CSE=${!!GOOGLE_CSE}, SERPER=${!!SERPER_KEY}`);
   const totalBlocks = visualDirectives.reduce((s, vd) => s + (vd?.visualBlocks?.length || 0), 0);
   const totalQueries = visualDirectives.reduce((s, vd) => s + (vd?.visualBlocks || []).filter(b => b.imageSearchQuery).length, 0);
   console.log(`  📊 Total blocks: ${totalBlocks}, with imageSearchQuery: ${totalQueries}`);
@@ -999,11 +999,6 @@ async function main() {
   const phraseKeywords = detailedArticlesForBot.map((a, idx) =>
     buildKeywordSet(a.title_no || a.title_en || '', factSheets[idx]),
   );
-  /** Pick the first candidate whose description matches the story; else the first. */
-  const pickOnTopic = (candidates, keywords) => {
-    const hit = candidates.find(c => c.url && describesSameTopic(c.description, keywords));
-    return (hit || candidates.find(c => c.url) || {}).url || null;
-  };
 
   // Why a phrase got no picture, tallied per segment and for the whole run. Before
   // 2026-10-11 every failure here was swallowed, so "0 found" could not be told apart
@@ -1039,72 +1034,30 @@ async function main() {
         phraseQueries++;
         try {
           let imgUrl = null;
+          let imgCredit = '';
 
-          // Try Serper first (best quality), then Google CSE, then DuckDuckGo (free)
-          if (SERPER_KEY) {
-            const resp = await fetch('https://google.serper.dev/images', {
-              method: 'POST',
-              headers: { 'X-API-KEY': SERPER_KEY, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ q: query, num: 3 }),
+          try {
+            const pxResp = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=3&orientation=landscape`, {
+              headers: { 'Authorization': process.env.PEXELS_API_KEY },
             });
-            if (resp.ok) {
-              const data = await resp.json();
-              imgUrl = pickOnTopic(
-                (data.images || []).map(r => ({ url: r.imageUrl, description: `${r.title || ''} ${r.source || ''}` })),
-                keywords,
-              );
-              if (!imgUrl) noteMiss(misses, 'serper: 0 results');
+            if (pxResp.ok) {
+              const pxData = await pxResp.json();
+              // Stock is the weakest source: require it to be on topic, or skip
+              const photos = pxData.photos || [];
+              const onTopic = photos
+                .map(p => ({ url: p.src?.large2x || p.src?.large, description: p.alt || '', credit: `${p.photographer} / Pexels` }))
+                .find(c => c.url && describesSameTopic(c.description, keywords));
+              imgUrl = onTopic ? onTopic.url : null;
+              imgCredit = onTopic ? onTopic.credit : '';
+              if (!imgUrl) noteMiss(misses, photos.length ? 'pexels: only off-topic photos' : 'pexels: 0 results');
             } else {
-              noteMiss(misses, `serper: ${await httpReason(resp)}`);
+              noteMiss(misses, `pexels: ${await httpReason(pxResp)}`);
             }
-          }
-
-          if (!imgUrl && GOOGLE_KEY && GOOGLE_CSE) {
-            try {
-              const params = new URLSearchParams({
-                key: GOOGLE_KEY, cx: GOOGLE_CSE, q: query,
-                searchType: 'image', num: '3', imgSize: 'large', safe: 'active',
-              });
-              const resp = await fetch(`https://www.googleapis.com/customsearch/v1?${params}`);
-              if (resp.ok) {
-                const data = await resp.json();
-                imgUrl = pickOnTopic(
-                  (data.items || []).map(r => ({
-                    url: r.link,
-                    description: `${r.title || ''} ${r.snippet || ''} ${r.image?.contextLink || ''}`,
-                  })),
-                  keywords,
-                );
-                if (!imgUrl) noteMiss(misses, 'google: 0 results');
-              } else {
-                noteMiss(misses, `google: ${await httpReason(resp)}`);
-              }
-            } catch (e) { noteMiss(misses, `google: ${e.message}`); }
-          }
-
-          // Pexels fallback (free API, good quality stock photos)
-          if (!imgUrl && process.env.PEXELS_API_KEY) {
-            try {
-              const pxResp = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=3&orientation=landscape`, {
-                headers: { 'Authorization': process.env.PEXELS_API_KEY },
-              });
-              if (pxResp.ok) {
-                const pxData = await pxResp.json();
-                // Stock is the weakest source: require it to be on topic, or skip
-                const photos = pxData.photos || [];
-                const onTopic = photos
-                  .map(p => ({ url: p.src?.large2x || p.src?.large, description: p.alt || '' }))
-                  .find(c => c.url && describesSameTopic(c.description, keywords));
-                imgUrl = onTopic ? onTopic.url : null;
-                if (!imgUrl) noteMiss(misses, photos.length ? 'pexels: only off-topic photos' : 'pexels: 0 results');
-              } else {
-                noteMiss(misses, `pexels: ${await httpReason(pxResp)}`);
-              }
-            } catch (e) { noteMiss(misses, `pexels: ${e.message}`); }
-          }
+          } catch (e) { noteMiss(misses, `pexels: ${e.message}`); }
 
           if (imgUrl) {
             blocks[j].phraseImageUrl = imgUrl;
+            blocks[j].phraseImageCredit = imgCredit;
             phraseImagesFound++;
           }
         } catch (e) {
@@ -1120,7 +1073,7 @@ async function main() {
       console.log(`  📋 Per-phrase search misses (whole run): ${formatMisses(runMisses)}`);
     }
   } else if (!hasImageSearch) {
-    console.log('  ⚠️ No image search API key — skipping per-phrase search');
+    console.log('  ⚠️ No PEXELS_API_KEY — skipping per-phrase search');
   } else {
     console.log('  ⚠️ Visual direction produced no imageSearchQuery — skipping per-phrase search');
   }
@@ -1177,7 +1130,8 @@ async function main() {
     const segment = plan.segments[i] || { headline: article.title_no || article.title_en || '', category: 'news', accentColor: '#FF7A00' };
 
     const SKIP_IMAGES = process.env.SKIP_IMAGES === 'true';
-    const imageUrl = SKIP_IMAGES ? null : (article.processed_image_url || article.image_url);
+    // The article's stored picture may be the publisher's own photo (E24 rows): ours only
+    const imageUrl = SKIP_IMAGES ? null : [article.processed_image_url, article.image_url].find((u) => u && isSafeImageUrl(u));
     let imageFilename = '';
 
     if (imageUrl) {
@@ -1266,6 +1220,8 @@ async function main() {
       dataOverlays: (vd.dataOverlays && vd.dataOverlays.length > 0) ? vd.dataOverlays : (segment.dataOverlays || []),
       // Visual Director: phrase-level visual blocks (consumed by future VisualBlock renderer)
       visualBlocks: vd.visualBlocks || [],
+      // On-screen author line per picture: { local filename: credit }
+      photoCredits: {},
     });
   }
 
@@ -1280,7 +1236,7 @@ async function main() {
   // All images must be downloaded to publicDir as local files before render.
   const webImagesPerSegment = plan.webImagesPerSegment || [];
   for (let i = 0; i < segments.length; i++) {
-    const wImages = (webImagesPerSegment[i] || []).filter(u => u && u.startsWith('http'));
+    const wImages = (webImagesPerSegment[i] || []).filter(u => u && isSafeImageUrl(u));
     if (wImages.length > 0 && !segments[i].videoSrc) {
       const downloadedWebImages = [];
       for (let j = 0; j < wImages.length; j++) {
@@ -1305,7 +1261,10 @@ async function main() {
   try {
     const scrapeArticles = detailedArticles.map((a, idx) => ({
       sourceLink: a.original_url || a.source_link || (a.source_links || []).find(l => l && !l.includes('t.me/')) || '',
-      headline: a.title_en || a.original_title || '',
+      subjects: [
+        ...((plan.entitiesPerSegment || [])[idx]?.companies || []),
+        ...(factSheets[idx]?.who || []).map((w) => w.name),
+      ].filter(Boolean),
       existingImages: (a.images || []).filter(Boolean),
     }));
     const scrapedMedia = await scrapeAllArticleImages(scrapeArticles, publicDir);
@@ -1315,22 +1274,35 @@ async function main() {
       const scraped = scrapedMedia[i];
       const existing = segments[i].alternateImages || [];
       if (scraped && scraped.images.length > 0) {
-        if (existing.length >= 5) {
-          // Already have enough web images (from Serper) — only add original article images (first 2)
-          // Skip "related articles" scraped images to avoid mixing unrelated photos
-          const origOnly = scraped.images.slice(0, 2);
-          segments[i].alternateImages = [...new Set([...existing, ...origOnly])];
-          console.log(`  📸 Segment ${i}: ${existing.length} web + ${origOnly.length} scraped (limited) = ${segments[i].alternateImages.length} total`);
-        } else {
-          // Few web images — merge all scraped images
-          segments[i].alternateImages = [...new Set([...scraped.images, ...existing])];
-          console.log(`  📸 Segment ${i}: ${scraped.images.length} scraped + ${existing.length} web = ${segments[i].alternateImages.length} total`);
-        }
+        segments[i].alternateImages = [...new Set([...scraped.images, ...existing])].slice(0, 8);
+        Object.assign(segments[i].photoCredits, scraped.credits);
+        console.log(`  📸 Segment ${i}: ${scraped.images.length} scraped + ${existing.length} web = ${segments[i].alternateImages.length} total`);
         segments[i].imageCycleDuration = Math.max(3, Math.round(Number(segments[i].durationSeconds) / (segments[i].alternateImages.length + 1)));
       }
     }
   } catch (e) {
     console.log(`⚠️ Article scraping failed, continuing: ${e.message}`);
+  }
+
+  // Step 4a-2: Free photos of the people and companies in the story (Wikimedia Commons)
+  console.log('\n🏛️ Step 3a-2: Wikimedia Commons photos...');
+  const photoPages = {}; // filename → Commons page, for the licence list in the description
+  try {
+    const commons = await downloadCommonsPhotos(
+      segments.map((s, i) => (s.videoSrc ? {} : (plan.entitiesPerSegment || [])[i] || {})),
+      publicDir,
+    );
+    for (let i = 0; i < segments.length; i++) {
+      const found = commons[i] || [];
+      if (found.length === 0) continue;
+      segments[i].alternateImages = [...(segments[i].alternateImages || []), ...found.map((f) => f.file)];
+      for (const f of found) {
+        segments[i].photoCredits[f.file] = f.credit;
+        photoPages[f.file] = f.page;
+      }
+    }
+  } catch (e) {
+    console.log(`⚠️ Commons photos failed, continuing: ${e.message}`);
   }
 
   // Pexels stock media re-enabled (visual upgrade iteration 1):
@@ -1403,6 +1375,7 @@ async function main() {
       try {
         await downloadImage(imgUrl, path.join(publicDir, filename));
         blocks[j].phraseImageSrc = filename;
+        if (blocks[j].phraseImageCredit) segments[i].photoCredits[filename] = blocks[j].phraseImageCredit;
         downloaded++;
       } catch {
         // Skip failed downloads
@@ -1447,6 +1420,7 @@ async function main() {
           3,
           Math.round(Number(segments[i].durationSeconds) / (segments[i].alternateImages.length + 1)),
         );
+        Object.assign(segments[i].photoCredits, media.credits);
         console.log(`  🖼️ Segment ${i}: +${segments[i].alternateImages.length - existing.length} Pexels fill photos`);
       }
 
@@ -1469,6 +1443,17 @@ async function main() {
     await generateFluxCinematicFrames(segments, publicDir);
   } catch (e) {
     console.log(`⚠️ FLUX frames failed, continuing: ${e.message}`);
+  }
+
+  // A story without our own picture opens with its first permitted photo
+  for (const seg of segments) {
+    if (!seg.imageSrc && !seg.videoSrc && seg.alternateImages?.length) {
+      seg.imageSrc = seg.alternateImages[0];
+      seg.alternateImages = seg.alternateImages.slice(1);
+    }
+    // Keep credits only for pictures that can appear on screen
+    const used = new Set([seg.imageSrc, ...(seg.alternateImages || []), ...(seg.visualBlocks || []).map((b) => b.phraseImageSrc)]);
+    seg.photoCredits = Object.fromEntries(Object.entries(seg.photoCredits).filter(([f]) => used.has(f)));
   }
 
   // Step 4b: Generate avatar clips (if enabled)
@@ -1687,6 +1672,15 @@ async function main() {
       '',
       '#nyheter #norge #teknologi #dagligoppdatering',
     ].join('\n');
+  }
+
+  // Photo authors in the description: free licences ask for a name and a link
+  const creditLines = [...new Set(segments.flatMap((seg) =>
+    Object.entries(seg.photoCredits).map(([f, c]) => (photoPages[f] ? `${c}: ${photoPages[f]}` : c))))];
+  if (creditLines.length > 0) {
+    console.log(`📷 Photo credits:\n${creditLines.join('\n')}`);
+    const block = `\n\nBilder:\n${creditLines.join('\n')}`.replace(/[<>]/g, '').slice(0, 2000);
+    description = `${(description || '').slice(0, 4900 - block.length)}${block}`;
   }
 
   // Step 5c: Upload to YouTube (thumbnail is handled separately via Telegram approval)

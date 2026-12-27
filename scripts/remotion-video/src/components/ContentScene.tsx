@@ -23,6 +23,7 @@ import { AnimatedSubtitles, type SubtitleEntry } from "./AnimatedSubtitles";
 import { LowerThird } from "./LowerThird";
 import { CategoryBadge } from "./CategoryBadge";
 import { AvatarOverlay } from "./AvatarOverlay";
+import { PhotoCredit, creditFor } from "./PhotoCredit";
 import { InfoGraphicOverlay, type DataOverlayItem } from "./InfoGraphicOverlay";
 import {
   colors,
@@ -73,6 +74,8 @@ export interface ContentSceneProps {
   bRollVideos?: string[];
   /** Animated infographic overlays synced to narration */
   dataOverlays?: DataOverlayItem[];
+  /** Author line per picture: { filename: credit } */
+  photoCredits?: Record<string, string>;
 }
 
 export const ContentScene: React.FC<ContentSceneProps> = ({
@@ -95,6 +98,7 @@ export const ContentScene: React.FC<ContentSceneProps> = ({
   imageCycleDuration = 4,
   bRollVideos,
   dataOverlays,
+  photoCredits,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -563,6 +567,10 @@ export const ContentScene: React.FC<ContentSceneProps> = ({
           totalSegments={totalSegments}
           accentColor={accentColor}
         />
+      )}
+
+      {!hasVideo && !showBRoll && (
+        <PhotoCredit text={creditFor([allImages[currentImageIndex]], photoCredits)} />
       )}
 
       {/* Subtle ambient particles (bokeh-like) */}

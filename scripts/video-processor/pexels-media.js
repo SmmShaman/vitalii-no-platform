@@ -198,7 +198,7 @@ export async function downloadPexelsMedia(segments, publicDir, options = {}) {
 
   // Initialise empty result for every segment so callers always get a value
   for (let i = 0; i < segments.length; i++) {
-    result[i] = { images: [], videos: [], videosMeta: [], attribution: [] };
+    result[i] = { images: [], videos: [], videosMeta: [], attribution: [], credits: {} };
   }
 
   // Bail out early if no API key — silent fallback
@@ -263,6 +263,7 @@ export async function downloadPexelsMedia(segments, publicDir, options = {}) {
           const bytes = await limiter(() => downloadFile(img.downloadUrl, destPath));
           result[segIndex].images.push(filename);
           result[segIndex].attribution.push(`Photo by ${img.photographer} on Pexels`);
+          result[segIndex].credits[filename] = `${img.photographer} / Pexels`;
           console.log(`[pexels]   Downloaded ${filename} (${(bytes / 1024).toFixed(0)} KB)`);
         } catch (err) {
           console.log(`[pexels]   Image download failed (id=${img.id}): ${err.message}`);

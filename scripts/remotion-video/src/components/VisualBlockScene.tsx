@@ -57,6 +57,7 @@ import {
   buildFactLines,
   type FactSheet,
 } from "./NewsIdentity";
+import { PhotoCredit, creditFor } from "./PhotoCredit";
 
 // ── Props ──
 
@@ -74,6 +75,8 @@ export interface VisualBlockSceneProps {
   visualBlocks: VisualBlock[];
   /** Researched facts for this story — identity bar, fact strip, quote */
   factSheet?: FactSheet;
+  /** Author line per picture: { filename: credit } */
+  photoCredits?: Record<string, string>;
 }
 
 // ── Pan direction lookup (per-image variety) ──
@@ -113,6 +116,7 @@ export const VisualBlockScene: React.FC<VisualBlockSceneProps> = ({
   alternateImages,
   visualBlocks,
   factSheet,
+  photoCredits,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -245,6 +249,22 @@ export const VisualBlockScene: React.FC<VisualBlockSceneProps> = ({
     bgDimFactor = Math.max(dimIn, dimOut);
   }
   const bgIsDimmed = bgDimFactor < 1;
+
+  // Whose pictures are on screen right now: the background (unless stock footage covers
+  // it) plus whatever the active photo effect draws.
+  const activeEffect = activeBlock ? resolveSceneEffect(activeBlock) : null;
+  const effectImages = !effectOwnsFrame || !activeEffect
+    ? []
+    : /^photo/.test(activeEffect)
+      ? allImages
+      : isMotionEffect(activeEffect) ? allImages.slice(0, 1) : [];
+  const activeWindow = activeBlock ? blockWindow(activeIdx) : null;
+  const footageCoversBg =
+    !!activeBlock?.bRollVideoSrc && !!activeWindow &&
+    frame >= activeWindow.startF && frame < activeWindow.startF + activeWindow.durF;
+  const creditText = hasVideo
+    ? ""
+    : creditFor([footageCoversBg ? undefined : currentBg, ...effectImages], photoCredits);
 
   // Crossfade into the next scheduled picture
   const XFADE = 12;
@@ -537,6 +557,8 @@ export const VisualBlockScene: React.FC<VisualBlockSceneProps> = ({
           />
         </Sequence>
       )}
+
+      <PhotoCredit text={creditText} />
 
       {/* Ambient particles (mood-driven density: urgent → more, analytical → fewer) */}
       <AbsoluteFill

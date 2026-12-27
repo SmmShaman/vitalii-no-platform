@@ -11,6 +11,7 @@
  */
 
 import { writeFile } from 'fs/promises';
+import { isSafeImageUrl } from './photo-rights.js';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -225,7 +226,8 @@ export async function generateAIThumbnail(articles, clickbaitTitle, dateStr) {
   // Try to use the first article's image
   let imageBase64 = null;
   for (const a of articles) {
-    const imgUrl = a.processed_image_url || a.image_url;
+    // Only our own picture may be the base: a publisher's photo stays its author's after editing
+    const imgUrl = [a.processed_image_url, a.image_url].find((u) => u && isSafeImageUrl(u));
     if (imgUrl) {
       imageBase64 = await downloadImageAsBase64(imgUrl);
       if (imageBase64) break;
@@ -273,7 +275,8 @@ export async function generateThumbnailVariants(articles, clickbaitTitle, dateSt
   // Collect article images
   const articleImages = [];
   for (const a of articles) {
-    const imgUrl = a.processed_image_url || a.image_url;
+    // Only our own picture may be the base: a publisher's photo stays its author's after editing
+    const imgUrl = [a.processed_image_url, a.image_url].find((u) => u && isSafeImageUrl(u));
     if (imgUrl) {
       articleImages.push(imgUrl);
       if (articleImages.length >= count) break;

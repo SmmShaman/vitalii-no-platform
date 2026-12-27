@@ -12,6 +12,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { PhotoCredit } from "./PhotoCredit";
 import { categoryLabel, ease, look, mix, punchScale, tween, wipeLR } from "./effects/motion/grammar";
 
 export interface ColdOpenStory {
@@ -19,6 +20,8 @@ export interface ColdOpenStory {
   imageSrc: string;
   category?: string;
   accentColor?: string;
+  /** Author of the photo, when it needs one */
+  credit?: string;
 }
 
 export interface ColdOpenSceneProps {
@@ -107,6 +110,7 @@ export const ColdOpenScene: React.FC<ColdOpenSceneProps> = ({
             {date}
           </div>
         </AbsoluteFill>
+        <PhotoCredit text={list[0]?.credit || ""} />
       </AbsoluteFill>
     );
   }
@@ -146,6 +150,7 @@ export const ColdOpenScene: React.FC<ColdOpenSceneProps> = ({
           </div>
           <div style={{ height: 8, width: 220, background: acc, marginTop: 26, clipPath: wipeLR(kick) }} />
         </AbsoluteFill>
+        <PhotoCredit text={st.credit || ""} />
       </AbsoluteFill>
     );
   }
@@ -177,6 +182,7 @@ export const ColdOpenScene: React.FC<ColdOpenSceneProps> = ({
           {language === "no" ? "saker i dag" : "stories today"}
         </div>
       </AbsoluteFill>
+      <PhotoCredit text={[...new Set(list.map((st) => st.credit).filter(Boolean))].join(" · ")} />
     </AbsoluteFill>
   );
 };

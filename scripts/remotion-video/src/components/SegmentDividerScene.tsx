@@ -8,6 +8,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "../design-system";
+import { PhotoCredit } from "./PhotoCredit";
 import { categoryLabel, ease, look, mix, punchScale, tween, wipeLR } from "./effects/motion/grammar";
 
 export interface SegmentDividerSceneProps {
@@ -17,6 +18,8 @@ export interface SegmentDividerSceneProps {
   accentColor?: string;
   /** The story's first photo, shown behind the stamp */
   imageSrc?: string;
+  /** Author of that photo, when it needs one */
+  credit?: string;
 }
 
 export const SegmentDividerScene: React.FC<SegmentDividerSceneProps> = ({
@@ -25,6 +28,7 @@ export const SegmentDividerScene: React.FC<SegmentDividerSceneProps> = ({
   category,
   accentColor = colors.brand,
   imageSrc,
+  credit,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -82,6 +86,7 @@ export const SegmentDividerScene: React.FC<SegmentDividerSceneProps> = ({
           <div style={{ height: "100%", width: `${(segmentNumber / totalSegments) * 100 * bar}%`, background: accentColor }} />
         </div>
       </AbsoluteFill>
+      <PhotoCredit text={credit || ""} />
     </AbsoluteFill>
   );
 };
