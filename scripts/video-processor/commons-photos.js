@@ -16,8 +16,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Commercial use and changes allowed. No NC, no ND.
 const LICENCE_OK = /^(cc0|public domain|cc by(-sa)? \d)/i;
-const NOT_A_PHOTO = /logo|signature|\bmap\b|chart|diagram|screenshot|caricature|cartoon|statue|mural|protest|poster|mugshot|wax|painting|drawing|book|graph/i;
-const COMPANY_PLACE = /headquarter|\bhq\b|office|building|campus|\bpark\b|store|spheres|data ?cent(er|re)|booth/i;
+const NOT_A_PHOTO = /logo|signature|\bmap\b|chart|diagram|screenshot|caricature|cartoon|statue|mural|protest|poster|mugshot|wax|painting|drawing|book|graph|\bvan\b|\bbus\b|shuttle|view from|\bfruit\b/i;
+const COMPANY_PLACE = /headquarter|\bhq\b|office|building|campus|store|spheres|data ?cent(er|re)|booth|disrupt/i;
+// Short acronyms are shared by strangers (NTNU is also a university in Taiwan).
+const KNOWN_ACRONYMS = new Set(['AWS', 'ASML', 'IBM', 'AMD', 'SAP', 'NVIDIA']);
+const isAmbiguous = (name) => /^[\p{Lu}\d]{2,5}$/u.test(name) && !KNOWN_ACRONYMS.has(name);
 const MAX_AGE_YEARS = 10;
 
 let lastCall = 0;
@@ -61,8 +64,10 @@ export function pickCommonsPhotos(pages, name, kind, now = new Date()) {
     const licence = strip(meta.LicenseShortName?.value);
     if (!/^image\/(jpeg|png)$/.test(info.mime || '')) continue;
     if (!LICENCE_OK.test(licence) || !wholeName.test(title) || NOT_A_PHOTO.test(title)) continue;
-    // A company name alone also matches villages and people; require a place it owns.
-    if (kind === 'company' && !COMPANY_PLACE.test(title)) continue;
+    // A company name alone also matches fruit, villages and people: the title must open
+    // with the name and show a place the company owns.
+    if (kind === 'company' && !(title.toLowerCase().startsWith(name.toLowerCase())
+      && (COMPANY_PLACE.test(title) || /^apple park\b/i.test(title)))) continue;
     const ratio = info.width / info.height;
     if (info.width < 750 || ratio < 0.9 || ratio > 2.2) continue; // tall shots lose the head in 16:9, panoramas show a sliver
     const year = Number((strip(meta.DateTimeOriginal?.value).match(/\b(19|20)\d\d\b/) || [])[0]) || 0;
@@ -91,7 +96,7 @@ export async function downloadCommonsPhotos(stories, publicDir) {
     result[i] = [];
     const wanted = [
       ...(stories[i].people || []).filter((n) => /\S+\s+\S+/.test(n)).slice(0, 2).map((name) => ({ name, kind: 'person' })),
-      ...(stories[i].companies || []).slice(0, 3).map((name) => ({ name, kind: 'company' })),
+      ...(stories[i].companies || []).filter((n) => !isAmbiguous(n)).slice(0, 3).map((name) => ({ name, kind: 'company' })),
     ];
     for (const { name, kind } of wanted) {
       if (result[i].length >= 3) break;

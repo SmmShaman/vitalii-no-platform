@@ -65,6 +65,16 @@ async function pexelsFetch(path, params = {}) {
   return res.json();
 }
 
+// Stock clips of phone screens showing some other service's logo: "Roblox logo" returned
+// YouTube and LinkedIn clips on 26.12.
+const BRANDS = /youtube|linkedin|facebook|instagram|tiktok|twitter|whatsapp|snapchat|pinterest|netflix|spotify|amazon|google|apple|microsoft|chatgpt|openai/gi;
+
+/** Does the description name a brand that the search query did not ask for? */
+export function showsOtherBrand(description, query) {
+  const q = query.toLowerCase();
+  return (String(description || '').match(BRANDS) || []).some((b) => !q.includes(b.toLowerCase()));
+}
+
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -90,6 +100,7 @@ export async function searchPexelsImages(query, count = 3) {
 
   const photos = (data.photos || [])
     .filter((p) => p.width > p.height) // enforce landscape
+    .filter((p) => !showsOtherBrand(p.alt, query))
     .slice(0, count);
 
   return photos.map((p) => ({
@@ -134,6 +145,7 @@ export async function searchPexelsVideos(query, count = 1) {
   for (const video of data.videos || []) {
     if (video.duration < MIN_DURATION || video.duration > MAX_DURATION) continue;
     if (video.width < video.height) continue; // skip portrait
+    if (/\blogo\b/i.test(query) || showsOtherBrand(video.url, query)) continue; // the URL slug is the only description
 
     // Pick the best video file: prefer HD, landscape, under size limit
     const candidates = (video.video_files || [])
