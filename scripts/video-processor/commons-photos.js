@@ -63,7 +63,8 @@ export function pickCommonsPhotos(pages, name, kind, now = new Date()) {
     if (!LICENCE_OK.test(licence) || !wholeName.test(title) || NOT_A_PHOTO.test(title)) continue;
     // A company name alone also matches villages and people; require a place it owns.
     if (kind === 'company' && !COMPANY_PLACE.test(title)) continue;
-    if (info.width < 750 || info.width < info.height * 0.9) continue; // tall shots lose the head when cropped to 16:9
+    const ratio = info.width / info.height;
+    if (info.width < 750 || ratio < 0.9 || ratio > 2.2) continue; // tall shots lose the head in 16:9, panoramas show a sliver
     const year = Number((strip(meta.DateTimeOriginal?.value).match(/\b(19|20)\d\d\b/) || [])[0]) || 0;
     if (!year || now.getFullYear() - year > MAX_AGE_YEARS) continue;
     const artist = strip(meta.Artist?.value).replace(/\s+from\s.*$/i, '').slice(0, 45) || 'ukjent';
