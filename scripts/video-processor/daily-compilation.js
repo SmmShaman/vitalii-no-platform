@@ -27,7 +27,7 @@ import { generateVoiceover, VOICE_PRESETS } from './generate-voiceover.js';
 import { generateClickbaitMeta } from './generate-clickbait.js';
 import { generateAIThumbnail } from './generate-ai-thumbnail.js';
 import { generateAllAvatarClips } from './generate-avatar.js';
-import { downloadPexelsMedia } from './pexels-media.js';
+import { downloadPexelsMedia, isFitStockPhoto } from './pexels-media.js';
 import { scrapeAllArticleImages } from './scrape-article-images.js';
 import { downloadCommonsPhotos } from './commons-photos.js';
 import { isSafeImageUrl } from './photo-rights.js';
@@ -1046,7 +1046,7 @@ async function main() {
               const photos = pxData.photos || [];
               const onTopic = photos
                 .map(p => ({ url: p.src?.large2x || p.src?.large, description: p.alt || '', credit: `${p.photographer} / Pexels` }))
-                .find(c => c.url && describesSameTopic(c.description, keywords));
+                .find(c => c.url && isFitStockPhoto(c.description, query) && describesSameTopic(c.description, keywords));
               imgUrl = onTopic ? onTopic.url : null;
               imgCredit = onTopic ? onTopic.credit : '';
               if (!imgUrl) noteMiss(misses, photos.length ? 'pexels: only off-topic photos' : 'pexels: 0 results');
