@@ -84,6 +84,16 @@ export function onAccent(accent: string, dark = "#0a0a0a"): string {
   return (lum + 0.05) / 0.055 >= 1.05 / (lum + 0.05) ? dark : "#FFFFFF";
 }
 
+/** The digest's accent on its dark canvas: a dark one (#264653) is mixed with white until it reads. */
+export function readableAccent(accent: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim());
+  if (!m) return accent;
+  let c = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  const lum = () => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  for (let k = 0; k < 8 && lum() < 0.42; k++) c = c.map((v) => Math.round(v + (255 - v) * 0.12));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
 // ── Easings (t in 0..1) ──
 export const ease = {
   linear: (t: number) => t,

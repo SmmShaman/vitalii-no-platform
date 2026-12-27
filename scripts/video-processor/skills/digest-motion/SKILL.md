@@ -110,6 +110,12 @@ segment. The render applies each beat to the phrase that contains `cue`:
   `progressTimeline` (then put their data in `motionData` as `{value,label}` /
   `{milestones:[...]}`).
 - 1–3 beats per segment; not every segment needs one.
+- **Do not send charts** (`sequentialBars`, `ratioBars`, `lineTrend`, `compositionStrip`,
+  `targetOverrun`, `groupedBars`, `costLedger`, `cardCounter`, `quadrantPositioning`): since
+  2026-12-27 the render drops them. Charts come only from the chart agent (`chart-agent.js`),
+  which quotes the article for every value.
+- Every number and date in `motionData` must be in the article. The render checks it and drops
+  the beat otherwise (a beat once claimed a bitcoin price no source had).
 
 ## Output format — phrase level (render-time Visual Director)
 

@@ -244,7 +244,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: daily-video
-          path: scripts/video-processor/daily-video-*.mp4
+          path: |
+            scripts/video-processor/daily-video-*.mp4
+            scripts/video-processor/charts/*
           if-no-files-found: ignore
           retention-days: 7
 

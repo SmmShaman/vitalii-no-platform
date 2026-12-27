@@ -33,8 +33,19 @@ async function fetchWithTimeout(url, options, timeoutMs = LLM_TIMEOUT_MS) {
  * Accumulates errors from all providers for better diagnostics.
  */
 export async function callLLM(systemPrompt, userPrompt, options = {}) {
-  const { maxTokens = 4000, temperature = 0.7, jsonMode = false } = options;
+  const { maxTokens = 4000, temperature = 0.7, jsonMode = false, prefer = '' } = options;
   const errors = [];
+
+  // Callers that need judgement rather than volume may ask for gpt-oss-120b first.
+  if (prefer === 'groq' && GROQ_API_KEY) {
+    try {
+      return await callGroq(systemPrompt, userPrompt, { maxTokens, temperature, jsonMode });
+    } catch (err) {
+      // a per-minute limit is worth waiting for: the caller decides
+      if (/Groq 429/.test(err.message) && /try again in [\d.]+s/.test(err.message)) throw err;
+      errors.push(`Groq: ${err.message}`);
+    }
+  }
 
   // Free Gemini key (429s over quota, never invoices).
   if (GEMINI_FREE_API_KEY) {
@@ -46,7 +57,7 @@ export async function callLLM(systemPrompt, userPrompt, options = {}) {
     }
   }
 
-  if (GROQ_API_KEY) {
+  if (GROQ_API_KEY && prefer !== 'groq') {
     try {
       return await callGroq(systemPrompt, userPrompt, { maxTokens, temperature, jsonMode });
     } catch (err) {

@@ -304,13 +304,13 @@ function extractDataPoints(text) {
   let m;
 
   // Percentages: "87%", "87 prosent"
-  const pctRe = /(\d+[\.,]?\d*)\s*(%|prosent|percent)/gi;
+  const pctRe = /(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(%|prosent|percent)/gi;
   while ((m = pctRe.exec(text)) !== null) {
     pts.push({ type: 'percentage', value: m[1].replace(',', '.'), unit: '%', raw: m[0] });
   }
 
   // Comparisons: "from X to Y" / "fra X til Y"
-  const cmpRe = /(?:fra|from)\s+(\d+[\.,]?\d*)\s*(%|prosent|percent)?\s+(?:til|to)\s+(\d+[\.,]?\d*)\s*(%|prosent|percent)?/gi;
+  const cmpRe = /(?:fra|from)\s+(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(%|prosent|percent)?\s+(?:til|to)\s+(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(%|prosent|percent)?/gi;
   while ((m = cmpRe.exec(text)) !== null) {
     pts.push({
       type: 'comparison',
@@ -322,19 +322,19 @@ function extractDataPoints(text) {
   }
 
   // Money: "$5M", "50 millioner kroner"
-  const monRe = /(?:\$\s*[\d,.]+(?:\s*(?:million|billion|trillion))?|(\d+[\.,]?\d*)\s*(millioner|milliarder|tusen|kroner|dollar|euro)(?:\s*(kroner|dollar|euro))?)/gi;
+  const monRe = /(?:\$\s*[\d,.]+(?:\s*(?:million|billion|trillion))?|(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(millioner|milliarder|tusen|kroner|dollar|euro)(?:\s*(kroner|dollar|euro))?)/gi;
   while ((m = monRe.exec(text)) !== null) {
     pts.push({ type: 'money', value: m[0].trim(), raw: m[0] });
   }
 
   // Counts: "5000 brukere", "2.5 million users"
-  const cntRe = /(\d+[\.,]?\d*)\s*(millioner?|milliarder?|million|billion|thousand|tusen)?\s*(brukere|users|enheter|devices|selskaper|companies|ansatte|employees|land|countries|kunder|customers)/gi;
+  const cntRe = /(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(millioner?|milliarder?|million|billion|thousand|tusen)?\s*(brukere|users|enheter|devices|selskaper|companies|ansatte|employees|land|countries|kunder|customers)/gi;
   while ((m = cntRe.exec(text)) !== null) {
     pts.push({ type: 'count', value: m[0].trim(), raw: m[0] });
   }
 
   // Directional change: "økte med 40 prosent", "falt 12%", "grew by 30 percent"
-  const dirRe = /(økte|steg|vokste|opp|økning|grew|rose|increased|up|falt|sank|ned|nedgang|fell|dropped|decreased|down)\D{0,20}?(\d+[\.,]?\d*)\s*(%|prosent|percent)/gi;
+  const dirRe = /(økte|steg|vokste|opp|økning|grew|rose|increased|up|falt|sank|ned|nedgang|fell|dropped|decreased|down)\D{0,20}?(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(%|prosent|percent)/gi;
   while ((m = dirRe.exec(text)) !== null) {
     const down = /falt|sank|ned|nedgang|fell|dropped|decreased|down/i.test(m[1]);
     const magnitude = parseFloat(m[2].replace(',', '.'));
@@ -355,7 +355,7 @@ function extractDataPoints(text) {
  * Returns null unless at least two label+value pairs share a unit.
  */
 function extractSeries(text) {
-  const re = /([A-ZÆØÅА-ЯІЇЄҐ][\wæøåÆØÅ\-]{2,}(?:\s+[A-ZÆØÅ][\wæøå\-]+)?)\s*[:–-]?\s*(\d+[\.,]?\d*)\s*(%|prosent|percent|millioner?|milliarder?)/g;
+  const re = /([A-ZÆØÅА-ЯІЇЄҐ][\wæøåÆØÅ\-]{2,}(?:\s+[A-ZÆØÅ][\wæøå\-]+)?)\s*[:–-]?\s*(\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+[\.,]?\d*)\s*(%|prosent|percent|millioner?|milliarder?)/g;
   const items = [];
   let m;
   while ((m = re.exec(text)) !== null) {
@@ -414,6 +414,7 @@ function dataPointToOverlay(dp, showAt, hideAt, position) {
 // ═══════════════════════════════════════════════════════════════════
 
 import { callLLMJson } from './llm-helper.js';
+import { rejectEffect, unsupportedNumbers } from './chart-facts.js';
 
 /**
  * Per-segment AI Visual Director call.
@@ -442,7 +443,7 @@ CROSS-SEGMENT VARIETY (this video already used these in earlier segments — pre
   const beats = Array.isArray(segmentMeta?.motionBeats) ? segmentMeta.motionBeats : [];
   const editorPlan = beats.length === 0 ? '' : `
 EDITOR'S MOTION PLAN (written by the editor — use exactly these effects and motionData on the phrases containing these words; choose freely for the rest):
-${beats.map(b => `- "${b.cue}" → ${b.effect} ${JSON.stringify(b.motionData || {})}`).join('\n')}
+${beats.map(b => `- "${b.cue}" → ${b.effect} ${JSON.stringify(b.motionData || b.data || {})}`).join('\n')}
 `;
   const systemPrompt = `You are a Visual Director for segment ${segIndex + 1}/${totalSegs} of a news video.
 
@@ -952,6 +953,19 @@ function gateSceneEffect(block) {
   }
 }
 
+/** The data gate plus the truth gate: numbers and dates must be in the article. */
+function groundEffect(block, corpus) {
+  const effect = gateSceneEffect(block);
+  if (effect === 'none' || block.fromChartAgent || !corpus) return effect;
+  const data = MOTION_EFFECTS.has(effect) ? block.motionData
+    : effect === 'progressTimeline' ? { milestones: block.milestones } : block.graphicData || {};
+  const why = rejectEffect(effect, data, corpus);
+  if (why) console.log(`    🚫 ${effect} dropped — ${why}`);
+  // the renderer shows a number card INSTEAD of an effect: the editor's own idea wins
+  else if (block.fromEditor) { block.graphicType = 'none'; block.graphicData = null; }
+  return why ? 'none' : effect;
+}
+
 // Effects that carry article content vs. effects that are pure atmosphere.
 // Atmosphere passes the data gate for free, so it needs its own budget —
 // otherwise it would crowd out the live b-roll (b-roll skips effect blocks).
@@ -968,10 +982,10 @@ const CONTENT_EFFECTS = new Set([
  */
 function capSceneEffects(visualBlocks, max = 3) {
   const ranked = visualBlocks
-    .map((b, j) => ({ j, effect: b.sceneEffect, editor: !!b.fromEditor }))
+    .map((b, j) => ({ j, effect: b.sceneEffect, editor: !!b.fromEditor, chart: !!b.fromChartAgent }))
     .filter(x => x.effect && x.effect !== 'none')
     .sort((a, b) => {
-      const rank = x => (x.editor ? 2 : 0) + (CONTENT_EFFECTS.has(x.effect) ? 1 : 0);
+      const rank = x => (x.chart ? 4 : 0) + (x.editor ? 2 : 0) + (CONTENT_EFFECTS.has(x.effect) ? 1 : 0);
       return rank(b) - rank(a) || a.j - b.j;
     });
 
@@ -1080,9 +1094,14 @@ function applyMotionBeats(visualBlocks, motionBeats) {
     });
     if (best < 0 || bestScore < 0.6) continue;
     const b = visualBlocks[best];
-    const data = beat.motionData && typeof beat.motionData === 'object' ? beat.motionData : {};
+    // the agent writes the payload as "data", the skill documents "motionData"; reading only
+    // the latter silently emptied every editor beat until 2026-12-27
+    const payload = beat.motionData || beat.data;
+    const data = payload && typeof payload === 'object' ? payload : {};
     b.sceneEffect = beat.effect;
     b.fromEditor = true;
+    b.fromChartAgent = !!beat.fromChartAgent;
+    if (b.fromChartAgent) { b.graphicType = 'none'; b.graphicData = null; } // a card would suppress the chart
     if (MOTION_EFFECTS.has(beat.effect)) b.motionData = data;
     else if (beat.effect === 'counterMosaic') { b.graphicType = 'none'; b.graphicData = data; } // a graphic card would suppress the effect
     else if (beat.effect === 'progressTimeline' && Array.isArray(data.milestones)) b.milestones = data.milestones.map(String).slice(0, 5);
@@ -1096,7 +1115,7 @@ function applyMotionBeats(visualBlocks, motionBeats) {
  * AI returns phrases without precise timestamps.
  * We align them with subtitle-based phrase boundaries.
  */
-function mergeAIWithTimestamps(aiDirective, scriptText, subtitles, motionBeats = []) {
+function mergeAIWithTimestamps(aiDirective, scriptText, subtitles, motionBeats = [], corpus = null) {
   const timedPhrases = splitIntoPhrases(scriptText, subtitles);
   const aiPhrases = aiDirective.phrases || [];
 
@@ -1105,8 +1124,12 @@ function mergeAIWithTimestamps(aiDirective, scriptText, subtitles, motionBeats =
     const ap = aiPhrases[j] || aiPhrases[aiPhrases.length - 1] || {};
 
     // The LLM rarely fills graphicData — fall back to the phrase's own numbers
+    // Its comparisons are not trusted at all: "USD 8,5 → NOK 84,5, +894 %" was one amount twice.
     let graphicType = ap.graphicType || 'none';
     let graphicData = ap.graphicData || null;
+    if (!['counter', 'keyFigure'].includes(graphicType)
+      || (graphicData && corpus && unsupportedNumbers({ value: graphicData.value }, corpus).length)) graphicType = 'none';
+    else if (graphicData) graphicData = { value: graphicData.value, label: graphicData.label };
     if (graphicType === 'none' || !graphicData) {
       const derived = deriveGraphicFromText(tp.text);
       if (derived) {
@@ -1155,7 +1178,7 @@ function mergeAIWithTimestamps(aiDirective, scriptText, subtitles, motionBeats =
   // The editor's motionBeats (digest-motion skill, written by the agent) win over the
   // model's picks on the phrase that speaks their cue.
   applyMotionBeats(visualBlocks, motionBeats);
-  for (const block of visualBlocks) block.sceneEffect = gateSceneEffect(block);
+  for (const block of visualBlocks) block.sceneEffect = groundEffect(block, corpus);
 
   const kept = capGraphics(visualBlocks);
   if (kept.length > 0) {
@@ -1267,7 +1290,7 @@ function capEffectsAcrossVideo(directives) {
   const seen = {};
   const blocks = [];
   (directives || []).forEach(d => (d?.visualBlocks || []).forEach(b => blocks.push(b)));
-  const order = [...blocks.filter(b => b.fromEditor), ...blocks.filter(b => !b.fromEditor)];
+  const order = [...blocks.filter(b => b.fromChartAgent), ...blocks.filter(b => b.fromEditor && !b.fromChartAgent), ...blocks.filter(b => !b.fromEditor)];
   let dropped = 0;
   for (const b of order) {
     const e = b.sceneEffect;
@@ -1280,14 +1303,17 @@ function capEffectsAcrossVideo(directives) {
 }
 
 /** The editor's beats must land even when the model failed and the heuristic took over. */
-function applyBeatsToFallback(directive, segmentMeta) {
+function applyBeatsToFallback(directive, segmentMeta, corpus) {
   const blocks = directive?.visualBlocks;
   if (!Array.isArray(blocks) || !applyMotionBeats(blocks, segmentMeta?.motionBeats)) return;
-  for (const b of blocks) if (b.fromEditor) b.sceneEffect = gateSceneEffect(b);
+  for (const b of blocks) if (b.fromEditor) b.sceneEffect = groundEffect(b, corpus);
   capSceneEffects(blocks);
 }
 
-export async function directVisuals(segmentScripts, segments, segmentVoiceovers, articles = [], precomputedDirectives = null, recentMotion = null) {
+export async function directVisuals(segmentScripts, segments, segmentVoiceovers, articles = [], precomputedDirectives = null, recentMotion = null, { charts = [], corpora = [] } = {}) {
+  // The chart goes first: it wins the phrase it belongs to over the editor's own beat.
+  segments = segments.map((s, i) => charts[i]
+    ? { ...s, motionBeats: [{ ...charts[i], fromChartAgent: true }, ...(s?.motionBeats || [])] } : s);
   console.log(`\n🎨 Visual Director: planning ${segmentScripts.length} segments...`);
 
   // Prefer Nano-generated directives (own Claude subscription) over the live AI API chain
@@ -1308,7 +1334,7 @@ export async function directVisuals(segmentScripts, segments, segmentVoiceovers,
       if (!directives[i]) {
         // AI failed for this segment — use heuristic fallback
         directives[i] = fallback[i] || {};
-        applyBeatsToFallback(directives[i], segments[i]);
+        applyBeatsToFallback(directives[i], segments[i], corpora[i]);
         continue;
       }
 
@@ -1317,15 +1343,13 @@ export async function directVisuals(segmentScripts, segments, segmentVoiceovers,
         Number(segmentVoiceovers[i]?.durationSeconds) || 15;
 
       directives[i].visualBlocks = mergeAIWithTimestamps(
-        directives[i], segmentScripts[i], subs, segments[i]?.motionBeats,
+        directives[i], segmentScripts[i], subs, segments[i]?.motionBeats, corpora[i],
       );
       delete directives[i].phrases;
 
-      if (!directives[i].dataOverlays || directives[i].dataOverlays.length === 0) {
-        directives[i].dataOverlays = buildOverlaysFromBlocks(
-          directives[i].visualBlocks, segDur,
-        );
-      }
+      // always from the checked blocks, never from what the model wrote
+      directives[i].dataOverlays = buildOverlaysFromBlocks(directives[i].visualBlocks, segDur);
+      delete directives[i].facts;
 
       directives[i].mood ??= 'positive';
       directives[i].transition ??= 'fade';
@@ -1340,7 +1364,7 @@ export async function directVisuals(segmentScripts, segments, segmentVoiceovers,
   } else {
     console.log('  📋 Using fallback visual director');
     directives = fallbackDirectVisuals(segmentScripts, segments, segmentVoiceovers);
-    directives.forEach((d, i) => applyBeatsToFallback(d, segments[i]));
+    directives.forEach((d, i) => applyBeatsToFallback(d, segments[i], corpora[i]));
   }
 
   capEffectsAcrossVideo(directives);

@@ -32,7 +32,9 @@ import { scrapeAllArticleImages } from './scrape-article-images.js';
 import { downloadCommonsPhotos } from './commons-photos.js';
 import { isSafeImageUrl } from './photo-rights.js';
 import { directVisuals, summarizeMotionUsage } from './visual-director.js';
-import { buildFactSheets } from './research-facts.js';
+import { buildFactSheets, sourceTexts } from './research-facts.js';
+import { planCharts, drawAndCheckCharts } from './chart-agent.js';
+import { buildCorpus } from './chart-facts.js';
 import { buildKeywordSet, describesSameTopic } from './relevance.js';
 import { callLLMJson } from './llm-helper.js';
 
@@ -954,6 +956,14 @@ async function main() {
     console.log(`  ⚠️ Research failed, continuing without fact sheets: ${e.message}`);
   }
 
+  // Step 2.45: Chart agent — finds, proves, draws and checks charts before anything is cut
+  const corpora = detailedArticlesForBot.map(a => buildCorpus(a, sourceTexts.get(a.id)));
+  const chartsDir = path.resolve('charts');
+  const charts = await drawAndCheckCharts(
+    await planCharts((plan.segmentScripts || []).map((script, i) => ({ article: detailedArticlesForBot[i], script, corpus: corpora[i] || buildCorpus(null) }))),
+    { remotionDir: path.resolve('../remotion-video'), outDir: chartsDir, accentColors: (plan.segments || []).map(s => s?.accentColor) },
+  );
+
   // Step 2.5: Visual Director — phrase-level visual planning
   // If the draft has Nano-generated directives (visual_directives_ai — produced via Nano's own
   // Claude subscription, not a metered API), directVisuals() uses them instead of calling the
@@ -972,6 +982,7 @@ async function main() {
       detailedArticlesForBot,
       plan.visualDirectivesAi,
       recentMotion,
+      { charts, corpora },
     );
   } catch (e) {
     console.log(`  ⚠️ Visual Director failed, using defaults: ${e.message}`);
@@ -1217,7 +1228,7 @@ async function main() {
       // Researched facts — drives the on-screen identity bar, fact strip and quote
       factSheet: factSheets[i] || undefined,
       // Animated infographic overlays — Visual Director or basic AI director
-      dataOverlays: (vd.dataOverlays && vd.dataOverlays.length > 0) ? vd.dataOverlays : (segment.dataOverlays || []),
+      dataOverlays: (vd.dataOverlays && vd.dataOverlays.length > 0) ? vd.dataOverlays : [],
       // Visual Director: phrase-level visual blocks (consumed by future VisualBlock renderer)
       visualBlocks: vd.visualBlocks || [],
       // On-screen author line per picture: { local filename: credit }

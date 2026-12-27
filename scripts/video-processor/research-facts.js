@@ -180,10 +180,14 @@ function quoteIsGrounded(quote, sourceText) {
   return haystack.includes(run);
 }
 
+/** Original source text per article id, so the chart agent does not fetch it again. */
+export const sourceTexts = new Map();
+
 async function buildOne(article, index) {
   const url = pickSourceUrl(article);
   const sourceName = sourceLabel(url);
   const sourceText = url ? await fetchSourceText(url) : '';
+  sourceTexts.set(article.id, sourceText);
 
   const ourTitle = article.title_no || article.title_en || article.original_title || '';
   const ourBody = String(article.content_no || article.content_en || article.original_content || '')

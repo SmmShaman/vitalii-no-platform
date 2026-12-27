@@ -14,6 +14,7 @@ import { NewsVideo } from "./compositions/NewsVideo";
 import { DirectedNewsVideo } from "./compositions/DirectedNewsVideo";
 import { DailyNewsShow } from "./compositions/DailyNewsShow";
 import { ThumbnailHorizontal } from "./compositions/ThumbnailHorizontal";
+import { ChartSheet, CHART_STAGE, type ChartSheetProps } from "./compositions/ChartSheet";
 import { FeatureLLMFallback } from "./compositions/feature-demos/FeatureLLMFallback";
 import { FeatureAgentSubmit } from "./compositions/feature-demos/FeatureAgentSubmit";
 import { FeatureRoundRobinScraper } from "./compositions/feature-demos/FeatureRoundRobinScraper";
@@ -521,6 +522,21 @@ export const RemotionRoot: React.FC = () => {
           );
           return { durationInFrames: Math.ceil(seconds * 30) };
         }}
+      />
+
+      {/* ── Digest charts, one per frame, drawn and checked before the render ── */}
+      <Composition
+        id="ChartSheet"
+        component={ChartSheet as React.FC}
+        durationInFrames={CHART_STAGE.durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ charts: [] } as ChartSheetProps}
+        calculateMetadata={({ props }) => ({
+          // Freeze cannot go past the composition's end, so it is never shorter than one stage
+          durationInFrames: Math.max(CHART_STAGE.durationInFrames, (props as ChartSheetProps).charts.length),
+        })}
       />
 
       {/* ── Multi-scene: Claude-directed templates ── */}
