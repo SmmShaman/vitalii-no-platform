@@ -64,6 +64,11 @@ NEVER:
 - estimate, calculate, round or recall a number. "Nearly halved" is not a number.
 - compare the same amount in two currencies.
 - compare a part with an unrelated number, a rate per minute with a rate per day, or counts of different things.
+- chart research jargon (F1 score, benchmark or dataset names) an ordinary TV viewer cannot understand.
+- drop a qualifier: if the article says "under 98 percent", the title must say "under" too.
+- compare a part with the total that contains it (18 of 200 startups): that is not a comparison.
+- shorten away what is measured: "90 % of refining capacity" is not "90 % of the metals".
+- chart something the VOICEOVER does not talk about.
 - chart version numbers, dates, prices of unrelated things or list lengths.
 
 TYPES:
@@ -85,11 +90,14 @@ Return JSON:
  }}
 "value" is given in the unit: 8.5 billion dollars with unit "mrd. dollar" is 8.5.`;
 
-const REVIEWER = `You are a sceptical fact checker. You get a news article and a chart made from it. Your only job is to find a reason NOT to show the chart.
-Reject when: the values measure different things; the labels, year, place or company do not match the quotes; the unit is wrong;
-parts do not belong to one whole; the title claims more than the article; the chart is trivial or would mislead a viewer who sees it for five seconds;
-or the voiceover is about something else.
-Return JSON: {"ok": true|false, "reason": "one short sentence"}`;
+const REVIEWER = `You are a sceptical fact checker. You get a news article, its voiceover and a chart made from the article. The numbers are already verified; you check the WORDS around them. Answer every question, in this order:
+- "measured": for each value, what exactly its quote measures (share of WHAT, count of WHAT, who, when).
+- "viewer_reads": what a viewer who sees only the title, labels and unit will believe is measured.
+- "same_meaning": false if a word that changes the meaning is missing (90 % of refining capacity is not 90 % of the metals; "below 98 %" is not 98 %), or if the title describes another set of things than the values.
+- "comparable": false if the values are different things, or one value is a part and the other is the total that contains it. For one single percentage: true.
+- "voiceover_topic": false if the voiceover never talks about what the chart measures.
+- "reason": one short sentence.
+Return JSON: {"measured": [..], "viewer_reads": "..", "same_meaning": true|false, "comparable": true|false, "voiceover_topic": true|false, "reason": ".."}`;
 
 const TYPES = { sequentialBars: [2, 6], ratioBars: [2, 2], lineTrend: [3, 8], compositionStrip: [2, 6], percentRing: [1, 1], targetOverrun: [2, 2] };
 
@@ -106,8 +114,10 @@ function toMotionData(c) {
   }
 }
 
+const words = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
 /** Everything code can prove about a brief. Returns a reason to refuse it, or null. */
-export function checkBrief(c, corpus) {
+export function checkBrief(c, corpus, script = null) {
   const range = TYPES[c?.type];
   if (!range) return `unknown chart type "${c?.type}"`;
   if (!Array.isArray(c.values)) return 'no values';
@@ -126,9 +136,14 @@ export function checkBrief(c, corpus) {
   // a very small bar beside a huge one shows nothing
   const mags = c.values.map((v) => v.value);
   if (/Bars/.test(c.type) && Math.max(...mags) / Math.min(...mags) > 60) return 'values too far apart for bars';
+  // the reviewer let "18 startups | Totalt 200" through twice, so code says no
+  if (c.type !== 'compositionStrip' && c.values.length > 1 && c.values.some((v) => /^(totalt?|alle|samlet|hele|sum|i alt)(\s|$)/i.test(String(v.label).trim()))) return 'one value is the total that contains the other: not a comparison';
   if (currencyOf(c.values.map((v) => v.label).join(' '))) return 'labels are currencies: the same amount twice';
+  if (script !== null && !words(script).includes(words(c.cue) || '-')) return `the voiceover never says "${c.cue}"; copy the cue from the VOICEOVER`;
   for (const v of c.values) {
     const why = valueHasEvidence({ value: v.value, unit: c.unit, quote: v.quote }, corpus);
+    if (/quote is not in the article/.test(why || '')) return `${why}: "${String(v.quote).slice(0, 80)}"; copy one unbroken fragment, no "...", no translation`;
+    if (/not in its quote/.test(why || '')) return `${why}; value times unit must equal the number in the quote, so 1.1 million needs the unit "mill." and then 700 000 is 0.7`;
     if (why) return why;
   }
   return null;
@@ -151,14 +166,20 @@ async function chartForStory({ article, script, corpus }, i) {
     const answer = await ask(ANALYST, story + feedback, { maxTokens: 1500, temperature: 0.1 });
     const c = answer?.chart;
     if (!c) { say(`no chart — ${String(answer?.reasoning || '').slice(0, 140)}`); return null; }
-    const why = checkBrief(c, corpus);
+    const why = checkBrief(c, corpus, script);
     if (why) {
       say(`refused by code: ${why}`);
       feedback = `\n\nYOUR PREVIOUS CHART WAS REFUSED: ${why}. Fix it using only numbers in the article, or return "chart": null.`;
       continue;
     }
-    const verdict = await ask(REVIEWER, `${story}\n\nCHART:\n${JSON.stringify(c, null, 1)}`, { maxTokens: 400, temperature: 0 });
-    if (verdict?.ok !== true) { say(`refused by the reviewer: ${verdict?.reason || 'no verdict'}`); return null; }
+    const verdict = await ask(REVIEWER, `${story}\n\nCHART:\n${JSON.stringify(c, null, 1)}`, { maxTokens: 1200, temperature: 0 });
+    const failed = ['same_meaning', 'comparable', 'voiceover_topic'].filter((k) => verdict?.[k] !== true);
+    if (failed.length) {
+      say(`refused by the reviewer (${failed.join(', ')}): ${verdict?.reason || 'no verdict'}`);
+      if (failed.length > 1 || failed[0] !== 'same_meaning') return null;
+      feedback = `\n\nYOUR PREVIOUS CHART WAS REFUSED, its words are wrong: ${verdict.reason}. Say exactly what the quote measures, or return "chart": null.`;
+      continue;
+    }
     say(`✅ ${c.type} "${c.title}": ${c.values.map((v) => `${v.label}=${v.value}`).join(', ')} ${c.unit || ''}`);
     return { effect: c.type, motionData: toMotionData(c), cue: c.cue, values: c.values.map((v) => v.value), evidence: c.values, segment: i };
   }

@@ -1007,7 +1007,13 @@ function capSceneEffects(visualBlocks, max = 3) {
  * so without this the digest renders with no charts at all.
  * Returns null when the phrase carries no chartable data.
  */
-function deriveGraphicFromText(text) {
+function deriveGraphicFromText(text, wordBefore = '') {
+  // "under 98 prosent" must not become a bare "98 %", also when the phrase starts at the number
+  const qualified = (value, raw) => {
+    const at = text.indexOf(raw);
+    const prev = (at > 0 ? text.slice(0, at) : at === 0 ? wordBefore : '').trim().split(/\s+/).pop().toLowerCase();
+    return ['under', 'over', 'nesten', 'minst', 'rundt', 'opptil'].includes(prev) ? `${prev} ${value}` : value;
+  };
   const series = extractSeries(text);
   if (series) return { graphicType: 'barChart', graphicData: { items: series, label: '' } };
 
@@ -1040,9 +1046,9 @@ function deriveGraphicFromText(text) {
     };
   }
   if (dp.type === 'percentage') {
-    return { graphicType: 'counter', graphicData: { value: dp.value + '%', label: '' } };
+    return { graphicType: 'counter', graphicData: { value: qualified(dp.value + '%', dp.raw), label: '' } };
   }
-  return { graphicType: 'keyFigure', graphicData: { value: dp.value, label: '' } };
+  return { graphicType: 'keyFigure', graphicData: { value: qualified(dp.value, dp.raw), label: '' } };
 }
 
 /**
@@ -1131,7 +1137,7 @@ function mergeAIWithTimestamps(aiDirective, scriptText, subtitles, motionBeats =
       || (graphicData && corpus && unsupportedNumbers({ value: graphicData.value }, corpus).length)) graphicType = 'none';
     else if (graphicData) graphicData = { value: graphicData.value, label: graphicData.label };
     if (graphicType === 'none' || !graphicData) {
-      const derived = deriveGraphicFromText(tp.text);
+      const derived = deriveGraphicFromText(tp.text, String(timedPhrases[j - 1]?.text || '').split(/\s+/).pop());
       if (derived) {
         graphicType = derived.graphicType;
         graphicData = derived.graphicData;

@@ -120,7 +120,7 @@ export function unsupportedNumbers(data, corpus) {
 // Shapes that compare or add up numbers. Only the chart agent may draw these: it is
 // the one that brings a quote for every value.
 export const CHART_EFFECTS = new Set(['sequentialBars', 'ratioBars', 'lineTrend', 'compositionStrip', 'targetOverrun',
-  'groupedBars', 'costLedger', 'cardCounter', 'quadrantPositioning', 'splitScreen', 'dataDashboard', 'photoCompareSlider']);
+  'percentRing', 'groupedBars', 'costLedger', 'cardCounter', 'quadrantPositioning', 'splitScreen', 'dataDashboard', 'photoCompareSlider']);
 
 /** Why an effect chosen by the editor or the visual director may not be shown, or null. */
 export function rejectEffect(effect, data, corpus) {
@@ -129,12 +129,6 @@ export function rejectEffect(effect, data, corpus) {
     const nodes = effect === 'timelineNodes' ? (data?.nodes || []).map((n) => String(n?.date || '')) : (data?.milestones || []).map(String);
     const loose = nodes.find((n) => !/\d/.test(n) || (effect === 'timelineNodes' && !corpus.flat.includes(flatten(n))));
     if (loose !== undefined) return `no such date in the article: "${loose}"`;
-  }
-  if (effect === 'percentRing') {
-    const v = Number(String(data?.value ?? '').replace(',', '.').replace('%', ''));
-    if (!corpus.numbers.some((n) => n.percent && same(n.base, v))) return `${data?.value} % is not in the article`;
-    // the threshold is a second claim: keep it only when the article states it
-    if (data.threshold != null && unsupportedNumbers({ t: Number(data.threshold) }, corpus).length) delete data.threshold;
   }
   const bad = unsupportedNumbers(data, corpus);
   return bad.length ? `numbers not in the article: ${bad.join(', ')}` : null;
