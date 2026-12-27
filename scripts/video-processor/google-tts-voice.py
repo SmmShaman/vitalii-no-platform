@@ -14,6 +14,10 @@ v1beta1 `enableTimePointing: SSML_MARK` returns the time each mark is reached,
 so the caption timings stay measured, not guessed. A word ends where the next
 one starts; the last one ends with its chunk's audio.
 
+Digits: Norwegian text goes through spoken_no.py first ("35 000" -> "trettifem
+tusen"), so a number is spelled out and never cut in half by a mark. The caption
+words in the JSON stay exactly the input words.
+
 Long scripts are split on sentence ends into chunks under the 5000-byte request
 limit; each chunk comes back as LINEAR16, the PCM is joined and encoded once,
 so chunk offsets are exact sample counts.
@@ -23,6 +27,8 @@ Env:    GOOGLE_TTS_KEY (required), GOOGLE_TTS_RATE (speakingRate, default 1.0)
 """
 import base64, json, os, re, subprocess, sys, tempfile, time, urllib.request
 from xml.sax.saxutils import escape
+
+from spoken_no import spoken_groups
 
 API = "https://texttospeech.googleapis.com/v1beta1/text:synthesize"
 RATE_HZ = 24000
@@ -58,8 +64,24 @@ def call(ssml, voice, rate):
     raise RuntimeError(f"Google TTS failed: {last}")
 
 
+def speech_units(words, lang):
+    """[(first, last_exclusive, text to speak)] covering every input word once."""
+    if lang in ("nb", "no"):
+        return spoken_groups(words)
+    # other languages: only keep "35 000" in one piece, the voice reads the rest
+    units, i = [], 0
+    while i < len(words):
+        j = i + 1
+        if re.fullmatch(r"[$€£]?\d{1,3}", words[i]):
+            while j < len(words) and re.match(r"\d{3}(?!\d)", words[j]) and words[j - 1][-1].isdigit():
+                j += 1
+        units.append((i, j, "".join(words[i:j])))
+        i = j
+    return units
+
+
 def chunks(words):
-    """Group words into SSML documents under the request size limit, breaking
+    """Group units into SSML documents under the request size limit, breaking
     after a sentence end when possible."""
     out, cur, size = [], [], 0
     for w in words:
@@ -89,9 +111,11 @@ def main():
         raise SystemExit("no text on stdin")
 
     words_in = text.split()
+    units = speech_units(words_in, voice.split("-")[0])
+    done = 0
     pcm = bytearray()
     words = []
-    for group in chunks(words_in):
+    for group in chunks([u[2] for u in units]):
         ssml = "<speak>" + " ".join(
             f'<mark name="{i}"/>{escape(w)}' for i, w in enumerate(group)) + "</speak>"
         resp = call(ssml, voice, rate)
@@ -108,8 +132,14 @@ def main():
         for i, w in enumerate(group):
             s = starts[i]
             e = starts[i + 1] if i + 1 < len(group) else max(s + 0.2, chunk_len - 0.15)
-            words.append({"text": w, "startTime": round(offset + s, 3),
-                          "endTime": round(offset + max(e, s), 3)})
+            # one timing per ORIGINAL word: a spoken number shares its time between its parts
+            first, last, _ = units[done + i]
+            part = (max(e, s) - s) / (last - first)
+            for k in range(first, last):
+                a = s + part * (k - first)
+                words.append({"text": words_in[k], "startTime": round(offset + a, 3),
+                              "endTime": round(offset + a + part, 3)})
+        done += len(group)
         pcm.extend(audio)
 
     with tempfile.NamedTemporaryFile(suffix=".pcm", delete=False) as f:
